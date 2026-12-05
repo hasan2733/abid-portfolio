@@ -315,12 +315,18 @@ function updateHeroSection(content, resumeContent, html) {
   );
 
   const theme = content.theme || {};
-  const defaultView = theme.portrait_default_view === 'real' ? 'real' : 'cartoon';
+  const defaultView = theme.portrait_default_view === 'cartoon' ? 'cartoon' : 'real';
+  const autoMorph = theme.portrait_auto_morph === false ? 'false' : 'true';
+  const defaultMood = ['happy', 'focused', 'curious', 'cool'].includes(theme.portrait_default_mood)
+    ? theme.portrait_default_mood
+    : 'happy';
   const defaultMode = theme.portrait_default_mode || 'cartoon-pop';
   const bodyAttrs = [
     `data-particles="${theme.enable_particles === false ? 'false' : 'true'}"`,
     `data-portrait-motion="${theme.enable_portrait_motion === false ? 'false' : 'true'}"`,
     `data-portrait-view="${htmlEscape(defaultView)}"`,
+    `data-auto-morph="${autoMorph}"`,
+    `data-portrait-mood="${htmlEscape(defaultMood)}"`,
     `data-portrait-mode="${htmlEscape(defaultMode)}"`,
     `data-spotlight="${theme.enable_spotlight === false ? 'false' : 'true'}"`
   ].join(' ');
@@ -385,6 +391,12 @@ function updateHeroSection(content, resumeContent, html) {
   const cartoonAlt = content.profile_cartoon_alt || `${logoText} — computer-generated 3D cartoon avatar`;
   const cartoonPos = String(content.profile_cartoon_position || '50% 42%').replace(/[^0-9a-zA-Z%., -]/g, '');
 
+  const moodImgs = content.profile_mood_images || {};
+  const moodHappy = findWebpVariant(sanitizeUrl(moodImgs.happy || cartoonImage, cartoonImage)) || sanitizeUrl(moodImgs.happy || cartoonImage, cartoonImage);
+  const moodFocused = findWebpVariant(sanitizeUrl(moodImgs.focused, './assets/images/avatar-focused.jpg')) || './assets/images/avatar-focused.jpg';
+  const moodCurious = findWebpVariant(sanitizeUrl(moodImgs.curious, './assets/images/avatar-curious.jpg')) || './assets/images/avatar-curious.jpg';
+  const moodCool = findWebpVariant(sanitizeUrl(moodImgs.cool, './assets/images/avatar-cool.jpg')) || './assets/images/avatar-cool.jpg';
+
   const primaryPortrait = defaultView === 'real' ? profileImage : cartoonImage;
   const preloadHref = findWebpVariant(primaryPortrait) || primaryPortrait;
   result = result.replace(
@@ -394,7 +406,7 @@ function updateHeroSection(content, resumeContent, html) {
 
   result = result.replace(
     /<div class="hero__photo-wrap" data-photo-interactive[^>]*>/,
-    `<div class="hero__photo-wrap" data-photo-interactive data-portrait-view="${htmlEscape(defaultView)}" data-click-motion="${htmlEscape(defaultMode)}">`
+    `<div class="hero__photo-wrap" data-photo-interactive data-portrait-view="${htmlEscape(defaultView)}" data-avatar-mood="${htmlEscape(defaultMood)}" data-click-motion="${htmlEscape(defaultMode)}"\n              data-mood-happy="${htmlEscape(moodHappy)}"\n              data-mood-focused="${htmlEscape(moodFocused)}"\n              data-mood-curious="${htmlEscape(moodCurious)}"\n              data-mood-cool="${htmlEscape(moodCool)}">`
   );
 
   const realImgTag = renderPicture(
@@ -408,9 +420,10 @@ function updateHeroSection(content, resumeContent, html) {
 
   result = result.replace(
     /<button class="hero__photo-frame"[\s\S]*?<\/button>/,
-    `<button class="hero__photo-frame" type="button" title="Click to switch between Cartoon Avatar &amp; Real Photo" aria-label="Switch between cartoon avatar and real portrait with animation">
+    `<button class="hero__photo-frame" type="button" title="Click to switch between Real Photo &amp; Living Avatar" aria-label="Switch between real portrait and animated cartoon avatar">
                   ${realImgTag}
                   ${cartoonImgTag}
+                  <canvas class="hero__avatar-eyes-canvas" aria-hidden="true"></canvas>
                   <span class="hero__photo-sheen" aria-hidden="true"></span>
                 </button>`
   );
@@ -792,10 +805,10 @@ function buildPortfolio() {
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <noscript><link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet"></noscript>
-  <link rel="stylesheet" href="../../css/styles.css?v=5">
+  <link rel="stylesheet" href="../../css/styles.css?v=6">
   <link rel="stylesheet" href="../../css/gradients.css">
   <link rel="stylesheet" href="../../css/animations.css?v=2">
-  <link rel="stylesheet" href="../../css/futuristic.css?v=5">
+  <link rel="stylesheet" href="../../css/futuristic.css?v=6">
   <link rel="stylesheet" href="../../css/blog.css?v=2">
   <style id="theme-vars">${themeCss}</style>
 </head>
@@ -868,8 +881,8 @@ function buildPortfolio() {
     </div>
   </footer>
   <script defer src="../../js/main.js"></script>
-  <script defer src="../../js/animations.js?v=5"></script>
-  <script defer src="../../js/particles.js?v=5"></script>
+  <script defer src="../../js/animations.js?v=6"></script>
+  <script defer src="../../js/particles.js?v=6"></script>
 </body>
 </html>`;
 

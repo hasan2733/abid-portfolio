@@ -7,7 +7,9 @@ theme:
   accent_color: '#2563eb'
   enable_particles: true
   enable_portrait_motion: true
-  portrait_default_view: cartoon
+  portrait_default_view: real
+  portrait_auto_morph: true
+  portrait_default_mood: happy
   portrait_default_mode: cartoon-pop
   enable_spotlight: true
 sections:
@@ -63,6 +65,11 @@ profile_image_position: 50% 34%
 profile_cartoon_image: ./assets/images/profile-cartoon.jpg
 profile_cartoon_alt: Abid Hasan — computer-generated 3D cartoon avatar
 profile_cartoon_position: 50% 42%
+profile_mood_images:
+  happy: ./assets/images/profile-cartoon.jpg
+  focused: ./assets/images/avatar-focused.jpg
+  curious: ./assets/images/avatar-curious.jpg
+  cool: ./assets/images/avatar-cool.jpg
 orbit_badges:
   - AI / ML
   - 4.00 CGPA

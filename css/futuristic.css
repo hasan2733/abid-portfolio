@@ -348,8 +348,24 @@
   border-radius: 50%;
   overflow: hidden;
   cursor: pointer;
-  transform: perspective(900px) rotateX(var(--photo-rx, 0deg)) rotateY(var(--photo-ry, 0deg)) scale(var(--photo-scale, 1));
-  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+  transform: perspective(900px) rotateX(var(--photo-rx, 0deg)) rotateY(var(--photo-ry, 0deg)) rotateZ(var(--head-rz, 0deg)) translate3d(var(--head-x, 0px), var(--head-y, 0px), 0) scale(var(--photo-scale, 1));
+  transition: transform 0.16s ease-out, box-shadow 0.3s ease;
+}
+
+.hero__avatar-eyes-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 3;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.hero__photo-wrap[data-portrait-view="cartoon"] .hero__avatar-eyes-canvas {
+  opacity: 1;
 }
 
 .hero__photo-frame:focus-visible {
@@ -654,19 +670,42 @@ body[data-spotlight="false"] .campus-card::after {
   }
 }
 
-.hero__photo-hint {
-  display: block;
-  margin-top: 1.15rem;
-  text-align: center;
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  color: var(--color-text-muted);
-  opacity: 0.85;
+.hero__mood-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.32rem;
+  margin-top: 1.05rem;
 }
 
-body[data-portrait-motion="false"] .hero__cartoon-sparkle {
-  animation: none !important;
+.hero__mood-btn {
+  padding: 0.24rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid rgba(44, 82, 130, 0.18);
+  background: rgba(255, 255, 255, 0.85);
+  color: var(--color-text-muted);
+  font-family: var(--font-body);
+  font-size: 0.69rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.hero__mood-btn:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+  transform: translateY(-1px);
+}
+
+.hero__mood-btn.is-active {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: #fff;
+}
+
+body[data-portrait-motion="false"] .hero__cartoon-sparkle,
+body[data-portrait-motion="false"] .hero__avatar-eyes-canvas {
+  display: none;
 }
 
 .hero__photo-wrap[data-portrait-view="cartoon"]:hover .hero__photo--cartoon,

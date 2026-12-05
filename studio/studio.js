@@ -282,12 +282,21 @@
             </div>
           </div>
         </div>
-        <div class="grid-2">
+        <div class="grid-3">
           <div class="field">
-            <label for="theme-default-view">Initial Portrait Display</label>
+            <label for="theme-default-view">Initial Portrait Load</label>
             <select id="theme-default-view">
-              <option value="cartoon" ${s.theme.portrait_default_view !== "real" ? "selected" : ""}>Computer-Generated Cartoon Avatar</option>
-              <option value="real" ${s.theme.portrait_default_view === "real" ? "selected" : ""}>Real Portrait Photo</option>
+              <option value="real" ${s.theme.portrait_default_view !== "cartoon" ? "selected" : ""}>Real Photo First (Recommended)</option>
+              <option value="cartoon" ${s.theme.portrait_default_view === "cartoon" ? "selected" : ""}>Cartoon Avatar Immediately</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="theme-default-mood">Default Avatar Mood</label>
+            <select id="theme-default-mood">
+              <option value="happy" ${(s.theme.portrait_default_mood || "happy") === "happy" ? "selected" : ""}>Happy</option>
+              <option value="focused" ${s.theme.portrait_default_mood === "focused" ? "selected" : ""}>Focused (Coding)</option>
+              <option value="curious" ${s.theme.portrait_default_mood === "curious" ? "selected" : ""}>Curious</option>
+              <option value="cool" ${s.theme.portrait_default_mood === "cool" ? "selected" : ""}>Cool Wink</option>
             </select>
           </div>
           <div class="field">
@@ -303,8 +312,9 @@
           </div>
         </div>
         <div>
+          <label class="toggle-row"><input type="checkbox" id="toggle-auto-morph" ${s.theme.portrait_auto_morph !== false ? "checked" : ""}> Auto-morph Real Photo &rarr; Living Avatar after load</label>
           <label class="toggle-row"><input type="checkbox" id="toggle-particles" ${s.theme.enable_particles !== false ? "checked" : ""}> Enable Neural Synapse Particles</label>
-          <label class="toggle-row"><input type="checkbox" id="toggle-portrait" ${s.theme.enable_portrait_motion !== false ? "checked" : ""}> Enable Portrait Orbit &amp; Click Animations</label>
+          <label class="toggle-row"><input type="checkbox" id="toggle-portrait" ${s.theme.enable_portrait_motion !== false ? "checked" : ""}> Enable Living Eye/Head Motion &amp; Click Animations</label>
           <label class="toggle-row"><input type="checkbox" id="toggle-spotlight" ${s.theme.enable_spotlight !== false ? "checked" : ""}> Enable Card Cursor Spotlight</label>
         </div>
       </div>
@@ -364,6 +374,14 @@
 
     document.getElementById("theme-default-view").addEventListener("change", (e) => {
       s.theme.portrait_default_view = e.target.value;
+      setDirty(true);
+    });
+    document.getElementById("theme-default-mood").addEventListener("change", (e) => {
+      s.theme.portrait_default_mood = e.target.value;
+      setDirty(true);
+    });
+    document.getElementById("toggle-auto-morph").addEventListener("change", (e) => {
+      s.theme.portrait_auto_morph = e.target.checked;
       setDirty(true);
     });
     document.getElementById("theme-default-motion").addEventListener("change", (e) => {
