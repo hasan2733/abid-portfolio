@@ -17,7 +17,7 @@ function parseCmsFrontmatter(filePath) {
   if (lines.at(-1) === '') {
     lines.pop();
   }
-  const closingDelimiterIndex = lines.findIndex((line, index) => index > 0 && line === '---');
+  const closingDelimiterIndex = lines.findIndex((line, index) => index > 0 && /^---\s*$/.test(line));
   const bodyLineIndex = lines.findIndex((line, index) => index > 0 && /^body:\s*/.test(line));
 
   if (bodyLineIndex === -1) {
@@ -143,7 +143,7 @@ function generateProjectsHTML() {
     const hasDemo = project.demo_url && project.demo_url !== '';
     const hasVideo = project.video_url && project.video_url !== '';
     return `
-    <article class="project-card project-card--has-bg reveal reveal-delay-${index + 1}" style="--project-bg: url('${htmlEscape(project.image || '../assets/images/projects/project-1.png')}');">
+    <article class="project-card project-card--has-bg reveal reveal-delay-${index + 1}" style="--project-bg: url('${htmlEscape(project.image || './assets/images/projects/project-1.png')}');">
       <div class="project-card__media" role="img" aria-label="${htmlEscape(project.title)} preview"></div>
       <div class="project-card__body">
         <h3 class="project-card__title">${htmlEscape(project.title)}</h3>
@@ -170,7 +170,7 @@ function generateBlogCardsHTML() {
       <div class="blog-card__header">
         <span class="blog-card__badge">${htmlEscape(post.badge)}</span>
         <h3 class="blog-card__title">${htmlEscape(post.title)}</h3>
-        <time class="blog-card__date" datetime="${htmlEscape(post.date)}">${post.date.split('-').slice(1).join('/')}</time>
+        <time class="blog-card__date" datetime="${htmlEscape(post.date)}">${htmlEscape(String(post.date).split('-').slice(1).join('/'))}</time>
       </div>
       <p class="blog-card__excerpt">${htmlEscape(post.excerpt)}</p>
       <div class="blog-card__tags">
@@ -218,6 +218,7 @@ const blogPosts = blogFiles.map(f => {
     body: body || ''
   };
 });
+blogPosts.sort((a, b) => String(b.date).localeCompare(String(a.date)));
 
 const blogIndexPath = path.join(BASE_DIR, 'pages/blogs/index.html');
 let blogIndexContent = fs.readFileSync(blogIndexPath, 'utf8');
@@ -456,9 +457,10 @@ blogPosts.forEach(post => {
         <li><a class="nav__link" href="../../#certifications">Certs</a></li>
         <li><a class="nav__link" href="../../#skills">Skills</a></li>
         <li><a class="nav__link" href="../../#projects">Projects</a></li>
-        <li><a class="nav__link" href="./index.html">Blog</a></li>
+        <li><a class="nav__link is-active" href="./index.html">Blog</a></li>
         <li><a class="nav__link" href="../../#testimonials">Reviews</a></li>
-        <li><a class="nav__link" href="../../assets/resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a></li>
+        <li><a class="nav__link" href="../../#contact">Contact</a></li>
+        <li><a class="nav__link nav__link--cta" href="../../assets/resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a></li>
       </ul>
     </nav>
   </header>

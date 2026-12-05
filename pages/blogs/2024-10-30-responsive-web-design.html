@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Responsive Web Design Best Practices - Abid Hasan | Portfolio</title>
+  <title>Pale Blue Dot: Reflections on our Place in the Cosmos - Abid Hasan | Portfolio</title>
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -39,9 +39,10 @@
         <li><a class="nav__link" href="../../#certifications">Certs</a></li>
         <li><a class="nav__link" href="../../#skills">Skills</a></li>
         <li><a class="nav__link" href="../../#projects">Projects</a></li>
-        <li><a class="nav__link" href="./index.html">Blog</a></li>
+        <li><a class="nav__link is-active" href="./index.html">Blog</a></li>
         <li><a class="nav__link" href="../../#testimonials">Reviews</a></li>
-        <li><a class="nav__link" href="../../assets/resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a></li>
+        <li><a class="nav__link" href="../../#contact">Contact</a></li>
+        <li><a class="nav__link nav__link--cta" href="../../assets/resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a></li>
       </ul>
     </nav>
   </header>
@@ -50,81 +51,37 @@
       <div class="container">
         <article class="blog-post reveal">
           <header class="blog-post__header">
-            <h1 class="blog-post__title">Responsive Web Design Best Practices</h1>
+            <h1 class="blog-post__title">Pale Blue Dot: Reflections on our Place in the Cosmos</h1>
             <div class="blog-post__meta">
-              <span class="blog-post__date">2024-10-30</span>
-              <span class="blog-post__badge">Responsive</span>
+              <span class="blog-post__date">2026-11-06</span>
+              <span class="blog-post__badge">Astronomy &amp; Philosophy</span>
             </div>
           </header>
-          
+          <img src="https://science.nasa.gov/wp-content/uploads/2024/04/pale-blue-dot-revised.jpg?resize=1536,1520" alt="Pale Blue Dot: Reflections on our Place in the Cosmos cover" class="blog-post__cover">
           <div class="blog-post__content">
-            <h1>Responsive Web Design Best Practices</h1>
-<p>Master responsive design techniques to ensure your website looks great on all devices and screen sizes. In this post, we&#39;ll explore the fundamental principles and advanced strategies for creating websites that adapt seamlessly to any screen size.</p>
-<h2>Key Principles of Responsive Design</h2>
-<h3>1. Fluid Grid Systems</h3>
-<p>Instead of fixed-width layouts, use relative units like percentages, <code>em</code>, <code>rem</code>, or <code>ch</code>. This allows elements to resize proportionally based on the viewport width.</p>
-<pre><code class="language-css">.container {
-  width: 100%;
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 1rem;
-}
-
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 1.5rem;
-}
-</code></pre>
-<h3>2. Flexible Images and Media</h3>
-<p>Ensure images and videos scale with the viewport to prevent overflow and maintain visual consistency.</p>
-<pre><code class="language-css">img, video, canvas {
-  max-width: 100%;
-  height: auto;
-}
-</code></pre>
-<h3>3. Media Queries</h3>
-<p>Use media queries to apply different styles at specific breakpoints, tailoring the layout for different devices.</p>
-<pre><code class="language-css">@media (max-width: 768px) {
-  .nav__menu {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-  
-  .hero__title {
-    font-size: 2rem;
-  }
-}
-</code></pre>
-<h3>4. Viewport Meta Tag</h3>
-<p>Always include the viewport meta tag in your HTML to ensure the page scales correctly on mobile devices.</p>
-<pre><code class="language-html">&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
-</code></pre>
-<h2>Advanced Techniques</h2>
-<h3>CSS Container Queries</h3>
-<p>Container queries allow components to respond to the size of their parent container rather than the entire viewport, enabling more modular and reusable designs.</p>
-<pre><code class="language-css">@container (max-width: 400px) {
-  .card__image {
-    border-radius: 4px;
-  }
-}
-</code></pre>
-<h3>Viewport Units</h3>
-<p>Use <code>vh</code> and <code>vw</code> units for typography and layout that scales with the viewport height and width.</p>
-<pre><code class="language-css">h1 {
-  font-size: calc(1.5rem + 3vw);
-}
-</code></pre>
-<h2>Testing Responsiveness</h2>
-<p>Use browser developer tools to test your design across different device sizes. Chrome Devozilla offers device mode simulations for iPhone, iPad, and Android devices. Additionally, services like <a href="https://www.browserstack.com/">BrowserStack</a> can help test on real devices.</p>
-<h2>Conclusion</h2>
-<p>Responsive design is not a one-time task but an ongoing process. By combining fluid grids, flexible media, and strategic media queries, you can create websites that provide an optimal viewing experience across a wide range of devices. Start with a mobile-first approach, progressively enhancing the layout for larger screens, and always test on real devices to ensure accessibility and usability.</p>
-<p><em>This post was written as part of my journey as a Computer Science student specializing in Artificial Intelligence and Deep Learning.</em></p>
+            <blockquote>
+<p><strong>Figure:</strong> <em>The Pale Blue Dot photograph, captured by NASA’s Voyager 1 spacecraft on February 14, 1990, from approximately 3.7 billion miles (6 billion kilometers) away from the Sun. Inspired by Carl Sagan’s book Pale Blue Dot: A Vision of the Human Future in Space. The enhanced Pale Blue Dot Revisited version was released in 2020 to commemorate the photograph’s 30th anniversary.</em></p>
+</blockquote>
+<h1><strong>The Iconic Perspective</strong></h1>
+<p>The Pale Blue Dot is a photograph of Earth taken Feb. 14, 1990, by NASA’s Voyager 1 at a distance of 3.7 billion miles (6 billion kilometers) from the Sun. The image inspired the title of scientist Carl Sagan&#39;s book, &quot;Pale Blue Dot: A Vision of the Human Future in Space,&quot; in which he wrote: &quot;Look again at that dot. That&#39;s here. That&#39;s home. That&#39;s us.&quot; The image, &quot;Pale Blue Dot Revisited,&quot; was created in 2020 for the 30th anniversary of the iconic picture. The updated version used modern image-processing software and techniques to revisit the well-known Voyager view, while attempting to respect the original data and intent of those who planned the images.</p>
+<h1><strong>The Human Condition on a Dot</strong></h1>
+<p>In this photograph, that tiny speck of light is our home planet. Every human tragedy, betrayal, morality, law, and crime along with all the self-obsessed beings who have ever lived - belongs right here. We often act as though we understand everything about our purpose, aims, and dreams, yet all of human history remains confined to that tiny blue dot, captured even from within our own solar system.</p>
+<h1><strong>Technological Progress vs. Fundamental Mysteries</strong></h1>
+<p>We look forward to an era of rapid technological advancement, aspiring to build artificial general intelligence, humanoid robotics, and futuristic spacecraft. Yet, across thousands of years, our most fundamental questions remain unanswered:</p>
+<ul>
+<li>Are we alone in the universe?  </li>
+<li>What is consciousness, and can we ever create it?  </li>
+<li>How did the universe actually form, and what existed before the Big Bang?  </li>
+<li>Why does the cosmos appear so random, and do higher dimensions exist?  </li>
+<li>We still struggle to define the essence of morality and ethics.</li>
+</ul>
+<h1><strong>Expanding Boundaries of Knowledge</strong></h1>
+<p>As we continue to push the boundaries of knowledge, every answer we discover seems to reveal even deeper mysteries, reminding us of how much we have yet to comprehend.</p>
 
           </div>
           <footer class="blog-post__footer">
             <div class="blog-post__tags">
-              <span class="blog-tag">Responsive</span><span class="blog-tag">CSS</span><span class="blog-tag">Mobile</span>
+              <span class="blog-tag">Pale Blue Dot</span><span class="blog-tag">Voyager 1</span><span class="blog-tag">Carl Sagan</span><span class="blog-tag">Astronomy</span><span class="blog-tag">NASA</span><span class="blog-tag">Philosophy</span><span class="blog-tag">Consciousness</span><span class="blog-tag">Technology</span><span class="blog-tag">Cosmos</span>
             </div>
             <a href="./index.html" class="blog-post__back">← Back to Blog</a>
           </footer>
