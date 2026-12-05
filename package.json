@@ -4,8 +4,10 @@
   "description": "Static personal portfolio",
   "scripts": {
     "build": "node build.js",
-    "start": "python3 -m http.server 8080",
-    "preview": "npm run start"
+    "start": "node server.js",
+    "dev": "node server.js",
+    "preview": "node server.js",
+    "studio:reset": "node server.js --reset-auth"
   },
   "version": "1.0.0",
   "main": "build.js",

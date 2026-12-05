@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Southeast University Campus illustration">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e8eef5"/>
+      <stop offset="100%" stop-color="#cfe0f5"/>
+    </linearGradient>
+    <linearGradient id="bldg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2c5282"/>
+      <stop offset="100%" stop-color="#1e3a5f"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#sky)"/>
+  <circle cx="650" cy="115" r="46" fill="#2563eb" opacity="0.14"/>
+  <circle cx="650" cy="115" r="28" fill="#2c5282" opacity="0.22"/>
+  <path d="M0 470 Q200 435 420 465 T800 450 L800 600 L0 600 Z" fill="#dbe6f2"/>
+  <rect x="150" y="210" width="500" height="240" rx="14" fill="#ffffff" stroke="#cbd8e8" stroke-width="3"/>
+  <rect x="270" y="160" width="260" height="290" rx="12" fill="url(#bldg)"/>
+  <rect x="310" y="195" width="44" height="36" rx="4" fill="#e8eef5" opacity="0.9"/>
+  <rect x="378" y="195" width="44" height="36" rx="4" fill="#e8eef5" opacity="0.9"/>
+  <rect x="446" y="195" width="44" height="36" rx="4" fill="#e8eef5" opacity="0.9"/>
+  <rect x="310" y="252" width="44" height="36" rx="4" fill="#e8eef5" opacity="0.9"/>
+  <rect x="378" y="252" width="44" height="36" rx="4" fill="#e8eef5" opacity="0.9"/>
+  <rect x="446" y="252" width="44" height="36" rx="4" fill="#e8eef5" opacity="0.9"/>
+  <rect x="355" y="340" width="90" height="110" rx="8" fill="#e8eef5"/>
+  <rect x="180" y="255" width="60" height="44" rx="5" fill="#e8eef5"/>
+  <rect x="180" y="320" width="60" height="44" rx="5" fill="#e8eef5"/>
+  <rect x="560" y="255" width="60" height="44" rx="5" fill="#e8eef5"/>
+  <rect x="560" y="320" width="60" height="44" rx="5" fill="#e8eef5"/>
+  <text x="400" y="520" text-anchor="middle" font-family="system-ui, sans-serif" font-size="24" font-weight="700" fill="#1a1a2e">Southeast University · Campus</text>
+  <text x="400" y="552" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" fill="#5c5c6f">Upload a real campus photo in Studio (/studio) to replace</text>
+</svg>

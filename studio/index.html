@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio Studio — Local Admin</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./studio.css">
+</head>
+<body>
+  <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+
+  <!-- Offline / Static Fallback View -->
+  <main class="auth-shell" id="offline-view" hidden>
+    <div class="auth-card">
+      <div class="auth-badge">Local Studio</div>
+      <h1>Local Backend Not Running</h1>
+      <p class="muted">
+        Portfolio Studio writes directly to your local repository files and runs <code>build.js</code>.
+        Start the local server from your project folder:
+      </p>
+      <pre class="code-box">npm start</pre>
+      <p class="muted">Then open <code>http://127.0.0.1:8080/studio</code>.</p>
+      <div class="auth-actions">
+        <a class="btn btn-primary" href="../">Back to Portfolio</a>
+        <a class="btn btn-outline" href="../admin/">Open GitHub Decap CMS</a>
+      </div>
+    </div>
+  </main>
+
+  <!-- First-Time Setup View -->
+  <main class="auth-shell" id="setup-view" hidden>
+    <form class="auth-card" id="setup-form">
+      <div class="auth-badge">First-Time Setup</div>
+      <h1>Create Local Admin</h1>
+      <p class="muted">
+        Protect your local portfolio editor with a username and password. Stored locally in
+        <code>.studio-auth.json</code> (never pushed to GitHub).
+      </p>
+      <div class="field">
+        <label for="setup-username">Username</label>
+        <input id="setup-username" type="text" value="abid" minlength="3" maxlength="40" required autocomplete="username">
+      </div>
+      <div class="field">
+        <label for="setup-password">Password (min 6 characters)</label>
+        <input id="setup-password" type="password" minlength="6" required autocomplete="new-password">
+      </div>
+      <div class="field">
+        <label for="setup-confirm">Confirm Password</label>
+        <input id="setup-confirm" type="password" minlength="6" required autocomplete="new-password">
+      </div>
+      <p class="form-error" id="setup-error"></p>
+      <button class="btn btn-primary btn-block" type="submit">Create Admin &amp; Sign In</button>
+    </form>
+  </main>
+
+  <!-- Login View -->
+  <main class="auth-shell" id="login-view" hidden>
+    <form class="auth-card" id="login-form">
+      <div class="auth-badge">Local Backend</div>
+      <h1>Sign In to Studio</h1>
+      <p class="muted">Sign in to customize your portfolio, university photos, projects, and blog posts locally.</p>
+      <div class="field">
+        <label for="login-username">Username</label>
+        <input id="login-username" type="text" required autocomplete="username">
+      </div>
+      <div class="field">
+        <label for="login-password">Password</label>
+        <input id="login-password" type="password" required autocomplete="current-password">
+      </div>
+      <p class="form-error" id="login-error"></p>
+      <button class="btn btn-primary btn-block" type="submit">Sign In</button>
+      <div class="auth-footer-links">
+        <a href="../">&larr; View Portfolio</a>
+        <span class="muted small">Forgot password? Run <code>npm run studio:reset</code></span>
+      </div>
+    </form>
+  </main>
+
+  <!-- Authenticated Studio Shell -->
+  <div class="studio-app" id="studio-app" hidden>
+    <header class="studio-topbar">
+      <div class="studio-brand">
+        <span class="studio-dot"></span>
+        <strong>Portfolio Studio</strong>
+        <span class="pill" id="user-pill">@abid</span>
+      </div>
+      <div class="studio-actions">
+        <span class="save-state" id="save-state">All changes synced</span>
+        <button class="btn btn-outline" type="button" id="btn-rebuild">Rebuild Site</button>
+        <button class="btn btn-primary" type="button" id="btn-save-site">Save &amp; Rebuild</button>
+        <a class="btn btn-outline" href="../" target="_blank" rel="noopener noreferrer">Preview &#8599;</a>
+        <button class="btn btn-outline" type="button" id="btn-open-password">Password</button>
+        <button class="btn btn-ghost" type="button" id="btn-logout">Sign Out</button>
+      </div>
+    </header>
+
+    <div class="studio-layout">
+      <nav class="studio-nav" id="studio-nav" aria-label="Studio sections">
+        <button class="nav-tab is-active" type="button" data-tab="overview">Overview &amp; Theme</button>
+        <button class="nav-tab" type="button" data-tab="hero">Hero &amp; Portrait</button>
+        <button class="nav-tab" type="button" data-tab="university">University Life</button>
+        <button class="nav-tab" type="button" data-tab="about">About &amp; Resume</button>
+        <button class="nav-tab" type="button" data-tab="education">Education &amp; Awards</button>
+        <button class="nav-tab" type="button" data-tab="skills">Certs, Skills &amp; Reviews</button>
+        <button class="nav-tab" type="button" data-tab="projects">Projects</button>
+        <button class="nav-tab" type="button" data-tab="blog">Blog Posts</button>
+        <button class="nav-tab" type="button" data-tab="media">Contact &amp; Media</button>
+      </nav>
+
+      <main class="studio-main" id="studio-main"></main>
+    </div>
+  </div>
+
+  <!-- Password Modal -->
+  <div class="modal" id="password-modal" hidden role="dialog" aria-modal="true" aria-labelledby="pwd-modal-title">
+    <div class="modal-backdrop" data-close-modal="password-modal"></div>
+    <form class="modal-card" id="password-form">
+      <div class="modal-header">
+        <h2 id="pwd-modal-title">Update Local Admin Credentials</h2>
+        <button class="icon-btn" type="button" data-close-modal="password-modal" aria-label="Close">&times;</button>
+      </div>
+      <div class="field">
+        <label for="pwd-username">Username</label>
+        <input id="pwd-username" type="text" minlength="3" maxlength="40" required>
+      </div>
+      <div class="field">
+        <label for="pwd-current">Current Password</label>
+        <input id="pwd-current" type="password" required>
+      </div>
+      <div class="field">
+        <label for="pwd-new">New Password (min 6 characters)</label>
+        <input id="pwd-new" type="password" minlength="6" required>
+      </div>
+      <p class="form-error" id="pwd-error"></p>
+      <div class="modal-actions">
+        <button class="btn btn-outline" type="button" data-close-modal="password-modal">Cancel</button>
+        <button class="btn btn-primary" type="submit">Update Credentials</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Media Picker Modal -->
+  <div class="modal" id="media-modal" hidden role="dialog" aria-modal="true" aria-labelledby="media-modal-title">
+    <div class="modal-backdrop" data-close-modal="media-modal"></div>
+    <div class="modal-card modal-card--wide">
+      <div class="modal-header">
+        <h2 id="media-modal-title">Choose Image from Media Library</h2>
+        <button class="icon-btn" type="button" data-close-modal="media-modal" aria-label="Close">&times;</button>
+      </div>
+      <div class="media-picker-grid" id="media-picker-grid"></div>
+    </div>
+  </div>
+
+  <script src="./studio.js"></script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="ICPC and Competitive Programming illustration">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#172033"/>
+      <stop offset="100%" stop-color="#2c5282"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <g opacity="0.16" stroke="#93c5fd" stroke-width="1">
+    <path d="M0 120 H800 M0 240 H800 M0 360 H800 M0 480 H800"/>
+    <path d="M160 0 V600 M320 0 V600 M480 0 V600 M640 0 V600"/>
+  </g>
+  <rect x="140" y="130" width="520" height="300" rx="18" fill="#0f172a" stroke="#3b82f6" stroke-width="2" stroke-opacity="0.5"/>
+  <circle cx="176" cy="164" r="7" fill="#ef4444"/>
+  <circle cx="200" cy="164" r="7" fill="#f59e0b"/>
+  <circle cx="224" cy="164" r="7" fill="#22c55e"/>
+  <text x="180" y="232" font-family="monospace" font-size="22" fill="#93c5fd">// ICPC Preliminaries 2025 &amp; 2026</text>
+  <text x="180" y="276" font-family="monospace" font-size="20" fill="#e2e8f0">solve(team, algorithms, dp, graphs);</text>
+  <text x="180" y="320" font-family="monospace" font-size="20" fill="#34d399">Status: Accepted · AC</text>
+  <rect x="180" y="352" width="180" height="36" rx="18" fill="#2563eb" opacity="0.25"/>
+  <text x="270" y="376" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="700" fill="#bfdbfe">TEAM CONTEST</text>
+  <text x="400" y="505" text-anchor="middle" font-family="system-ui, sans-serif" font-size="24" font-weight="700" fill="#ffffff">ICPC &amp; On-Site Contests</text>
+  <text x="400" y="538" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" fill="#cbd5e1">Upload your contest team photo in Studio (/studio)</text>
+</svg>

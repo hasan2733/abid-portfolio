@@ -1,50 +1,108 @@
+site_title: Abid Hasan | Portfolio
+site_description: Abid Hasan — Computer Science student portfolio. Projects, skills, university life, and contact.
+logo_text: Abid Hasan
+footer_name: Abid Hasan
+theme:
+  primary_color: '#2c5282'
+  accent_color: '#2563eb'
+  enable_particles: true
+  enable_portrait_motion: true
+  portrait_default_mode: orbital
+  enable_spotlight: true
+sections:
+  about:
+    enabled: true
+    title: About
+    subtitle: A little about who I am
+  education:
+    enabled: true
+    title: Education
+    subtitle: Academic journey
+  achievements:
+    enabled: true
+    title: Achievements
+    subtitle: Milestones and recognition
+  certifications:
+    enabled: true
+    title: Certifications
+    subtitle: Online courses and credentials
+  skills:
+    enabled: true
+    title: Skills
+    subtitle: Technologies I work with
+  projects:
+    enabled: true
+    title: Projects
+    subtitle: Selected work and experiments
+  university_life:
+    enabled: true
+    title: University Life
+    subtitle: Moments, contests, and campus memories at Southeast University
+  testimonials:
+    enabled: true
+    title: Testimonials
+    subtitle: What people say about me
+  contact:
+    enabled: true
+    title: Contact
+    subtitle: Send me a message
+social:
+  github: https://github.com/hasan2733
+  linkedin: https://www.linkedin.com/in/abidhasan720
+  email: abid.hasan.tng@gmail.com
 hero_eyebrow: Open to AI/ML Internships
 hero_title: Abid Hasan
 hero_role: Computer Science Student & Aspiring AI/ML Engineer
-hero_tagline: Building intelligent systems with a focus on Deep Learning and
-  clean software engineering. Passionate about solving complex problems and
-  continuous learning in the AI space.
+hero_tagline: >-
+  Building intelligent systems with a focus on Deep Learning and clean software engineering.
+  Passionate about solving complex problems and continuous learning in the AI space.
 profile_image: ./assets/images/profile-placeholder.jpg
+profile_image_alt: Abid Hasan — portrait at Southeast University Job Fair 2026
+profile_image_position: 50% 34%
+orbit_badges:
+  - AI / ML
+  - 4.00 CGPA
+  - ICPC · Deep Learning
 about:
-  p1: I am a fourth-year Computer Science and Engineering undergraduate at
-    Southeast University and a recipient of a 100% merit-based scholarship. I
-    have developed a strong foundation in C++, Data Structures, and Algorithms,
-    which drives my interest in Artificial Intelligence, Machine Learning, and
-    solving complex computational problems.
-  p2: My project experience spans software development, embedded systems, and
-    AI/ML. I have built applications such as a Movie Ticket Management System
-    using JavaFX, an Android-based BMI & BMR Calculator integrated with
-    Firebase, and SafeTrail, an ESP32-based embedded safety system featuring GPS
-    tracking, motion sensing, and geofencing. Additionally, I have completed
-    several beginner-to-intermediate Machine Learning and Deep Learning projects
-    and participated in on-site competitive programming contests, further
-    strengthening my practical skills and problem-solving abilities.
-  p3: Currently, I am specializing in Artificial Intelligence and Deep Learning,
-    with hands-on experience in machine learning algorithms, neural network
-    architectures, and frameworks such as TensorFlow and PyTorch. I am also
-    working on my undergraduate thesis, exploring advanced AI/ML techniques,
-    privacy-preserving learning, and real-world applications of deep learning.
-    My goal is to pursue a career in AI/ML research, contribute to meaningful
-    innovations, and develop intelligent systems that address real-world
-    challenges.
+  p1: >-
+    I am a fourth-year Computer Science and Engineering undergraduate at Southeast University and a
+    recipient of a 100% merit-based scholarship. I have developed a strong foundation in C++, Data
+    Structures, and Algorithms, which drives my interest in Artificial Intelligence, Machine
+    Learning, and solving complex computational problems.
+  p2: >-
+    My project experience spans software development, embedded systems, and AI/ML. I have built
+    applications such as a Movie Ticket Management System using JavaFX, an Android-based BMI & BMR
+    Calculator integrated with Firebase, and SafeTrail, an ESP32-based embedded safety system
+    featuring GPS tracking, motion sensing, and geofencing. Additionally, I have completed several
+    beginner-to-intermediate Machine Learning and Deep Learning projects and participated in on-site
+    competitive programming contests, further strengthening my practical skills and problem-solving
+    abilities.
+  p3: >-
+    Currently, I am specializing in Artificial Intelligence and Deep Learning, with hands-on
+    experience in machine learning algorithms, neural network architectures, and frameworks such as
+    TensorFlow and PyTorch. I am also working on my undergraduate thesis, exploring advanced AI/ML
+    techniques, privacy-preserving learning, and real-world applications of deep learning. My goal
+    is to pursue a career in AI/ML research, contribute to meaningful innovations, and develop
+    intelligent systems that address real-world challenges.
 education:
   - badge: University
     degree: Bachelor of Science in Computer Science and Engineering
     dates: October 2023 — Present
     school: Southeast University
     details:
-      - "Coursework: Data Structures & Algorithms, Java Programming, Software
-        Engineering, Computer Networking, AI and Digital Logic Design"
-      - "CGPA: 4.00 (Current)"
-      - "Expected graduation: 2027"
+      - >-
+        Coursework: Data Structures & Algorithms, Java Programming, Software Engineering, Computer
+        Networking, AI and Digital Logic Design
+      - 'CGPA: 4.00 (Current)'
+      - 'Expected graduation: 2027'
   - badge: College
     degree: Higher Secondary Certificate
     dates: 2020 — 2022
     school: Major General Mahamudul Hasan Adarsha College, Tangail
     details:
-      - "Major subjects: Mathematics, Physics, and Chemistry."
+      - 'Major subjects: Mathematics, Physics, and Chemistry.'
       - Strong foundation in analytical and problem-solving skills.
-      - "GPA: 5.00"
+      - 'GPA: 5.00'
   - badge: High School
     degree: Secondary School Certificate
     dates: 2015 — 2020
@@ -52,7 +110,7 @@ education:
     details:
       - General curriculum with early interest in technology
       - Built habits of discipline and consistent study
-      - "GPA: 5.00"
+      - 'GPA: 5.00'
 skills:
   - category: Languages
     items: Java, Python, C++, SQL, JavaScript, HTML/CSS
@@ -63,50 +121,104 @@ skills:
   - category: Tools & Platforms
     items: Git, GitHub, Docker, Linux, VS Code, IntelliJ IDEA, MySQL, PostgreSQL
   - category: Core CS
-    items: Data Structures & Algorithms, OOP, Operating Systems, Computer Networks,
-      DBMS, Software Engineering, Math & Statistics
+    items: >-
+      Data Structures & Algorithms, OOP, Operating Systems, Computer Networks, DBMS, Software
+      Engineering, Math & Statistics
+achievements:
+  - title: 100% Tuition Fee Scholarship
+    description: Awarded for academic excellence at Southeast University.
+    year: '2023'
+    icon: star
+  - title: PSC Talent-Pool Scholarship
+    description: Achieved in the Dhaka Board PSC Examination.
+    year: '2015'
+    icon: award
+  - title: Academic Excellence
+    description: Maintaining a perfect 4.00 GPA in core CS modules including DSA and Java.
+    year: '2025'
+    icon: cap
+university_life:
+  layout: grid
+  photos:
+    - title: Southeast University Job Fair 2026
+      category: Events
+      date: May 2026
+      location: Southeast University Campus, Tejgaon
+      caption: Exploring industry opportunities and networking at the Southeast University Job Fair 2026.
+      image: ./assets/images/profile-placeholder.jpg
+      position: 50% 25%
+      featured: true
+    - title: Campus & Academic Journey
+      category: Campus
+      date: '2026'
+      location: Southeast University, Dhaka
+      caption: Fourth-year CSE life, coursework, and merit scholarship journey at Southeast University.
+      image: ./assets/images/university/seu-campus.svg
+      position: 50% 50%
+      featured: false
+    - title: ICPC Preliminaries Team
+      category: Contests
+      date: 2025 – 2026
+      location: On-Site Contest Arena
+      caption: >-
+        Problem solving under pressure with teammates during ICPC preliminaries and competitive
+        programming contests.
+      image: ./assets/images/university/icpc-contest.svg
+      position: 50% 50%
+      featured: false
+    - title: AI/ML Thesis & SafeTrail Lab
+      category: Lab & AI
+      date: '2026'
+      location: Research & Embedded Systems Lab
+      caption: >-
+        Working on privacy-preserving deep learning thesis research and building the ESP32-based
+        SafeTrail prototype.
+      image: ./assets/images/university/ai-ml-lab.svg
+      position: 50% 50%
+      featured: false
 certifications:
   - platform: AI CERTs®
     title: AI+ Prompt Engineer Level 1™
     description: Foundational prompt engineering and AI-assisted workflows.
-    date: "2025"
+    date: '2025'
   - platform: Coursera
     title: Data Science Math Skills - Duke University
     description: Algebra, calculus, and statistics for data science.
-    date: "2025"
+    date: '2025'
   - platform: IBM
     title: Introduction to Web Development (HTML, CSS, JS)
     description: Core front-end building blocks and responsive layouts.
-    date: "2024"
+    date: '2024'
   - platform: Educative
     title: Fundamentals of Machine Learning for Software Engineers
-    description: Explore machine learning's essentials for software engineers, delve
-      into supervised learning, neural networks, and deep learning, and gain
-      skills to tackle real-world data challenges effectively.
-    date: "2026"
+    description: >-
+      Explore machine learning's essentials for software engineers, delve into supervised learning,
+      neural networks, and deep learning, and gain skills to tackle real-world data challenges
+      effectively.
+    date: '2026'
   - platform: Google
     title: Google Cloud Fundamentals
     description: Core Google Cloud services and infrastructure.
-    date: "2024"
+    date: '2024'
 testimonials:
   - image: ./assets/images/testimonials/fazely_rabbi.jpg
-    quote: Abid is a great team player and always contributes positively to our
-      group discussions.
+    quote: Abid is a great team player and always contributes positively to our group discussions.
     name: Md Fazly Rabbi
     role: Group Member, ICPC preliminaries 2025 & 2026
   - image: ./assets/images/testimonials/shanto.jpeg
-    quote: Abid always brings a positive attitude and valuable insights to our team
-      meetings.
+    quote: Abid always brings a positive attitude and valuable insights to our team meetings.
     name: Ashraful Islam Shanto
     role: Group Member, ICPC preliminaries 2025
   - image: ./assets/images/testimonials/atikur_rahman.jpg
-    quote: Abid was a valuable member of our team, always contributing ideas and
-      supporting his teammates.
+    quote: >-
+      Abid was a valuable member of our team, always contributing ideas and supporting his
+      teammates.
     name: Md Atikur Rahman
     role: Team Member, University group project
 contact:
-  description: I am open to collaboration, internship opportunities, and questions
-    about my work. Fill out the form or reach me directly.
+  description: >-
+    I am open to collaboration, internship opportunities, and questions about my work. Fill out the
+    form or reach me directly.
   email: abid.hasan.tng@gmail.com
   form_endpoint: https://formsubmit.co/abid.hasan.tng@gmail.com
   redirect_url: https://abidhasan27.me/#contact

@@ -165,10 +165,17 @@
 }
 
 .hero__photo-wrap {
+  padding: 18px 22px;
   transform: translateY(20px) scale(0.94);
 }
 
-.hero.is-loaded .hero__photo-wrap .hero__photo {
+.hero__photo-stage {
+  position: relative;
+  width: clamp(200px, 22vw, 280px);
+  height: clamp(200px, 22vw, 280px);
+}
+
+.hero.is-loaded .hero__photo-stage {
   animation: photoFloat 6s ease-in-out infinite;
   animation-delay: 1.2s;
 }
@@ -178,21 +185,98 @@
     transform: translateY(0);
   }
   50% {
-    transform: translateY(-8px);
+    transform: translateY(-7px);
+  }
+}
+
+.hero__photo-glow {
+  position: absolute;
+  inset: -24px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(44, 82, 130, 0.24) 0%,
+    rgba(59, 130, 246, 0.12) 48%,
+    transparent 72%
+  );
+  filter: blur(14px);
+  animation: glowBreathe 5s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 0;
+  transition: transform 0.35s ease, opacity 0.35s ease;
+}
+
+.hero__photo-wrap:hover .hero__photo-glow {
+  transform: scale(1.06);
+  opacity: 0.95;
+}
+
+@keyframes glowBreathe {
+  0%, 100% {
+    opacity: 0.65;
+    transform: scale(0.97);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.03);
+  }
+}
+
+/* Precision SVG telemetry orbit ring */
+.hero__photo-orbit {
+  position: absolute;
+  inset: -18px;
+  width: calc(100% + 36px);
+  height: calc(100% + 36px);
+  pointer-events: none;
+  z-index: 0;
+  animation: orbitCounterRotate 24s linear infinite;
+}
+
+.hero__orbit-track {
+  fill: none;
+  stroke: rgba(44, 82, 130, 0.22);
+  stroke-width: 1.25;
+  stroke-dasharray: 4 7;
+}
+
+.hero__orbit-arc {
+  fill: none;
+  stroke: rgba(44, 82, 130, 0.5);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 74 210 38 210;
+}
+
+.hero__orbit-node {
+  fill: var(--color-primary);
+  filter: drop-shadow(0 0 5px rgba(59, 130, 246, 0.6));
+}
+
+.hero__orbit-node--2 {
+  fill: #3b82f6;
+}
+
+@keyframes orbitCounterRotate {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
   }
 }
 
 /* Animated ring behind profile */
 .hero__photo-ring {
   position: absolute;
-  inset: -8px;
+  inset: -7px;
   border-radius: 50%;
   background: conic-gradient(
     from 0deg,
-    rgba(44, 82, 130, 0.5),
-    rgba(100, 130, 160, 0.2),
-    rgba(44, 82, 130, 0.15),
-    rgba(44, 82, 130, 0.5)
+    rgba(44, 82, 130, 0.65),
+    rgba(59, 130, 246, 0.32),
+    rgba(100, 130, 160, 0.14),
+    rgba(44, 82, 130, 0.65)
   );
   animation: ringRotate 10s linear infinite;
   z-index: 0;
@@ -203,12 +287,325 @@
   position: absolute;
   inset: 3px;
   border-radius: 50%;
-  background: rgba(248, 249, 250, 0.95);
+  background: rgba(248, 249, 250, 0.96);
 }
 
 @keyframes ringRotate {
   to {
     transform: rotate(360deg);
+  }
+}
+
+/* Expanding pulse wave on click/load */
+.hero__photo-pulse {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.hero__photo-pulse::before,
+.hero__photo-pulse::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid rgba(44, 82, 130, 0.48);
+  opacity: 0;
+  transform: scale(1);
+}
+
+.hero__photo-wrap.is-pulsing .hero__photo-pulse::before {
+  animation: photoPulseWave 1.05s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.hero__photo-wrap.is-pulsing .hero__photo-pulse::after {
+  animation: photoPulseWave 1.05s cubic-bezier(0.16, 1, 0.3, 1) 0.16s forwards;
+}
+
+@keyframes photoPulseWave {
+  0% {
+    opacity: 0.72;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.42);
+  }
+}
+
+/* Interactive 3D portrait frame */
+.hero__photo-frame {
+  position: relative;
+  z-index: 2;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  border-radius: 50%;
+  overflow: hidden;
+  cursor: pointer;
+  transform: perspective(900px) rotateX(var(--photo-rx, 0deg)) rotateY(var(--photo-ry, 0deg)) scale(var(--photo-scale, 1));
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+}
+
+.hero__photo-frame:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 5px;
+}
+
+.hero__photo-frame .hero__photo {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-position: var(--photo-pos, 50% 34%);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
+}
+
+/* Portrait motion toast */
+.hero__motion-toast {
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  transform: translate(-50%, 6px);
+  z-index: 4;
+  padding: 0.24rem 0.65rem;
+  border-radius: 999px;
+  background: rgba(26, 26, 46, 0.88);
+  color: #fff;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.hero__motion-toast.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* Distinct click motions on real portrait */
+.hero__photo-wrap[data-click-motion="holo-spin"].is-animating .hero__photo-frame {
+  animation: portraitHoloSpin 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero__photo-wrap[data-click-motion="holo-spin"].is-animating .hero__photo-sheen {
+  opacity: 1;
+}
+
+@keyframes portraitHoloSpin {
+  0% {
+    transform: perspective(900px) rotateY(0deg) scale(1);
+  }
+  50% {
+    transform: perspective(900px) rotateY(180deg) scale(1.07);
+  }
+  100% {
+    transform: perspective(900px) rotateY(360deg) scale(1);
+  }
+}
+
+.hero__photo-wrap[data-click-motion="levitate"].is-animating .hero__photo-frame {
+  animation: portraitLevitate 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero__photo-wrap[data-click-motion="levitate"].is-animating .hero__photo-orbit {
+  animation-duration: 3.5s;
+}
+
+.hero__photo-wrap[data-click-motion="levitate"].is-animating .hero__photo-ring {
+  animation-duration: 2.2s;
+}
+
+@keyframes portraitLevitate {
+  0% {
+    transform: perspective(900px) translateY(0) scale(1);
+  }
+  35% {
+    transform: perspective(900px) translateY(-18px) scale(1.07);
+  }
+  68% {
+    transform: perspective(900px) translateY(5px) scale(0.97);
+  }
+  100% {
+    transform: perspective(900px) translateY(0) scale(1);
+  }
+}
+
+.hero__photo-wrap[data-click-motion="gyro-zoom"].is-animating .hero__photo-frame {
+  animation: portraitGyroZoom 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes portraitGyroZoom {
+  0% {
+    transform: perspective(900px) rotateZ(0deg) rotateX(0deg) scale(1);
+  }
+  30% {
+    transform: perspective(900px) rotateZ(-7deg) rotateX(10deg) scale(1.08);
+  }
+  65% {
+    transform: perspective(900px) rotateZ(6deg) rotateX(-8deg) scale(1.05);
+  }
+  100% {
+    transform: perspective(900px) rotateZ(0deg) rotateX(0deg) scale(1);
+  }
+}
+
+.hero__photo-wrap.is-animating .hero__orbit-badge--1 {
+  transform: translate(-6px, -4px);
+}
+
+.hero__photo-wrap.is-animating .hero__orbit-badge--2 {
+  transform: translate(6px, -4px);
+}
+
+.hero__photo-wrap.is-animating .hero__orbit-badge--3 {
+  transform: translate(-50%, 5px);
+}
+
+body[data-particles="false"] .hero-particles {
+  display: none;
+}
+
+body[data-portrait-motion="false"] .hero__photo-stage,
+body[data-portrait-motion="false"] .hero__photo-orbit,
+body[data-portrait-motion="false"] .hero__photo-ring,
+body[data-portrait-motion="false"] .hero__photo-glow,
+body[data-portrait-motion="false"] .hero__orbit-badge,
+body[data-portrait-motion="false"] .hero__orbit-badge-dot {
+  animation: none !important;
+}
+
+body[data-portrait-motion="false"] .hero__photo-pulse {
+  display: none;
+}
+
+body[data-spotlight="false"] .hero__card::after,
+body[data-spotlight="false"] .project-card::after,
+body[data-spotlight="false"] .achievement-card::after,
+body[data-spotlight="false"] .cert-card::after,
+body[data-spotlight="false"] .skills-grid__item::after,
+body[data-spotlight="false"] .testimonial-card::after,
+body[data-spotlight="false"] .education-card--large::after,
+body[data-spotlight="false"] .blog-card::after,
+body[data-spotlight="false"] .campus-card::after {
+  display: none;
+}
+
+.hero__photo-wrap:hover .hero__photo-frame .hero__photo {
+  transform: scale(1.03);
+  filter: contrast(1.03) saturate(1.04);
+}
+
+.hero__photo-sheen {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at var(--sheen-x, 50%) var(--sheen-y, 35%),
+    rgba(255, 255, 255, 0.34),
+    transparent 58%
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.hero__photo-wrap:hover .hero__photo-sheen {
+  opacity: 1;
+}
+
+/* Floating profile orbit badges */
+.hero__orbit-badge {
+  position: absolute;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.32rem 0.72rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(44, 82, 130, 0.18);
+  box-shadow: 0 8px 22px rgba(26, 26, 46, 0.1);
+  color: var(--color-primary);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  pointer-events: none;
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.hero__orbit-badge-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #2563eb;
+  box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.45);
+  animation: eyebrowPulse 2.2s ease infinite;
+}
+
+.hero__orbit-badge--1 {
+  top: 5%;
+  left: -18px;
+  animation: badgeFloat 5.2s ease-in-out infinite;
+}
+
+.hero__orbit-badge--2 {
+  top: 18%;
+  right: -18px;
+  animation: badgeFloat 6s ease-in-out -1.8s infinite;
+}
+
+.hero__orbit-badge--3 {
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  animation: badgeFloatCentered 5.6s ease-in-out -0.9s infinite;
+}
+
+@keyframes badgeFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes badgeFloatCentered {
+  0%, 100% {
+    transform: translate(-50%, 0);
+  }
+  50% {
+    transform: translate(-50%, -5px);
+  }
+}
+
+@media (max-width: 768px) {
+  .hero__photo-wrap {
+    padding: 16px 14px;
+  }
+
+  .hero__orbit-badge {
+    font-size: 0.66rem;
+    padding: 0.24rem 0.56rem;
+  }
+
+  .hero__orbit-badge--1 {
+    left: -10px;
+  }
+
+  .hero__orbit-badge--2 {
+    right: -10px;
   }
 }
 
@@ -512,6 +909,127 @@
   }
 }
 
+/* Cursor spotlight glow across cards */
+.achievement-card,
+.cert-card,
+.testimonial-card,
+.blog-card {
+  position: relative;
+}
+
+.hero__card::after,
+.project-card::after,
+.achievement-card::after,
+.cert-card::after,
+.skills-grid__item::after,
+.testimonial-card::after,
+.education-card--large::after,
+.blog-card::after,
+.campus-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    360px circle at var(--spotlight-x, 50%) var(--spotlight-y, 50%),
+    rgba(44, 82, 130, 0.08),
+    transparent 65%
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+  z-index: 2;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hero__card:hover::after,
+  .project-card:hover::after,
+  .achievement-card:hover::after,
+  .cert-card:hover::after,
+  .skills-grid__item:hover::after,
+  .testimonial-card:hover::after,
+  .education-card--large:hover::after,
+  .blog-card:hover::after,
+  .campus-card:hover::after {
+    opacity: 1;
+  }
+}
+
+/* Top reading / scroll progress bar */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 150;
+  transform-origin: left;
+  transform: scaleX(var(--scroll-progress, 0));
+  background: linear-gradient(90deg, var(--color-primary), #3b82f6, var(--color-primary));
+  pointer-events: none;
+}
+
+/* Floating circular back-to-top button */
+.back-to-top {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(44, 82, 130, 0.16);
+  box-shadow: var(--shadow-lg);
+  color: var(--color-primary);
+  z-index: 120;
+  opacity: 0;
+  transform: translateY(12px) scale(0.92);
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease, color 0.25s ease;
+}
+
+.back-to-top.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+.back-to-top:hover {
+  transform: translateY(-2px) scale(1.04);
+  box-shadow: var(--shadow-xl);
+  color: var(--color-primary-hover);
+}
+
+.back-to-top__ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.back-to-top__track {
+  fill: none;
+  stroke: rgba(44, 82, 130, 0.14);
+  stroke-width: 2.5;
+}
+
+.back-to-top__progress {
+  fill: none;
+  stroke: var(--color-primary);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.1s linear;
+}
+
+.back-to-top__arrow {
+  position: relative;
+  z-index: 1;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .bg-gradient::after {
     animation: none;
@@ -519,9 +1037,13 @@
 
   .hero__card::before,
   .hero__photo-ring,
+  .hero__photo-orbit,
+  .hero__photo-glow,
+  .hero__orbit-badge,
+  .hero__orbit-badge-dot,
   .hero__title-text,
   .hero__eyebrow-dot {
-    animation: none;
+    animation: none !important;
   }
 
   .hero__content > *,
@@ -531,8 +1053,28 @@
     animation: none !important;
   }
 
+  .hero.is-loaded .hero__photo-stage,
   .hero__photo-wrap .hero__photo {
     animation: none;
+  }
+
+  .hero__photo-frame {
+    transform: none;
+    transition: none;
+  }
+
+  .hero__photo-pulse::before,
+  .hero__photo-pulse::after,
+  .hero__card::after,
+  .project-card::after,
+  .achievement-card::after,
+  .cert-card::after,
+  .skills-grid__item::after,
+  .testimonial-card::after,
+  .education-card--large::after,
+  .blog-card::after,
+  .campus-card::after {
+    display: none;
   }
 
   .hero__role::after {

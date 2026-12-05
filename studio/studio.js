@@ -1,0 +1,1385 @@
+(function () {
+  "use strict";
+
+  const state = {
+    username: null,
+    activeTab: "overview",
+    dirty: false,
+    site: {},
+    resume: {},
+    summary: {},
+    projects: [],
+    posts: [],
+    media: [],
+    gitChanges: [],
+    editingProjectSlug: null,
+    editingPostSlug: null,
+    mediaPickerCallback: null
+  };
+
+  const els = {
+    offlineView: document.getElementById("offline-view"),
+    setupView: document.getElementById("setup-view"),
+    loginView: document.getElementById("login-view"),
+    studioApp: document.getElementById("studio-app"),
+    userPill: document.getElementById("user-pill"),
+    saveState: document.getElementById("save-state"),
+    studioNav: document.getElementById("studio-nav"),
+    studioMain: document.getElementById("studio-main"),
+    toastStack: document.getElementById("toast-stack"),
+    passwordModal: document.getElementById("password-modal"),
+    mediaModal: document.getElementById("media-modal"),
+    mediaPickerGrid: document.getElementById("media-picker-grid")
+  };
+
+  function esc(val) {
+    if (val === null || val === undefined) return "";
+    return String(val)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#039;");
+  }
+
+  function toast(message, type = "info") {
+    const item = document.createElement("div");
+    item.className = `toast is-${type}`;
+    item.textContent = message;
+    els.toastStack.appendChild(item);
+    setTimeout(() => item.remove(), 3400);
+  }
+
+  function setDirty(flag) {
+    state.dirty = flag;
+    els.saveState.textContent = flag ? "Unsaved site changes" : "All changes synced";
+    els.saveState.classList.toggle("is-dirty", flag);
+  }
+
+  async function api(url, options = {}) {
+    const res = await fetch(url, {
+      credentials: "same-origin",
+      headers: {
+        "Content-Type": "application/json",
+        ...(options.headers || {})
+      },
+      ...options
+    });
+    const text = await res.text();
+    let data = {};
+    try {
+      data = text ? JSON.parse(text) : {};
+    } catch {
+      throw new Error("Backend did not return JSON");
+    }
+    if (!res.ok) {
+      if (res.status === 401 && url !== "/api/auth/login" && url !== "/api/auth/me") {
+        showView("login");
+      }
+      throw new Error(data.error || `Request failed (${res.status})`);
+    }
+    return data;
+  }
+
+  function showView(view) {
+    els.offlineView.hidden = view !== "offline";
+    els.setupView.hidden = view !== "setup";
+    els.loginView.hidden = view !== "login";
+    els.studioApp.hidden = view !== "studio";
+  }
+
+  function ensureSiteDefaults() {
+    const s = state.site;
+    s.theme = s.theme || {
+      primary_color: "#2c5282",
+      accent_color: "#2563eb",
+      enable_particles: true,
+      enable_portrait_motion: true,
+      portrait_default_mode: "orbital",
+      enable_spotlight: true
+    };
+    s.sections = s.sections || {};
+    s.social = s.social || {};
+    s.about = s.about || {};
+    s.contact = s.contact || {};
+    s.orbit_badges = Array.isArray(s.orbit_badges) ? s.orbit_badges : ["AI / ML", "4.00 CGPA", "ICPC · Deep Learning"];
+    s.education = Array.isArray(s.education) ? s.education : [];
+    s.achievements = Array.isArray(s.achievements) ? s.achievements : [];
+    s.skills = Array.isArray(s.skills) ? s.skills : [];
+    s.certifications = Array.isArray(s.certifications) ? s.certifications : [];
+    s.testimonials = Array.isArray(s.testimonials) ? s.testimonials : [];
+    s.university_life = s.university_life || { layout: "grid", photos: [] };
+    if (!Array.isArray(s.university_life.photos)) s.university_life.photos = [];
+  }
+
+  async function loadAllData() {
+    const [siteRes, projRes, blogRes, mediaRes, gitRes] = await Promise.all([
+      api("/api/site"),
+      api("/api/projects"),
+      api("/api/blog"),
+      api("/api/media"),
+      api("/api/git/status")
+    ]);
+    state.site = siteRes.site || {};
+    state.resume = siteRes.resume || {};
+    state.summary = siteRes.summary || {};
+    state.projects = projRes.projects || [];
+    state.posts = blogRes.posts || [];
+    state.media = mediaRes.files || [];
+    state.gitChanges = gitRes.changes || [];
+    ensureSiteDefaults();
+    setDirty(false);
+    renderActiveTab();
+  }
+
+  function previewSrc(relPath) {
+    if (!relPath) return "";
+    if (/^(https?:\/\/|\/)/.test(relPath)) return relPath;
+    if (relPath.startsWith("./")) return "../" + relPath.slice(2);
+    return "../" + relPath;
+  }
+
+  function pickAndUpload(folder, onUploaded, options = {}) {
+    const input = document.createElement("input");
+    input.type = "file";
+    input.accept = options.accept || "image/*";
+    input.addEventListener("change", () => {
+      const file = input.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = async () => {
+        try {
+          const data = await api("/api/upload", {
+            method: "POST",
+            body: JSON.stringify({
+              filename: file.name,
+              folder,
+              asResume: Boolean(options.asResume),
+              dataUrl: reader.result
+            })
+          });
+          const mediaRes = await api("/api/media");
+          state.media = mediaRes.files || [];
+          toast(`Uploaded ${data.filename}`, "success");
+          onUploaded(data.path, data);
+        } catch (err) {
+          toast(err.message, "error");
+        }
+      };
+      reader.readAsDataURL(file);
+    });
+    input.click();
+  }
+
+  function openMediaPicker(onSelect) {
+    state.mediaPickerCallback = onSelect;
+    const images = state.media.filter((m) => m.type === "image");
+    els.mediaPickerGrid.innerHTML = images.length
+      ? images
+          .map(
+            (img) => `
+          <div class="media-tile">
+            <img src="${esc(previewSrc(img.path))}" alt="${esc(img.name)}">
+            <div class="media-tile-body">
+              <div class="media-tile-name">${esc(img.name)}</div>
+              <button class="btn btn-primary btn-sm" type="button" data-pick-path="${esc(img.path)}">Use Image</button>
+            </div>
+          </div>`
+          )
+          .join("")
+      : '<p class="muted">No images found in assets/images/.</p>';
+
+    els.mediaPickerGrid.querySelectorAll("[data-pick-path]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const chosen = btn.dataset.pickPath;
+        els.mediaModal.hidden = true;
+        if (state.mediaPickerCallback) state.mediaPickerCallback(chosen);
+      });
+    });
+
+    els.mediaModal.hidden = false;
+  }
+
+  async function saveSiteAndRebuild() {
+    try {
+      const res = await api("/api/site", {
+        method: "PUT",
+        body: JSON.stringify(state.site)
+      });
+      state.summary = res.summary || {};
+      const gitRes = await api("/api/git/status");
+      state.gitChanges = gitRes.changes || [];
+      setDirty(false);
+      toast("Saved settings and rebuilt portfolio!", "success");
+      if (state.activeTab === "overview") renderActiveTab();
+    } catch (err) {
+      toast(err.message, "error");
+    }
+  }
+
+  function moveItem(arr, index, delta) {
+    const target = index + delta;
+    if (target < 0 || target >= arr.length) return;
+    const [item] = arr.splice(index, 1);
+    arr.splice(target, 0, item);
+    setDirty(true);
+    renderActiveTab();
+  }
+
+  function parsePosition(posStr) {
+    const parts = String(posStr || "50% 34%").trim().split(/\s+/);
+    const x = parseInt(parts[0], 10);
+    const y = parseInt(parts[1], 10);
+    return {
+      x: Number.isFinite(x) ? Math.max(0, Math.min(100, x)) : 50,
+      y: Number.isFinite(y) ? Math.max(0, Math.min(100, y)) : 34
+    };
+  }
+
+  function renderOverviewTab() {
+    const s = state.site;
+    const sectionDefs = [
+      ["about", "About"],
+      ["education", "Education"],
+      ["achievements", "Achievements"],
+      ["certifications", "Certifications"],
+      ["skills", "Skills"],
+      ["projects", "Projects"],
+      ["university_life", "University Life"],
+      ["testimonials", "Testimonials"],
+      ["contact", "Contact"]
+    ];
+
+    els.studioMain.innerHTML = `
+      <div class="panel">
+        <div class="panel-header">
+          <h2>Portfolio Overview</h2>
+          <span class="muted small">Last build: ${esc(state.summary.timestamp || "Not built yet")}</span>
+        </div>
+        <div class="stat-grid">
+          <div class="stat-card"><strong>${esc(state.summary.projectCount ?? state.projects.length)}</strong><span>Projects</span></div>
+          <div class="stat-card"><strong>${esc(state.summary.campusPhotoCount ?? s.university_life.photos.length)}</strong><span>Campus Photos</span></div>
+          <div class="stat-card"><strong>${esc(state.summary.blogPostCount ?? state.posts.length)}</strong><span>Blog Posts</span></div>
+          <div class="stat-card"><strong>${esc(state.summary.achievementCount ?? s.achievements.length)}</strong><span>Achievements</span></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header"><h3>Theme &amp; Animations</h3></div>
+        <div class="grid-2">
+          <div class="field">
+            <label>Primary Brand Color</label>
+            <div class="color-input-wrap">
+              <input type="color" id="theme-primary-picker" value="${esc(s.theme.primary_color || "#2c5282")}">
+              <input type="text" id="theme-primary-text" value="${esc(s.theme.primary_color || "#2c5282")}">
+            </div>
+          </div>
+          <div class="field">
+            <label>Accent / Pulse Color</label>
+            <div class="color-input-wrap">
+              <input type="color" id="theme-accent-picker" value="${esc(s.theme.accent_color || "#2563eb")}">
+              <input type="text" id="theme-accent-text" value="${esc(s.theme.accent_color || "#2563eb")}">
+            </div>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="theme-default-motion">Default Portrait Motion Mode</label>
+            <select id="theme-default-motion">
+              <option value="orbital" ${s.theme.portrait_default_mode === "orbital" ? "selected" : ""}>Orbital Pulse</option>
+              <option value="holo-spin" ${s.theme.portrait_default_mode === "holo-spin" ? "selected" : ""}>3D Holo Spin</option>
+              <option value="levitate" ${s.theme.portrait_default_mode === "levitate" ? "selected" : ""}>Quantum Levitate</option>
+              <option value="gyro-zoom" ${s.theme.portrait_default_mode === "gyro-zoom" ? "selected" : ""}>Gyro Sweep</option>
+            </select>
+          </div>
+          <div>
+            <label class="toggle-row"><input type="checkbox" id="toggle-particles" ${s.theme.enable_particles !== false ? "checked" : ""}> Enable Neural Synapse Particles</label>
+            <label class="toggle-row"><input type="checkbox" id="toggle-portrait" ${s.theme.enable_portrait_motion !== false ? "checked" : ""}> Enable Portrait Orbit &amp; Click Animations</label>
+            <label class="toggle-row"><input type="checkbox" id="toggle-spotlight" ${s.theme.enable_spotlight !== false ? "checked" : ""}> Enable Card Cursor Spotlight</label>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header"><h3>Section Visibility &amp; Headings</h3></div>
+        ${sectionDefs
+          .map(([key, label]) => {
+            const cfg = s.sections[key] || { enabled: true, title: label, subtitle: "" };
+            return `
+              <div class="item-card">
+                <div class="item-card-bar">
+                  <label class="toggle-row" style="margin:0;">
+                    <input type="checkbox" data-sec-enabled="${esc(key)}" ${cfg.enabled !== false ? "checked" : ""}>
+                    <strong>${esc(label)} Section</strong>
+                  </label>
+                </div>
+                <div class="grid-2">
+                  <div class="field" style="margin-bottom:0;">
+                    <label>Title</label>
+                    <input type="text" data-sec-title="${esc(key)}" value="${esc(cfg.title || label)}">
+                  </div>
+                  <div class="field" style="margin-bottom:0;">
+                    <label>Subtitle</label>
+                    <input type="text" data-sec-sub="${esc(key)}" value="${esc(cfg.subtitle || "")}">
+                  </div>
+                </div>
+              </div>`;
+          })
+          .join("")}
+      </div>
+
+      <div class="panel">
+        <div class="panel-header"><h3>Local Git Changes (${state.gitChanges.length})</h3></div>
+        ${state.gitChanges.length ? `<pre class="code-box">${esc(state.gitChanges.join("\n"))}</pre>` : '<p class="muted">Working tree is clean.</p>'}
+      </div>
+    `;
+
+    const bindColor = (pickerId, textId, key) => {
+      const picker = document.getElementById(pickerId);
+      const text = document.getElementById(textId);
+      picker.addEventListener("input", () => {
+        text.value = picker.value;
+        s.theme[key] = picker.value;
+        setDirty(true);
+      });
+      text.addEventListener("input", () => {
+        if (/^#[0-9a-fA-F]{6}$/.test(text.value.trim())) {
+          picker.value = text.value.trim();
+        }
+        s.theme[key] = text.value.trim();
+        setDirty(true);
+      });
+    };
+    bindColor("theme-primary-picker", "theme-primary-text", "primary_color");
+    bindColor("theme-accent-picker", "theme-accent-text", "accent_color");
+
+    document.getElementById("theme-default-motion").addEventListener("change", (e) => {
+      s.theme.portrait_default_mode = e.target.value;
+      setDirty(true);
+    });
+    document.getElementById("toggle-particles").addEventListener("change", (e) => {
+      s.theme.enable_particles = e.target.checked;
+      setDirty(true);
+    });
+    document.getElementById("toggle-portrait").addEventListener("change", (e) => {
+      s.theme.enable_portrait_motion = e.target.checked;
+      setDirty(true);
+    });
+    document.getElementById("toggle-spotlight").addEventListener("change", (e) => {
+      s.theme.enable_spotlight = e.target.checked;
+      setDirty(true);
+    });
+
+    sectionDefs.forEach(([key, label]) => {
+      if (!s.sections[key]) s.sections[key] = { enabled: true, title: label, subtitle: "" };
+      els.studioMain.querySelector(`[data-sec-enabled="${key}"]`).addEventListener("change", (e) => {
+        s.sections[key].enabled = e.target.checked;
+        setDirty(true);
+      });
+      els.studioMain.querySelector(`[data-sec-title="${key}"]`).addEventListener("input", (e) => {
+        s.sections[key].title = e.target.value;
+        setDirty(true);
+      });
+      els.studioMain.querySelector(`[data-sec-sub="${key}"]`).addEventListener("input", (e) => {
+        s.sections[key].subtitle = e.target.value;
+        setDirty(true);
+      });
+    });
+  }
+
+  function renderHeroTab() {
+    const s = state.site;
+    const pos = parsePosition(s.profile_image_position);
+    els.studioMain.innerHTML = `
+      <div class="panel">
+        <div class="panel-header"><h2>Profile Portrait &amp; Framing</h2></div>
+        <div class="portrait-preview-box">
+          <div class="portrait-circle">
+            <img id="hero-preview-img" src="${esc(previewSrc(s.profile_image || "./assets/images/profile-placeholder.jpg"))}" alt="Portrait preview" style="object-position:${pos.x}% ${pos.y}%;">
+          </div>
+          <div style="flex:1; min-width:250px;">
+            <div class="field">
+              <label for="hero-profile-img">Portrait Image Path or URL</label>
+              <input id="hero-profile-img" type="text" value="${esc(s.profile_image || "")}">
+              <div class="upload-inline">
+                <button class="btn btn-outline btn-sm" type="button" id="btn-upload-portrait">Upload New Photo</button>
+                <button class="btn btn-outline btn-sm" type="button" id="btn-pick-portrait">Pick from Media</button>
+              </div>
+            </div>
+            <div class="grid-2">
+              <div class="field">
+                <label>Horizontal Focus (<span id="pos-x-val">${pos.x}%</span>)</label>
+                <input id="pos-x-range" type="range" min="0" max="100" value="${pos.x}">
+              </div>
+              <div class="field">
+                <label>Vertical Focus (<span id="pos-y-val">${pos.y}%</span>)</label>
+                <input id="pos-y-range" type="range" min="0" max="100" value="${pos.y}">
+              </div>
+            </div>
+            <div class="field">
+              <label for="hero-profile-alt">Image Alt Text</label>
+              <input id="hero-profile-alt" type="text" value="${esc(s.profile_image_alt || "")}">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header"><h3>Orbiting Portrait Badges (up to 3)</h3></div>
+        <div class="grid-3">
+          ${[0, 1, 2]
+            .map(
+              (idx) => `
+              <div class="field">
+                <label>Badge ${idx + 1}</label>
+                <input type="text" data-orbit-badge="${idx}" value="${esc(s.orbit_badges[idx] || "")}" placeholder="Optional badge">
+              </div>`
+            )
+            .join("")}
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header"><h3>Hero Text, Brand &amp; Social Links</h3></div>
+        <div class="grid-2">
+          <div class="field"><label>Hero Eyebrow</label><input id="hero-eyebrow" type="text" value="${esc(s.hero_eyebrow || "")}"></div>
+          <div class="field"><label>Hero Title (Name)</label><input id="hero-title" type="text" value="${esc(s.hero_title || "")}"></div>
+          <div class="field"><label>Hero Role</label><input id="hero-role" type="text" value="${esc(s.hero_role || "")}"></div>
+          <div class="field"><label>Nav Brand Text</label><input id="logo-text" type="text" value="${esc(s.logo_text || s.hero_title || "")}"></div>
+          <div class="field"><label>Site Browser Title</label><input id="site-title" type="text" value="${esc(s.site_title || "")}"></div>
+          <div class="field"><label>Footer Copyright Name</label><input id="footer-name" type="text" value="${esc(s.footer_name || s.hero_title || "")}"></div>
+        </div>
+        <div class="field"><label>Hero Tagline</label><textarea id="hero-tagline">${esc(s.hero_tagline || "")}</textarea></div>
+        <div class="field"><label>Meta Description</label><input id="site-desc" type="text" value="${esc(s.site_description || "")}"></div>
+        <div class="grid-3">
+          <div class="field"><label>GitHub URL</label><input id="social-github" type="url" value="${esc(s.social.github || "")}"></div>
+          <div class="field"><label>LinkedIn URL</label><input id="social-linkedin" type="url" value="${esc(s.social.linkedin || "")}"></div>
+          <div class="field"><label>Email</label><input id="social-email" type="email" value="${esc(s.social.email || s.contact.email || "")}"></div>
+        </div>
+      </div>
+    `;
+
+    const imgInput = document.getElementById("hero-profile-img");
+    const previewImg = document.getElementById("hero-preview-img");
+    const rx = document.getElementById("pos-x-range");
+    const ry = document.getElementById("pos-y-range");
+    const updatePos = () => {
+      const p = `${rx.value}% ${ry.value}%`;
+      s.profile_image_position = p;
+      previewImg.style.objectPosition = p;
+      document.getElementById("pos-x-val").textContent = `${rx.value}%`;
+      document.getElementById("pos-y-val").textContent = `${ry.value}%`;
+      setDirty(true);
+    };
+    rx.addEventListener("input", updatePos);
+    ry.addEventListener("input", updatePos);
+
+    imgInput.addEventListener("input", (e) => {
+      s.profile_image = e.target.value;
+      previewImg.src = previewSrc(e.target.value);
+      setDirty(true);
+    });
+    document.getElementById("btn-upload-portrait").addEventListener("click", () => {
+      pickAndUpload("uploads", (uploadedPath) => {
+        s.profile_image = uploadedPath;
+        imgInput.value = uploadedPath;
+        previewImg.src = previewSrc(uploadedPath);
+        setDirty(true);
+      });
+    });
+    document.getElementById("btn-pick-portrait").addEventListener("click", () => {
+      openMediaPicker((chosen) => {
+        s.profile_image = chosen;
+        imgInput.value = chosen;
+        previewImg.src = previewSrc(chosen);
+        setDirty(true);
+      });
+    });
+
+    document.getElementById("hero-profile-alt").addEventListener("input", (e) => { s.profile_image_alt = e.target.value; setDirty(true); });
+    els.studioMain.querySelectorAll("[data-orbit-badge]").forEach((el) => {
+      el.addEventListener("input", () => {
+        const idx = Number(el.dataset.orbitBadge);
+        s.orbit_badges[idx] = el.value;
+        setDirty(true);
+      });
+    });
+
+    const bindVal = (id, setter) => {
+      document.getElementById(id).addEventListener("input", (e) => {
+        setter(e.target.value);
+        setDirty(true);
+      });
+    };
+    bindVal("hero-eyebrow", (v) => { s.hero_eyebrow = v; });
+    bindVal("hero-title", (v) => { s.hero_title = v; });
+    bindVal("hero-role", (v) => { s.hero_role = v; });
+    bindVal("logo-text", (v) => { s.logo_text = v; });
+    bindVal("site-title", (v) => { s.site_title = v; });
+    bindVal("footer-name", (v) => { s.footer_name = v; });
+    bindVal("hero-tagline", (v) => { s.hero_tagline = v; });
+    bindVal("site-desc", (v) => { s.site_description = v; });
+    bindVal("social-github", (v) => { s.social.github = v; });
+    bindVal("social-linkedin", (v) => { s.social.linkedin = v; });
+    bindVal("social-email", (v) => { s.social.email = v; });
+  }
+
+  function renderUniversityTab() {
+    const uni = state.site.university_life;
+    const photos = uni.photos;
+
+    els.studioMain.innerHTML = `
+      <div class="panel">
+        <div class="panel-header">
+          <h2>University Life Photo Gallery</h2>
+          <button class="btn btn-primary btn-sm" type="button" id="btn-add-campus">+ Add Campus Photo</button>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="uni-layout">Gallery Layout Style</label>
+            <select id="uni-layout">
+              <option value="grid" ${uni.layout === "grid" ? "selected" : ""}>Clean Grid</option>
+              <option value="masonry" ${uni.layout === "masonry" ? "selected" : ""}>Masonry Collage</option>
+              <option value="spotlight" ${uni.layout === "spotlight" ? "selected" : ""}>Spotlight (Featured spans 2 cols)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Quick Tip</label>
+            <p class="muted small" style="margin:0.35rem 0 0;">Upload photos directly from your computer, set crop focus (e.g. <code>50% 25%</code> for faces), and click <strong>Save &amp; Rebuild</strong>.</p>
+          </div>
+        </div>
+      </div>
+
+      ${photos
+        .map(
+          (p, i) => `
+          <div class="item-card" data-campus-idx="${i}">
+            <div class="item-card-bar">
+              <strong>#${i + 1} &middot; ${esc(p.title || "Untitled Moment")}</strong>
+              <div class="item-card-actions">
+                <button class="btn btn-outline btn-sm" type="button" data-uni-move="-1" data-idx="${i}">&uarr;</button>
+                <button class="btn btn-outline btn-sm" type="button" data-uni-move="1" data-idx="${i}">&darr;</button>
+                <button class="btn btn-danger btn-sm" type="button" data-uni-del="${i}">Delete</button>
+              </div>
+            </div>
+            <div class="thumb-row" style="margin-bottom:0.85rem;">
+              <img class="thumb-preview" src="${esc(previewSrc(p.image || "./assets/images/university/seu-campus.svg"))}" alt="Preview" style="object-position:${esc(p.position || "50% 50%")};">
+              <div style="flex:1; min-width:220px;">
+                <div class="field" style="margin-bottom:0.4rem;">
+                  <label>Image Path or URL</label>
+                  <input type="text" data-uni-field="image" data-idx="${i}" value="${esc(p.image || "")}">
+                </div>
+                <div class="upload-inline">
+                  <button class="btn btn-outline btn-sm" type="button" data-uni-upload="${i}">Upload Photo</button>
+                  <button class="btn btn-outline btn-sm" type="button" data-uni-pick="${i}">Pick from Media</button>
+                  <label class="toggle-row" style="margin:0 0 0 0.5rem;">
+                    <input type="checkbox" data-uni-featured="${i}" ${p.featured ? "checked" : ""}> Featured
+                  </label>
+                </div>
+              </div>
+            </div>
+            <div class="grid-3">
+              <div class="field"><label>Title</label><input type="text" data-uni-field="title" data-idx="${i}" value="${esc(p.title || "")}"></div>
+              <div class="field"><label>Category</label><input type="text" data-uni-field="category" data-idx="${i}" value="${esc(p.category || "Campus")}"></div>
+              <div class="field"><label>Date</label><input type="text" data-uni-field="date" data-idx="${i}" value="${esc(p.date || "")}"></div>
+            </div>
+            <div class="grid-2">
+              <div class="field"><label>Location</label><input type="text" data-uni-field="location" data-idx="${i}" value="${esc(p.location || "")}"></div>
+              <div class="field"><label>Crop Position (X% Y%)</label><input type="text" data-uni-field="position" data-idx="${i}" value="${esc(p.position || "50% 50%")}"></div>
+            </div>
+            <div class="field" style="margin-bottom:0;"><label>Caption / Story</label><textarea data-uni-field="caption" data-idx="${i}">${esc(p.caption || "")}</textarea></div>
+          </div>`
+        )
+        .join("")}
+    `;
+
+    document.getElementById("uni-layout").addEventListener("change", (e) => {
+      uni.layout = e.target.value;
+      setDirty(true);
+    });
+    document.getElementById("btn-add-campus").addEventListener("click", () => {
+      photos.unshift({
+        title: "New Campus Moment",
+        category: "Campus",
+        date: "2026",
+        location: "Southeast University",
+        caption: "",
+        image: "./assets/images/university/seu-campus.svg",
+        position: "50% 50%",
+        featured: false
+      });
+      setDirty(true);
+      renderUniversityTab();
+    });
+
+    els.studioMain.querySelectorAll("[data-uni-move]").forEach((btn) => {
+      btn.addEventListener("click", () => moveItem(photos, Number(btn.dataset.idx), Number(btn.dataset.uniMove)));
+    });
+    els.studioMain.querySelectorAll("[data-uni-del]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        photos.splice(Number(btn.dataset.uniDel), 1);
+        setDirty(true);
+        renderUniversityTab();
+      });
+    });
+    els.studioMain.querySelectorAll("[data-uni-featured]").forEach((chk) => {
+      chk.addEventListener("change", () => {
+        photos[Number(chk.dataset.uniFeatured)].featured = chk.checked;
+        setDirty(true);
+      });
+    });
+    els.studioMain.querySelectorAll("[data-uni-field]").forEach((el) => {
+      el.addEventListener("input", () => {
+        const idx = Number(el.dataset.idx);
+        const field = el.dataset.uniField;
+        photos[idx][field] = el.value;
+        if (field === "image" || field === "position") {
+          const thumb = els.studioMain.querySelector(`[data-campus-idx="${idx}"] .thumb-preview`);
+          if (thumb) {
+            if (field === "image") thumb.src = previewSrc(el.value);
+            if (field === "position") thumb.style.objectPosition = el.value;
+          }
+        }
+        setDirty(true);
+      });
+    });
+    els.studioMain.querySelectorAll("[data-uni-upload]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const idx = Number(btn.dataset.uniUpload);
+        pickAndUpload("university", (uploadedPath) => {
+          photos[idx].image = uploadedPath;
+          setDirty(true);
+          renderUniversityTab();
+        });
+      });
+    });
+    els.studioMain.querySelectorAll("[data-uni-pick]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const idx = Number(btn.dataset.uniPick);
+        openMediaPicker((chosen) => {
+          photos[idx].image = chosen;
+          setDirty(true);
+          renderUniversityTab();
+        });
+      });
+    });
+  }
+
+  function renderAboutTab() {
+    const a = state.site.about;
+    const r = state.resume;
+    els.studioMain.innerHTML = `
+      <div class="panel">
+        <div class="panel-header"><h2>About Section Paragraphs</h2></div>
+        <div class="field"><label>Paragraph 1</label><textarea id="about-p1">${esc(a.p1 || "")}</textarea></div>
+        <div class="field"><label>Paragraph 2</label><textarea id="about-p2">${esc(a.p2 || "")}</textarea></div>
+        <div class="field"><label>Paragraph 3</label><textarea id="about-p3">${esc(a.p3 || "")}</textarea></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <h3>Resume Settings &amp; PDF Upload</h3>
+          <button class="btn btn-outline btn-sm" type="button" id="btn-upload-resume">Upload New Resume PDF</button>
+        </div>
+        <div class="grid-3">
+          <div class="field"><label>Asset Filename</label><input id="res-filename" type="text" value="${esc(r.filename || "resume.pdf")}"></div>
+          <div class="field"><label>Button Display Text</label><input id="res-display" type="text" value="${esc(r.display_text || "View Resume")}"></div>
+          <div class="field"><label>Download Filename</label><input id="res-download" type="text" value="${esc(r.download_filename || "Abid-Hasan-Resume.pdf")}"></div>
+        </div>
+        <button class="btn btn-primary btn-sm" type="button" id="btn-save-resume">Save Resume Settings</button>
+      </div>
+    `;
+
+    document.getElementById("about-p1").addEventListener("input", (e) => { a.p1 = e.target.value; setDirty(true); });
+    document.getElementById("about-p2").addEventListener("input", (e) => { a.p2 = e.target.value; setDirty(true); });
+    document.getElementById("about-p3").addEventListener("input", (e) => { a.p3 = e.target.value; setDirty(true); });
+
+    document.getElementById("btn-save-resume").addEventListener("click", async () => {
+      try {
+        const res = await api("/api/resume", {
+          method: "PUT",
+          body: JSON.stringify({
+            filename: document.getElementById("res-filename").value,
+            display_text: document.getElementById("res-display").value,
+            download_filename: document.getElementById("res-download").value
+          })
+        });
+        state.resume = res.resume;
+        state.summary = res.summary;
+        toast("Resume settings saved & rebuilt!", "success");
+      } catch (err) {
+        toast(err.message, "error");
+      }
+    });
+
+    document.getElementById("btn-upload-resume").addEventListener("click", () => {
+      pickAndUpload("root", () => {
+        renderAboutTab();
+      }, { accept: ".pdf,application/pdf", asResume: true });
+    });
+  }
+
+  function renderEducationTab() {
+    const edu = state.site.education;
+    const ach = state.site.achievements;
+
+    els.studioMain.innerHTML = `
+      <div class="panel">
+        <div class="panel-header">
+          <h2>Education Timeline</h2>
+          <button class="btn btn-primary btn-sm" type="button" id="btn-add-edu">+ Add Education</button>
+        </div>
+        ${edu
+          .map(
+            (item, i) => `
+            <div class="item-card">
+              <div class="item-card-bar">
+                <strong>${esc(item.degree || "Education #" + (i + 1))}</strong>
+                <div class="item-card-actions">
+                  <button class="btn btn-outline btn-sm" type="button" data-edu-move="-1" data-idx="${i}">&uarr;</button>
+                  <button class="btn btn-outline btn-sm" type="button" data-edu-move="1" data-idx="${i}">&darr;</button>
+                  <button class="btn btn-danger btn-sm" type="button" data-edu-del="${i}">Delete</button>
+                </div>
+              </div>
+              <div class="grid-2">
+                <div class="field"><label>Badge</label><input type="text" data-edu-field="badge" data-idx="${i}" value="${esc(item.badge || "")}"></div>
+                <div class="field"><label>Dates</label><input type="text" data-edu-field="dates" data-idx="${i}" value="${esc(item.dates || "")}"></div>
+                <div class="field"><label>Degree</label><input type="text" data-edu-field="degree" data-idx="${i}" value="${esc(item.degree || "")}"></div>
+                <div class="field"><label>School</label><input type="text" data-edu-field="school" data-idx="${i}" value="${esc(item.school || "")}"></div>
+              </div>
+              <div class="field" style="margin-bottom:0;">
+                <label>Bullet Details (one per line)</label>
+                <textarea data-edu-details="${i}">${esc((item.details || []).join("\n"))}</textarea>
+              </div>
+            </div>`
+          )
+          .join("")}
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <h2>Achievements &amp; Awards</h2>
+          <button class="btn btn-primary btn-sm" type="button" id="btn-add-ach">+ Add Achievement</button>
+        </div>
+        ${ach
+          .map(
+            (item, i) => `
+            <div class="item-card">
+              <div class="item-card-bar">
+                <strong>${esc(item.title || "Achievement #" + (i + 1))}</strong>
+                <div class="item-card-actions">
+                  <button class="btn btn-outline btn-sm" type="button" data-ach-move="-1" data-idx="${i}">&uarr;</button>
+                  <button class="btn btn-outline btn-sm" type="button" data-ach-move="1" data-idx="${i}">&darr;</button>
+                  <button class="btn btn-danger btn-sm" type="button" data-ach-del="${i}">Delete</button>
+                </div>
+              </div>
+              <div class="grid-3">
+                <div class="field"><label>Title</label><input type="text" data-ach-field="title" data-idx="${i}" value="${esc(item.title || "")}"></div>
+                <div class="field"><label>Year</label><input type="text" data-ach-field="year" data-idx="${i}" value="${esc(item.year || "")}"></div>
+                <div class="field">
+                  <label>Icon</label>
+                  <select data-ach-field="icon" data-idx="${i}">
+                    ${["star", "award", "cap", "code", "trophy"]
+                      .map((ic) => `<option value="${ic}" ${item.icon === ic ? "selected" : ""}>${ic}</option>`)
+                      .join("")}
+                  </select>
+                </div>
+              </div>
+              <div class="field" style="margin-bottom:0;"><label>Description</label><textarea data-ach-field="description" data-idx="${i}">${esc(item.description || "")}</textarea></div>
+            </div>`
+          )
+          .join("")}
+      </div>
+    `;
+
+    document.getElementById("btn-add-edu").addEventListener("click", () => {
+      edu.push({ badge: "University", degree: "New Degree", dates: "2026", school: "Institution", details: [] });
+      setDirty(true);
+      renderEducationTab();
+    });
+    document.getElementById("btn-add-ach").addEventListener("click", () => {
+      ach.push({ title: "New Achievement", description: "", year: "2026", icon: "trophy" });
+      setDirty(true);
+      renderEducationTab();
+    });
+    els.studioMain.querySelectorAll("[data-edu-move]").forEach((b) => b.addEventListener("click", () => moveItem(edu, Number(b.dataset.idx), Number(b.dataset.eduMove))));
+    els.studioMain.querySelectorAll("[data-edu-del]").forEach((b) => b.addEventListener("click", () => { edu.splice(Number(b.dataset.eduDel), 1); setDirty(true); renderEducationTab(); }));
+    els.studioMain.querySelectorAll("[data-edu-field]").forEach((el) => el.addEventListener("input", () => { edu[Number(el.dataset.idx)][el.dataset.eduField] = el.value; setDirty(true); }));
+    els.studioMain.querySelectorAll("[data-edu-details]").forEach((el) => el.addEventListener("input", () => {
+      edu[Number(el.dataset.eduDetails)].details = el.value.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+      setDirty(true);
+    }));
+    els.studioMain.querySelectorAll("[data-ach-move]").forEach((b) => b.addEventListener("click", () => moveItem(ach, Number(b.dataset.idx), Number(b.dataset.achMove))));
+    els.studioMain.querySelectorAll("[data-ach-del]").forEach((b) => b.addEventListener("click", () => { ach.splice(Number(b.dataset.achDel), 1); setDirty(true); renderEducationTab(); }));
+    els.studioMain.querySelectorAll("[data-ach-field]").forEach((el) => el.addEventListener("input", () => { ach[Number(el.dataset.idx)][el.dataset.achField] = el.value; setDirty(true); }));
+  }
+
+  function renderSkillsTab() {
+    const certs = state.site.certifications;
+    const skills = state.site.skills;
+    const tests = state.site.testimonials;
+
+    els.studioMain.innerHTML = `
+      <div class="panel">
+        <div class="panel-header">
+          <h2>Skills Categories</h2>
+          <button class="btn btn-primary btn-sm" type="button" id="btn-add-skill">+ Add Skill Category</button>
+        </div>
+        ${skills
+          .map(
+            (sk, i) => `
+            <div class="item-card">
+              <div class="item-card-bar">
+                <strong>${esc(sk.category || "Category #" + (i + 1))}</strong>
+                <div class="item-card-actions">
+                  <button class="btn btn-outline btn-sm" type="button" data-sk-move="-1" data-idx="${i}">&uarr;</button>
+                  <button class="btn btn-outline btn-sm" type="button" data-sk-move="1" data-idx="${i}">&darr;</button>
+                  <button class="btn btn-danger btn-sm" type="button" data-sk-del="${i}">Delete</button>
+                </div>
+              </div>
+              <div class="grid-2">
+                <div class="field" style="margin-bottom:0;"><label>Category Name</label><input type="text" data-sk-field="category" data-idx="${i}" value="${esc(sk.category || "")}"></div>
+                <div class="field" style="margin-bottom:0;"><label>Items (comma-separated)</label><input type="text" data-sk-field="items" data-idx="${i}" value="${esc(sk.items || "")}"></div>
+              </div>
+            </div>`
+          )
+          .join("")}
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <h2>Certifications</h2>
+          <button class="btn btn-primary btn-sm" type="button" id="btn-add-cert">+ Add Certification</button>
+        </div>
+        ${certs
+          .map(
+            (c, i) => `
+            <div class="item-card">
+              <div class="item-card-bar">
+                <strong>${esc(c.title || "Certification #" + (i + 1))}</strong>
+                <div class="item-card-actions">
+                  <button class="btn btn-outline btn-sm" type="button" data-ct-move="-1" data-idx="${i}">&uarr;</button>
+                  <button class="btn btn-outline btn-sm" type="button" data-ct-move="1" data-idx="${i}">&darr;</button>
+                  <button class="btn btn-danger btn-sm" type="button" data-ct-del="${i}">Delete</button>
+                </div>
+              </div>
+              <div class="grid-3">
+                <div class="field"><label>Platform</label><input type="text" data-ct-field="platform" data-idx="${i}" value="${esc(c.platform || "")}"></div>
+                <div class="field"><label>Title</label><input type="text" data-ct-field="title" data-idx="${i}" value="${esc(c.title || "")}"></div>
+                <div class="field"><label>Date</label><input type="text" data-ct-field="date" data-idx="${i}" value="${esc(c.date || "")}"></div>
+              </div>
+              <div class="field" style="margin-bottom:0;"><label>Description</label><textarea data-ct-field="description" data-idx="${i}">${esc(c.description || "")}</textarea></div>
+            </div>`
+          )
+          .join("")}
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <h2>Testimonials</h2>
+          <button class="btn btn-primary btn-sm" type="button" id="btn-add-test">+ Add Testimonial</button>
+        </div>
+        ${tests
+          .map(
+            (t, i) => `
+            <div class="item-card">
+              <div class="item-card-bar">
+                <strong>${esc(t.name || "Person #" + (i + 1))}</strong>
+                <div class="item-card-actions">
+                  <button class="btn btn-outline btn-sm" type="button" data-ts-move="-1" data-idx="${i}">&uarr;</button>
+                  <button class="btn btn-outline btn-sm" type="button" data-ts-move="1" data-idx="${i}">&darr;</button>
+                  <button class="btn btn-danger btn-sm" type="button" data-ts-del="${i}">Delete</button>
+                </div>
+              </div>
+              <div class="grid-3">
+                <div class="field"><label>Name</label><input type="text" data-ts-field="name" data-idx="${i}" value="${esc(t.name || "")}"></div>
+                <div class="field"><label>Role</label><input type="text" data-ts-field="role" data-idx="${i}" value="${esc(t.role || "")}"></div>
+                <div class="field">
+                  <label>Photo</label>
+                  <input type="text" data-ts-field="image" data-idx="${i}" value="${esc(t.image || "")}">
+                  <div class="upload-inline">
+                    <button class="btn btn-outline btn-sm" type="button" data-ts-upload="${i}">Upload</button>
+                    <button class="btn btn-outline btn-sm" type="button" data-ts-pick="${i}">Media</button>
+                  </div>
+                </div>
+              </div>
+              <div class="field" style="margin-bottom:0;"><label>Quote</label><textarea data-ts-field="quote" data-idx="${i}">${esc(t.quote || "")}</textarea></div>
+            </div>`
+          )
+          .join("")}
+      </div>
+    `;
+
+    document.getElementById("btn-add-skill").addEventListener("click", () => { skills.push({ category: "New Category", items: "" }); setDirty(true); renderSkillsTab(); });
+    document.getElementById("btn-add-cert").addEventListener("click", () => { certs.push({ platform: "Coursera", title: "New Certification", description: "", date: "2026" }); setDirty(true); renderSkillsTab(); });
+    document.getElementById("btn-add-test").addEventListener("click", () => { tests.push({ name: "Reviewer Name", role: "Colleague", quote: "", image: "" }); setDirty(true); renderSkillsTab(); });
+
+    els.studioMain.querySelectorAll("[data-sk-move]").forEach((b) => b.addEventListener("click", () => moveItem(skills, Number(b.dataset.idx), Number(b.dataset.skMove))));
+    els.studioMain.querySelectorAll("[data-sk-del]").forEach((b) => b.addEventListener("click", () => { skills.splice(Number(b.dataset.skDel), 1); setDirty(true); renderSkillsTab(); }));
+    els.studioMain.querySelectorAll("[data-sk-field]").forEach((el) => el.addEventListener("input", () => { skills[Number(el.dataset.idx)][el.dataset.skField] = el.value; setDirty(true); }));
+
+    els.studioMain.querySelectorAll("[data-ct-move]").forEach((b) => b.addEventListener("click", () => moveItem(certs, Number(b.dataset.idx), Number(b.dataset.ctMove))));
+    els.studioMain.querySelectorAll("[data-ct-del]").forEach((b) => b.addEventListener("click", () => { certs.splice(Number(b.dataset.ctDel), 1); setDirty(true); renderSkillsTab(); }));
+    els.studioMain.querySelectorAll("[data-ct-field]").forEach((el) => el.addEventListener("input", () => { certs[Number(el.dataset.idx)][el.dataset.ctField] = el.value; setDirty(true); }));
+
+    els.studioMain.querySelectorAll("[data-ts-move]").forEach((b) => b.addEventListener("click", () => moveItem(tests, Number(b.dataset.idx), Number(b.dataset.tsMove))));
+    els.studioMain.querySelectorAll("[data-ts-del]").forEach((b) => b.addEventListener("click", () => { tests.splice(Number(b.dataset.tsDel), 1); setDirty(true); renderSkillsTab(); }));
+    els.studioMain.querySelectorAll("[data-ts-field]").forEach((el) => el.addEventListener("input", () => { tests[Number(el.dataset.idx)][el.dataset.tsField] = el.value; setDirty(true); }));
+    els.studioMain.querySelectorAll("[data-ts-upload]").forEach((btn) => btn.addEventListener("click", () => {
+      const idx = Number(btn.dataset.tsUpload);
+      pickAndUpload("testimonials", (p) => { tests[idx].image = p; setDirty(true); renderSkillsTab(); });
+    }));
+    els.studioMain.querySelectorAll("[data-ts-pick]").forEach((btn) => btn.addEventListener("click", () => {
+      const idx = Number(btn.dataset.tsPick);
+      openMediaPicker((p) => { tests[idx].image = p; setDirty(true); renderSkillsTab(); });
+    }));
+  }
+
+  function renderProjectsTab() {
+    const current = state.projects.find((p) => p.slug === state.editingProjectSlug) || {
+      slug: null,
+      title: "",
+      description: "",
+      tech: "",
+      github_url: "",
+      demo_url: "",
+      video_url: "",
+      image: "./assets/images/projects/project-1.png",
+      order: 0,
+      date: new Date().toISOString().split("T")[0],
+      featured: true
+    };
+
+    els.studioMain.innerHTML = `
+      <div class="panel">
+        <div class="panel-header">
+          <h2>${current.slug ? "Edit Project" : "Add New Project"}</h2>
+          ${current.slug ? '<button class="btn btn-outline btn-sm" type="button" id="btn-new-proj">+ New Project Mode</button>' : ""}
+        </div>
+        <form id="proj-form">
+          <div class="grid-3">
+            <div class="field"><label>Title</label><input id="pj-title" type="text" required value="${esc(current.title)}"></div>
+            <div class="field"><label>Order (lower = first)</label><input id="pj-order" type="number" value="${esc(current.order)}"></div>
+            <div class="field"><label>Date</label><input id="pj-date" type="date" value="${esc(current.date || new Date().toISOString().split("T")[0])}"></div>
+          </div>
+          <div class="field"><label>Description</label><textarea id="pj-desc" required>${esc(current.description)}</textarea></div>
+          <div class="grid-2">
+            <div class="field"><label>Tech Stack (comma-separated)</label><input id="pj-tech" type="text" value="${esc(current.tech)}"></div>
+            <div class="field">
+              <label>Preview Image</label>
+              <input id="pj-image" type="text" value="${esc(current.image)}">
+              <div class="upload-inline">
+                <button class="btn btn-outline btn-sm" type="button" id="btn-pj-upload">Upload Image</button>
+                <button class="btn btn-outline btn-sm" type="button" id="btn-pj-pick">Pick Media</button>
+              </div>
+            </div>
+          </div>
+          <div class="grid-3">
+            <div class="field"><label>GitHub URL</label><input id="pj-github" type="url" value="${esc(current.github_url)}"></div>
+            <div class="field"><label>Demo URL</label><input id="pj-demo" type="url" value="${esc(current.demo_url)}"></div>
+            <div class="field"><label>Video URL</label><input id="pj-video" type="url" value="${esc(current.video_url)}"></div>
+          </div>
+          <label class="toggle-row"><input id="pj-featured" type="checkbox" ${current.featured ? "checked" : ""}> Featured Project</label>
+          <button class="btn btn-primary" type="submit">${current.slug ? "Update Project & Rebuild" : "Create Project & Rebuild"}</button>
+        </form>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header"><h3>Existing Projects (${state.projects.length})</h3></div>
+        ${state.projects
+          .map(
+            (p) => `
+            <div class="item-card">
+              <div class="item-card-bar">
+                <div><strong>${esc(p.title)}</strong> <span class="pill">order ${esc(p.order)}</span></div>
+                <div class="item-card-actions">
+                  <button class="btn btn-outline btn-sm" type="button" data-pj-edit="${esc(p.slug)}">Edit</button>
+                  <button class="btn btn-danger btn-sm" type="button" data-pj-del="${esc(p.slug)}">Delete</button>
+                </div>
+              </div>
+              <p class="muted small" style="margin:0;">${esc(p.description)}</p>
+            </div>`
+          )
+          .join("")}
+      </div>
+    `;
+
+    document.getElementById("btn-new-proj")?.addEventListener("click", () => { state.editingProjectSlug = null; renderProjectsTab(); });
+    document.getElementById("btn-pj-upload").addEventListener("click", () => pickAndUpload("projects", (p) => { document.getElementById("pj-image").value = p; }));
+    document.getElementById("btn-pj-pick").addEventListener("click", () => openMediaPicker((p) => { document.getElementById("pj-image").value = p; }));
+
+    document.getElementById("proj-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const payload = {
+        title: document.getElementById("pj-title").value,
+        order: Number(document.getElementById("pj-order").value) || 0,
+        date: document.getElementById("pj-date").value,
+        description: document.getElementById("pj-desc").value,
+        tech: document.getElementById("pj-tech").value,
+        image: document.getElementById("pj-image").value,
+        github_url: document.getElementById("pj-github").value,
+        demo_url: document.getElementById("pj-demo").value,
+        video_url: document.getElementById("pj-video").value,
+        featured: document.getElementById("pj-featured").checked
+      };
+      try {
+        const res = current.slug
+          ? await api(`/api/projects/${encodeURIComponent(current.slug)}`, { method: "PUT", body: JSON.stringify(payload) })
+          : await api("/api/projects", { method: "POST", body: JSON.stringify(payload) });
+        state.projects = res.projects;
+        state.summary = res.summary;
+        state.editingProjectSlug = null;
+        toast(current.slug ? "Project updated & rebuilt!" : "Project created & rebuilt!", "success");
+        renderProjectsTab();
+      } catch (err) {
+        toast(err.message, "error");
+      }
+    });
+
+    els.studioMain.querySelectorAll("[data-pj-edit]").forEach((b) => b.addEventListener("click", () => {
+      state.editingProjectSlug = b.dataset.pjEdit;
+      renderProjectsTab();
+    }));
+    els.studioMain.querySelectorAll("[data-pj-del]").forEach((b) => b.addEventListener("click", async () => {
+      try {
+        const res = await api(`/api/projects/${encodeURIComponent(b.dataset.pjDel)}`, { method: "DELETE" });
+        state.projects = res.projects;
+        state.summary = res.summary;
+        if (state.editingProjectSlug === b.dataset.pjDel) state.editingProjectSlug = null;
+        toast("Project deleted & rebuilt!", "success");
+        renderProjectsTab();
+      } catch (err) {
+        toast(err.message, "error");
+      }
+    }));
+  }
+
+  function renderBlogTab() {
+    const current = state.posts.find((p) => p.slug === state.editingPostSlug) || {
+      slug: null,
+      title: "",
+      date: new Date().toISOString().split("T")[0],
+      badge: "Article",
+      excerpt: "",
+      tags: "AI, Deep Learning",
+      cover: "",
+      body: ""
+    };
+
+    els.studioMain.innerHTML = `
+      <div class="panel">
+        <div class="panel-header">
+          <h2>${current.slug ? "Edit Blog Post" : "Write New Blog Post"}</h2>
+          ${current.slug ? '<button class="btn btn-outline btn-sm" type="button" id="btn-new-post">+ New Post Mode</button>' : ""}
+        </div>
+        <form id="blog-form">
+          <div class="grid-3">
+            <div class="field"><label>Title</label><input id="bl-title" type="text" required value="${esc(current.title)}"></div>
+            <div class="field"><label>Date</label><input id="bl-date" type="date" value="${esc(current.date)}"></div>
+            <div class="field"><label>Badge / Category</label><input id="bl-badge" type="text" value="${esc(current.badge)}"></div>
+          </div>
+          <div class="grid-2">
+            <div class="field"><label>Tags (comma-separated)</label><input id="bl-tags" type="text" value="${esc(current.tags)}"></div>
+            <div class="field">
+              <label>Cover Image URL / Path</label>
+              <input id="bl-cover" type="text" value="${esc(current.cover)}">
+              <div class="upload-inline">
+                <button class="btn btn-outline btn-sm" type="button" id="btn-bl-upload">Upload Cover</button>
+                <button class="btn btn-outline btn-sm" type="button" id="btn-bl-pick">Pick Media</button>
+              </div>
+            </div>
+          </div>
+          <div class="field"><label>Excerpt</label><textarea id="bl-excerpt">${esc(current.excerpt)}</textarea></div>
+          <div class="field"><label>Markdown Body</label><textarea id="bl-body" style="min-height:220px; font-family:monospace;">${esc(current.body)}</textarea></div>
+          <button class="btn btn-primary" type="submit">${current.slug ? "Update Post & Rebuild" : "Publish Post & Rebuild"}</button>
+        </form>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header"><h3>Blog Posts (${state.posts.length})</h3></div>
+        ${state.posts
+          .map(
+            (p) => `
+            <div class="item-card">
+              <div class="item-card-bar">
+                <div><strong>${esc(p.title)}</strong> <span class="pill">${esc(p.date)}</span> <span class="pill">${esc(p.badge)}</span></div>
+                <div class="item-card-actions">
+                  <button class="btn btn-outline btn-sm" type="button" data-bl-edit="${esc(p.slug)}">Edit</button>
+                  <button class="btn btn-danger btn-sm" type="button" data-bl-del="${esc(p.slug)}">Delete</button>
+                </div>
+              </div>
+              <p class="muted small" style="margin:0;">${esc(p.excerpt)}</p>
+            </div>`
+          )
+          .join("")}
+      </div>
+    `;
+
+    document.getElementById("btn-new-post")?.addEventListener("click", () => { state.editingPostSlug = null; renderBlogTab(); });
+    document.getElementById("btn-bl-upload").addEventListener("click", () => pickAndUpload("uploads", (p) => { document.getElementById("bl-cover").value = p; }));
+    document.getElementById("btn-bl-pick").addEventListener("click", () => openMediaPicker((p) => { document.getElementById("bl-cover").value = p; }));
+
+    document.getElementById("blog-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const payload = {
+        title: document.getElementById("bl-title").value,
+        date: document.getElementById("bl-date").value,
+        badge: document.getElementById("bl-badge").value,
+        tags: document.getElementById("bl-tags").value,
+        cover: document.getElementById("bl-cover").value,
+        excerpt: document.getElementById("bl-excerpt").value,
+        body: document.getElementById("bl-body").value
+      };
+      try {
+        const res = current.slug
+          ? await api(`/api/blog/${encodeURIComponent(current.slug)}`, { method: "PUT", body: JSON.stringify(payload) })
+          : await api("/api/blog", { method: "POST", body: JSON.stringify(payload) });
+        state.posts = res.posts;
+        state.summary = res.summary;
+        state.editingPostSlug = null;
+        toast(current.slug ? "Blog post updated & rebuilt!" : "Blog post published & rebuilt!", "success");
+        renderBlogTab();
+      } catch (err) {
+        toast(err.message, "error");
+      }
+    });
+
+    els.studioMain.querySelectorAll("[data-bl-edit]").forEach((b) => b.addEventListener("click", () => {
+      state.editingPostSlug = b.dataset.blEdit;
+      renderBlogTab();
+    }));
+    els.studioMain.querySelectorAll("[data-bl-del]").forEach((b) => b.addEventListener("click", async () => {
+      try {
+        const res = await api(`/api/blog/${encodeURIComponent(b.dataset.blDel)}`, { method: "DELETE" });
+        state.posts = res.posts;
+        state.summary = res.summary;
+        if (state.editingPostSlug === b.dataset.blDel) state.editingPostSlug = null;
+        toast("Post deleted & rebuilt!", "success");
+        renderBlogTab();
+      } catch (err) {
+        toast(err.message, "error");
+      }
+    }));
+  }
+
+  function renderMediaTab() {
+    const c = state.site.contact;
+    els.studioMain.innerHTML = `
+      <div class="panel">
+        <div class="panel-header"><h2>Contact Settings</h2></div>
+        <div class="grid-2">
+          <div class="field"><label>Contact Email</label><input id="ct-email" type="email" value="${esc(c.email || "")}"></div>
+          <div class="field"><label>Redirect URL (_next)</label><input id="ct-redirect" type="url" value="${esc(c.redirect_url || "")}"></div>
+        </div>
+        <div class="field"><label>Form Endpoint (FormSubmit URL)</label><input id="ct-endpoint" type="url" value="${esc(c.form_endpoint || "")}"></div>
+        <div class="field" style="margin-bottom:0;"><label>Contact Intro Text</label><textarea id="ct-desc">${esc(c.description || "")}</textarea></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <h3>Media Library (${state.media.length})</h3>
+          <div class="upload-inline">
+            <button class="btn btn-primary btn-sm" type="button" id="btn-upload-campus-media">+ Upload University Photo</button>
+            <button class="btn btn-outline btn-sm" type="button" id="btn-upload-any-media">+ Upload Image</button>
+          </div>
+        </div>
+        <div class="media-grid">
+          ${state.media
+            .map(
+              (m) => `
+              <div class="media-tile">
+                ${m.type === "image" ? `<img src="${esc(previewSrc(m.path))}" alt="${esc(m.name)}">` : '<div style="height:120px; display:grid; place-items:center; background:#e2e8f0; font-weight:700;">PDF</div>'}
+                <div class="media-tile-body">
+                  <div class="media-tile-name">${esc(m.name)}</div>
+                  <div class="muted small">${esc(m.path)}</div>
+                  <div class="upload-inline">
+                    <button class="btn btn-outline btn-sm" type="button" data-copy-path="${esc(m.path)}">Copy Path</button>
+                    ${m.type === "image" ? `<button class="btn btn-danger btn-sm" type="button" data-del-media="${esc(m.path)}">Delete</button>` : ""}
+                  </div>
+                </div>
+              </div>`
+            )
+            .join("")}
+        </div>
+      </div>
+    `;
+
+    document.getElementById("ct-email").addEventListener("input", (e) => { c.email = e.target.value; setDirty(true); });
+    document.getElementById("ct-redirect").addEventListener("input", (e) => { c.redirect_url = e.target.value; setDirty(true); });
+    document.getElementById("ct-endpoint").addEventListener("input", (e) => { c.form_endpoint = e.target.value; setDirty(true); });
+    document.getElementById("ct-desc").addEventListener("input", (e) => { c.description = e.target.value; setDirty(true); });
+
+    document.getElementById("btn-upload-campus-media").addEventListener("click", () => pickAndUpload("university", renderMediaTab));
+    document.getElementById("btn-upload-any-media").addEventListener("click", () => pickAndUpload("uploads", renderMediaTab));
+
+    els.studioMain.querySelectorAll("[data-copy-path]").forEach((b) => {
+      b.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(b.dataset.copyPath);
+          toast(`Copied ${b.dataset.copyPath}`, "success");
+        } catch {
+          toast(b.dataset.copyPath);
+        }
+      });
+    });
+
+    els.studioMain.querySelectorAll("[data-del-media]").forEach((b) => {
+      b.addEventListener("click", async () => {
+        try {
+          const res = await api("/api/media", { method: "DELETE", body: JSON.stringify({ path: b.dataset.delMedia }) });
+          state.media = res.files || [];
+          toast("Deleted image file", "success");
+          renderMediaTab();
+        } catch (err) {
+          toast(err.message, "error");
+        }
+      });
+    });
+  }
+
+  function renderActiveTab() {
+    els.studioNav.querySelectorAll(".nav-tab").forEach((btn) => {
+      btn.classList.toggle("is-active", btn.dataset.tab === state.activeTab);
+    });
+    const renderers = {
+      overview: renderOverviewTab,
+      hero: renderHeroTab,
+      university: renderUniversityTab,
+      about: renderAboutTab,
+      education: renderEducationTab,
+      skills: renderSkillsTab,
+      projects: renderProjectsTab,
+      blog: renderBlogTab,
+      media: renderMediaTab
+    };
+    (renderers[state.activeTab] || renderOverviewTab)();
+  }
+
+  // Event wiring
+  els.studioNav.addEventListener("click", (e) => {
+    const tab = e.target.closest(".nav-tab");
+    if (!tab) return;
+    state.activeTab = tab.dataset.tab;
+    renderActiveTab();
+  });
+
+  document.getElementById("btn-save-site").addEventListener("click", saveSiteAndRebuild);
+  document.getElementById("btn-rebuild").addEventListener("click", async () => {
+    try {
+      const res = await api("/api/build", { method: "POST" });
+      state.summary = res.summary || {};
+      toast("Site rebuilt!", "success");
+      if (state.activeTab === "overview") renderActiveTab();
+    } catch (err) {
+      toast(err.message, "error");
+    }
+  });
+
+  document.getElementById("btn-logout").addEventListener("click", async () => {
+    await api("/api/auth/logout", { method: "POST" });
+    showView("login");
+  });
+
+  document.getElementById("btn-open-password").addEventListener("click", () => {
+    document.getElementById("pwd-username").value = state.username || "abid";
+    document.getElementById("pwd-current").value = "";
+    document.getElementById("pwd-new").value = "";
+    document.getElementById("pwd-error").textContent = "";
+    els.passwordModal.hidden = false;
+  });
+
+  document.querySelectorAll("[data-close-modal]").forEach((el) => {
+    el.addEventListener("click", () => {
+      document.getElementById(el.dataset.closeModal).hidden = true;
+    });
+  });
+
+  document.getElementById("setup-form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const username = document.getElementById("setup-username").value.trim();
+    const password = document.getElementById("setup-password").value;
+    const confirm = document.getElementById("setup-confirm").value;
+    const errEl = document.getElementById("setup-error");
+    errEl.textContent = "";
+    if (password !== confirm) {
+      errEl.textContent = "Passwords do not match.";
+      return;
+    }
+    try {
+      const res = await api("/api/auth/setup", {
+        method: "POST",
+        body: JSON.stringify({ username, password })
+      });
+      state.username = res.username;
+      els.userPill.textContent = `@${res.username}`;
+      showView("studio");
+      await loadAllData();
+      toast("Local admin account created!", "success");
+    } catch (err) {
+      errEl.textContent = err.message;
+    }
+  });
+
+  document.getElementById("login-form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const username = document.getElementById("login-username").value.trim();
+    const password = document.getElementById("login-password").value;
+    const errEl = document.getElementById("login-error");
+    errEl.textContent = "";
+    try {
+      const res = await api("/api/auth/login", {
+        method: "POST",
+        body: JSON.stringify({ username, password })
+      });
+      state.username = res.username;
+      els.userPill.textContent = `@${res.username}`;
+      showView("studio");
+      await loadAllData();
+    } catch (err) {
+      errEl.textContent = err.message;
+    }
+  });
+
+  document.getElementById("password-form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const errEl = document.getElementById("pwd-error");
+    errEl.textContent = "";
+    try {
+      const res = await api("/api/auth/change-password", {
+        method: "POST",
+        body: JSON.stringify({
+          username: document.getElementById("pwd-username").value.trim(),
+          currentPassword: document.getElementById("pwd-current").value,
+          newPassword: document.getElementById("pwd-new").value
+        })
+      });
+      state.username = res.username;
+      els.userPill.textContent = `@${res.username}`;
+      els.passwordModal.hidden = true;
+      toast("Admin credentials updated!", "success");
+    } catch (err) {
+      errEl.textContent = err.message;
+    }
+  });
+
+  async function init() {
+    try {
+      await api("/api/health");
+      const auth = await api("/api/auth/me");
+      if (auth.setupRequired) {
+        showView("setup");
+      } else if (!auth.authenticated) {
+        showView("login");
+      } else {
+        state.username = auth.username;
+        els.userPill.textContent = `@${auth.username}`;
+        showView("studio");
+        await loadAllData();
+      }
+    } catch {
+      showView("offline");
+    }
+  }
+
+  init();
+})();

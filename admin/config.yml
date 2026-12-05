@@ -31,6 +31,12 @@ collections:
           - {label: "Hero Role", name: "hero_role", widget: "string", default: "Computer Science Student & Aspiring AI/ML Engineer"}
           - {label: "Hero Tagline", name: "hero_tagline", widget: "text", default: "Building intelligent systems with a focus on Deep Learning and clean software engineering. Passionate about solving complex problems and continuous learning in the AI space."}
           - {label: "Profile Image", name: "profile_image", widget: "image", required: false, media_library: {config: {multiple: false}}}
+          - {label: "Profile Image Position (CSS object-position)", name: "profile_image_position", widget: "string", default: "50% 34%", required: false}
+          - label: "Portrait Orbit Badges"
+            name: "orbit_badges"
+            widget: "list"
+            required: false
+            field: {label: "Badge", name: "badge", widget: "string"}
           
           # About Section
           - label: "About"
@@ -55,6 +61,33 @@ collections:
             fields:
               - {label: "Category", name: "category", widget: "string"}
               - {label: "Items (comma-separated)", name: "items", widget: "string"}
+          - label: "Achievements"
+            name: "achievements"
+            widget: "list"
+            required: false
+            fields:
+              - {label: "Title", name: "title", widget: "string"}
+              - {label: "Description", name: "description", widget: "text"}
+              - {label: "Year", name: "year", widget: "string"}
+              - {label: "Icon", name: "icon", widget: "select", options: ["star", "award", "cap", "code", "trophy"], default: "star"}
+          - label: "University Life Gallery"
+            name: "university_life"
+            widget: "object"
+            required: false
+            fields:
+              - {label: "Layout", name: "layout", widget: "select", options: ["grid", "masonry", "spotlight"], default: "grid"}
+              - label: "Photos"
+                name: "photos"
+                widget: "list"
+                fields:
+                  - {label: "Title", name: "title", widget: "string"}
+                  - {label: "Category", name: "category", widget: "string", default: "Campus"}
+                  - {label: "Date", name: "date", widget: "string"}
+                  - {label: "Location", name: "location", widget: "string", required: false}
+                  - {label: "Caption", name: "caption", widget: "text"}
+                  - {label: "Image", name: "image", widget: "image"}
+                  - {label: "Crop Position (e.g. 50% 30%)", name: "position", widget: "string", default: "50% 50%", required: false}
+                  - {label: "Featured", name: "featured", widget: "boolean", default: false}
           - label: "Certifications"
             name: "certifications"
             widget: "list"

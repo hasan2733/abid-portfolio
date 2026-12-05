@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Abid Hasan — Computer Science student portfolio. Projects, skills, and contact.">
+  <meta name="description" content="Abid Hasan — Computer Science student portfolio. Projects, skills, university life, and contact.">
   <title>Abid Hasan | Portfolio</title>
   <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12,13 +12,14 @@
   <link
     href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="./css/styles.css?v=2">
+  <link rel="stylesheet" href="./css/styles.css?v=3">
   <link rel="stylesheet" href="./css/gradients.css">
   <link rel="stylesheet" href="./css/animations.css">
-  <link rel="stylesheet" href="./css/futuristic.css">
+  <link rel="stylesheet" href="./css/futuristic.css?v=3">
+  <style id="theme-vars">:root { --color-primary: #2c5282; --color-primary-hover: #213e62; --color-accent-bright: #2563eb; }</style>
 </head>
 
-<body>
+<body data-particles="true" data-portrait-motion="true" data-portrait-mode="orbital" data-spotlight="true">
   <div class="bg-gradient" aria-hidden="true">
     <div class="bg-gradient__layer"></div>
     <div class="bg-gradient__layer bg-gradient__layer--secondary"></div>
@@ -44,6 +45,7 @@
         <li><a class="nav__link" href="#certifications">Certs</a></li>
         <li><a class="nav__link" href="#skills">Skills</a></li>
         <li><a class="nav__link" href="#projects">Projects</a></li>
+        <li><a class="nav__link" href="#university-life">Campus</a></li>
         <li><a class="nav__link" href="./pages/blogs/index.html">Blog</a></li>
         <li><a class="nav__link" href="#testimonials">Reviews</a></li>
         <li><a class="nav__link" href="#contact">Contact</a></li>
@@ -64,8 +66,7 @@
               <p class="hero__role" data-role-text="Computer Science Student &amp; Aspiring AI/ML Engineer">Computer Science Student &amp; Aspiring AI/ML Engineer</p>
               <p class="hero__tagline">Building intelligent systems with a focus on Deep Learning and clean software engineering. Passionate about solving complex problems and continuous learning in the AI space.</p>
               <div class="hero__actions">
-                <a class="btn btn--primary" href="./assets/resume.pdf" target="_blank" rel="noopener noreferrer">View
-                  Resume</a>
+                <a class="btn btn--primary" href="./assets/resume.pdf" target="_blank" rel="noopener noreferrer">View Resume</a>
                 <a class="btn btn--secondary" href="./assets/resume.pdf" download="Abid-Hasan-Resume.pdf">Download
                   PDF</a>
                 <a class="btn btn--outline" href="#contact">Contact Me</a>
@@ -93,10 +94,29 @@
                 </a>
               </div>
             </div>
-            <div class="hero__photo-wrap">
-              <div class="hero__photo-ring" aria-hidden="true"></div>
-              <img class="hero__photo" src="./assets/images/profile-placeholder.jpg"
-                alt="Abid Hasan — profile photo placeholder" width="320" height="320" fetchpriority="high">
+            <div class="hero__photo-wrap" data-photo-interactive data-click-motion="orbital">
+              <div class="hero__photo-stage">
+                <div class="hero__photo-glow" aria-hidden="true"></div>
+                <svg class="hero__photo-orbit" viewBox="0 0 320 320" aria-hidden="true">
+                  <circle class="hero__orbit-track" cx="160" cy="160" r="152" />
+                  <circle class="hero__orbit-arc" cx="160" cy="160" r="142" />
+                  <circle class="hero__orbit-node hero__orbit-node--1" cx="160" cy="8" r="4.5" />
+                  <circle class="hero__orbit-node hero__orbit-node--2" cx="288" cy="234" r="3.5" />
+                </svg>
+                <div class="hero__photo-ring" aria-hidden="true"></div>
+                <div class="hero__photo-pulse" aria-hidden="true"></div>
+                <button class="hero__photo-frame" type="button" title="Click to switch portrait motion" aria-label="Trigger portrait animation and switch motion mode">
+                  <img class="hero__photo" src="./assets/images/profile-placeholder.jpg"
+                    alt="Abid Hasan — portrait at Southeast University Job Fair 2026" style="--photo-pos: 50% 34%;" width="320" height="320" fetchpriority="high">
+                  <span class="hero__photo-sheen" aria-hidden="true"></span>
+                </button>
+                <div class="hero__orbit-badges" aria-hidden="true">
+                  <span class="hero__orbit-badge hero__orbit-badge--1"><span class="hero__orbit-badge-dot"></span>AI / ML</span>
+                  <span class="hero__orbit-badge hero__orbit-badge--2">4.00 CGPA</span>
+                  <span class="hero__orbit-badge hero__orbit-badge--3">ICPC · Deep Learning</span>
+                </div>
+                <span class="hero__motion-toast" aria-live="polite"></span>
+              </div>
             </div>
           </div>
         </div>
@@ -194,8 +214,7 @@
           <article class="achievement-card reveal reveal-delay-3">
             <div class="achievement-card__icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" width="28" height="28">
-                <path fill="currentColor"
-                  d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3zm0 13.5L4 12v2.5l8 4.5 8-4.5V12l-8 4.5z" />
+                <path fill="currentColor" d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3zm0 13.5L4 12v2.5l8 4.5 8-4.5V12l-8 4.5z" />
               </svg>
             </div>
             <h3 class="achievement-card__title">Academic Excellence</h3>
@@ -290,7 +309,7 @@
     <div class="container">
       <header class="section__header reveal">
         <h2 class="section__title">Projects</h2>
-        <p class="section__subtitle">Selected work and experiments</p>
+          <p class="section__subtitle">Selected work and experiments</p>
       </header>
       <div class="projects-grid">
     <article class="project-card project-card--has-bg reveal reveal-delay-1" style="--project-bg: url('/assets/images/uploads/screenshot-from-2026-11-06-23-44-57.png');">
@@ -356,7 +375,106 @@
     </div>
   </section>
 
-    <section class="section" id="testimonials">
+    <section class="section" id="university-life">
+      <div class="container">
+        <header class="section__header reveal">
+          <h2 class="section__title">University Life</h2>
+          <p class="section__subtitle">Moments, contests, and campus memories at Southeast University</p>
+        </header>
+        <div class="campus-filters" role="tablist" aria-label="Filter university photos"><button class="campus-filter-btn is-active" type="button" role="tab" aria-selected="true" data-filter="all">All (4)</button><button class="campus-filter-btn" type="button" role="tab" aria-selected="false" data-filter="Events">Events</button><button class="campus-filter-btn" type="button" role="tab" aria-selected="false" data-filter="Campus">Campus</button><button class="campus-filter-btn" type="button" role="tab" aria-selected="false" data-filter="Contests">Contests</button><button class="campus-filter-btn" type="button" role="tab" aria-selected="false" data-filter="Lab &amp; AI">Lab &amp; AI</button></div>
+        <div class="campus-grid campus-grid--grid">
+          <button class="campus-card campus-card--featured reveal reveal-delay-1"
+            type="button"
+            data-category="Events"
+            data-image="./assets/images/profile-placeholder.jpg"
+            data-title="Southeast University Job Fair 2026"
+            data-date="May 2026"
+            data-location="Southeast University Campus, Tejgaon"
+            data-caption="Exploring industry opportunities and networking at the Southeast University Job Fair 2026.">
+            <span class="campus-card__media">
+              <img class="campus-card__img" src="./assets/images/profile-placeholder.jpg" alt="Southeast University Job Fair 2026" loading="lazy" style="object-position: 50% 25%;">
+              <span class="campus-card__expand" aria-hidden="true">&#x2922;</span>
+            </span>
+            <span class="campus-card__body">
+              <span class="campus-card__meta">
+                <span class="campus-card__badge">Events</span>
+                <span class="campus-card__date">May 2026</span>
+              </span>
+              <h3 class="campus-card__title">Southeast University Job Fair 2026</h3>
+              <p class="campus-card__caption">Exploring industry opportunities and networking at the Southeast University Job Fair 2026.</p>
+              <span class="campus-card__location">Southeast University Campus, Tejgaon</span>
+            </span>
+          </button>
+          <button class="campus-card reveal reveal-delay-2"
+            type="button"
+            data-category="Campus"
+            data-image="./assets/images/university/seu-campus.svg"
+            data-title="Campus &amp; Academic Journey"
+            data-date="2026"
+            data-location="Southeast University, Dhaka"
+            data-caption="Fourth-year CSE life, coursework, and merit scholarship journey at Southeast University.">
+            <span class="campus-card__media">
+              <img class="campus-card__img" src="./assets/images/university/seu-campus.svg" alt="Campus &amp; Academic Journey" loading="lazy" style="object-position: 50% 50%;">
+              <span class="campus-card__expand" aria-hidden="true">&#x2922;</span>
+            </span>
+            <span class="campus-card__body">
+              <span class="campus-card__meta">
+                <span class="campus-card__badge">Campus</span>
+                <span class="campus-card__date">2026</span>
+              </span>
+              <h3 class="campus-card__title">Campus &amp; Academic Journey</h3>
+              <p class="campus-card__caption">Fourth-year CSE life, coursework, and merit scholarship journey at Southeast University.</p>
+              <span class="campus-card__location">Southeast University, Dhaka</span>
+            </span>
+          </button>
+          <button class="campus-card reveal reveal-delay-3"
+            type="button"
+            data-category="Contests"
+            data-image="./assets/images/university/icpc-contest.svg"
+            data-title="ICPC Preliminaries Team"
+            data-date="2025 – 2026"
+            data-location="On-Site Contest Arena"
+            data-caption="Problem solving under pressure with teammates during ICPC preliminaries and competitive programming contests.">
+            <span class="campus-card__media">
+              <img class="campus-card__img" src="./assets/images/university/icpc-contest.svg" alt="ICPC Preliminaries Team" loading="lazy" style="object-position: 50% 50%;">
+              <span class="campus-card__expand" aria-hidden="true">&#x2922;</span>
+            </span>
+            <span class="campus-card__body">
+              <span class="campus-card__meta">
+                <span class="campus-card__badge">Contests</span>
+                <span class="campus-card__date">2025 – 2026</span>
+              </span>
+              <h3 class="campus-card__title">ICPC Preliminaries Team</h3>
+              <p class="campus-card__caption">Problem solving under pressure with teammates during ICPC preliminaries and competitive programming contests.</p>
+              <span class="campus-card__location">On-Site Contest Arena</span>
+            </span>
+          </button>
+          <button class="campus-card reveal reveal-delay-1"
+            type="button"
+            data-category="Lab &amp; AI"
+            data-image="./assets/images/university/ai-ml-lab.svg"
+            data-title="AI/ML Thesis &amp; SafeTrail Lab"
+            data-date="2026"
+            data-location="Research &amp; Embedded Systems Lab"
+            data-caption="Working on privacy-preserving deep learning thesis research and building the ESP32-based SafeTrail prototype.">
+            <span class="campus-card__media">
+              <img class="campus-card__img" src="./assets/images/university/ai-ml-lab.svg" alt="AI/ML Thesis &amp; SafeTrail Lab" loading="lazy" style="object-position: 50% 50%;">
+              <span class="campus-card__expand" aria-hidden="true">&#x2922;</span>
+            </span>
+            <span class="campus-card__body">
+              <span class="campus-card__meta">
+                <span class="campus-card__badge">Lab &amp; AI</span>
+                <span class="campus-card__date">2026</span>
+              </span>
+              <h3 class="campus-card__title">AI/ML Thesis &amp; SafeTrail Lab</h3>
+              <p class="campus-card__caption">Working on privacy-preserving deep learning thesis research and building the ESP32-based SafeTrail prototype.</p>
+              <span class="campus-card__location">Research &amp; Embedded Systems Lab</span>
+            </span>
+          </button></div>
+      </div>
+    </section>
+
+    <section class="section section--alt" id="testimonials">
       <div class="container">
         <header class="section__header reveal">
           <h2 class="section__title">Testimonials</h2>
@@ -396,7 +514,7 @@
       </div>
     </section>
 
-    <section class="section section--alt" id="contact">
+    <section class="section" id="contact">
       <div class="container">
         <header class="section__header reveal">
           <h2 class="section__title">Contact</h2>
@@ -404,10 +522,7 @@
         </header>
         <div class="contact-layout reveal">
           <div class="contact-info card-surface">
-            <p>
-              I am open to collaboration, internship opportunities, and questions about my work.
-              Fill out the form or reach me directly.
-            </p>
+            <p>I am open to collaboration, internship opportunities, and questions about my work. Fill out the form or reach me directly.</p>
             <p class="contact-info__email"><strong>Email:</strong> <a href="mailto:abid.hasan.tng@gmail.com">abid.hasan.tng@gmail.com</a></p>
           </div>
           <form class="contact-form" id="contact-form" name="contact" method="POST" action="https://formsubmit.co/abid.hasan.tng@gmail.com" novalidate>
@@ -442,6 +557,27 @@
     </section>
   </main>
 
+  <div class="campus-lightbox" id="campus-lightbox" hidden role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
+    <div class="campus-lightbox__backdrop" data-lightbox-close></div>
+    <div class="campus-lightbox__dialog">
+      <button class="campus-lightbox__close" type="button" data-lightbox-close aria-label="Close photo dialog">&times;</button>
+      <div class="campus-lightbox__media-wrap">
+        <img class="campus-lightbox__img" src="" alt="">
+        <button class="campus-lightbox__nav campus-lightbox__nav--prev" type="button" data-lightbox-prev aria-label="Previous photo">&#8249;</button>
+        <button class="campus-lightbox__nav campus-lightbox__nav--next" type="button" data-lightbox-next aria-label="Next photo">&#8250;</button>
+      </div>
+      <div class="campus-lightbox__info">
+        <div class="campus-lightbox__meta">
+          <span class="campus-lightbox__badge"></span>
+          <span class="campus-lightbox__date"></span>
+          <span class="campus-lightbox__location"></span>
+        </div>
+        <h3 class="campus-lightbox__title" id="lightbox-title"></h3>
+        <p class="campus-lightbox__caption"></p>
+      </div>
+    </div>
+  </div>
+
   <footer class="site-footer">
     <div class="container site-footer__inner">
       <p>&copy; <span id="year"></span> Abid Hasan. All rights reserved.</p>
@@ -454,8 +590,9 @@
   </footer>
 
   <script src="./js/main.js"></script>
-  <script src="./js/animations.js"></script>
-  <script src="./js/particles.js"></script>
+  <script src="./js/animations.js?v=3"></script>
+  <script src="./js/particles.js?v=3"></script>
+  <script src="./js/gallery.js?v=1"></script>
   <script src="./js/contact.js"></script>
 </body>
 

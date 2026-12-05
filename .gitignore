@@ -13,3 +13,9 @@ Thumbs.db
 
 # Dependencies
 node_modules/
+
+# Local Studio auth & env secrets
+.studio-auth.json
+.env
+.env.*
+!.env.example
