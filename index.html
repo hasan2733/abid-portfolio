@@ -7,19 +7,21 @@
   <meta name="description" content="Abid Hasan — Computer Science student portfolio. Projects, skills, university life, and contact.">
   <title>Abid Hasan | Portfolio</title>
   <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" as="image" id="hero-preload" href="./assets/images/profile-cartoon.webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
     href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400&display=swap"
-    rel="stylesheet">
-  <link rel="stylesheet" href="./css/styles.css?v=3">
+    rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet"></noscript>
+  <link rel="stylesheet" href="./css/styles.css?v=5">
   <link rel="stylesheet" href="./css/gradients.css">
-  <link rel="stylesheet" href="./css/animations.css">
-  <link rel="stylesheet" href="./css/futuristic.css?v=3">
+  <link rel="stylesheet" href="./css/animations.css?v=2">
+  <link rel="stylesheet" href="./css/futuristic.css?v=5">
   <style id="theme-vars">:root { --color-primary: #2c5282; --color-primary-hover: #213e62; --color-accent-bright: #2563eb; }</style>
 </head>
 
-<body data-particles="true" data-portrait-motion="true" data-portrait-mode="orbital" data-spotlight="true">
+<body data-particles="true" data-portrait-motion="true" data-portrait-view="cartoon" data-portrait-mode="cartoon-pop" data-spotlight="true">
   <div class="bg-gradient" aria-hidden="true">
     <div class="bg-gradient__layer"></div>
     <div class="bg-gradient__layer bg-gradient__layer--secondary"></div>
@@ -94,7 +96,7 @@
                 </a>
               </div>
             </div>
-            <div class="hero__photo-wrap" data-photo-interactive data-click-motion="orbital">
+            <div class="hero__photo-wrap" data-photo-interactive data-portrait-view="cartoon" data-click-motion="cartoon-pop">
               <div class="hero__photo-stage">
                 <div class="hero__photo-glow" aria-hidden="true"></div>
                 <svg class="hero__photo-orbit" viewBox="0 0 320 320" aria-hidden="true">
@@ -105,9 +107,9 @@
                 </svg>
                 <div class="hero__photo-ring" aria-hidden="true"></div>
                 <div class="hero__photo-pulse" aria-hidden="true"></div>
-                <button class="hero__photo-frame" type="button" title="Click to switch portrait motion" aria-label="Trigger portrait animation and switch motion mode">
-                  <img class="hero__photo" src="./assets/images/profile-placeholder.jpg"
-                    alt="Abid Hasan — portrait at Southeast University Job Fair 2026" style="--photo-pos: 50% 34%;" width="320" height="320" fetchpriority="high">
+                <button class="hero__photo-frame" type="button" title="Click to switch between Cartoon Avatar &amp; Real Photo" aria-label="Switch between cartoon avatar and real portrait with animation">
+                  <picture class="responsive-picture"><source srcset="./assets/images/profile-placeholder.webp" type="image/webp"><img class="hero__photo hero__photo--real" src="./assets/images/profile-placeholder.jpg" alt="Abid Hasan — portrait at Southeast University Job Fair 2026" style="--photo-pos: 50% 34%;" width="320" height="320" fetchpriority="low" decoding="async"></picture>
+                  <picture class="responsive-picture"><source srcset="./assets/images/profile-cartoon.webp" type="image/webp"><img class="hero__photo hero__photo--cartoon" src="./assets/images/profile-cartoon.jpg" alt="Abid Hasan — computer-generated 3D cartoon avatar" style="--photo-pos: 50% 42%;" width="320" height="320" fetchpriority="high" decoding="sync"></picture>
                   <span class="hero__photo-sheen" aria-hidden="true"></span>
                 </button>
                 <div class="hero__orbit-badges" aria-hidden="true">
@@ -115,8 +117,14 @@
                   <span class="hero__orbit-badge hero__orbit-badge--2">4.00 CGPA</span>
                   <span class="hero__orbit-badge hero__orbit-badge--3">ICPC · Deep Learning</span>
                 </div>
+                <div class="hero__cartoon-sparkles" aria-hidden="true">
+                  <span class="hero__cartoon-sparkle hero__cartoon-sparkle--1"></span>
+                  <span class="hero__cartoon-sparkle hero__cartoon-sparkle--2"></span>
+                  <span class="hero__cartoon-sparkle hero__cartoon-sparkle--3"></span>
+                </div>
                 <span class="hero__motion-toast" aria-live="polite"></span>
               </div>
+              <span class="hero__photo-hint">Click avatar to morph &middot; 6 motions</span>
             </div>
           </div>
         </div>
@@ -312,8 +320,10 @@
           <p class="section__subtitle">Selected work and experiments</p>
       </header>
       <div class="projects-grid">
-    <article class="project-card project-card--has-bg reveal reveal-delay-1" style="--project-bg: url('/assets/images/uploads/screenshot-from-2026-11-06-23-44-57.png');">
-      <div class="project-card__media" role="img" aria-label="SafeTrail preview"></div>
+    <article class="project-card project-card--has-bg reveal reveal-delay-1">
+      <div class="project-card__media">
+        <picture class="responsive-picture"><source srcset="/assets/images/uploads/screenshot-from-2026-11-06-23-44-57.webp" type="image/webp"><img class="project-card__img" src="/assets/images/uploads/screenshot-from-2026-11-06-23-44-57.png" alt="SafeTrail preview" loading="lazy" decoding="async"></picture>
+      </div>
       <div class="project-card__body">
         <h3 class="project-card__title">SafeTrail</h3>
         <p class="project-card__desc">SafeTrail is a personal safety and emergency-response wearable built around the ESP32 microcontroller. It combines environmental sensing, motion analysis, GPS tracking, geofencing, emergency alerting, and cloud monitoring in a compact embedded system.</p>
@@ -327,8 +337,10 @@
         </div>
       </div>
     </article>
-    <article class="project-card project-card--has-bg reveal reveal-delay-2" style="--project-bg: url('./assets/images/projects/project-1.png');">
-      <div class="project-card__media" role="img" aria-label="Portfolio Website preview"></div>
+    <article class="project-card project-card--has-bg reveal reveal-delay-2">
+      <div class="project-card__media">
+        <picture class="responsive-picture"><source srcset="./assets/images/projects/project-1.webp" type="image/webp"><img class="project-card__img" src="./assets/images/projects/project-1.png" alt="Portfolio Website preview" loading="lazy" decoding="async"></picture>
+      </div>
       <div class="project-card__body">
         <h3 class="project-card__title">Portfolio Website</h3>
         <p class="project-card__desc">Responsive static portfolio with futuristic animations, GitHub Pages, and contact forms.</p>
@@ -342,8 +354,10 @@
         </div>
       </div>
     </article>
-    <article class="project-card project-card--has-bg reveal reveal-delay-3" style="--project-bg: url('./assets/images/projects/project-2.png');">
-      <div class="project-card__media" role="img" aria-label="Movie Ticket Booking System preview"></div>
+    <article class="project-card project-card--has-bg reveal reveal-delay-3">
+      <div class="project-card__media">
+        <picture class="responsive-picture"><source srcset="./assets/images/projects/project-2.webp" type="image/webp"><img class="project-card__img" src="./assets/images/projects/project-2.png" alt="Movie Ticket Booking System preview" loading="lazy" decoding="async"></picture>
+      </div>
       <div class="project-card__body">
         <h3 class="project-card__title">Movie Ticket Booking System</h3>
         <p class="project-card__desc">A full-stack desktop application for booking movie tickets with user authentication and payment integration.</p>
@@ -357,8 +371,10 @@
         </div>
       </div>
     </article>
-    <article class="project-card project-card--has-bg reveal reveal-delay-4" style="--project-bg: url('./assets/images/projects/project-3.png');">
-      <div class="project-card__media" role="img" aria-label="BMI &amp; BMR Calculator and Tracker preview"></div>
+    <article class="project-card project-card--has-bg reveal reveal-delay-4">
+      <div class="project-card__media">
+        <picture class="responsive-picture"><source srcset="./assets/images/projects/project-3.webp" type="image/webp"><img class="project-card__img" src="./assets/images/projects/project-3.png" alt="BMI &amp; BMR Calculator and Tracker preview" loading="lazy" decoding="async"></picture>
+      </div>
       <div class="project-card__body">
         <h3 class="project-card__title">BMI &amp; BMR Calculator and Tracker</h3>
         <p class="project-card__desc">A simple Android app that calculates and tracks Body Mass Index (BMI) and Basal Metabolic Rate (BMR) with Firebase integration.</p>
@@ -386,13 +402,13 @@
           <button class="campus-card campus-card--featured reveal reveal-delay-1"
             type="button"
             data-category="Events"
-            data-image="./assets/images/profile-placeholder.jpg"
+            data-image="./assets/images/profile-placeholder.webp"
             data-title="Southeast University Job Fair 2026"
             data-date="May 2026"
             data-location="Southeast University Campus, Tejgaon"
             data-caption="Exploring industry opportunities and networking at the Southeast University Job Fair 2026.">
             <span class="campus-card__media">
-              <img class="campus-card__img" src="./assets/images/profile-placeholder.jpg" alt="Southeast University Job Fair 2026" loading="lazy" style="object-position: 50% 25%;">
+              <picture class="responsive-picture"><source srcset="./assets/images/profile-placeholder.webp" type="image/webp"><img class="campus-card__img" src="./assets/images/profile-placeholder.jpg" alt="Southeast University Job Fair 2026" loading="lazy" decoding="async" style="object-position: 50% 25%;"></picture>
               <span class="campus-card__expand" aria-hidden="true">&#x2922;</span>
             </span>
             <span class="campus-card__body">
@@ -414,7 +430,7 @@
             data-location="Southeast University, Dhaka"
             data-caption="Fourth-year CSE life, coursework, and merit scholarship journey at Southeast University.">
             <span class="campus-card__media">
-              <img class="campus-card__img" src="./assets/images/university/seu-campus.svg" alt="Campus &amp; Academic Journey" loading="lazy" style="object-position: 50% 50%;">
+              <img class="campus-card__img" src="./assets/images/university/seu-campus.svg" alt="Campus &amp; Academic Journey" loading="lazy" decoding="async" style="object-position: 50% 50%;">
               <span class="campus-card__expand" aria-hidden="true">&#x2922;</span>
             </span>
             <span class="campus-card__body">
@@ -436,7 +452,7 @@
             data-location="On-Site Contest Arena"
             data-caption="Problem solving under pressure with teammates during ICPC preliminaries and competitive programming contests.">
             <span class="campus-card__media">
-              <img class="campus-card__img" src="./assets/images/university/icpc-contest.svg" alt="ICPC Preliminaries Team" loading="lazy" style="object-position: 50% 50%;">
+              <img class="campus-card__img" src="./assets/images/university/icpc-contest.svg" alt="ICPC Preliminaries Team" loading="lazy" decoding="async" style="object-position: 50% 50%;">
               <span class="campus-card__expand" aria-hidden="true">&#x2922;</span>
             </span>
             <span class="campus-card__body">
@@ -458,7 +474,7 @@
             data-location="Research &amp; Embedded Systems Lab"
             data-caption="Working on privacy-preserving deep learning thesis research and building the ESP32-based SafeTrail prototype.">
             <span class="campus-card__media">
-              <img class="campus-card__img" src="./assets/images/university/ai-ml-lab.svg" alt="AI/ML Thesis &amp; SafeTrail Lab" loading="lazy" style="object-position: 50% 50%;">
+              <img class="campus-card__img" src="./assets/images/university/ai-ml-lab.svg" alt="AI/ML Thesis &amp; SafeTrail Lab" loading="lazy" decoding="async" style="object-position: 50% 50%;">
               <span class="campus-card__expand" aria-hidden="true">&#x2922;</span>
             </span>
             <span class="campus-card__body">
@@ -482,7 +498,7 @@
         </header>
         <div class="testimonials-scroll">
     <article class="testimonial-card reveal reveal-delay-1">
-      <img class="testimonial-card__photo" src="./assets/images/testimonials/fazely_rabbi.jpg" alt="Md Fazly Rabbi" width="72" height="72" loading="lazy">
+      <picture class="responsive-picture"><source srcset="./assets/images/testimonials/fazely_rabbi.webp" type="image/webp"><img class="testimonial-card__photo" src="./assets/images/testimonials/fazely_rabbi.jpg" alt="Md Fazly Rabbi" width="72" height="72" loading="lazy" decoding="async"></picture>
       <blockquote class="testimonial-card__quote">
         <p>&ldquo;Abid is a great team player and always contributes positively to our group discussions.&rdquo;</p>
       </blockquote>
@@ -492,7 +508,7 @@
       </cite>
     </article>
     <article class="testimonial-card reveal reveal-delay-2">
-      <img class="testimonial-card__photo" src="./assets/images/testimonials/shanto.jpeg" alt="Ashraful Islam Shanto" width="72" height="72" loading="lazy">
+      <picture class="responsive-picture"><source srcset="./assets/images/testimonials/shanto.webp" type="image/webp"><img class="testimonial-card__photo" src="./assets/images/testimonials/shanto.jpeg" alt="Ashraful Islam Shanto" width="72" height="72" loading="lazy" decoding="async"></picture>
       <blockquote class="testimonial-card__quote">
         <p>&ldquo;Abid always brings a positive attitude and valuable insights to our team meetings.&rdquo;</p>
       </blockquote>
@@ -502,7 +518,7 @@
       </cite>
     </article>
     <article class="testimonial-card reveal reveal-delay-3">
-      <img class="testimonial-card__photo" src="./assets/images/testimonials/atikur_rahman.jpg" alt="Md Atikur Rahman" width="72" height="72" loading="lazy">
+      <picture class="responsive-picture"><source srcset="./assets/images/testimonials/atikur_rahman.webp" type="image/webp"><img class="testimonial-card__photo" src="./assets/images/testimonials/atikur_rahman.jpg" alt="Md Atikur Rahman" width="72" height="72" loading="lazy" decoding="async"></picture>
       <blockquote class="testimonial-card__quote">
         <p>&ldquo;Abid was a valuable member of our team, always contributing ideas and supporting his teammates.&rdquo;</p>
       </blockquote>
@@ -589,11 +605,11 @@
     </div>
   </footer>
 
-  <script src="./js/main.js"></script>
-  <script src="./js/animations.js?v=3"></script>
-  <script src="./js/particles.js?v=3"></script>
-  <script src="./js/gallery.js?v=1"></script>
-  <script src="./js/contact.js"></script>
+  <script defer src="./js/main.js"></script>
+  <script defer src="./js/animations.js?v=5"></script>
+  <script defer src="./js/particles.js?v=5"></script>
+  <script defer src="./js/gallery.js?v=2"></script>
+  <script defer src="./js/contact.js"></script>
 </body>
 
 </html>

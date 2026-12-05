@@ -117,6 +117,26 @@ function toBlogRelPath(assetPath, fallback) {
   return `../../${clean}`;
 }
 
+function findWebpVariant(src) {
+  const val = String(src || '').trim();
+  if (!val || /^https?:\/\//i.test(val)) return null;
+  const clean = val.split('#')[0].split('?')[0];
+  const ext = path.extname(clean).toLowerCase();
+  if (!['.jpg', '.jpeg', '.png'].includes(ext)) return null;
+  const webpRel = clean.slice(0, -ext.length) + '.webp';
+  const diskRel = webpRel.startsWith('/') ? webpRel.slice(1) : webpRel.replace(/^\.\//, '');
+  if (fs.existsSync(path.join(BASE_DIR, diskRel))) {
+    return webpRel;
+  }
+  return null;
+}
+
+function renderPicture(src, imgTagHtml) {
+  const webpSrc = findWebpVariant(src);
+  if (!webpSrc) return imgTagHtml;
+  return `<picture class="responsive-picture"><source srcset="${htmlEscape(webpSrc)}" type="image/webp">${imgTagHtml}</picture>`;
+}
+
 function renderMarkdown(body) {
   return marked.parse(body, {
     gfm: true,
@@ -219,10 +239,17 @@ function generateProjectsHTML(projects) {
     const hasGithub = project.github_url && project.github_url !== '';
     const hasDemo = project.demo_url && project.demo_url !== '';
     const hasVideo = project.video_url && project.video_url !== '';
-    const imageSrc = sanitizeUrl(project.image, './assets/images/projects/project-1.png');
+    const rawImage = String(project.image || '').replace(/^\.\.\/assets\//, './assets/');
+    const imageSrc = sanitizeUrl(rawImage, './assets/images/projects/project-1.png');
+    const imgHtml = renderPicture(
+      imageSrc,
+      `<img class="project-card__img" src="${htmlEscape(imageSrc)}" alt="${htmlEscape(project.title)} preview" loading="lazy" decoding="async">`
+    );
     return `
-    <article class="project-card project-card--has-bg reveal reveal-delay-${Math.min(index + 1, 4)}" style="--project-bg: url('${htmlEscape(imageSrc)}');">
-      <div class="project-card__media" role="img" aria-label="${htmlEscape(project.title)} preview"></div>
+    <article class="project-card project-card--has-bg reveal reveal-delay-${Math.min(index + 1, 4)}">
+      <div class="project-card__media">
+        ${imgHtml}
+      </div>
       <div class="project-card__body">
         <h3 class="project-card__title">${htmlEscape(project.title)}</h3>
         <p class="project-card__desc">${htmlEscape(project.description)}</p>
@@ -288,10 +315,13 @@ function updateHeroSection(content, resumeContent, html) {
   );
 
   const theme = content.theme || {};
+  const defaultView = theme.portrait_default_view === 'real' ? 'real' : 'cartoon';
+  const defaultMode = theme.portrait_default_mode || 'cartoon-pop';
   const bodyAttrs = [
     `data-particles="${theme.enable_particles === false ? 'false' : 'true'}"`,
     `data-portrait-motion="${theme.enable_portrait_motion === false ? 'false' : 'true'}"`,
-    `data-portrait-mode="${htmlEscape(theme.portrait_default_mode || 'orbital')}"`,
+    `data-portrait-view="${htmlEscape(defaultView)}"`,
+    `data-portrait-mode="${htmlEscape(defaultMode)}"`,
     `data-spotlight="${theme.enable_spotlight === false ? 'false' : 'true'}"`
   ].join(' ');
   result = result.replace(/<body[^>]*>/, `<body ${bodyAttrs}>`);
@@ -351,11 +381,39 @@ function updateHeroSection(content, resumeContent, html) {
   const profileAlt = content.profile_image_alt || `${logoText} — portrait`;
   const profilePos = String(content.profile_image_position || '50% 34%').replace(/[^0-9a-zA-Z%., -]/g, '');
 
+  const cartoonImage = sanitizeUrl(content.profile_cartoon_image, './assets/images/profile-cartoon.jpg');
+  const cartoonAlt = content.profile_cartoon_alt || `${logoText} — computer-generated 3D cartoon avatar`;
+  const cartoonPos = String(content.profile_cartoon_position || '50% 42%').replace(/[^0-9a-zA-Z%., -]/g, '');
+
+  const primaryPortrait = defaultView === 'real' ? profileImage : cartoonImage;
+  const preloadHref = findWebpVariant(primaryPortrait) || primaryPortrait;
   result = result.replace(
-    /<img class="hero__photo" src="[^"]*"\s*alt="[^"]*"([^>]*)>/,
-    `<img class="hero__photo" src="${htmlEscape(profileImage)}"\n                    alt="${htmlEscape(profileAlt)}" style="--photo-pos: ${htmlEscape(profilePos)};"$1>`
+    /<link rel="preload" as="image" id="hero-preload" href="[^"]*">/,
+    `<link rel="preload" as="image" id="hero-preload" href="${htmlEscape(preloadHref)}">`
   );
-  result = result.replace(/ style="--photo-pos:[^"]*;" style="--photo-pos:[^"]*;"/, ` style="--photo-pos: ${htmlEscape(profilePos)};"`);
+
+  result = result.replace(
+    /<div class="hero__photo-wrap" data-photo-interactive[^>]*>/,
+    `<div class="hero__photo-wrap" data-photo-interactive data-portrait-view="${htmlEscape(defaultView)}" data-click-motion="${htmlEscape(defaultMode)}">`
+  );
+
+  const realImgTag = renderPicture(
+    profileImage,
+    `<img class="hero__photo hero__photo--real" src="${htmlEscape(profileImage)}" alt="${htmlEscape(profileAlt)}" style="--photo-pos: ${htmlEscape(profilePos)};" width="320" height="320" fetchpriority="${defaultView === 'real' ? 'high' : 'low'}" decoding="${defaultView === 'real' ? 'sync' : 'async'}">`
+  );
+  const cartoonImgTag = renderPicture(
+    cartoonImage,
+    `<img class="hero__photo hero__photo--cartoon" src="${htmlEscape(cartoonImage)}" alt="${htmlEscape(cartoonAlt)}" style="--photo-pos: ${htmlEscape(cartoonPos)};" width="320" height="320" fetchpriority="${defaultView === 'cartoon' ? 'high' : 'low'}" decoding="${defaultView === 'cartoon' ? 'sync' : 'async'}">`
+  );
+
+  result = result.replace(
+    /<button class="hero__photo-frame"[\s\S]*?<\/button>/,
+    `<button class="hero__photo-frame" type="button" title="Click to switch between Cartoon Avatar &amp; Real Photo" aria-label="Switch between cartoon avatar and real portrait with animation">
+                  ${realImgTag}
+                  ${cartoonImgTag}
+                  <span class="hero__photo-sheen" aria-hidden="true"></span>
+                </button>`
+  );
 
   const badges = Array.isArray(content.orbit_badges) ? content.orbit_badges : ['AI / ML', '4.00 CGPA', 'ICPC · Deep Learning'];
   const badgesHtml = [1, 2, 3].map((i) => {
@@ -469,9 +527,14 @@ function updateCertificationsSection(content, html) {
 
 function updateTestimonialsSection(content, html) {
   const testimonialList = content.testimonials || [];
-  const testimonialItems = testimonialList.map((test, i) => `
+  const testimonialItems = testimonialList.map((test, i) => {
+    const imgSrc = test.image ? sanitizeUrl(test.image) : '';
+    const imgHtml = imgSrc
+      ? renderPicture(imgSrc, `<img class="testimonial-card__photo" src="${htmlEscape(imgSrc)}" alt="${htmlEscape(test.name || 'Testimonial author')}" width="72" height="72" loading="lazy" decoding="async">`)
+      : '';
+    return `
     <article class="testimonial-card reveal reveal-delay-${Math.min(i + 1, 3)}">
-      ${test.image ? `<img class="testimonial-card__photo" src="${htmlEscape(sanitizeUrl(test.image))}" alt="${htmlEscape(test.name || 'Testimonial author')}" width="72" height="72" loading="lazy">` : ''}
+      ${imgHtml}
       <blockquote class="testimonial-card__quote">
         <p>&ldquo;${htmlEscape(test.quote || '')}&rdquo;</p>
       </blockquote>
@@ -479,7 +542,8 @@ function updateTestimonialsSection(content, html) {
         <span class="testimonial-card__name">${htmlEscape(test.name || '')}</span>
         <span class="testimonial-card__role">${htmlEscape(test.role || '')}</span>
       </cite>
-    </article>`).join('');
+    </article>`;
+  }).join('');
 
   return replaceDivContents(html, 'testimonials-scroll', testimonialItems);
 }
@@ -507,20 +571,25 @@ function updateUniversityLifeSection(content, html) {
 
   const cardsHtml = photos.map((photo, idx) => {
     const imgSrc = sanitizeUrl(photo.image, './assets/images/university/seu-campus.svg');
+    const webpOpt = findWebpVariant(imgSrc) || imgSrc;
     const pos = String(photo.position || '50% 50%').replace(/[^0-9a-zA-Z%., -]/g, '');
     const cat = String(photo.category || 'Campus').trim();
     const featuredClass = photo.featured ? ' campus-card--featured' : '';
+    const campusImgHtml = renderPicture(
+      imgSrc,
+      `<img class="campus-card__img" src="${htmlEscape(imgSrc)}" alt="${htmlEscape(photo.title || 'University life photo')}" loading="lazy" decoding="async" style="object-position: ${htmlEscape(pos)};">`
+    );
     return `
           <button class="campus-card${featuredClass} reveal reveal-delay-${Math.min((idx % 3) + 1, 3)}"
             type="button"
             data-category="${htmlEscape(cat)}"
-            data-image="${htmlEscape(imgSrc)}"
+            data-image="${htmlEscape(webpOpt)}"
             data-title="${htmlEscape(photo.title || '')}"
             data-date="${htmlEscape(photo.date || '')}"
             data-location="${htmlEscape(photo.location || '')}"
             data-caption="${htmlEscape(photo.caption || '')}">
             <span class="campus-card__media">
-              <img class="campus-card__img" src="${htmlEscape(imgSrc)}" alt="${htmlEscape(photo.title || 'University life photo')}" loading="lazy" style="object-position: ${htmlEscape(pos)};">
+              ${campusImgHtml}
               <span class="campus-card__expand" aria-hidden="true">&#x2922;</span>
             </span>
             <span class="campus-card__body">
@@ -721,11 +790,12 @@ function buildPortfolio() {
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../css/styles.css?v=3">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet"></noscript>
+  <link rel="stylesheet" href="../../css/styles.css?v=5">
   <link rel="stylesheet" href="../../css/gradients.css">
-  <link rel="stylesheet" href="../../css/animations.css">
-  <link rel="stylesheet" href="../../css/futuristic.css?v=3">
+  <link rel="stylesheet" href="../../css/animations.css?v=2">
+  <link rel="stylesheet" href="../../css/futuristic.css?v=5">
   <link rel="stylesheet" href="../../css/blog.css?v=2">
   <style id="theme-vars">${themeCss}</style>
 </head>
@@ -797,9 +867,9 @@ function buildPortfolio() {
       </div>
     </div>
   </footer>
-  <script src="../../js/main.js"></script>
-  <script src="../../js/animations.js?v=3"></script>
-  <script src="../../js/particles.js?v=3"></script>
+  <script defer src="../../js/main.js"></script>
+  <script defer src="../../js/animations.js?v=5"></script>
+  <script defer src="../../js/particles.js?v=5"></script>
 </body>
 </html>`;
 

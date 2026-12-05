@@ -32,6 +32,8 @@ collections:
           - {label: "Hero Tagline", name: "hero_tagline", widget: "text", default: "Building intelligent systems with a focus on Deep Learning and clean software engineering. Passionate about solving complex problems and continuous learning in the AI space."}
           - {label: "Profile Image", name: "profile_image", widget: "image", required: false, media_library: {config: {multiple: false}}}
           - {label: "Profile Image Position (CSS object-position)", name: "profile_image_position", widget: "string", default: "50% 34%", required: false}
+          - {label: "Cartoon Avatar Image", name: "profile_cartoon_image", widget: "image", required: false, media_library: {config: {multiple: false}}}
+          - {label: "Cartoon Avatar Position (CSS object-position)", name: "profile_cartoon_position", widget: "string", default: "50% 42%", required: false}
           - label: "Portrait Orbit Badges"
             name: "orbit_badges"
             widget: "list"

@@ -7,7 +7,8 @@ theme:
   accent_color: '#2563eb'
   enable_particles: true
   enable_portrait_motion: true
-  portrait_default_mode: orbital
+  portrait_default_view: cartoon
+  portrait_default_mode: cartoon-pop
   enable_spotlight: true
 sections:
   about:
@@ -59,6 +60,9 @@ hero_tagline: >-
 profile_image: ./assets/images/profile-placeholder.jpg
 profile_image_alt: Abid Hasan — portrait at Southeast University Job Fair 2026
 profile_image_position: 50% 34%
+profile_cartoon_image: ./assets/images/profile-cartoon.jpg
+profile_cartoon_alt: Abid Hasan — computer-generated 3D cartoon avatar
+profile_cartoon_position: 50% 42%
 orbit_badges:
   - AI / ML
   - 4.00 CGPA

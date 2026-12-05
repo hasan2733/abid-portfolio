@@ -358,23 +358,55 @@
 }
 
 .hero__photo-frame .hero__photo {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   display: block;
+  object-fit: cover;
+  border-radius: 50%;
   object-position: var(--photo-pos, 50% 34%);
-  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
+  transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1), transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
+}
+
+.hero__photo-wrap[data-portrait-view="cartoon"] .hero__photo--cartoon {
+  opacity: 1;
+  transform: scale(1);
+  z-index: 2;
+}
+
+.hero__photo-wrap[data-portrait-view="cartoon"] .hero__photo--real {
+  opacity: 0;
+  transform: scale(0.92);
+  z-index: 1;
+}
+
+.hero__photo-wrap[data-portrait-view="real"] .hero__photo--real {
+  opacity: 1;
+  transform: scale(1);
+  z-index: 2;
+}
+
+.hero__photo-wrap[data-portrait-view="real"] .hero__photo--cartoon {
+  opacity: 0;
+  transform: scale(1.06);
+  z-index: 1;
+}
+
+.hero__photo-wrap:hover .hero__photo-frame .hero__photo {
+  filter: contrast(1.03) saturate(1.04);
 }
 
 /* Portrait motion toast */
 .hero__motion-toast {
   position: absolute;
-  top: -14px;
+  top: -16px;
   left: 50%;
   transform: translate(-50%, 6px);
   z-index: 4;
-  padding: 0.24rem 0.65rem;
+  padding: 0.24rem 0.72rem;
   border-radius: 999px;
-  background: rgba(26, 26, 46, 0.88);
+  background: rgba(26, 26, 46, 0.9);
   color: #fff;
   font-size: 0.68rem;
   font-weight: 600;
@@ -391,7 +423,29 @@
   transform: translate(-50%, 0);
 }
 
-/* Distinct click motions on real portrait */
+/* Distinct click motions (each click plays a new motion) */
+.hero__photo-wrap[data-click-motion="cartoon-pop"].is-animating .hero__photo-frame {
+  animation: portraitCartoonPop 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes portraitCartoonPop {
+  0% {
+    transform: perspective(900px) scale(1, 1);
+  }
+  25% {
+    transform: perspective(900px) scale(1.16, 0.84);
+  }
+  52% {
+    transform: perspective(900px) scale(0.9, 1.12);
+  }
+  76% {
+    transform: perspective(900px) scale(1.06, 0.95);
+  }
+  100% {
+    transform: perspective(900px) scale(1, 1);
+  }
+}
+
 .hero__photo-wrap[data-click-motion="holo-spin"].is-animating .hero__photo-frame {
   animation: portraitHoloSpin 0.95s cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -405,7 +459,7 @@
     transform: perspective(900px) rotateY(0deg) scale(1);
   }
   50% {
-    transform: perspective(900px) rotateY(180deg) scale(1.07);
+    transform: perspective(900px) rotateY(180deg) scale(1.08);
   }
   100% {
     transform: perspective(900px) rotateY(360deg) scale(1);
@@ -417,11 +471,11 @@
 }
 
 .hero__photo-wrap[data-click-motion="levitate"].is-animating .hero__photo-orbit {
-  animation-duration: 3.5s;
+  animation-duration: 3s;
 }
 
 .hero__photo-wrap[data-click-motion="levitate"].is-animating .hero__photo-ring {
-  animation-duration: 2.2s;
+  animation-duration: 1.8s;
 }
 
 @keyframes portraitLevitate {
@@ -429,18 +483,43 @@
     transform: perspective(900px) translateY(0) scale(1);
   }
   35% {
-    transform: perspective(900px) translateY(-18px) scale(1.07);
+    transform: perspective(900px) translateY(-22px) scale(1.08);
   }
   68% {
-    transform: perspective(900px) translateY(5px) scale(0.97);
+    transform: perspective(900px) translateY(6px) scale(0.96);
   }
   100% {
     transform: perspective(900px) translateY(0) scale(1);
   }
 }
 
+.hero__photo-wrap[data-click-motion="wobble-swing"].is-animating .hero__photo-frame {
+  animation: portraitWobbleSwing 0.92s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes portraitWobbleSwing {
+  0% {
+    transform: perspective(900px) rotateZ(0deg) scale(1);
+  }
+  20% {
+    transform: perspective(900px) rotateZ(-12deg) scale(1.06);
+  }
+  42% {
+    transform: perspective(900px) rotateZ(10deg) scale(1.06);
+  }
+  65% {
+    transform: perspective(900px) rotateZ(-6deg) scale(1.03);
+  }
+  84% {
+    transform: perspective(900px) rotateZ(4deg) scale(1.01);
+  }
+  100% {
+    transform: perspective(900px) rotateZ(0deg) scale(1);
+  }
+}
+
 .hero__photo-wrap[data-click-motion="gyro-zoom"].is-animating .hero__photo-frame {
-  animation: portraitGyroZoom 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  animation: portraitGyroZoom 0.92s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @keyframes portraitGyroZoom {
@@ -448,13 +527,35 @@
     transform: perspective(900px) rotateZ(0deg) rotateX(0deg) scale(1);
   }
   30% {
-    transform: perspective(900px) rotateZ(-7deg) rotateX(10deg) scale(1.08);
+    transform: perspective(900px) rotateZ(-9deg) rotateX(14deg) scale(1.1);
   }
   65% {
-    transform: perspective(900px) rotateZ(6deg) rotateX(-8deg) scale(1.05);
+    transform: perspective(900px) rotateZ(7deg) rotateX(-10deg) scale(1.06);
   }
   100% {
     transform: perspective(900px) rotateZ(0deg) rotateX(0deg) scale(1);
+  }
+}
+
+.hero__photo-wrap[data-click-motion="elastic-burst"].is-animating .hero__photo-frame {
+  animation: portraitElasticBurst 0.92s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes portraitElasticBurst {
+  0% {
+    transform: perspective(900px) scale(1);
+  }
+  24% {
+    transform: perspective(900px) scale(1.12);
+  }
+  50% {
+    transform: perspective(900px) scale(0.94);
+  }
+  74% {
+    transform: perspective(900px) scale(1.07);
+  }
+  100% {
+    transform: perspective(900px) scale(1);
   }
 }
 
@@ -499,7 +600,77 @@ body[data-spotlight="false"] .campus-card::after {
   display: none;
 }
 
-.hero__photo-wrap:hover .hero__photo-frame .hero__photo {
+/* Cartoon sparkles around avatar */
+.hero__cartoon-sparkles {
+  position: absolute;
+  inset: -12px;
+  pointer-events: none;
+  z-index: 3;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.hero__photo-wrap[data-portrait-view="cartoon"] .hero__cartoon-sparkles {
+  opacity: 1;
+}
+
+.hero__cartoon-sparkle {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  color: var(--color-accent-bright, #2563eb);
+  animation: sparkleTwinkle 2.8s ease-in-out infinite;
+}
+
+.hero__cartoon-sparkle::before,
+.hero__cartoon-sparkle::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: currentColor;
+  border-radius: 999px;
+}
+
+.hero__cartoon-sparkle::before {
+  transform: scaleX(0.28);
+}
+
+.hero__cartoon-sparkle::after {
+  transform: scaleY(0.28);
+}
+
+.hero__cartoon-sparkle--1 { top: 8%; right: 4%; animation-delay: 0s; }
+.hero__cartoon-sparkle--2 { bottom: 18%; left: -4px; width: 8px; height: 8px; animation-delay: -0.9s; }
+.hero__cartoon-sparkle--3 { bottom: 16%; right: -6px; width: 9px; height: 9px; animation-delay: -1.8s; }
+
+@keyframes sparkleTwinkle {
+  0%, 100% {
+    opacity: 0.25;
+    transform: scale(0.75) rotate(0deg);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.15) rotate(45deg);
+  }
+}
+
+.hero__photo-hint {
+  display: block;
+  margin-top: 1.15rem;
+  text-align: center;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--color-text-muted);
+  opacity: 0.85;
+}
+
+body[data-portrait-motion="false"] .hero__cartoon-sparkle {
+  animation: none !important;
+}
+
+.hero__photo-wrap[data-portrait-view="cartoon"]:hover .hero__photo--cartoon,
+.hero__photo-wrap[data-portrait-view="real"]:hover .hero__photo--real {
   transform: scale(1.03);
   filter: contrast(1.03) saturate(1.04);
 }
@@ -642,7 +813,8 @@ body[data-spotlight="false"] .campus-card::after {
   box-shadow:
     var(--shadow-xl),
     0 0 0 1px rgba(44, 82, 130, 0.1),
-    0 8px 60px rgba(44, 82, 130, 0.1);
+    0 8px 60px rgba(44, 82, 130, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
 }
 
 .hero__role {
@@ -760,9 +932,10 @@ body[data-spotlight="false"] .campus-card::after {
 }
 
 /* Staggered scroll reveal delays */
-.reveal-delay-1 { transition-delay: 0.1s; }
-.reveal-delay-2 { transition-delay: 0.2s; }
-.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-1 { transition-delay: 0.08s; }
+.reveal-delay-2 { transition-delay: 0.16s; }
+.reveal-delay-3 { transition-delay: 0.24s; }
+.reveal-delay-4 { transition-delay: 0.32s; }
 
 /* Nav scroll state */
 .site-header.is-scrolled {
@@ -1039,6 +1212,7 @@ body[data-spotlight="false"] .campus-card::after {
   .hero__photo-ring,
   .hero__photo-orbit,
   .hero__photo-glow,
+  .hero__cartoon-sparkle,
   .hero__orbit-badge,
   .hero__orbit-badge-dot,
   .hero__title-text,

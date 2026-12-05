@@ -45,14 +45,40 @@
   }
 
   const MOTION_MODES = [
-    { id: "orbital", label: "Orbital Pulse" },
-    { id: "holo-spin", label: "3D Holo Spin" },
-    { id: "levitate", label: "Quantum Levitate" },
+    { id: "cartoon-pop", label: "Comic Pop" },
+    { id: "holo-spin", label: "3D Holo Flip" },
+    { id: "levitate", label: "Quantum Bounce" },
+    { id: "wobble-swing", label: "Cartoon Wobble" },
     { id: "gyro-zoom", label: "Gyro Sweep" },
+    { id: "elastic-burst", label: "Elastic Pulse" },
   ];
 
-  function triggerPhotoMotion(wrap, frame, mode, showToast) {
-    if (!wrap || prefersReducedMotion || document.body.dataset.portraitMotion === "false") {
+  function showMotionToast(wrap, text) {
+    const toast = wrap.querySelector(".hero__motion-toast");
+    if (!toast) return;
+    toast.textContent = text;
+    toast.classList.add("is-visible");
+    clearTimeout(toast._hideTimer);
+    toast._hideTimer = setTimeout(function () {
+      toast.classList.remove("is-visible");
+    }, 1700);
+  }
+
+  function triggerPhotoMotion(wrap, frame, mode, showToast, nextView) {
+    if (!wrap) return;
+
+    const applyView = function () {
+      if (nextView) {
+        wrap.dataset.portraitView = nextView;
+      }
+    };
+
+    if (prefersReducedMotion || document.body.dataset.portraitMotion === "false") {
+      applyView();
+      if (showToast) {
+        const viewLabel = wrap.dataset.portraitView === "real" ? "Real Photo" : "Cartoon Avatar";
+        showMotionToast(wrap, viewLabel);
+      }
       return;
     }
 
@@ -62,21 +88,20 @@
     void wrap.offsetWidth;
     wrap.classList.add("is-pulsing", "is-animating");
 
+    if (activeMode.id === "holo-spin") {
+      setTimeout(applyView, 240);
+    } else {
+      applyView();
+    }
+
     clearTimeout(wrap._animTimer);
     wrap._animTimer = setTimeout(function () {
       wrap.classList.remove("is-animating");
     }, 980);
 
     if (showToast) {
-      const toast = wrap.querySelector(".hero__motion-toast");
-      if (toast) {
-        toast.textContent = activeMode.label;
-        toast.classList.add("is-visible");
-        clearTimeout(toast._hideTimer);
-        toast._hideTimer = setTimeout(function () {
-          toast.classList.remove("is-visible");
-        }, 1600);
-      }
+      const viewLabel = (nextView || wrap.dataset.portraitView) === "real" ? "Real Photo" : "Cartoon Avatar";
+      showMotionToast(wrap, viewLabel + " · " + activeMode.label);
     }
 
     if (frame) {
@@ -95,34 +120,39 @@
 
   function initInteractivePortrait() {
     const wrap = document.querySelector("[data-photo-interactive]");
-    if (!wrap || prefersReducedMotion || document.body.dataset.portraitMotion === "false") {
-      return;
-    }
+    if (!wrap) return;
 
     const frame = wrap.querySelector(".hero__photo-frame");
     if (!frame) return;
 
-    const defaultId = document.body.dataset.portraitMode || wrap.dataset.clickMotion || "orbital";
+    const initialView = document.body.dataset.portraitView || wrap.dataset.portraitView || "cartoon";
+    wrap.dataset.portraitView = initialView;
+
+    const defaultId = document.body.dataset.portraitMode || wrap.dataset.clickMotion || "cartoon-pop";
     let modeIndex = MOTION_MODES.findIndex(function (m) {
       return m.id === defaultId;
     });
     if (modeIndex === -1) modeIndex = 0;
     wrap.dataset.clickMotion = MOTION_MODES[modeIndex].id;
 
-    const supportsFineHover = window.matchMedia(
-      "(hover: hover) and (pointer: fine)"
-    ).matches;
-
-    setTimeout(function () {
-      triggerPhotoMotion(wrap, frame, MOTION_MODES[modeIndex], false);
-    }, 1150);
+    if (!prefersReducedMotion && document.body.dataset.portraitMotion !== "false") {
+      setTimeout(function () {
+        triggerPhotoMotion(wrap, frame, MOTION_MODES[modeIndex], false, null);
+      }, 1150);
+    }
 
     frame.addEventListener("click", function () {
       modeIndex = (modeIndex + 1) % MOTION_MODES.length;
-      triggerPhotoMotion(wrap, frame, MOTION_MODES[modeIndex], true);
+      const nextView = wrap.dataset.portraitView === "cartoon" ? "real" : "cartoon";
+      triggerPhotoMotion(wrap, frame, MOTION_MODES[modeIndex], true, nextView);
     });
 
-    if (!supportsFineHover) return;
+    const supportsFineHover = window.matchMedia(
+      "(hover: hover) and (pointer: fine)"
+    ).matches;
+    if (!supportsFineHover || prefersReducedMotion || document.body.dataset.portraitMotion === "false") {
+      return;
+    }
 
     wrap.addEventListener("pointermove", function (e) {
       if (wrap.classList.contains("is-animating")) return;

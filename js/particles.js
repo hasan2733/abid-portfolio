@@ -75,7 +75,7 @@
     const rect = canvas.getBoundingClientRect();
     const cx = e.detail?.clientX != null ? e.detail.clientX - rect.left : logicalW * 0.72;
     const cy = e.detail?.clientY != null ? e.detail.clientY - rect.top : logicalH * 0.45;
-    const mode = e.detail?.mode || "orbital";
+    const mode = e.detail?.mode || "cartoon-pop";
 
     if (mode === "holo-spin") {
       ripples.push({ x: cx, y: cy, r: 24, maxR: 380, alpha: 0.52 });
@@ -85,7 +85,12 @@
       for (let i = 0; i < particles.length; i++) {
         particles[i].vy -= 0.25;
       }
-    } else if (mode === "gyro-zoom") {
+    } else if (mode === "wobble-swing") {
+      ripples.push({ x: cx, y: cy, r: 26, maxR: 360, alpha: 0.48 });
+      for (let i = 0; i < particles.length; i++) {
+        particles[i].vx += (i % 2 === 0 ? 0.22 : -0.22);
+      }
+    } else if (mode === "gyro-zoom" || mode === "elastic-burst") {
       ripples.push({ x: cx, y: cy, r: 22, maxR: 460, alpha: 0.56 });
     } else {
       ripples.push({ x: cx, y: cy, r: 28, maxR: 340, alpha: 0.45 });

@@ -284,19 +284,28 @@
         </div>
         <div class="grid-2">
           <div class="field">
-            <label for="theme-default-motion">Default Portrait Motion Mode</label>
-            <select id="theme-default-motion">
-              <option value="orbital" ${s.theme.portrait_default_mode === "orbital" ? "selected" : ""}>Orbital Pulse</option>
-              <option value="holo-spin" ${s.theme.portrait_default_mode === "holo-spin" ? "selected" : ""}>3D Holo Spin</option>
-              <option value="levitate" ${s.theme.portrait_default_mode === "levitate" ? "selected" : ""}>Quantum Levitate</option>
-              <option value="gyro-zoom" ${s.theme.portrait_default_mode === "gyro-zoom" ? "selected" : ""}>Gyro Sweep</option>
+            <label for="theme-default-view">Initial Portrait Display</label>
+            <select id="theme-default-view">
+              <option value="cartoon" ${s.theme.portrait_default_view !== "real" ? "selected" : ""}>Computer-Generated Cartoon Avatar</option>
+              <option value="real" ${s.theme.portrait_default_view === "real" ? "selected" : ""}>Real Portrait Photo</option>
             </select>
           </div>
-          <div>
-            <label class="toggle-row"><input type="checkbox" id="toggle-particles" ${s.theme.enable_particles !== false ? "checked" : ""}> Enable Neural Synapse Particles</label>
-            <label class="toggle-row"><input type="checkbox" id="toggle-portrait" ${s.theme.enable_portrait_motion !== false ? "checked" : ""}> Enable Portrait Orbit &amp; Click Animations</label>
-            <label class="toggle-row"><input type="checkbox" id="toggle-spotlight" ${s.theme.enable_spotlight !== false ? "checked" : ""}> Enable Card Cursor Spotlight</label>
+          <div class="field">
+            <label for="theme-default-motion">Starting Click Animation</label>
+            <select id="theme-default-motion">
+              <option value="cartoon-pop" ${(s.theme.portrait_default_mode || "cartoon-pop") === "cartoon-pop" ? "selected" : ""}>Comic Pop</option>
+              <option value="holo-spin" ${s.theme.portrait_default_mode === "holo-spin" ? "selected" : ""}>3D Holo Flip</option>
+              <option value="levitate" ${s.theme.portrait_default_mode === "levitate" ? "selected" : ""}>Quantum Bounce</option>
+              <option value="wobble-swing" ${s.theme.portrait_default_mode === "wobble-swing" ? "selected" : ""}>Cartoon Wobble</option>
+              <option value="gyro-zoom" ${s.theme.portrait_default_mode === "gyro-zoom" ? "selected" : ""}>Gyro Sweep</option>
+              <option value="elastic-burst" ${s.theme.portrait_default_mode === "elastic-burst" ? "selected" : ""}>Elastic Pulse</option>
+            </select>
           </div>
+        </div>
+        <div>
+          <label class="toggle-row"><input type="checkbox" id="toggle-particles" ${s.theme.enable_particles !== false ? "checked" : ""}> Enable Neural Synapse Particles</label>
+          <label class="toggle-row"><input type="checkbox" id="toggle-portrait" ${s.theme.enable_portrait_motion !== false ? "checked" : ""}> Enable Portrait Orbit &amp; Click Animations</label>
+          <label class="toggle-row"><input type="checkbox" id="toggle-spotlight" ${s.theme.enable_spotlight !== false ? "checked" : ""}> Enable Card Cursor Spotlight</label>
         </div>
       </div>
 
@@ -353,6 +362,10 @@
     bindColor("theme-primary-picker", "theme-primary-text", "primary_color");
     bindColor("theme-accent-picker", "theme-accent-text", "accent_color");
 
+    document.getElementById("theme-default-view").addEventListener("change", (e) => {
+      s.theme.portrait_default_view = e.target.value;
+      setDirty(true);
+    });
     document.getElementById("theme-default-motion").addEventListener("change", (e) => {
       s.theme.portrait_default_mode = e.target.value;
       setDirty(true);
@@ -390,16 +403,17 @@
   function renderHeroTab() {
     const s = state.site;
     const pos = parsePosition(s.profile_image_position);
+    const cPos = parsePosition(s.profile_cartoon_position || "50% 42%");
     els.studioMain.innerHTML = `
       <div class="panel">
-        <div class="panel-header"><h2>Profile Portrait &amp; Framing</h2></div>
+        <div class="panel-header"><h2>Real Portrait &amp; Framing</h2></div>
         <div class="portrait-preview-box">
           <div class="portrait-circle">
             <img id="hero-preview-img" src="${esc(previewSrc(s.profile_image || "./assets/images/profile-placeholder.jpg"))}" alt="Portrait preview" style="object-position:${pos.x}% ${pos.y}%;">
           </div>
           <div style="flex:1; min-width:250px;">
             <div class="field">
-              <label for="hero-profile-img">Portrait Image Path or URL</label>
+              <label for="hero-profile-img">Real Portrait Image Path or URL</label>
               <input id="hero-profile-img" type="text" value="${esc(s.profile_image || "")}">
               <div class="upload-inline">
                 <button class="btn btn-outline btn-sm" type="button" id="btn-upload-portrait">Upload New Photo</button>
@@ -417,8 +431,41 @@
               </div>
             </div>
             <div class="field">
-              <label for="hero-profile-alt">Image Alt Text</label>
+              <label for="hero-profile-alt">Real Image Alt Text</label>
               <input id="hero-profile-alt" type="text" value="${esc(s.profile_image_alt || "")}">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header"><h2>Cartoon Avatar &amp; Framing</h2></div>
+        <div class="portrait-preview-box">
+          <div class="portrait-circle">
+            <img id="hero-cartoon-preview-img" src="${esc(previewSrc(s.profile_cartoon_image || "./assets/images/profile-cartoon.jpg"))}" alt="Cartoon avatar preview" style="object-position:${cPos.x}% ${cPos.y}%;">
+          </div>
+          <div style="flex:1; min-width:250px;">
+            <div class="field">
+              <label for="hero-cartoon-img">Cartoon Avatar Path or URL</label>
+              <input id="hero-cartoon-img" type="text" value="${esc(s.profile_cartoon_image || "./assets/images/profile-cartoon.jpg")}">
+              <div class="upload-inline">
+                <button class="btn btn-outline btn-sm" type="button" id="btn-upload-cartoon">Upload Avatar</button>
+                <button class="btn btn-outline btn-sm" type="button" id="btn-pick-cartoon">Pick from Media</button>
+              </div>
+            </div>
+            <div class="grid-2">
+              <div class="field">
+                <label>Horizontal Focus (<span id="cpos-x-val">${cPos.x}%</span>)</label>
+                <input id="cpos-x-range" type="range" min="0" max="100" value="${cPos.x}">
+              </div>
+              <div class="field">
+                <label>Vertical Focus (<span id="cpos-y-val">${cPos.y}%</span>)</label>
+                <input id="cpos-y-range" type="range" min="0" max="100" value="${cPos.y}">
+              </div>
+            </div>
+            <div class="field">
+              <label for="hero-cartoon-alt">Cartoon Avatar Alt Text</label>
+              <input id="hero-cartoon-alt" type="text" value="${esc(s.profile_cartoon_alt || "")}">
             </div>
           </div>
         </div>
@@ -497,6 +544,43 @@
     });
 
     document.getElementById("hero-profile-alt").addEventListener("input", (e) => { s.profile_image_alt = e.target.value; setDirty(true); });
+
+    const cartoonInput = document.getElementById("hero-cartoon-img");
+    const cartoonPreview = document.getElementById("hero-cartoon-preview-img");
+    const crx = document.getElementById("cpos-x-range");
+    const cry = document.getElementById("cpos-y-range");
+    const updateCartoonPos = () => {
+      const p = `${crx.value}% ${cry.value}%`;
+      s.profile_cartoon_position = p;
+      cartoonPreview.style.objectPosition = p;
+      document.getElementById("cpos-x-val").textContent = `${crx.value}%`;
+      document.getElementById("cpos-y-val").textContent = `${cry.value}%`;
+      setDirty(true);
+    };
+    crx.addEventListener("input", updateCartoonPos);
+    cry.addEventListener("input", updateCartoonPos);
+    cartoonInput.addEventListener("input", (e) => {
+      s.profile_cartoon_image = e.target.value;
+      cartoonPreview.src = previewSrc(e.target.value);
+      setDirty(true);
+    });
+    document.getElementById("btn-upload-cartoon").addEventListener("click", () => {
+      pickAndUpload("uploads", (uploadedPath) => {
+        s.profile_cartoon_image = uploadedPath;
+        cartoonInput.value = uploadedPath;
+        cartoonPreview.src = previewSrc(uploadedPath);
+        setDirty(true);
+      });
+    });
+    document.getElementById("btn-pick-cartoon").addEventListener("click", () => {
+      openMediaPicker((chosen) => {
+        s.profile_cartoon_image = chosen;
+        cartoonInput.value = chosen;
+        cartoonPreview.src = previewSrc(chosen);
+        setDirty(true);
+      });
+    });
+    document.getElementById("hero-cartoon-alt").addEventListener("input", (e) => { s.profile_cartoon_alt = e.target.value; setDirty(true); });
     els.studioMain.querySelectorAll("[data-orbit-badge]").forEach((el) => {
       el.addEventListener("input", () => {
         const idx = Number(el.dataset.orbitBadge);
