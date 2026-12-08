@@ -678,6 +678,21 @@ body[data-spotlight="false"] .campus-card::after {
   justify-content: center;
   gap: 0.32rem;
   margin-top: 1.05rem;
+  max-height: 120px;
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  visibility: visible;
+  transition: opacity 0.35s ease, transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), max-height 0.35s ease, margin-top 0.35s ease, visibility 0.35s ease;
+}
+
+.hero__photo-wrap[data-mood-unlocked="false"] .hero__mood-bar {
+  opacity: 0;
+  max-height: 0;
+  margin-top: 0;
+  transform: translateY(-8px) scale(0.95);
+  pointer-events: none;
+  visibility: hidden;
+  overflow: hidden;
 }
 
 .hero__mood-btn {
@@ -1362,5 +1377,9 @@ body[data-portrait-motion="false"] .hero__avatar-eyes-canvas {
 
   .btn--primary::after {
     display: none;
+  }
+
+  .hero__mood-bar {
+    transition: none;
   }
 }

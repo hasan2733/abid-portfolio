@@ -3,37 +3,50 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Portfolio Studio — Local Admin</title>
+  <title>Portfolio Studio — Admin</title>
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./studio.css">
+  <link rel="stylesheet" href="./studio.css?v=3">
 </head>
 <body>
   <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
 
-  <!-- Offline / Static Fallback View -->
+  <!-- Online GitHub Mode / Static Fallback View -->
   <main class="auth-shell" id="offline-view" hidden>
     <div class="auth-card auth-card--wide">
-      <div class="auth-badge">Portfolio Admin Access</div>
-      <h1>Choose How You Want to Edit</h1>
+      <div class="auth-badge">Portfolio Studio</div>
+      <h1>Sign In to Edit Your Portfolio</h1>
       <p class="muted">
-        You can update your bio, projects, campus gallery, resume, and blogs directly online using your GitHub account — or run Local Studio on your computer for instant live preview and a secret 1-click bookmark link.
+        Update your profile, animated portrait moods, projects, university gallery photos, and blog posts visually — without editing any code.
       </p>
 
       <div class="choice-card choice-card--primary">
-        <h3>Option 1 — Edit Online Anywhere (No Coding or Terminal)</h3>
+        <h3>Online Studio (Works on Desktop &amp; Mobile)</h3>
         <p class="muted small">
-          Sign in with GitHub to add blog posts, upload photos, update projects, or edit text right from your phone or browser. Saves automatically trigger a fresh site build.
+          Sign in with your GitHub account. Every save commits cleanly to your repository and automatically rebuilds your live website in ~30–60 seconds.
         </p>
         <div class="auth-actions" style="margin-top:0.85rem;">
-          <a class="btn btn-primary" href="../admin/">Open Online Admin Panel &rarr;</a>
-          <a class="btn btn-outline" href="../">View Live Portfolio</a>
+          <button class="btn btn-primary" type="button" id="btn-gh-oauth">Sign In with GitHub &rarr;</button>
+          <a class="btn btn-outline" href="../admin/">Classic CMS (/admin)</a>
+          <a class="btn btn-ghost" href="../">View Portfolio</a>
         </div>
+        <p class="form-error" id="gh-oauth-error" style="margin-top:0.6rem; margin-bottom:0;"></p>
+
+        <details class="token-details">
+          <summary>Or sign in using a GitHub Personal Access Token</summary>
+          <form id="gh-token-form" style="margin-top:0.7rem;">
+            <div class="field" style="margin-bottom:0.6rem;">
+              <label for="gh-token-input">GitHub Token (stored only in this browser)</label>
+              <input id="gh-token-input" type="password" placeholder="ghp_... or github_pat_..." autocomplete="off">
+            </div>
+            <button class="btn btn-outline btn-sm" type="submit">Connect with Token</button>
+          </form>
+        </details>
       </div>
 
       <div class="choice-card">
-        <h3>Option 2 — Run Local Studio on Your Computer</h3>
-        <p class="muted small">Run either command inside your <code>abid_protfolio</code> folder, then open <code>http://127.0.0.1:8080/studio</code> (or your Secret Quick-Access Bookmark Link printed in terminal):</p>
-        <pre class="code-box" style="margin:0.5rem 0;">./start-studio.sh   # or: npm start</pre>
+        <h3>Running Locally on Your Computer?</h3>
+        <p class="muted small">Start the local server in your <code>abid_protfolio</code> folder for instant local preview and your 1-click secret bookmark link:</p>
+        <pre class="code-box" style="margin:0.5rem 0 0;">./start-studio.sh   # then open http://127.0.0.1:8080/studio</pre>
       </div>
     </div>
   </main>
@@ -175,6 +188,8 @@
     </div>
   </div>
 
-  <script src="./studio.js"></script>
+  <script src="./js-yaml.min.js?v=3"></script>
+  <script src="./github-backend.js?v=3"></script>
+  <script src="./studio.js?v=3"></script>
 </body>
 </html>

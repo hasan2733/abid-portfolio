@@ -8,7 +8,7 @@ theme:
   enable_particles: true
   enable_portrait_motion: true
   portrait_default_view: real
-  portrait_auto_morph: true
+  portrait_auto_morph: false
   portrait_default_mood: happy
   portrait_default_mode: cartoon-pop
   enable_spotlight: true
@@ -72,6 +72,7 @@ profile_mood_images:
   cool: ./assets/images/avatar-cool.jpg
 orbit_badges:
   - AI / ML
+  - CSE · Research
   - ICPC · Deep Learning
 about:
   p1: >-

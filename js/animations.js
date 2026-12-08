@@ -366,6 +366,9 @@
       }
       if (nextView) {
         wrap.dataset.portraitView = nextView;
+        if (nextView === "cartoon") {
+          wrap.dataset.moodUnlocked = "true";
+        }
       }
       updateMoodButtons(wrap, wrap.dataset.portraitView, wrap.dataset.avatarMood || "happy");
     };
@@ -432,10 +435,11 @@
 
     const initialView = document.body.dataset.portraitView || wrap.dataset.portraitView || "real";
     const initialMood = document.body.dataset.portraitMood || wrap.dataset.avatarMood || "happy";
-    const autoMorph = document.body.dataset.autoMorph !== "false";
+    const autoMorph = document.body.dataset.autoMorph === "true";
 
     wrap.dataset.portraitView = initialView;
     wrap.dataset.avatarMood = initialMood;
+    wrap.dataset.moodUnlocked = initialView === "cartoon" ? "true" : "false";
     applyCartoonMoodImage(wrap, initialMood);
     updateMoodButtons(wrap, initialView, initialMood);
 
@@ -458,14 +462,14 @@
       }, 300);
     }, { once: true });
 
-    // Real photo loads first, then smoothly morphs into the Living Cartoon Avatar
+    // Real photo stays displayed until clicked (unless auto-morph is explicitly enabled)
     if (!prefersReducedMotion && document.body.dataset.portraitMotion !== "false") {
       if (initialView === "real" && autoMorph) {
         setTimeout(function () {
           if (userInteracted) return;
           triggerPhotoMotion(wrap, frame, MOTION_MODES[0], true, "cartoon", initialMood);
         }, 1850);
-      } else {
+      } else if (initialView === "cartoon") {
         setTimeout(function () {
           if (userInteracted) return;
           triggerPhotoMotion(wrap, frame, MOTION_MODES[modeIndex], false, null, null);
@@ -474,7 +478,15 @@
     }
 
     frame.addEventListener("click", function () {
+      const firstReveal = wrap.dataset.moodUnlocked !== "true";
       userInteracted = true;
+      wrap.dataset.moodUnlocked = "true";
+
+      if (firstReveal && wrap.dataset.portraitView === "real") {
+        triggerPhotoMotion(wrap, frame, MOTION_MODES[modeIndex], true, "cartoon", initialMood);
+        return;
+      }
+
       modeIndex = (modeIndex + 1) % MOTION_MODES.length;
       const nextView = wrap.dataset.portraitView === "cartoon" ? "real" : "cartoon";
       let nextMood = wrap.dataset.avatarMood || "happy";

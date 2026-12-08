@@ -2,6 +2,7 @@
   "use strict";
 
   const state = {
+    backendMode: "local",
     username: null,
     activeTab: "overview",
     dirty: false,
@@ -57,6 +58,20 @@
   }
 
   async function api(url, options = {}) {
+    if (state.backendMode === "github") {
+      if (!window.PortfolioGitHubBackend) {
+        throw new Error("GitHub Online Backend is unavailable.");
+      }
+      try {
+        return await window.PortfolioGitHubBackend.handleApi(url, options);
+      } catch (err) {
+        if (err && err.statusCode === 401) {
+          showView("offline");
+        }
+        throw err;
+      }
+    }
+
     const res = await fetch(url, {
       credentials: "same-origin",
       headers: {
@@ -86,6 +101,23 @@
     return data;
   }
 
+  function syncTopbarMode() {
+    const isGitHub = state.backendMode === "github";
+    els.userPill.textContent = state.username
+      ? `@${state.username} · ${isGitHub ? "Online GitHub" : "Local"}`
+      : isGitHub
+      ? "Online GitHub"
+      : "Local";
+    const btnRebuild = document.getElementById("btn-rebuild");
+    const btnPublish = document.getElementById("btn-publish");
+    const btnPass = document.getElementById("btn-open-password");
+    const btnSave = document.getElementById("btn-save-site");
+    if (btnRebuild) btnRebuild.hidden = isGitHub;
+    if (btnPublish) btnPublish.hidden = isGitHub;
+    if (btnPass) btnPass.hidden = isGitHub;
+    if (btnSave) btnSave.textContent = isGitHub ? "Save & Publish Live" : "Save & Rebuild";
+  }
+
   function showView(view) {
     els.offlineView.hidden = view !== "offline";
     els.setupView.hidden = view !== "setup";
@@ -107,7 +139,7 @@
     s.social = s.social || {};
     s.about = s.about || {};
     s.contact = s.contact || {};
-    s.orbit_badges = Array.isArray(s.orbit_badges) ? s.orbit_badges : ["AI / ML", "ICPC · Deep Learning"];
+    s.orbit_badges = Array.isArray(s.orbit_badges) ? s.orbit_badges : ["AI / ML", "CSE · Research", "ICPC · Deep Learning"];
     s.education = Array.isArray(s.education) ? s.education : [];
     s.achievements = Array.isArray(s.achievements) ? s.achievements : [];
     s.skills = Array.isArray(s.skills) ? s.skills : [];
@@ -139,6 +171,8 @@
 
   function previewSrc(relPath) {
     if (!relPath) return "";
+    const override = window.PortfolioGitHubBackend?.getPreviewUrl?.(relPath);
+    if (override) return override;
     if (/^(https?:\/\/|\/)/.test(relPath)) return relPath;
     if (relPath.startsWith("./")) return "../" + relPath.slice(2);
     return "../" + relPath;
@@ -215,7 +249,12 @@
       const gitRes = await api("/api/git/status");
       state.gitChanges = gitRes.changes || [];
       setDirty(false);
-      toast("Saved settings and rebuilt portfolio!", "success");
+      toast(
+        state.backendMode === "github"
+          ? "Saved & published to GitHub! Live site updates in ~45s."
+          : "Saved settings and rebuilt portfolio!",
+        "success"
+      );
       if (state.activeTab === "overview") renderActiveTab();
     } catch (err) {
       toast(err.message, "error");
@@ -282,10 +321,15 @@
             <strong>Update About &amp; CV</strong>
             <span>Edit paragraphs or upload new Resume PDF</span>
           </button>
+          ${state.backendMode === "local" ? `
           <button class="quick-action-btn" type="button" id="btn-quick-secret">
             <strong>Secret Quick Link</strong>
             <span>Copy 1-click private bookmark link to sign in</span>
-          </button>
+          </button>` : `
+          <button class="quick-action-btn" type="button" data-quick-tab="media">
+            <strong>Media &amp; Contact</strong>
+            <span>Upload new photos or edit contact settings</span>
+          </button>`}
         </div>
       </div>
 
@@ -350,7 +394,7 @@
           </div>
         </div>
         <div>
-          <label class="toggle-row"><input type="checkbox" id="toggle-auto-morph" ${s.theme.portrait_auto_morph !== false ? "checked" : ""}> Auto-morph Real Photo &rarr; Living Avatar after load</label>
+          <label class="toggle-row"><input type="checkbox" id="toggle-auto-morph" ${s.theme.portrait_auto_morph === true ? "checked" : ""}> Auto-morph Real Photo &rarr; Living Avatar on page load (off = click photo first)</label>
           <label class="toggle-row"><input type="checkbox" id="toggle-particles" ${s.theme.enable_particles !== false ? "checked" : ""}> Enable Neural Synapse Particles</label>
           <label class="toggle-row"><input type="checkbox" id="toggle-portrait" ${s.theme.enable_portrait_motion !== false ? "checked" : ""}> Enable Living Eye/Head Motion &amp; Click Animations</label>
           <label class="toggle-row"><input type="checkbox" id="toggle-spotlight" ${s.theme.enable_spotlight !== false ? "checked" : ""}> Enable Card Cursor Spotlight</label>
@@ -1529,8 +1573,11 @@
   });
 
   document.getElementById("btn-logout").addEventListener("click", async () => {
-    await api("/api/auth/logout", { method: "POST" });
-    showView("login");
+    try {
+      await api("/api/auth/logout", { method: "POST" });
+    } catch {}
+    state.username = null;
+    showView(state.backendMode === "github" ? "offline" : "login");
   });
 
   document.getElementById("btn-open-password").addEventListener("click", openSecurityModal);
@@ -1558,7 +1605,7 @@
         body: JSON.stringify({ username, password })
       });
       state.username = res.username;
-      els.userPill.textContent = `@${res.username}`;
+      syncTopbarMode();
       showView("studio");
       await loadAllData();
       toast("Local admin account created!", "success");
@@ -1579,7 +1626,7 @@
         body: JSON.stringify({ username, password })
       });
       state.username = res.username;
-      els.userPill.textContent = `@${res.username}`;
+      syncTopbarMode();
       showView("studio");
       await loadAllData();
     } catch (err) {
@@ -1601,7 +1648,7 @@
         })
       });
       state.username = res.username;
-      els.userPill.textContent = `@${res.username}`;
+      syncTopbarMode();
       els.passwordModal.hidden = true;
       toast("Admin credentials updated!", "success");
     } catch (err) {
@@ -1609,51 +1656,131 @@
     }
   });
 
+  document.getElementById("btn-gh-oauth")?.addEventListener("click", async () => {
+    const errEl = document.getElementById("gh-oauth-error");
+    const btn = document.getElementById("btn-gh-oauth");
+    if (errEl) errEl.textContent = "";
+    try {
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = "Waiting for GitHub sign-in...";
+      }
+      const session = await window.PortfolioGitHubBackend.startOAuthLogin();
+      state.backendMode = "github";
+      state.username = session.username;
+      syncTopbarMode();
+      showView("studio");
+      await loadAllData();
+      toast(`Signed in online as @${session.username}!`, "success");
+    } catch (err) {
+      if (errEl) errEl.textContent = err.message || "GitHub sign-in failed.";
+    } finally {
+      if (btn) {
+        btn.disabled = false;
+        btn.textContent = "Sign In with GitHub \u2192";
+      }
+    }
+  });
+
+  document.getElementById("gh-token-form")?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const errEl = document.getElementById("gh-oauth-error");
+    const tokenInput = document.getElementById("gh-token-input");
+    if (errEl) errEl.textContent = "";
+    try {
+      const session = await window.PortfolioGitHubBackend.loginWithToken(tokenInput?.value || "");
+      if (tokenInput) tokenInput.value = "";
+      state.backendMode = "github";
+      state.username = session.username;
+      syncTopbarMode();
+      showView("studio");
+      await loadAllData();
+      toast(`Connected online as @${session.username}!`, "success");
+    } catch (err) {
+      if (errEl) errEl.textContent = err.message || "Could not validate GitHub token.";
+    }
+  });
+
   async function init() {
     const params = new URLSearchParams(window.location.search);
     const urlKey = params.get("key");
+    let localOnline = false;
+
     try {
-      await api("/api/health");
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 1800);
+      const healthRes = await fetch("/api/health", { credentials: "same-origin", signal: ctrl.signal });
+      clearTimeout(timer);
+      if (healthRes.ok) {
+        const healthJson = await healthRes.json();
+        if (healthJson && healthJson.ok) localOnline = true;
+      }
+    } catch {
+      localOnline = false;
+    }
+
+    if (localOnline) {
+      state.backendMode = "local";
       if (urlKey) {
         window.history.replaceState({}, "", window.location.pathname);
       }
-      const auth = await api("/api/auth/me");
-      if (auth.setupRequired) {
-        showView("setup");
-      } else if (urlKey) {
-        try {
-          const res = await api("/api/auth/key-login", {
-            method: "POST",
-            body: JSON.stringify({ key: urlKey })
-          });
-          state.username = res.username;
-          els.userPill.textContent = `@${res.username}`;
-          showView("studio");
-          await loadAllData();
-          toast("Signed in with secret quick link!", "success");
-        } catch (err) {
-          if (auth.authenticated) {
-            state.username = auth.username;
-            els.userPill.textContent = `@${auth.username}`;
+      try {
+        const auth = await api("/api/auth/me");
+        if (auth.setupRequired) {
+          showView("setup");
+        } else if (urlKey) {
+          try {
+            const res = await api("/api/auth/key-login", {
+              method: "POST",
+              body: JSON.stringify({ key: urlKey })
+            });
+            state.username = res.username;
+            syncTopbarMode();
             showView("studio");
             await loadAllData();
-          } else {
-            showView("login");
-            const errEl = document.getElementById("login-error");
-            if (errEl) errEl.textContent = err.message || "Secret link is invalid or was regenerated.";
+            toast("Signed in with secret quick link!", "success");
+          } catch (err) {
+            if (auth.authenticated) {
+              state.username = auth.username;
+              syncTopbarMode();
+              showView("studio");
+              await loadAllData();
+            } else {
+              showView("login");
+              const errEl = document.getElementById("login-error");
+              if (errEl) errEl.textContent = err.message || "Secret link is invalid or was regenerated.";
+            }
           }
+        } else if (!auth.authenticated) {
+          showView("login");
+        } else {
+          state.username = auth.username;
+          syncTopbarMode();
+          showView("studio");
+          await loadAllData();
         }
-      } else if (!auth.authenticated) {
+      } catch {
         showView("login");
-      } else {
-        state.username = auth.username;
-        els.userPill.textContent = `@${auth.username}`;
+      }
+      return;
+    }
+
+    // Online GitHub Mode (no local Node server running)
+    state.backendMode = "github";
+    syncTopbarMode();
+    try {
+      const ghSession = await window.PortfolioGitHubBackend?.verifySavedSession();
+      if (ghSession) {
+        state.username = ghSession.username;
+        syncTopbarMode();
         showView("studio");
         await loadAllData();
+        return;
       }
     } catch {
-      showView("offline");
+      // Fall back to sign-in view
     }
+    showView("offline");
   }
 
   init();

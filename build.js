@@ -270,14 +270,8 @@ function generateBlogCardsHTML(blogPosts) {
   return blogPosts.map((post, index) => {
     const tags = post.tags ? post.tags.slice(0, 3).map(tag => `<span class="blog-tag">${htmlEscape(tag)}</span>`).join('') : '';
     const shortDate = String(post.date).split('-').slice(1).join('/');
-    const thumbHtml = post.cover
-      ? `
-      <div class="blog-card__thumb-wrap">
-        <img class="blog-card__thumb" src="${htmlEscape(toBlogRelPath(post.cover, ''))}" alt="${htmlEscape(post.title)} cover" loading="lazy" decoding="async">
-      </div>`
-      : '';
     return `
-    <article class="blog-card reveal reveal-delay-${Math.min(index + 1, 3)}">${thumbHtml}
+    <article class="blog-card reveal reveal-delay-${Math.min(index + 1, 3)}">
       <div class="blog-card__header">
         <span class="blog-card__badge">${htmlEscape(post.badge)}</span>
         <h3 class="blog-card__title">${htmlEscape(post.title)}</h3>
@@ -321,7 +315,7 @@ function updateHeroSection(content, resumeContent, html) {
 
   const theme = content.theme || {};
   const defaultView = theme.portrait_default_view === 'cartoon' ? 'cartoon' : 'real';
-  const autoMorph = theme.portrait_auto_morph === false ? 'false' : 'true';
+  const autoMorph = theme.portrait_auto_morph === true ? 'true' : 'false';
   const defaultMood = ['happy', 'focused', 'curious', 'cool'].includes(theme.portrait_default_mood)
     ? theme.portrait_default_mood
     : 'happy';
@@ -411,7 +405,7 @@ function updateHeroSection(content, resumeContent, html) {
 
   result = result.replace(
     /<div class="hero__photo-wrap" data-photo-interactive[^>]*>/,
-    `<div class="hero__photo-wrap" data-photo-interactive data-portrait-view="${htmlEscape(defaultView)}" data-avatar-mood="${htmlEscape(defaultMood)}" data-click-motion="${htmlEscape(defaultMode)}"\n              data-mood-happy="${htmlEscape(moodHappy)}"\n              data-mood-focused="${htmlEscape(moodFocused)}"\n              data-mood-curious="${htmlEscape(moodCurious)}"\n              data-mood-cool="${htmlEscape(moodCool)}">`
+    `<div class="hero__photo-wrap" data-photo-interactive data-portrait-view="${htmlEscape(defaultView)}" data-mood-unlocked="${defaultView === 'cartoon' ? 'true' : 'false'}" data-avatar-mood="${htmlEscape(defaultMood)}" data-click-motion="${htmlEscape(defaultMode)}"\n              data-mood-happy="${htmlEscape(moodHappy)}"\n              data-mood-focused="${htmlEscape(moodFocused)}"\n              data-mood-curious="${htmlEscape(moodCurious)}"\n              data-mood-cool="${htmlEscape(moodCool)}">`
   );
 
   const realImgTag = renderPicture(
@@ -433,7 +427,7 @@ function updateHeroSection(content, resumeContent, html) {
                 </button>`
   );
 
-  const badges = Array.isArray(content.orbit_badges) ? content.orbit_badges : ['AI / ML', 'ICPC · Deep Learning'];
+  const badges = Array.isArray(content.orbit_badges) ? content.orbit_badges : ['AI / ML', 'CSE · Research', 'ICPC · Deep Learning'];
   const badgesHtml = [1, 2, 3].map((i) => {
     const val = badges[i - 1];
     if (!val) return '';
@@ -813,8 +807,8 @@ function buildPortfolio() {
   <link rel="stylesheet" href="../../css/styles.css?v=7">
   <link rel="stylesheet" href="../../css/gradients.css">
   <link rel="stylesheet" href="../../css/animations.css?v=2">
-  <link rel="stylesheet" href="../../css/futuristic.css?v=7">
-  <link rel="stylesheet" href="../../css/blog.css?v=3">
+  <link rel="stylesheet" href="../../css/futuristic.css?v=8">
+  <link rel="stylesheet" href="../../css/blog.css?v=4">
   <style id="theme-vars">${themeCss}</style>
 </head>
 <body data-particles="${particlesFlag}" data-spotlight="${spotlightFlag}">
@@ -886,7 +880,7 @@ function buildPortfolio() {
     </div>
   </footer>
   <script defer src="../../js/main.js"></script>
-  <script defer src="../../js/animations.js?v=7"></script>
+  <script defer src="../../js/animations.js?v=8"></script>
   <script defer src="../../js/particles.js?v=6"></script>
 </body>
 </html>`;
