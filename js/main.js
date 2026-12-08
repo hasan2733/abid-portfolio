@@ -4,6 +4,7 @@
   const navToggle = document.querySelector(".nav__toggle");
   const navMenu = document.querySelector(".nav__menu");
   const navLinks = document.querySelectorAll(".nav__link[href^='#']");
+  const allNavLinks = document.querySelectorAll(".nav__menu .nav__link");
   const sections = document.querySelectorAll("section[id]");
 
   // Footer year
@@ -24,12 +25,21 @@
       );
     });
 
-    navLinks.forEach(function (link) {
+    allNavLinks.forEach(function (link) {
       link.addEventListener("click", function () {
         navToggle.setAttribute("aria-expanded", "false");
         navMenu.classList.remove("is-open");
         navToggle.setAttribute("aria-label", "Open menu");
       });
+    });
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && navMenu.classList.contains("is-open")) {
+        navToggle.setAttribute("aria-expanded", "false");
+        navMenu.classList.remove("is-open");
+        navToggle.setAttribute("aria-label", "Open menu");
+        navToggle.focus();
+      }
     });
 
     document.addEventListener("click", function (e) {

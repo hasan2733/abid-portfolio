@@ -267,12 +267,17 @@ function generateProjectsHTML(projects) {
 }
 
 function generateBlogCardsHTML(blogPosts) {
-  const displayPosts = blogPosts.slice(0, 6);
-  return displayPosts.map((post, index) => {
+  return blogPosts.map((post, index) => {
     const tags = post.tags ? post.tags.slice(0, 3).map(tag => `<span class="blog-tag">${htmlEscape(tag)}</span>`).join('') : '';
     const shortDate = String(post.date).split('-').slice(1).join('/');
+    const thumbHtml = post.cover
+      ? `
+      <div class="blog-card__thumb-wrap">
+        <img class="blog-card__thumb" src="${htmlEscape(toBlogRelPath(post.cover, ''))}" alt="${htmlEscape(post.title)} cover" loading="lazy" decoding="async">
+      </div>`
+      : '';
     return `
-    <article class="blog-card reveal reveal-delay-${Math.min(index + 1, 3)}">
+    <article class="blog-card reveal reveal-delay-${Math.min(index + 1, 3)}">${thumbHtml}
       <div class="blog-card__header">
         <span class="blog-card__badge">${htmlEscape(post.badge)}</span>
         <h3 class="blog-card__title">${htmlEscape(post.title)}</h3>
@@ -428,7 +433,7 @@ function updateHeroSection(content, resumeContent, html) {
                 </button>`
   );
 
-  const badges = Array.isArray(content.orbit_badges) ? content.orbit_badges : ['AI / ML', '4.00 CGPA', 'ICPC · Deep Learning'];
+  const badges = Array.isArray(content.orbit_badges) ? content.orbit_badges : ['AI / ML', 'ICPC · Deep Learning'];
   const badgesHtml = [1, 2, 3].map((i) => {
     const val = badges[i - 1];
     if (!val) return '';
@@ -805,11 +810,11 @@ function buildPortfolio() {
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <noscript><link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet"></noscript>
-  <link rel="stylesheet" href="../../css/styles.css?v=6">
+  <link rel="stylesheet" href="../../css/styles.css?v=7">
   <link rel="stylesheet" href="../../css/gradients.css">
   <link rel="stylesheet" href="../../css/animations.css?v=2">
-  <link rel="stylesheet" href="../../css/futuristic.css?v=6">
-  <link rel="stylesheet" href="../../css/blog.css?v=2">
+  <link rel="stylesheet" href="../../css/futuristic.css?v=7">
+  <link rel="stylesheet" href="../../css/blog.css?v=3">
   <style id="theme-vars">${themeCss}</style>
 </head>
 <body data-particles="${particlesFlag}" data-spotlight="${spotlightFlag}">
@@ -848,7 +853,7 @@ function buildPortfolio() {
   <main id="main">
     <section class="section">
       <div class="container">
-        <article class="blog-post reveal">
+        <article class="blog-post">
           <header class="blog-post__header">
             <h1 class="blog-post__title">${htmlEscape(post.title)}</h1>
             <div class="blog-post__meta">
@@ -881,7 +886,7 @@ function buildPortfolio() {
     </div>
   </footer>
   <script defer src="../../js/main.js"></script>
-  <script defer src="../../js/animations.js?v=6"></script>
+  <script defer src="../../js/animations.js?v=7"></script>
   <script defer src="../../js/particles.js?v=6"></script>
 </body>
 </html>`;

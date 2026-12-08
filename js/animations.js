@@ -653,14 +653,39 @@
     },
     {
       root: null,
-      rootMargin: "0px 0px -40px 0px",
-      threshold: 0.12,
+      rootMargin: "0px 0px -8px 0px",
+      threshold: 0.01,
     }
   );
+
+  function revealVisibleFallback() {
+    const viewH = window.innerHeight || document.documentElement.clientHeight || 800;
+    reveals.forEach(function (el) {
+      if (el.classList.contains("is-visible")) return;
+      const rect = el.getBoundingClientRect();
+      if (rect.top <= viewH * 0.96 && rect.bottom >= 0) {
+        el.classList.add("is-visible");
+        observer.unobserve(el);
+      }
+    });
+  }
 
   reveals.forEach(function (el) {
     observer.observe(el);
   });
+
+  revealVisibleFallback();
+  let revealScrollPending = false;
+  window.addEventListener("scroll", function () {
+    if (revealScrollPending) return;
+    revealScrollPending = true;
+    window.requestAnimationFrame(function () {
+      revealScrollPending = false;
+      revealVisibleFallback();
+    });
+  }, { passive: true });
+  window.addEventListener("resize", revealVisibleFallback, { passive: true });
+  window.addEventListener("load", revealVisibleFallback, { once: true });
 
   const skillsSection = document.getElementById("skills");
   if (skillsSection && "IntersectionObserver" in window) {

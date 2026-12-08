@@ -620,7 +620,127 @@ code, pre {
   background: var(--danger);
 }
 
+.auth-card--wide {
+  width: min(560px, 100%);
+}
+
+.choice-card {
+  margin-top: 1rem;
+  padding: 1rem 1.1rem;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+}
+
+.choice-card--primary {
+  border-color: rgba(37, 99, 235, 0.35);
+  background: rgba(37, 99, 235, 0.05);
+}
+
+.choice-card h3 {
+  margin: 0 0 0.35rem;
+  font-size: 1rem;
+}
+
+.btn-success {
+  background: var(--success);
+  color: #fff;
+}
+
+.btn-success:hover {
+  background: #22543d;
+}
+
+.quick-actions-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 175px), 1fr));
+  gap: 0.75rem;
+}
+
+.quick-action-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  gap: 0.25rem;
+  padding: 0.85rem 0.95rem;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+  transition: border-color 0.18s ease, background 0.18s ease, transform 0.15s ease;
+}
+
+.quick-action-btn:hover {
+  border-color: var(--primary);
+  background: rgba(44, 82, 130, 0.06);
+  transform: translateY(-1px);
+}
+
+.quick-action-btn strong {
+  font-size: 0.92rem;
+  color: var(--primary);
+}
+
+.quick-action-btn span {
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.secret-link-box {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.9rem 1rem;
+  margin-bottom: 1rem;
+}
+
+.secret-link-box label {
+  display: block;
+  font-weight: 700;
+  font-size: 0.86rem;
+}
+
+.secret-link-box input {
+  width: 100%;
+  padding: 0.5rem 0.65rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font: 0.82rem ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  background: var(--surface);
+  color: var(--text);
+}
+
+.modal-divider {
+  border: 0;
+  border-top: 1px solid var(--border);
+  margin: 1rem 0;
+}
+
+.modal-card--wide-sm {
+  width: min(520px, 100%);
+}
+
 @media (max-width: 820px) {
+  .studio-topbar {
+    padding: 0.7rem 0.9rem;
+  }
+
+  .studio-actions {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .studio-main {
+    padding: 1rem 0.85rem;
+  }
+
+  .panel {
+    padding: 1rem;
+  }
+
   .studio-layout {
     grid-template-columns: 1fr;
   }
@@ -639,5 +759,10 @@ code, pre {
   .grid-2,
   .grid-3 {
     grid-template-columns: 1fr;
+  }
+
+  .thumb-row {
+    flex-direction: column;
+    align-items: flex-start;
   }
 }

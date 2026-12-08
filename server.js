@@ -61,6 +61,29 @@ function writeAuthConfig(cfg) {
   fs.writeFileSync(AUTH_FILE, JSON.stringify(cfg, null, 2), { mode: 0o600 });
 }
 
+function ensureQuickToken(authCfg) {
+  if (!authCfg) return null;
+  if (typeof authCfg.quickToken === 'string' && authCfg.quickToken.length >= 32) {
+    return authCfg;
+  }
+  const updated = {
+    ...authCfg,
+    quickToken: crypto.randomBytes(24).toString('hex')
+  };
+  writeAuthConfig(updated);
+  return updated;
+}
+
+function verifyQuickToken(provided, expected) {
+  if (typeof provided !== 'string' || typeof expected !== 'string' || !provided || !expected) {
+    return false;
+  }
+  const a = Buffer.from(provided, 'utf8');
+  const b = Buffer.from(expected, 'utf8');
+  if (a.length !== b.length) return false;
+  return crypto.timingSafeEqual(a, b);
+}
+
 function hashPassword(password, salt) {
   return crypto.scryptSync(password, salt, 64).toString('hex');
 }
@@ -417,11 +440,13 @@ async function handleApi(req, res, urlObj) {
 
     const salt = crypto.randomBytes(16).toString('hex');
     const sessionSecret = crypto.randomBytes(32).toString('hex');
+    const quickToken = crypto.randomBytes(24).toString('hex');
     const cfg = {
       username,
       salt,
       hash: hashPassword(password, salt),
       sessionSecret,
+      quickToken,
       createdAt: new Date().toISOString()
     };
     writeAuthConfig(cfg);
@@ -429,7 +454,7 @@ async function handleApi(req, res, urlObj) {
     return sendJson(
       res,
       201,
-      { ok: true, username },
+      { ok: true, username, quickPath: `/studio?key=${quickToken}` },
       { 'Set-Cookie': sessionCookieHeader(token, Math.floor(SESSION_TTL_MS / 1000)) }
     );
   }
@@ -465,6 +490,34 @@ async function handleApi(req, res, urlObj) {
     );
   }
 
+  if (method === 'POST' && pathname === '/api/auth/key-login') {
+    if (!isLoopback(req)) {
+      return sendJson(res, 403, { error: 'Secret quick-access links only work from localhost' });
+    }
+    const ip = req.socket?.remoteAddress || 'local';
+    if (isRateLimited(ip)) {
+      return sendJson(res, 429, { error: 'Too many failed login attempts. Wait 60 seconds and try again.' });
+    }
+    const authCfg = ensureQuickToken(readAuthConfig());
+    if (!authCfg) {
+      return sendJson(res, 400, { error: 'Admin account not set up yet' });
+    }
+    const body = await readJsonBody(req);
+    const key = String(body.key || '').trim();
+    if (!verifyQuickToken(key, authCfg.quickToken)) {
+      recordFailedLogin(ip);
+      return sendJson(res, 401, { error: 'Invalid or expired secret link key' });
+    }
+    loginAttempts.delete(ip);
+    const token = signSession(authCfg.username, authCfg.sessionSecret);
+    return sendJson(
+      res,
+      200,
+      { ok: true, username: authCfg.username },
+      { 'Set-Cookie': sessionCookieHeader(token, Math.floor(SESSION_TTL_MS / 1000)) }
+    );
+  }
+
   if (method === 'POST' && pathname === '/api/auth/logout') {
     const authCfg = readAuthConfig();
     if (authCfg) {
@@ -480,9 +533,33 @@ async function handleApi(req, res, urlObj) {
   }
 
   // Require valid authentication for all other API endpoints
-  const { setupRequired, session, authCfg } = getAuthenticatedSession(req);
+  const { setupRequired, session, authCfg: rawAuthCfg } = getAuthenticatedSession(req);
   if (setupRequired || !session) {
     return sendJson(res, 401, { error: 'Authentication required', setupRequired });
+  }
+  const authCfg = ensureQuickToken(rawAuthCfg);
+
+  if (method === 'GET' && pathname === '/api/auth/quick-link') {
+    return sendJson(res, 200, {
+      ok: true,
+      path: `/studio?key=${authCfg.quickToken}`,
+      key: authCfg.quickToken
+    });
+  }
+
+  if (method === 'POST' && pathname === '/api/auth/rotate-key') {
+    const newQuickToken = crypto.randomBytes(24).toString('hex');
+    const updated = {
+      ...authCfg,
+      quickToken: newQuickToken,
+      updatedAt: new Date().toISOString()
+    };
+    writeAuthConfig(updated);
+    return sendJson(res, 200, {
+      ok: true,
+      path: `/studio?key=${newQuickToken}`,
+      key: newQuickToken
+    });
   }
 
   if (method === 'POST' && pathname === '/api/auth/change-password') {
@@ -508,6 +585,7 @@ async function handleApi(req, res, urlObj) {
       salt,
       hash: hashPassword(newPassword, salt),
       sessionSecret,
+      quickToken: authCfg.quickToken || crypto.randomBytes(24).toString('hex'),
       createdAt: authCfg.createdAt,
       updatedAt: new Date().toISOString()
     };
@@ -728,6 +806,57 @@ async function handleApi(req, res, urlObj) {
     });
   }
 
+  if (method === 'POST' && pathname === '/api/git/publish') {
+    const body = await readJsonBody(req);
+    const rawMsg = String(body.message || 'Update portfolio content from Studio')
+      .replace(/[\r\n]+/g, ' ')
+      .trim()
+      .slice(0, 140);
+    const commitMsg = rawMsg || 'Update portfolio content from Studio';
+
+    buildPortfolio();
+
+    const runGit = (args) =>
+      new Promise((resolve, reject) => {
+        execFile('git', args, { cwd: BASE_DIR }, (err, stdout, stderr) => {
+          if (err) {
+            reject(new Error((stderr || stdout || err.message || 'Git command failed').trim()));
+          } else {
+            resolve((stdout || stderr || '').trim());
+          }
+        });
+      });
+
+    try {
+      await runGit(['add', '--all', '--', 'content', 'assets', 'index.html', 'pages/blogs']);
+      let hasStaged = false;
+      try {
+        await runGit(['diff', '--cached', '--quiet']);
+      } catch {
+        hasStaged = true;
+      }
+
+      if (!hasStaged) {
+        return sendJson(res, 200, {
+          ok: true,
+          pushed: false,
+          message: 'No portfolio content changes to publish.'
+        });
+      }
+
+      const commitOut = await runGit(['commit', '-m', commitMsg]);
+      const pushOut = await runGit(['push', 'origin', 'HEAD']);
+      return sendJson(res, 200, {
+        ok: true,
+        pushed: true,
+        message: commitMsg,
+        output: [commitOut, pushOut].filter(Boolean).join('\n')
+      });
+    } catch (err) {
+      return sendJson(res, 500, { error: `Publish failed: ${err.message}` });
+    }
+  }
+
   return sendJson(res, 404, { error: 'API route not found' });
 }
 
@@ -801,8 +930,14 @@ if (require.main === module) {
   resetAuthIfRequested();
   const server = createServer();
   server.listen(PORT, HOST, () => {
+    const authCfg = ensureQuickToken(readAuthConfig());
     console.log(`Portfolio server running at http://${HOST}:${PORT}`);
     console.log(`Local Studio (authenticated) available at http://${HOST}:${PORT}/studio`);
+    if (authCfg?.quickToken) {
+      console.log(`Secret Quick-Access Link: http://${HOST}:${PORT}/studio?key=${authCfg.quickToken}`);
+    } else {
+      console.log(`First-time setup: open http://${HOST}:${PORT}/studio to create your local admin & secret link.`);
+    }
   });
 }
 

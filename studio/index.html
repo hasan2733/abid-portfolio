@@ -12,18 +12,28 @@
 
   <!-- Offline / Static Fallback View -->
   <main class="auth-shell" id="offline-view" hidden>
-    <div class="auth-card">
-      <div class="auth-badge">Local Studio</div>
-      <h1>Local Backend Not Running</h1>
+    <div class="auth-card auth-card--wide">
+      <div class="auth-badge">Portfolio Admin Access</div>
+      <h1>Choose How You Want to Edit</h1>
       <p class="muted">
-        Portfolio Studio writes directly to your local repository files and runs <code>build.js</code>.
-        Start the local server from your project folder:
+        You can update your bio, projects, campus gallery, resume, and blogs directly online using your GitHub account — or run Local Studio on your computer for instant live preview and a secret 1-click bookmark link.
       </p>
-      <pre class="code-box">npm start</pre>
-      <p class="muted">Then open <code>http://127.0.0.1:8080/studio</code>.</p>
-      <div class="auth-actions">
-        <a class="btn btn-primary" href="../">Back to Portfolio</a>
-        <a class="btn btn-outline" href="../admin/">Open GitHub Decap CMS</a>
+
+      <div class="choice-card choice-card--primary">
+        <h3>Option 1 — Edit Online Anywhere (No Coding or Terminal)</h3>
+        <p class="muted small">
+          Sign in with GitHub to add blog posts, upload photos, update projects, or edit text right from your phone or browser. Saves automatically trigger a fresh site build.
+        </p>
+        <div class="auth-actions" style="margin-top:0.85rem;">
+          <a class="btn btn-primary" href="../admin/">Open Online Admin Panel &rarr;</a>
+          <a class="btn btn-outline" href="../">View Live Portfolio</a>
+        </div>
+      </div>
+
+      <div class="choice-card">
+        <h3>Option 2 — Run Local Studio on Your Computer</h3>
+        <p class="muted small">Run either command inside your <code>abid_protfolio</code> folder, then open <code>http://127.0.0.1:8080/studio</code> (or your Secret Quick-Access Bookmark Link printed in terminal):</p>
+        <pre class="code-box" style="margin:0.5rem 0;">./start-studio.sh   # or: npm start</pre>
       </div>
     </div>
   </main>
@@ -89,8 +99,9 @@
         <span class="save-state" id="save-state">All changes synced</span>
         <button class="btn btn-outline" type="button" id="btn-rebuild">Rebuild Site</button>
         <button class="btn btn-primary" type="button" id="btn-save-site">Save &amp; Rebuild</button>
+        <button class="btn btn-success" type="button" id="btn-publish">Publish Live &#9729;</button>
         <a class="btn btn-outline" href="../" target="_blank" rel="noopener noreferrer">Preview &#8599;</a>
-        <button class="btn btn-outline" type="button" id="btn-open-password">Password</button>
+        <button class="btn btn-outline" type="button" id="btn-open-password">Secret Link &amp; Lock</button>
         <button class="btn btn-ghost" type="button" id="btn-logout">Sign Out</button>
       </div>
     </header>
@@ -112,14 +123,26 @@
     </div>
   </div>
 
-  <!-- Password Modal -->
+  <!-- Password & Secret Link Modal -->
   <div class="modal" id="password-modal" hidden role="dialog" aria-modal="true" aria-labelledby="pwd-modal-title">
     <div class="modal-backdrop" data-close-modal="password-modal"></div>
-    <form class="modal-card" id="password-form">
+    <form class="modal-card modal-card--wide-sm" id="password-form">
       <div class="modal-header">
-        <h2 id="pwd-modal-title">Update Local Admin Credentials</h2>
+        <h2 id="pwd-modal-title">Secret Quick-Access Link &amp; Password</h2>
         <button class="icon-btn" type="button" data-close-modal="password-modal" aria-label="Close">&times;</button>
       </div>
+      <div class="secret-link-box">
+        <label for="secret-link-url">Local Secret Bookmark Link (1-Click Sign In)</label>
+        <p class="muted small" style="margin:0.15rem 0 0.5rem;">
+          Bookmark this link on your computer to open Studio directly without typing your password every time. Stored only in your private <code>.studio-auth.json</code> file.
+        </p>
+        <input id="secret-link-url" type="text" readonly value="Loading...">
+        <div class="upload-inline" style="margin-top:0.55rem;">
+          <button class="btn btn-primary btn-sm" type="button" id="btn-copy-secret-link">Copy Secret Link</button>
+          <button class="btn btn-outline btn-sm" type="button" id="btn-rotate-secret-link">Generate New Secret Link</button>
+        </div>
+      </div>
+      <hr class="modal-divider">
       <div class="field">
         <label for="pwd-username">Username</label>
         <input id="pwd-username" type="text" minlength="3" maxlength="40" required>

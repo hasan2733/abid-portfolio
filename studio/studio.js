@@ -73,7 +73,12 @@
       throw new Error("Backend did not return JSON");
     }
     if (!res.ok) {
-      if (res.status === 401 && url !== "/api/auth/login" && url !== "/api/auth/me") {
+      if (
+        res.status === 401 &&
+        url !== "/api/auth/login" &&
+        url !== "/api/auth/key-login" &&
+        url !== "/api/auth/me"
+      ) {
         showView("login");
       }
       throw new Error(data.error || `Request failed (${res.status})`);
@@ -102,7 +107,7 @@
     s.social = s.social || {};
     s.about = s.about || {};
     s.contact = s.contact || {};
-    s.orbit_badges = Array.isArray(s.orbit_badges) ? s.orbit_badges : ["AI / ML", "4.00 CGPA", "ICPC · Deep Learning"];
+    s.orbit_badges = Array.isArray(s.orbit_badges) ? s.orbit_badges : ["AI / ML", "ICPC · Deep Learning"];
     s.education = Array.isArray(s.education) ? s.education : [];
     s.achievements = Array.isArray(s.achievements) ? s.achievements : [];
     s.skills = Array.isArray(s.skills) ? s.skills : [];
@@ -253,8 +258,41 @@
     els.studioMain.innerHTML = `
       <div class="panel">
         <div class="panel-header">
-          <h2>Portfolio Overview</h2>
+          <h2>Quick Actions — Easy Mode</h2>
           <span class="muted small">Last build: ${esc(state.summary.timestamp || "Not built yet")}</span>
+        </div>
+        <div class="quick-actions-grid">
+          <button class="quick-action-btn" type="button" data-quick-tab="hero">
+            <strong>Edit Portrait &amp; Intro</strong>
+            <span>Change real photo, cartoon avatar &amp; bio tagline</span>
+          </button>
+          <button class="quick-action-btn" type="button" data-quick-tab="university">
+            <strong>+ Add Campus Photo</strong>
+            <span>Upload university memories &amp; pick crop focus</span>
+          </button>
+          <button class="quick-action-btn" type="button" data-quick-tab="projects" data-quick-new="project">
+            <strong>+ Add New Project</strong>
+            <span>Showcase code, live demo, video &amp; cover image</span>
+          </button>
+          <button class="quick-action-btn" type="button" data-quick-tab="blog" data-quick-new="post">
+            <strong>+ Write Blog Post</strong>
+            <span>Publish articles with clean cover &amp; tags</span>
+          </button>
+          <button class="quick-action-btn" type="button" data-quick-tab="about">
+            <strong>Update About &amp; CV</strong>
+            <span>Edit paragraphs or upload new Resume PDF</span>
+          </button>
+          <button class="quick-action-btn" type="button" id="btn-quick-secret">
+            <strong>Secret Quick Link</strong>
+            <span>Copy 1-click private bookmark link to sign in</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <h2>Portfolio Overview</h2>
+          <span class="muted small">${state.gitChanges.length ? `${state.gitChanges.length} uncommitted file(s)` : "Synced with git"}</span>
         </div>
         <div class="stat-grid">
           <div class="stat-card"><strong>${esc(state.summary.projectCount ?? state.projects.length)}</strong><span>Projects</span></div>
@@ -352,6 +390,17 @@
         ${state.gitChanges.length ? `<pre class="code-box">${esc(state.gitChanges.join("\n"))}</pre>` : '<p class="muted">Working tree is clean.</p>'}
       </div>
     `;
+
+    els.studioMain.querySelectorAll("[data-quick-tab]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (btn.dataset.quickNew === "project") state.editingProjectSlug = null;
+        if (btn.dataset.quickNew === "post") state.editingPostSlug = null;
+        state.activeTab = btn.dataset.quickTab;
+        renderActiveTab();
+      });
+    });
+
+    document.getElementById("btn-quick-secret")?.addEventListener("click", openSecurityModal);
 
     const bindColor = (pickerId, textId, key) => {
       const picker = document.getElementById(pickerId);
@@ -687,7 +736,15 @@
             </div>
             <div class="grid-2">
               <div class="field"><label>Location</label><input type="text" data-uni-field="location" data-idx="${i}" value="${esc(p.location || "")}"></div>
-              <div class="field"><label>Crop Position (X% Y%)</label><input type="text" data-uni-field="position" data-idx="${i}" value="${esc(p.position || "50% 50%")}"></div>
+              <div class="field">
+                <label>Crop Position (X% Y%)</label>
+                <input type="text" data-uni-field="position" data-idx="${i}" value="${esc(p.position || "50% 50%")}">
+                <div class="upload-inline" style="margin-top:0.35rem;">
+                  <button class="btn btn-outline btn-sm" type="button" data-uni-pos="50% 25%" data-idx="${i}">Top / Face</button>
+                  <button class="btn btn-outline btn-sm" type="button" data-uni-pos="50% 36%" data-idx="${i}">Upper Body</button>
+                  <button class="btn btn-outline btn-sm" type="button" data-uni-pos="50% 50%" data-idx="${i}">Center</button>
+                </div>
+              </div>
             </div>
             <div class="field" style="margin-bottom:0;"><label>Caption / Story</label><textarea data-uni-field="caption" data-idx="${i}">${esc(p.caption || "")}</textarea></div>
           </div>`
@@ -745,6 +802,19 @@
         setDirty(true);
       });
     });
+    els.studioMain.querySelectorAll("[data-uni-pos]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const idx = Number(btn.dataset.idx);
+        const pos = btn.dataset.uniPos;
+        photos[idx].position = pos;
+        const inputEl = els.studioMain.querySelector(`[data-uni-field="position"][data-idx="${idx}"]`);
+        if (inputEl) inputEl.value = pos;
+        const thumb = els.studioMain.querySelector(`[data-campus-idx="${idx}"] .thumb-preview`);
+        if (thumb) thumb.style.objectPosition = pos;
+        setDirty(true);
+      });
+    });
+
     els.studioMain.querySelectorAll("[data-uni-upload]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const idx = Number(btn.dataset.uniUpload);
@@ -1357,6 +1427,27 @@
     (renderers[state.activeTab] || renderOverviewTab)();
   }
 
+  async function refreshSecretLinkDisplay() {
+    const input = document.getElementById("secret-link-url");
+    if (!input) return;
+    input.value = "Loading...";
+    try {
+      const res = await api("/api/auth/quick-link");
+      input.value = window.location.origin + res.path;
+    } catch (err) {
+      input.value = err.message || "Unavailable";
+    }
+  }
+
+  function openSecurityModal() {
+    document.getElementById("pwd-username").value = state.username || "abid";
+    document.getElementById("pwd-current").value = "";
+    document.getElementById("pwd-new").value = "";
+    document.getElementById("pwd-error").textContent = "";
+    els.passwordModal.hidden = false;
+    refreshSecretLinkDisplay();
+  }
+
   // Event wiring
   els.studioNav.addEventListener("click", (e) => {
     const tab = e.target.closest(".nav-tab");
@@ -1377,18 +1468,72 @@
     }
   });
 
+  document.getElementById("btn-publish")?.addEventListener("click", async () => {
+    const btn = document.getElementById("btn-publish");
+    const prevText = btn ? btn.textContent : "";
+    try {
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = "Publishing...";
+      }
+      if (state.dirty) {
+        await api("/api/site", {
+          method: "PUT",
+          body: JSON.stringify(state.site)
+        });
+        setDirty(false);
+      }
+      const res = await api("/api/git/publish", {
+        method: "POST",
+        body: JSON.stringify({ message: "Update portfolio content from Studio" })
+      });
+      const gitRes = await api("/api/git/status");
+      state.gitChanges = gitRes.changes || [];
+      if (res.pushed) {
+        toast("Published live to GitHub Pages! Updates go live in ~1 min.", "success");
+      } else {
+        toast(res.message || "Everything is already up to date.", "info");
+      }
+      if (state.activeTab === "overview") renderActiveTab();
+    } catch (err) {
+      toast(err.message, "error");
+    } finally {
+      if (btn) {
+        btn.disabled = false;
+        btn.textContent = prevText;
+      }
+    }
+  });
+
+  document.getElementById("btn-copy-secret-link")?.addEventListener("click", async () => {
+    const input = document.getElementById("secret-link-url");
+    if (!input || !input.value.startsWith("http")) return;
+    try {
+      await navigator.clipboard.writeText(input.value);
+      toast("Secret quick-access link copied! Bookmark it locally.", "success");
+    } catch {
+      input.select();
+      toast("Select & copy the secret link above.", "info");
+    }
+  });
+
+  document.getElementById("btn-rotate-secret-link")?.addEventListener("click", async () => {
+    try {
+      const res = await api("/api/auth/rotate-key", { method: "POST" });
+      const input = document.getElementById("secret-link-url");
+      if (input) input.value = window.location.origin + res.path;
+      toast("Generated a fresh secret link (old link disabled).", "success");
+    } catch (err) {
+      toast(err.message, "error");
+    }
+  });
+
   document.getElementById("btn-logout").addEventListener("click", async () => {
     await api("/api/auth/logout", { method: "POST" });
     showView("login");
   });
 
-  document.getElementById("btn-open-password").addEventListener("click", () => {
-    document.getElementById("pwd-username").value = state.username || "abid";
-    document.getElementById("pwd-current").value = "";
-    document.getElementById("pwd-new").value = "";
-    document.getElementById("pwd-error").textContent = "";
-    els.passwordModal.hidden = false;
-  });
+  document.getElementById("btn-open-password").addEventListener("click", openSecurityModal);
 
   document.querySelectorAll("[data-close-modal]").forEach((el) => {
     el.addEventListener("click", () => {
@@ -1465,11 +1610,39 @@
   });
 
   async function init() {
+    const params = new URLSearchParams(window.location.search);
+    const urlKey = params.get("key");
     try {
       await api("/api/health");
+      if (urlKey) {
+        window.history.replaceState({}, "", window.location.pathname);
+      }
       const auth = await api("/api/auth/me");
       if (auth.setupRequired) {
         showView("setup");
+      } else if (urlKey) {
+        try {
+          const res = await api("/api/auth/key-login", {
+            method: "POST",
+            body: JSON.stringify({ key: urlKey })
+          });
+          state.username = res.username;
+          els.userPill.textContent = `@${res.username}`;
+          showView("studio");
+          await loadAllData();
+          toast("Signed in with secret quick link!", "success");
+        } catch (err) {
+          if (auth.authenticated) {
+            state.username = auth.username;
+            els.userPill.textContent = `@${auth.username}`;
+            showView("studio");
+            await loadAllData();
+          } else {
+            showView("login");
+            const errEl = document.getElementById("login-error");
+            if (errEl) errEl.textContent = err.message || "Secret link is invalid or was regenerated.";
+          }
+        }
       } else if (!auth.authenticated) {
         showView("login");
       } else {

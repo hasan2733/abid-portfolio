@@ -72,7 +72,6 @@ profile_mood_images:
   cool: ./assets/images/avatar-cool.jpg
 orbit_badges:
   - AI / ML
-  - 4.00 CGPA
   - ICPC · Deep Learning
 about:
   p1: >-

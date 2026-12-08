@@ -32,6 +32,7 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
 }
 
 body {
@@ -41,6 +42,8 @@ body {
   line-height: 1.65;
   color: var(--color-text);
   background: transparent;
+  overflow-x: clip;
+  max-width: 100%;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -202,11 +205,6 @@ ul {
 /* ===== Sections ===== */
 .section {
   padding: clamp(3.5rem, 8vw, 5.5rem) 0;
-}
-
-main > section:not(#hero) {
-  content-visibility: auto;
-  contain-intrinsic-size: 1px 520px;
 }
 
 .section--alt {
@@ -516,7 +514,7 @@ main > section:not(#hero) {
 /* ===== Achievements ===== */
 .achievements-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
   gap: 1.5rem;
 }
 
@@ -569,7 +567,7 @@ main > section:not(#hero) {
 /* ===== Certifications ===== */
 .cert-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
   gap: 1.5rem;
 }
 
@@ -730,7 +728,7 @@ main > section:not(#hero) {
 /* ===== Projects ===== */
 .projects-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
   gap: 1.5rem;
 }
 
@@ -1004,8 +1002,12 @@ main > section:not(#hero) {
     right: 0;
     flex-direction: column;
     align-items: stretch;
-    padding: 1rem;
-    background: var(--color-bg-alt);
+    max-height: calc(100dvh - var(--header-h));
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 0.85rem 1rem 1.25rem;
+    background: rgba(255, 255, 255, 0.97);
+    backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--color-border);
     box-shadow: var(--shadow-md);
     transform: translateY(-120%);
@@ -1035,13 +1037,17 @@ main > section:not(#hero) {
 
   .hero__grid {
     grid-template-columns: 1fr;
+    gap: 1.5rem;
     text-align: center;
   }
 
   .hero__photo-wrap {
     order: -1;
     display: flex;
+    flex-direction: column;
+    align-items: center;
     justify-content: center;
+    width: 100%;
   }
 
   .hero__actions,
@@ -1059,7 +1065,9 @@ main > section:not(#hero) {
 
   .testimonials-scroll {
     grid-template-columns: 1fr;
+    max-width: 100%;
     overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
     scroll-snap-type: x mandatory;
     display: flex;
     gap: 1rem;
@@ -1067,7 +1075,7 @@ main > section:not(#hero) {
   }
 
   .testimonial-card {
-    flex: 0 0 min(300px, 85vw);
+    flex: 0 0 min(300px, 84vw);
     scroll-snap-align: start;
   }
 }
@@ -1134,7 +1142,7 @@ main > section:not(#hero) {
 
 .campus-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
   gap: 1.5rem;
 }
 
@@ -1428,5 +1436,36 @@ main > section:not(#hero) {
 @media (max-width: 600px) {
   .campus-grid--masonry {
     column-count: 1;
+  }
+
+  .campus-lightbox {
+    padding: 0.65rem;
+  }
+
+  .campus-lightbox__dialog {
+    max-height: 94dvh;
+  }
+
+  .campus-lightbox__media-wrap,
+  .campus-lightbox__img {
+    max-height: 52dvh;
+  }
+
+  .campus-lightbox__nav {
+    width: 2.2rem;
+    height: 2.2rem;
+    font-size: 1.35rem;
+  }
+
+  .campus-lightbox__info {
+    padding: 1rem 1.15rem;
+  }
+
+  .achievement-card,
+  .cert-card,
+  .project-card,
+  .contact-info,
+  .contact-form-wrap {
+    padding: 1.25rem;
   }
 }
