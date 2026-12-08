@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Portfolio Studio — Admin</title>
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./studio.css?v=3">
+  <link rel="stylesheet" href="./studio.css?v=4">
 </head>
 <body>
   <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
@@ -188,8 +188,80 @@
     </div>
   </div>
 
-  <script src="./js-yaml.min.js?v=3"></script>
-  <script src="./github-backend.js?v=3"></script>
-  <script src="./studio.js?v=3"></script>
+  <!-- Optional Image Compression Modal -->
+  <div class="modal" id="compress-modal" hidden role="dialog" aria-modal="true" aria-labelledby="compress-modal-title">
+    <div class="modal-backdrop" data-close-modal="compress-modal"></div>
+    <div class="modal-card modal-card--wide">
+      <div class="modal-header">
+        <div>
+          <h2 id="compress-modal-title">Optimize Photo Before Upload (Optional)</h2>
+          <p class="muted small" style="margin:0.2rem 0 0;">Reduce 2–5+ MB photos without losing visible sharpness, or upload your original file unchanged.</p>
+        </div>
+        <button class="icon-btn" type="button" data-close-modal="compress-modal" aria-label="Close">&times;</button>
+      </div>
+
+      <div class="compress-compare">
+        <div class="compress-preview-card">
+          <div class="compress-preview-label">
+            <strong>Original File</strong>
+            <span class="pill" id="cmp-orig-meta">Calculating...</span>
+          </div>
+          <img class="compress-preview-img" id="cmp-orig-img" alt="Original photo preview">
+        </div>
+        <div class="compress-preview-card compress-preview-card--optimized">
+          <div class="compress-preview-label">
+            <strong>Compressed Preview</strong>
+            <span class="compress-savings-badge" id="cmp-new-meta">Preparing...</span>
+          </div>
+          <img class="compress-preview-img" id="cmp-new-img" alt="Compressed photo preview">
+        </div>
+      </div>
+
+      <div class="grid-3" style="margin-top:1rem;">
+        <div class="field">
+          <label for="cmp-preset">Quality Preset</label>
+          <select id="cmp-preset">
+            <option value="balanced" selected>Balanced High Quality (Recommended)</option>
+            <option value="ultra">Ultra Crisp (Portrait / Detail)</option>
+            <option value="compact">Lightweight (Fastest Page Load)</option>
+            <option value="custom">Custom Settings</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="cmp-format">Output Format</label>
+          <select id="cmp-format">
+            <option value="image/webp" selected>WebP (Smallest &amp; Modern)</option>
+            <option value="image/jpeg">JPEG (Universal)</option>
+            <option value="image/png">PNG (Lossless Format)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="cmp-maxdim">Max Width / Height</label>
+          <select id="cmp-maxdim">
+            <option value="1600" selected>1600 px (Ideal for Web)</option>
+            <option value="2048">2048 px (High Res)</option>
+            <option value="1280">1280 px (Compact)</option>
+            <option value="0">Keep Original Resolution</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field" id="cmp-quality-wrap">
+        <label for="cmp-quality">Compression Quality: <strong id="cmp-quality-val">86%</strong> <span class="muted small">(higher = sharper, slightly larger)</span></label>
+        <input id="cmp-quality" type="range" min="60" max="96" value="86" style="width:100%;">
+      </div>
+
+      <div class="compress-actions">
+        <button class="btn btn-ghost" type="button" data-close-modal="compress-modal">Cancel</button>
+        <button class="btn btn-outline" type="button" id="btn-upload-original">Upload Original</button>
+        <button class="btn btn-primary" type="button" id="btn-upload-compressed">Compress &amp; Upload</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./js-yaml.min.js?v=4"></script>
+  <script src="./image-compressor.js?v=4"></script>
+  <script src="./github-backend.js?v=4"></script>
+  <script src="./studio.js?v=4"></script>
 </body>
 </html>

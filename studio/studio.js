@@ -30,7 +30,8 @@
     toastStack: document.getElementById("toast-stack"),
     passwordModal: document.getElementById("password-modal"),
     mediaModal: document.getElementById("media-modal"),
-    mediaPickerGrid: document.getElementById("media-picker-grid")
+    mediaPickerGrid: document.getElementById("media-picker-grid"),
+    compressModal: document.getElementById("compress-modal")
   };
 
   function esc(val) {
@@ -178,6 +179,158 @@
     return "../" + relPath;
   }
 
+  async function performUpload(filename, dataUrl, folder, onUploaded, options = {}) {
+    try {
+      const data = await api("/api/upload", {
+        method: "POST",
+        body: JSON.stringify({
+          filename,
+          folder,
+          asResume: Boolean(options.asResume),
+          dataUrl
+        })
+      });
+      const mediaRes = await api("/api/media");
+      state.media = mediaRes.files || [];
+      toast(`Uploaded ${data.filename}`, "success");
+      onUploaded(data.path, data);
+    } catch (err) {
+      toast(err.message, "error");
+    }
+  }
+
+  async function openCompressModal(file, folder, onUploaded, options = {}) {
+    const opt = window.PortfolioImageOptimizer;
+    if (!opt || !els.compressModal) {
+      const fallbackUrl = await new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(String(reader.result || ""));
+        reader.onerror = () => reject(new Error("Could not read file"));
+        reader.readAsDataURL(file);
+      });
+      await performUpload(file.name, fallbackUrl, folder, onUploaded, options);
+      return;
+    }
+
+    const origDataUrl = await opt.readFileAsDataUrl(file);
+    const origBytes = opt.estimateDataUrlBytes(origDataUrl) || file.size;
+
+    const origImgEl = document.getElementById("cmp-orig-img");
+    const newImgEl = document.getElementById("cmp-new-img");
+    const origMetaEl = document.getElementById("cmp-orig-meta");
+    const newMetaEl = document.getElementById("cmp-new-meta");
+    const presetEl = document.getElementById("cmp-preset");
+    const formatEl = document.getElementById("cmp-format");
+    const maxDimEl = document.getElementById("cmp-maxdim");
+    const qualityEl = document.getElementById("cmp-quality");
+    const qualityValEl = document.getElementById("cmp-quality-val");
+    const qualityWrapEl = document.getElementById("cmp-quality-wrap");
+    const btnOrig = document.getElementById("btn-upload-original");
+    const btnComp = document.getElementById("btn-upload-compressed");
+
+    let latestCompressed = null;
+    let renderToken = 0;
+
+    origImgEl.src = origDataUrl;
+    origMetaEl.textContent = opt.formatBytes(origBytes);
+    newMetaEl.textContent = "Optimizing...";
+    btnOrig.textContent = `Upload Original (${opt.formatBytes(origBytes)})`;
+    btnComp.disabled = true;
+    btnOrig.disabled = false;
+
+    const applyPreset = (preset) => {
+      if (preset === "balanced") {
+        formatEl.value = "image/webp";
+        maxDimEl.value = "1600";
+        qualityEl.value = "86";
+      } else if (preset === "ultra") {
+        formatEl.value = "image/webp";
+        maxDimEl.value = "2048";
+        qualityEl.value = "92";
+      } else if (preset === "compact") {
+        formatEl.value = "image/webp";
+        maxDimEl.value = "1280";
+        qualityEl.value = "80";
+      }
+      qualityValEl.textContent = `${qualityEl.value}%`;
+    };
+
+    presetEl.value = "balanced";
+    applyPreset("balanced");
+
+    async function updatePreview() {
+      const currentRun = ++renderToken;
+      const fmt = formatEl.value;
+      qualityWrapEl.style.opacity = fmt === "image/png" ? "0.45" : "1";
+      qualityEl.disabled = fmt === "image/png";
+      qualityValEl.textContent = `${qualityEl.value}%`;
+      newMetaEl.textContent = "Compressing...";
+      btnComp.disabled = true;
+
+      try {
+        const res = await opt.compressDataUrl(origDataUrl, file.name, {
+          format: fmt,
+          maxDim: Number(maxDimEl.value),
+          quality: Number(qualityEl.value) / 100
+        });
+        if (currentRun !== renderToken) return;
+        latestCompressed = res;
+        origMetaEl.textContent = `${opt.formatBytes(res.origBytes)} · ${res.origWidth}×${res.origHeight}`;
+        newImgEl.src = res.dataUrl;
+        const diffLabel = res.savedPct > 0
+          ? `${res.savedPct}% smaller`
+          : res.savedPct < 0
+          ? `${Math.abs(res.savedPct)}% larger`
+          : "same size";
+        newMetaEl.textContent = `${opt.formatBytes(res.bytes)} · ${res.width}×${res.height} (${diffLabel})`;
+        btnComp.textContent = `Compress & Upload (${opt.formatBytes(res.bytes)})`;
+        btnComp.disabled = false;
+      } catch (err) {
+        if (currentRun !== renderToken) return;
+        newMetaEl.textContent = err.message || "Preview failed";
+      }
+    }
+
+    presetEl.onchange = () => {
+      if (presetEl.value !== "custom") applyPreset(presetEl.value);
+      updatePreview();
+    };
+    formatEl.onchange = () => {
+      presetEl.value = "custom";
+      updatePreview();
+    };
+    maxDimEl.onchange = () => {
+      presetEl.value = "custom";
+      updatePreview();
+    };
+    qualityEl.oninput = () => {
+      presetEl.value = "custom";
+      qualityValEl.textContent = `${qualityEl.value}%`;
+    };
+    qualityEl.onchange = () => {
+      presetEl.value = "custom";
+      updatePreview();
+    };
+
+    btnOrig.onclick = async () => {
+      btnOrig.disabled = true;
+      btnComp.disabled = true;
+      els.compressModal.hidden = true;
+      await performUpload(file.name, origDataUrl, folder, onUploaded, options);
+    };
+
+    btnComp.onclick = async () => {
+      if (!latestCompressed) return;
+      btnOrig.disabled = true;
+      btnComp.disabled = true;
+      els.compressModal.hidden = true;
+      await performUpload(latestCompressed.filename, latestCompressed.dataUrl, folder, onUploaded, options);
+    };
+
+    els.compressModal.hidden = false;
+    await updatePreview();
+  }
+
   function pickAndUpload(folder, onUploaded, options = {}) {
     const input = document.createElement("input");
     input.type = "file";
@@ -185,25 +338,20 @@
     input.addEventListener("change", () => {
       const file = input.files?.[0];
       if (!file) return;
+      if (
+        !options.asResume &&
+        !options.skipOptimizer &&
+        window.PortfolioImageOptimizer?.isCompressibleImage(file)
+      ) {
+        openCompressModal(file, folder, onUploaded, options).catch((err) => {
+          toast(err.message || "Could not prepare image", "error");
+        });
+        return;
+      }
+
       const reader = new FileReader();
       reader.onload = async () => {
-        try {
-          const data = await api("/api/upload", {
-            method: "POST",
-            body: JSON.stringify({
-              filename: file.name,
-              folder,
-              asResume: Boolean(options.asResume),
-              dataUrl: reader.result
-            })
-          });
-          const mediaRes = await api("/api/media");
-          state.media = mediaRes.files || [];
-          toast(`Uploaded ${data.filename}`, "success");
-          onUploaded(data.path, data);
-        } catch (err) {
-          toast(err.message, "error");
-        }
+        await performUpload(file.name, reader.result, folder, onUploaded, options);
       };
       reader.readAsDataURL(file);
     });

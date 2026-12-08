@@ -7,5 +7,186 @@
 </head>
 <body>
   <script src="https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js"></script>
+  <script src="../studio/image-compressor.js?v=4"></script>
+
+  <!-- Optional standalone photo compressor utility for Decap CMS -->
+  <style>
+    .cms-opt-fab {
+      position: fixed;
+      right: 1rem;
+      bottom: 1rem;
+      z-index: 9999;
+      padding: 0.55rem 0.95rem;
+      border-radius: 999px;
+      border: 1px solid rgba(44, 82, 130, 0.25);
+      background: #2c5282;
+      color: #fff;
+      font: 600 0.84rem/1.2 system-ui, -apple-system, sans-serif;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.2);
+      cursor: pointer;
+    }
+    .cms-opt-fab:hover { background: #1e3a5f; }
+    .cms-opt-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 10000;
+      display: grid;
+      place-items: center;
+      padding: 1rem;
+      background: rgba(15, 23, 42, 0.55);
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+    .cms-opt-modal[hidden] { display: none; }
+    .cms-opt-card {
+      width: min(560px, 100%);
+      max-height: 90vh;
+      overflow-y: auto;
+      background: #fff;
+      color: #1a1a2e;
+      border-radius: 12px;
+      padding: 1.35rem;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.3);
+    }
+    .cms-opt-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.75rem;
+      margin: 0.75rem 0;
+    }
+    .cms-opt-card img {
+      width: 100%;
+      height: 150px;
+      object-fit: contain;
+      background: #eef2f7;
+      border-radius: 8px;
+    }
+    .cms-opt-btns {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 0.55rem;
+      margin-top: 1rem;
+    }
+    .cms-opt-btn {
+      padding: 0.5rem 0.9rem;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      font: 600 0.85rem system-ui, sans-serif;
+      cursor: pointer;
+    }
+    .cms-opt-btn--primary {
+      background: #2c5282;
+      color: #fff;
+      border-color: #2c5282;
+    }
+    @media (max-width: 600px) {
+      .cms-opt-row { grid-template-columns: 1fr; }
+    }
+  </style>
+
+  <button class="cms-opt-fab" type="button" id="cms-opt-open">Compress Photo (Optional)</button>
+
+  <div class="cms-opt-modal" id="cms-opt-modal" hidden role="dialog" aria-modal="true" aria-labelledby="cms-opt-title">
+    <div class="cms-opt-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem;">
+        <h2 id="cms-opt-title" style="margin:0; font-size:1.1rem;">Optional Photo Compressor</h2>
+        <button class="cms-opt-btn" type="button" id="cms-opt-close">&times;</button>
+      </div>
+      <p style="margin:0.4rem 0 0.85rem; font-size:0.86rem; color:#475569;">
+        Shrink 2–5+ MB photos while preserving visual sharpness, then save &amp; upload to Media. Or skip this anytime to upload originals directly.
+      </p>
+      <input type="file" id="cms-opt-file" accept="image/*" style="width:100%; margin-bottom:0.75rem;">
+      <div class="cms-opt-row" id="cms-opt-preview-row" hidden>
+        <div>
+          <div style="font-size:0.8rem; font-weight:600; margin-bottom:0.35rem;">Original: <span id="cms-opt-orig-info"></span></div>
+          <img id="cms-opt-orig-img" alt="Original preview">
+        </div>
+        <div>
+          <div style="font-size:0.8rem; font-weight:600; margin-bottom:0.35rem; color:#276749;">Compressed: <span id="cms-opt-new-info"></span></div>
+          <img id="cms-opt-new-img" alt="Compressed preview">
+        </div>
+      </div>
+      <div class="cms-opt-row" id="cms-opt-ctrl-row" hidden>
+        <label style="font-size:0.82rem; font-weight:600;">
+          Format
+          <select id="cms-opt-format" style="width:100%; margin-top:0.25rem; padding:0.4rem; border-radius:6px; border:1px solid #cbd5e1;">
+            <option value="image/webp" selected>WebP (Smallest &amp; Sharp)</option>
+            <option value="image/jpeg">JPEG (Universal)</option>
+          </select>
+        </label>
+        <label style="font-size:0.82rem; font-weight:600;">
+          Max Dimension
+          <select id="cms-opt-maxdim" style="width:100%; margin-top:0.25rem; padding:0.4rem; border-radius:6px; border:1px solid #cbd5e1;">
+            <option value="1600" selected>1600 px (Balanced)</option>
+            <option value="2048">2048 px (High Detail)</option>
+            <option value="1280">1280 px (Compact)</option>
+          </select>
+        </label>
+      </div>
+      <div id="cms-opt-q-wrap" hidden style="font-size:0.82rem; font-weight:600;">
+        Quality: <span id="cms-opt-q-val">86%</span>
+        <input type="range" id="cms-opt-quality" min="65" max="96" value="86" style="width:100%;">
+      </div>
+      <div class="cms-opt-btns">
+        <button class="cms-opt-btn" type="button" id="cms-opt-cancel">Close</button>
+        <a class="cms-opt-btn cms-opt-btn--primary" id="cms-opt-download" hidden download>Download Compressed Photo</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const openBtn = document.getElementById("cms-opt-open");
+      const modal = document.getElementById("cms-opt-modal");
+      const fileInput = document.getElementById("cms-opt-file");
+      const closeModal = () => { modal.hidden = true; };
+      document.getElementById("cms-opt-close").onclick = closeModal;
+      document.getElementById("cms-opt-cancel").onclick = closeModal;
+      openBtn.onclick = () => { modal.hidden = false; };
+
+      let srcDataUrl = "";
+      let srcName = "";
+      const formatEl = document.getElementById("cms-opt-format");
+      const maxDimEl = document.getElementById("cms-opt-maxdim");
+      const qualEl = document.getElementById("cms-opt-quality");
+      const qualValEl = document.getElementById("cms-opt-q-val");
+      const dlLink = document.getElementById("cms-opt-download");
+
+      async function refresh() {
+        const opt = window.PortfolioImageOptimizer;
+        if (!srcDataUrl || !opt) return;
+        qualValEl.textContent = qualEl.value + "%";
+        const res = await opt.compressDataUrl(srcDataUrl, srcName, {
+          format: formatEl.value,
+          maxDim: Number(maxDimEl.value),
+          quality: Number(qualEl.value) / 100
+        });
+        document.getElementById("cms-opt-orig-info").textContent = `${opt.formatBytes(res.origBytes)} (${res.origWidth}×${res.origHeight})`;
+        document.getElementById("cms-opt-new-info").textContent = `${opt.formatBytes(res.bytes)} (${res.width}×${res.height}, ${res.savedPct}% smaller)`;
+        document.getElementById("cms-opt-new-img").src = res.dataUrl;
+        dlLink.href = res.dataUrl;
+        dlLink.download = res.filename;
+        dlLink.hidden = false;
+      }
+
+      fileInput.onchange = async () => {
+        const file = fileInput.files && fileInput.files[0];
+        const opt = window.PortfolioImageOptimizer;
+        if (!file || !opt) return;
+        srcName = file.name;
+        srcDataUrl = await opt.readFileAsDataUrl(file);
+        document.getElementById("cms-opt-orig-img").src = srcDataUrl;
+        document.getElementById("cms-opt-preview-row").hidden = false;
+        document.getElementById("cms-opt-ctrl-row").hidden = false;
+        document.getElementById("cms-opt-q-wrap").hidden = false;
+        await refresh();
+      };
+      formatEl.onchange = refresh;
+      maxDimEl.onchange = refresh;
+      qualEl.oninput = () => { qualValEl.textContent = qualEl.value + "%"; };
+      qualEl.onchange = refresh;
+    })();
+  </script>
 </body>
 </html>
