@@ -110,6 +110,144 @@ function darkenHex(hex, amount = 0.25) {
   return `#${[r, g, b].map(n => n.toString(16).padStart(2, '0')).join('')}`;
 }
 
+function normalizeSiteUrl(raw) {
+  const clean = String(raw || 'https://abidhasan27.me').trim().replace(/\/+$/, '');
+  return /^https?:\/\//i.test(clean) ? clean : 'https://abidhasan27.me';
+}
+
+function toAbsoluteUrl(urlOrPath, siteUrl) {
+  const val = String(urlOrPath || '').trim();
+  if (!val) return `${siteUrl}/`;
+  if (/^https?:\/\//i.test(val)) return val;
+  if (val.startsWith('./')) return `${siteUrl}/${val.slice(2)}`;
+  if (val.startsWith('/')) return `${siteUrl}${val}`;
+  return `${siteUrl}/${val}`;
+}
+
+function xmlEscape(str) {
+  return String(str || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&apos;');
+}
+
+function buildSeoMetaHtml({
+  title,
+  description,
+  canonicalUrl,
+  ogType = 'website',
+  imageUrl,
+  imageAlt = 'Abid Hasan portrait',
+  authorName = 'Abid Hasan',
+  siteName = 'Abid Hasan Portfolio',
+  publishedTime = ''
+}) {
+  const profileMeta = ogType === 'profile'
+    ? `\n  <meta property="profile:first_name" content="Abid">\n  <meta property="profile:last_name" content="Hasan">`
+    : '';
+  const articleMeta = ogType === 'article' && publishedTime
+    ? `\n  <meta property="article:published_time" content="${htmlEscape(publishedTime)}">\n  <meta property="article:author" content="${htmlEscape(authorName)}">`
+    : '';
+  return `<title>${htmlEscape(title)}</title>
+  <meta name="description" content="${htmlEscape(description)}">
+  <meta name="author" content="${htmlEscape(authorName)}">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="${htmlEscape(canonicalUrl)}">
+  <meta property="og:type" content="${htmlEscape(ogType)}">
+  <meta property="og:site_name" content="${htmlEscape(siteName)}">
+  <meta property="og:title" content="${htmlEscape(title)}">
+  <meta property="og:description" content="${htmlEscape(description)}">
+  <meta property="og:url" content="${htmlEscape(canonicalUrl)}">
+  <meta property="og:image" content="${htmlEscape(imageUrl)}">
+  <meta property="og:image:alt" content="${htmlEscape(imageAlt)}">${profileMeta}${articleMeta}
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="${htmlEscape(title)}">
+  <meta name="twitter:description" content="${htmlEscape(description)}">
+  <meta name="twitter:image" content="${htmlEscape(imageUrl)}">`;
+}
+
+function buildPersonEntity(content, siteUrl) {
+  const name = content.hero_title || 'Abid Hasan';
+  const githubUrl = sanitizeUrl(content.social?.github, 'https://github.com/hasan2733');
+  const linkedinUrl = sanitizeUrl(content.social?.linkedin, 'https://www.linkedin.com/in/abidhasan720');
+  const profileImg = toAbsoluteUrl(sanitizeUrl(content.profile_image, './assets/images/profile-placeholder.jpg'), siteUrl);
+  const sameAs = [githubUrl, linkedinUrl].filter(u => u && u !== '#');
+  const skillNames = (Array.isArray(content.skills) ? content.skills : [])
+    .flatMap(s => String(s?.items || '').split(',').map(i => i.trim()).filter(Boolean));
+  const knowsAbout = Array.from(new Set([
+    'Artificial Intelligence',
+    'Machine Learning',
+    'Deep Learning',
+    'Software Development',
+    'Open Source Software',
+    ...skillNames
+  ])).slice(0, 20);
+
+  return {
+    '@type': 'Person',
+    '@id': `${siteUrl}/#person`,
+    name,
+    url: `${siteUrl}/`,
+    image: profileImg,
+    jobTitle: content.hero_role || 'Computer Science Student & AI/ML Software Developer',
+    description: content.site_description || 'Computer Science and Engineering student at Southeast University, Bangladesh.',
+    affiliation: {
+      '@type': 'CollegeOrUniversity',
+      name: 'Southeast University',
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: 'Dhaka',
+        addressCountry: 'BD'
+      }
+    },
+    alumniOf: {
+      '@type': 'CollegeOrUniversity',
+      name: 'Southeast University'
+    },
+    homeLocation: {
+      '@type': 'Country',
+      name: 'Bangladesh'
+    },
+    knowsAbout,
+    sameAs
+  };
+}
+
+function buildHomeJsonLd(content, siteUrl) {
+  const title = content.site_title || 'Abid Hasan — CSE Student at Southeast University | AI/ML & Software Developer, Bangladesh';
+  const person = buildPersonEntity(content, siteUrl);
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'WebSite',
+        '@id': `${siteUrl}/#website`,
+        url: `${siteUrl}/`,
+        name: `${content.hero_title || 'Abid Hasan'} Portfolio`,
+        publisher: { '@id': `${siteUrl}/#person` }
+      },
+      {
+        '@type': 'ProfilePage',
+        '@id': `${siteUrl}/#profilepage`,
+        url: `${siteUrl}/`,
+        name: title,
+        isPartOf: { '@id': `${siteUrl}/#website` },
+        mainEntity: { '@id': `${siteUrl}/#person` }
+      },
+      person
+    ]
+  };
+}
+
+function replaceSeoMetaAndSchema(html, metaHtml, schemaObj) {
+  const jsonLd = JSON.stringify(schemaObj, null, 2).replace(/</g, '\\u003c');
+  return html
+    .replace(/<!-- SEO_META_START -->[\s\S]*?<!-- SEO_META_END -->/, `<!-- SEO_META_START -->\n  ${metaHtml}\n  <!-- SEO_META_END -->`)
+    .replace(/<script type="application\/ld\+json" id="structured-data">[\s\S]*?<\/script>/, `<script type="application/ld+json" id="structured-data">\n${jsonLd}\n  </script>`);
+}
+
 function toBlogRelPath(assetPath, fallback) {
   const clean = sanitizeUrl(assetPath, fallback);
   if (clean.startsWith('./')) return `../../${clean.slice(2)}`;
@@ -138,7 +276,13 @@ function renderPicture(src, imgTagHtml) {
 }
 
 function renderMarkdown(body) {
+  const renderer = new marked.Renderer();
+  renderer.heading = function ({ tokens, depth }) {
+    const level = Math.min(6, depth + 1);
+    return `<h${level}>${this.parser.parseInline(tokens)}</h${level}>\n`;
+  };
   return marked.parse(body, {
+    renderer,
     gfm: true,
     breaks: false,
     html: false
@@ -241,9 +385,10 @@ function generateProjectsHTML(projects) {
     const hasVideo = project.video_url && project.video_url !== '';
     const rawImage = String(project.image || '').replace(/^\.\.\/assets\//, './assets/');
     const imageSrc = sanitizeUrl(rawImage, './assets/images/projects/project-1.png');
+    const detailHref = `./pages/projects/${htmlEscape(project.filename)}.html`;
     const imgHtml = renderPicture(
       imageSrc,
-      `<img class="project-card__img" src="${htmlEscape(imageSrc)}" alt="${htmlEscape(project.title)} preview" loading="lazy" decoding="async">`
+      `<img class="project-card__img" src="${htmlEscape(imageSrc)}" alt="${htmlEscape(project.title)} software project screenshot" width="640" height="380" loading="lazy" decoding="async">`
     );
     return `
     <article class="project-card project-card--has-bg reveal reveal-delay-${Math.min(index + 1, 4)}">
@@ -251,18 +396,38 @@ function generateProjectsHTML(projects) {
         ${imgHtml}
       </div>
       <div class="project-card__body">
-        <h3 class="project-card__title">${htmlEscape(project.title)}</h3>
+        <h3 class="project-card__title"><a href="${detailHref}">${htmlEscape(project.title)}</a></h3>
         <p class="project-card__desc">${htmlEscape(project.description)}</p>
         <ul class="chip-list chip-list--sm">
           ${techList.map(tech => `<li class="chip">${htmlEscape(capitalizeFirstLetter(tech))}</li>`).join('')}
         </ul>
         <div class="project-card__links">
-          ${hasGithub ? `<a href="${htmlEscape(sanitizeUrl(project.github_url))}" class="project-link" target="_blank" rel="noopener noreferrer">Source Code</a>` : ''}
-          ${hasDemo ? `<a href="${htmlEscape(sanitizeUrl(project.demo_url))}" class="project-link" target="_blank" rel="noopener noreferrer">Demo</a>` : ''}
-          ${hasVideo ? `<a href="${htmlEscape(sanitizeUrl(project.video_url))}" class="project-link" target="_blank" rel="noopener noreferrer">Video</a>` : ''}
+          <a href="${detailHref}" class="project-link">${htmlEscape(project.title)} details</a>
+          ${hasGithub ? `<a href="${htmlEscape(sanitizeUrl(project.github_url))}" class="project-link" target="_blank" rel="noopener noreferrer" aria-label="View ${htmlEscape(project.title)} source code on GitHub">GitHub repo</a>` : ''}
+          ${hasDemo ? `<a href="${htmlEscape(sanitizeUrl(project.demo_url))}" class="project-link" target="_blank" rel="noopener noreferrer" aria-label="Open ${htmlEscape(project.title)} live site">Live site</a>` : ''}
+          ${hasVideo ? `<a href="${htmlEscape(sanitizeUrl(project.video_url))}" class="project-link" target="_blank" rel="noopener noreferrer" aria-label="Watch ${htmlEscape(project.title)} demo video">Demo video</a>` : ''}
         </div>
       </div>
     </article>`;
+  }).join('');
+}
+
+function generateOpenSourceHTML(list) {
+  if (!Array.isArray(list) || list.length === 0) return '';
+  return list.map((item, index) => {
+    const repoName = item.project || 'Open Source Project';
+    const repoUrl = sanitizeUrl(item.repo_url, 'https://github.com/hasan2733');
+    const prUrl = sanitizeUrl(item.pr_url, repoUrl);
+    return `
+        <article class="opensource-card reveal reveal-delay-${Math.min((index % 3) + 1, 3)}">
+          <span class="opensource-card__badge">${htmlEscape(item.category || 'Open Source')}</span>
+          <h3 class="opensource-card__title">${htmlEscape(repoName)}</h3>
+          <p class="opensource-card__desc">${htmlEscape(item.summary || '')}</p>
+          <div class="opensource-card__links">
+            <a href="${htmlEscape(prUrl)}" target="_blank" rel="noopener noreferrer" aria-label="View merged pull request in ${htmlEscape(repoName)}">Merged PR on GitHub</a>
+            <a href="${htmlEscape(repoUrl)}" target="_blank" rel="noopener noreferrer" aria-label="Open ${htmlEscape(repoName)} GitHub repository">Repository</a>
+          </div>
+        </article>`;
   }).join('');
 }
 
@@ -286,7 +451,7 @@ function generateBlogCardsHTML(blogPosts) {
   }).join('');
 }
 
-function updateHeroSection(content, resumeContent, html) {
+function updateHeroSection(content, resumeContent, html, siteUrl) {
   let result = html;
   const logoText = content.logo_text || content.hero_title || 'Abid Hasan';
   const footerName = content.footer_name || content.hero_title || 'Abid Hasan';
@@ -297,17 +462,25 @@ function updateHeroSection(content, resumeContent, html) {
   const githubUrl = sanitizeUrl(content.social?.github, 'https://github.com/hasan2733');
   const linkedinUrl = sanitizeUrl(content.social?.linkedin, 'https://www.linkedin.com/in/abidhasan720');
   const emailAddr = content.social?.email || content.contact?.email || 'abid.hasan.tng@gmail.com';
+  const profileImage = sanitizeUrl(content.profile_image, './assets/images/profile-placeholder.jpg');
+  const profileAlt = content.profile_image_alt || `${logoText} — portrait`;
+  const siteTitle = content.site_title || `${logoText} — CSE Student at Southeast University | AI/ML & Software Developer, Bangladesh`;
+  const siteDesc = content.site_description || 'Portfolio of Abid Hasan, Computer Science and Engineering student at Southeast University, Bangladesh.';
 
-  result = result.replace(
-    /<title>[\s\S]*?<\/title>/,
-    `<title>${htmlEscape(content.site_title || `${logoText} | Portfolio`)}</title>`
+  result = replaceSeoMetaAndSchema(
+    result,
+    buildSeoMetaHtml({
+      title: siteTitle,
+      description: siteDesc,
+      canonicalUrl: `${siteUrl}/`,
+      ogType: 'profile',
+      imageUrl: toAbsoluteUrl(profileImage, siteUrl),
+      imageAlt: profileAlt,
+      authorName: logoText,
+      siteName: `${logoText} Portfolio`
+    }),
+    buildHomeJsonLd(content, siteUrl)
   );
-  if (content.site_description) {
-    result = result.replace(
-      /<meta name="description" content="[^"]*">/,
-      `<meta name="description" content="${htmlEscape(content.site_description)}">`
-    );
-  }
   result = result.replace(
     /<style id="theme-vars">[\s\S]*?<\/style>/,
     `<style id="theme-vars">${buildThemeCss(content.theme)}</style>`
@@ -342,18 +515,14 @@ function updateHeroSection(content, resumeContent, html) {
 
   result = result.replace(
     /<p class="hero__eyebrow">[\s\S]*?<\/p>/,
-    `<p class="hero__eyebrow"><span class="hero__eyebrow-dot" aria-hidden="true"></span>${htmlEscape(content.hero_eyebrow || 'Open to AI/ML Internships')}</p>`
+    `<p class="hero__eyebrow"><span class="hero__eyebrow-dot" aria-hidden="true"></span>${htmlEscape(content.hero_eyebrow || 'CSE Student · Southeast University, Bangladesh')}</p>`
   );
+  const roleText = content.hero_role || 'Computer Science Student at Southeast University · AI/ML & Open-Source Contributor';
   result = result.replace(
     /<h1 class="hero__title">[\s\S]*?<\/h1>/,
-    `<h1 class="hero__title"><span class="hero__title-text">${htmlEscape(content.hero_title || 'Abid Hasan')}</span></h1>`
+    `<h1 class="hero__title"><span class="hero__title-text">${htmlEscape(content.hero_title || 'Abid Hasan')}</span><span class="visually-hidden"> — </span><span class="hero__role hero__title-sub" data-role-text="${htmlEscape(roleText)}">${htmlEscape(roleText)}</span></h1>`
   );
-  const roleText = content.hero_role || 'Computer Science Student & Aspiring AI/ML Engineer';
-  result = result.replace(
-    /<p class="hero__role" data-role-text="[^"]*">[\s\S]*?<\/p>/,
-    `<p class="hero__role" data-role-text="${htmlEscape(roleText)}">${htmlEscape(roleText)}</p>`
-  );
-  const taglineText = content.hero_tagline || 'Building intelligent systems with a focus on Deep Learning and clean software engineering. Passionate about solving complex problems and continuous learning in the AI space.';
+  const taglineText = content.hero_tagline || 'Computer Science and Engineering (CSE) student in Bangladesh focusing on AI/ML, Deep Learning, full-stack software development, and open-source contribution.';
   result = result.replace(
     /<p class="hero__tagline">[\s\S]*?<\/p>/,
     `<p class="hero__tagline">${htmlEscape(taglineText)}</p>`
@@ -365,7 +534,7 @@ function updateHeroSection(content, resumeContent, html) {
                 <a class="btn btn--primary" href="${htmlEscape(resumeFile)}" target="_blank" rel="noopener noreferrer">${htmlEscape(resumeLabel)}</a>
                 <a class="btn btn--secondary" href="${htmlEscape(resumeFile)}" download="${htmlEscape(resumeDownload)}">Download
                   PDF</a>
-                <a class="btn btn--outline" href="#contact">Contact Me</a>
+                <a class="btn btn--outline" href="#projects">View Projects</a>
               </div>`
   );
 
@@ -382,10 +551,7 @@ function updateHeroSection(content, resumeContent, html) {
     `$1mailto:${htmlEscape(emailAddr)}$2`
   );
 
-  const profileImage = sanitizeUrl(content.profile_image, './assets/images/profile-placeholder.jpg');
-  const profileAlt = content.profile_image_alt || `${logoText} — portrait`;
   const profilePos = String(content.profile_image_position || '50% 34%').replace(/[^0-9a-zA-Z%., -]/g, '');
-
   const cartoonImage = sanitizeUrl(content.profile_cartoon_image, './assets/images/profile-cartoon.jpg');
   const cartoonAlt = content.profile_cartoon_alt || `${logoText} — computer-generated 3D cartoon avatar`;
   const cartoonPos = String(content.profile_cartoon_position || '50% 42%').replace(/[^0-9a-zA-Z%., -]/g, '');
@@ -440,28 +606,45 @@ function updateHeroSection(content, resumeContent, html) {
     /<p>&copy; <span id="year"><\/span> .*?\. All rights reserved\.<\/p>/,
     `<p>&copy; <span id="year"></span> ${htmlEscape(footerName)}. All rights reserved.</p>`
   );
-  result = result.replace(
-    /(<div class="site-footer__links">[\s\S]*?<a href=")[^"]*(" target="_blank" rel="noopener noreferrer" class="footer-link">GitHub<\/a>)/,
-    `$1${htmlEscape(githubUrl)}$2`
-  );
-  result = result.replace(
-    /(GitHub<\/a>[\s\S]*?<a href=")[^"]*(" target="_blank" rel="noopener noreferrer" class="footer-link">LinkedIn<\/a>)/,
-    `$1${htmlEscape(linkedinUrl)}$2`
+  result = replaceDivContents(
+    result,
+    'site-footer__links',
+    `
+        <a href="#hero" class="footer-link">Home</a>
+        <a href="./pages/projects/index.html" class="footer-link">Projects</a>
+        <a href="#open-source" class="footer-link">Open Source</a>
+        <a href="./pages/blogs/index.html" class="footer-link">Blog</a>
+        <a href="${htmlEscape(resumeFile)}" target="_blank" rel="noopener noreferrer" class="footer-link">Resume</a>
+        <a href="${htmlEscape(githubUrl)}" target="_blank" rel="noopener noreferrer" class="footer-link">GitHub</a>
+        <a href="${htmlEscape(linkedinUrl)}" target="_blank" rel="noopener noreferrer" class="footer-link">LinkedIn</a>
+        <a href="#contact" class="footer-link">Contact</a>
+      `
   );
 
   return result;
 }
 
-function updateAboutSection(content, html) {
+function updateAboutSection(content, resumeContent, html) {
   const paragraphs = Array.isArray(content.about?.paragraphs) && content.about.paragraphs.length
     ? content.about.paragraphs
     : [
-        content.about?.p1 || 'I am a fourth-year Computer Science and Engineering undergraduate at Southeast University.',
+        content.about?.p1 || 'I am Abid Hasan, a Computer Science and Engineering undergraduate at Southeast University, Bangladesh.',
         content.about?.p2 || '',
         content.about?.p3 || ''
       ].filter(Boolean);
 
-  const aboutContent = `\n      ${paragraphs.map(p => `<p>${htmlEscape(p)}</p>`).join('\n      ')}\n    `;
+  const githubUrl = sanitizeUrl(content.social?.github, 'https://github.com/hasan2733');
+  const linkedinUrl = sanitizeUrl(content.social?.linkedin, 'https://www.linkedin.com/in/abidhasan720');
+  const resumeFile = `./assets/${String(resumeContent?.filename || 'resume.pdf').replace(/^\/+/, '')}`;
+
+  const aboutContent = `\n      ${paragraphs.map(p => `<p>${htmlEscape(p)}</p>`).join('\n      ')}
+      <div class="about__links">
+        <a class="about__link-pill" href="#projects">Featured Projects</a>
+        <a class="about__link-pill" href="#open-source">Open Source Contributions</a>
+        <a class="about__link-pill" href="${htmlEscape(resumeFile)}" target="_blank" rel="noopener noreferrer">View Resume PDF</a>
+        <a class="about__link-pill" href="${htmlEscape(githubUrl)}" target="_blank" rel="noopener noreferrer">GitHub Profile</a>
+        <a class="about__link-pill" href="${htmlEscape(linkedinUrl)}" target="_blank" rel="noopener noreferrer">LinkedIn Profile</a>
+      </div>\n    `;
   return replaceDivContents(html, 'about__content', aboutContent);
 }
 
@@ -589,7 +772,7 @@ function updateUniversityLifeSection(content, html) {
     const featuredClass = photo.featured ? ' campus-card--featured' : '';
     const campusImgHtml = renderPicture(
       imgSrc,
-      `<img class="campus-card__img" src="${htmlEscape(imgSrc)}" alt="${htmlEscape(photo.title || 'University life photo')}" loading="lazy" decoding="async" style="object-position: ${htmlEscape(pos)};">`
+      `<img class="campus-card__img" src="${htmlEscape(imgSrc)}" alt="${htmlEscape(photo.title || 'University life photo')}" width="640" height="400" loading="lazy" decoding="async" style="object-position: ${htmlEscape(pos)};">`
     );
     return `
           <button class="campus-card${featuredClass} reveal reveal-delay-${Math.min((idx % 3) + 1, 3)}"
@@ -628,16 +811,26 @@ function updateUniversityLifeSection(content, html) {
     `);
 }
 
-function updateContactSection(content, html) {
+function updateContactSection(content, resumeContent, html) {
   let result = html;
   const contactDesc = content.contact?.description || 'I am open to collaboration, internship opportunities, and questions about my work. Fill out the form or reach me directly.';
   const contactEmail = content.contact?.email || content.social?.email || 'abid.hasan.tng@gmail.com';
   const redirectUrl = sanitizeUrl(content.contact?.redirect_url, 'https://abidhasan27.me/#contact');
   const formEndpoint = sanitizeUrl(content.contact?.form_endpoint, 'https://formsubmit.co/abid.hasan.tng@gmail.com');
+  const githubUrl = sanitizeUrl(content.social?.github, 'https://github.com/hasan2733');
+  const linkedinUrl = sanitizeUrl(content.social?.linkedin, 'https://www.linkedin.com/in/abidhasan720');
+  const resumeFile = `./assets/${String(resumeContent?.filename || 'resume.pdf').replace(/^\/+/, '')}`;
 
   result = replaceDivContents(result, 'contact-info', `
             <p>${htmlEscape(contactDesc)}</p>
             <p class="contact-info__email"><strong>Email:</strong> <a href="mailto:${htmlEscape(contactEmail)}">${htmlEscape(contactEmail)}</a></p>
+            <div class="contact-info__links">
+              <a href="${htmlEscape(githubUrl)}" target="_blank" rel="noopener noreferrer">GitHub (@hasan2733)</a>
+              <a href="${htmlEscape(linkedinUrl)}" target="_blank" rel="noopener noreferrer">LinkedIn (Abid Hasan)</a>
+              <a href="${htmlEscape(resumeFile)}" target="_blank" rel="noopener noreferrer">Resume PDF</a>
+              <a href="./pages/projects/index.html">Project Pages</a>
+              <a href="./pages/blogs/index.html">Blog</a>
+            </div>
           `);
 
   result = result.replace(
@@ -656,7 +849,7 @@ function updateContactSection(content, html) {
 function updateProjectsOnMainPage(content, projects, html) {
   const secCfg = content.sections?.projects || {};
   const title = secCfg.title || 'Projects';
-  const subtitle = secCfg.subtitle || 'Selected work and experiments';
+  const subtitle = secCfg.subtitle || 'Selected AI/ML, web, mobile, and embedded engineering work';
   const projectsGrid = generateProjectsHTML(projects);
 
   return replaceSectionContents(html, 'projects', `
@@ -666,8 +859,29 @@ function updateProjectsOnMainPage(content, projects, html) {
         <p class="section__subtitle">${htmlEscape(subtitle)}</p>
       </header>
       <div class="projects-grid">${projectsGrid}</div>
+      <div class="section__footer-link">
+        <a class="btn btn--outline" href="./pages/projects/index.html">Browse all project pages &rarr;</a>
+      </div>
     </div>
   `);
+}
+
+function updateOpenSourceSection(content, html) {
+  const secCfg = content.sections?.open_source || {};
+  const title = secCfg.title || 'Open Source Contributions';
+  const subtitle = secCfg.subtitle || 'Merged pull requests across AI tooling, search utilities, and developer tools';
+  const list = Array.isArray(content.open_source) ? content.open_source : [];
+  const cardsHtml = generateOpenSourceHTML(list);
+
+  return replaceSectionContents(html, 'open-source', `
+      <div class="container">
+        <header class="section__header reveal">
+          <h2 class="section__title">${htmlEscape(title)}</h2>
+          <p class="section__subtitle">${htmlEscape(subtitle)}</p>
+        </header>
+        <div class="opensource-grid">${cardsHtml}</div>
+      </div>
+    `);
 }
 
 function applySectionConfigs(content, html) {
@@ -677,12 +891,13 @@ function applySectionConfigs(content, html) {
     achievements: ['Achievements', 'Milestones and recognition'],
     certifications: ['Certifications', 'Online courses and credentials'],
     skills: ['Skills', 'Technologies I work with'],
-    projects: ['Projects', 'Selected work and experiments'],
+    projects: ['Projects', 'Selected AI/ML, web, mobile, and embedded engineering work'],
+    open_source: ['Open Source Contributions', 'Merged pull requests across AI tooling, search utilities, and developer tools'],
     university_life: ['University Life', 'Moments, contests, and campus memories at Southeast University'],
     testimonials: ['Testimonials', 'What people say about me'],
     contact: ['Contact', 'Send me a message']
   };
-  const idMap = { university_life: 'university-life' };
+  const idMap = { university_life: 'university-life', open_source: 'open-source' };
 
   let result = html;
   for (const [key, [defTitle, defSub]] of Object.entries(defaults)) {
@@ -712,6 +927,7 @@ function buildPortfolio() {
       demo_url: data.demo_url || '',
       video_url: data.video_url || '',
       image: data.image || '',
+      date: data.date ? String(data.date) : '',
       featured: Boolean(data.featured),
       order: Number(data.order) || 0
     };
@@ -735,28 +951,7 @@ function buildPortfolio() {
   });
   blogPosts.sort((a, b) => String(b.date).localeCompare(String(a.date)));
 
-  const indexPath = path.join(BASE_DIR, 'index.html');
-  let finalIndex = fs.readFileSync(indexPath, 'utf8');
-  finalIndex = updateHeroSection(siteContent, resumeContent, finalIndex);
-  finalIndex = updateAboutSection(siteContent, finalIndex);
-  finalIndex = updateEducationSection(siteContent, finalIndex);
-  finalIndex = updateAchievementsSection(siteContent, finalIndex);
-  finalIndex = updateSkillsSection(siteContent, finalIndex);
-  finalIndex = updateCertificationsSection(siteContent, finalIndex);
-  finalIndex = updateProjectsOnMainPage(siteContent, projects, finalIndex);
-  finalIndex = updateUniversityLifeSection(siteContent, finalIndex);
-  finalIndex = updateTestimonialsSection(siteContent, finalIndex);
-  finalIndex = updateContactSection(siteContent, finalIndex);
-  finalIndex = applySectionConfigs(siteContent, finalIndex);
-  fs.writeFileSync(indexPath, finalIndex);
-
-  const blogPostsDir = path.join(BASE_DIR, 'pages/blogs');
-  if (!fs.existsSync(blogPostsDir)) {
-    fs.mkdirSync(blogPostsDir, { recursive: true });
-  }
-
-  const blogIndexPath = path.join(blogPostsDir, 'index.html');
-  let blogIndexContent = fs.readFileSync(blogIndexPath, 'utf8');
+  const siteUrl = normalizeSiteUrl(siteContent.canonical_url);
   const logoText = siteContent.logo_text || siteContent.hero_title || 'Abid Hasan';
   const footerName = siteContent.footer_name || siteContent.hero_title || 'Abid Hasan';
   const githubUrl = sanitizeUrl(siteContent.social?.github, 'https://github.com/hasan2733');
@@ -765,6 +960,298 @@ function buildPortfolio() {
   const themeCss = buildThemeCss(siteContent.theme);
   const particlesFlag = siteContent.theme?.enable_particles === false ? 'false' : 'true';
   const spotlightFlag = siteContent.theme?.enable_spotlight === false ? 'false' : 'true';
+  const defaultProfileAbs = toAbsoluteUrl(sanitizeUrl(siteContent.profile_image, './assets/images/profile-placeholder.jpg'), siteUrl);
+  const personEntity = buildPersonEntity(siteContent, siteUrl);
+
+  const indexPath = path.join(BASE_DIR, 'index.html');
+  let finalIndex = fs.readFileSync(indexPath, 'utf8');
+  finalIndex = updateHeroSection(siteContent, resumeContent, finalIndex, siteUrl);
+  finalIndex = updateAboutSection(siteContent, resumeContent, finalIndex);
+  finalIndex = updateEducationSection(siteContent, finalIndex);
+  finalIndex = updateAchievementsSection(siteContent, finalIndex);
+  finalIndex = updateSkillsSection(siteContent, finalIndex);
+  finalIndex = updateCertificationsSection(siteContent, finalIndex);
+  finalIndex = updateProjectsOnMainPage(siteContent, projects, finalIndex);
+  finalIndex = updateOpenSourceSection(siteContent, finalIndex);
+  finalIndex = updateUniversityLifeSection(siteContent, finalIndex);
+  finalIndex = updateTestimonialsSection(siteContent, finalIndex);
+  finalIndex = updateContactSection(siteContent, resumeContent, finalIndex);
+  finalIndex = applySectionConfigs(siteContent, finalIndex);
+  fs.writeFileSync(indexPath, finalIndex);
+
+  // Dedicated Project Archive & Detail Pages
+  const projectsPagesDir = path.join(BASE_DIR, 'pages/projects');
+  if (!fs.existsSync(projectsPagesDir)) {
+    fs.mkdirSync(projectsPagesDir, { recursive: true });
+  }
+
+  function renderSubpageNav(activeKey) {
+    return `<header class="site-header" id="top">
+    <nav class="nav container" aria-label="Main navigation">
+      <a class="nav__logo" href="../../">${htmlEscape(logoText)}</a>
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu">
+        <span class="nav__toggle-bar"></span>
+        <span class="nav__toggle-bar"></span>
+        <span class="nav__toggle-bar"></span>
+      </button>
+      <ul class="nav__menu" id="nav-menu">
+        <li><a class="nav__link" href="../../#hero">Home</a></li>
+        <li><a class="nav__link" href="../../#about">About</a></li>
+        <li><a class="nav__link" href="../../#education">Education</a></li>
+        <li><a class="nav__link" href="../../#achievements">Awards</a></li>
+        <li><a class="nav__link" href="../../#certifications">Certs</a></li>
+        <li><a class="nav__link" href="../../#skills">Skills</a></li>
+        <li><a class="nav__link${activeKey === 'projects' ? ' is-active' : ''}" href="${activeKey === 'projects' ? './index.html' : '../projects/index.html'}">Projects</a></li>
+        <li><a class="nav__link" href="../../#open-source">Open Source</a></li>
+        <li><a class="nav__link" href="../../#university-life">Campus</a></li>
+        <li><a class="nav__link${activeKey === 'blog' ? ' is-active' : ''}" href="${activeKey === 'blog' ? './index.html' : '../blogs/index.html'}">Blog</a></li>
+        <li><a class="nav__link" href="../../#testimonials">Reviews</a></li>
+        <li><a class="nav__link" href="../../#contact">Contact</a></li>
+        <li><a class="nav__link nav__link--cta" href="${htmlEscape(resumeRel)}" target="_blank" rel="noopener noreferrer">Resume</a></li>
+      </ul>
+    </nav>
+  </header>`;
+  }
+
+  function renderSubpageFooter() {
+    return `<footer class="site-footer">
+    <div class="container site-footer__inner">
+      <p>&copy; <span id="year"></span> ${htmlEscape(footerName)}. All rights reserved.</p>
+      <div class="site-footer__links">
+        <a href="../../" class="footer-link">Portfolio Home</a>
+        <a href="../projects/index.html" class="footer-link">Projects</a>
+        <a href="../../#open-source" class="footer-link">Open Source</a>
+        <a href="../blogs/index.html" class="footer-link">Blog</a>
+        <a href="${htmlEscape(resumeRel)}" target="_blank" rel="noopener noreferrer" class="footer-link">Resume</a>
+        <a href="${htmlEscape(githubUrl)}" target="_blank" rel="noopener noreferrer" class="footer-link">GitHub</a>
+        <a href="${htmlEscape(linkedinUrl)}" target="_blank" rel="noopener noreferrer" class="footer-link">LinkedIn</a>
+      </div>
+    </div>
+  </footer>`;
+  }
+
+  function renderSubpageShell({ activeKey, seoMetaHtml, schemaObj, mainHtml, includeBlogCss = false }) {
+    const jsonLd = JSON.stringify(schemaObj, null, 2).replace(/</g, '\\u003c');
+    return `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  ${seoMetaHtml}
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet"></noscript>
+  <link rel="stylesheet" href="../../css/styles.css?v=8">
+  <link rel="stylesheet" href="../../css/gradients.css">
+  <link rel="stylesheet" href="../../css/animations.css?v=2">
+  <link rel="stylesheet" href="../../css/futuristic.css?v=9">${includeBlogCss ? '\n  <link rel="stylesheet" href="../../css/blog.css?v=4">' : ''}
+  <style id="theme-vars">${themeCss}</style>
+  <script type="application/ld+json" id="structured-data">\n${jsonLd}\n  </script>
+</head>
+<body data-particles="${particlesFlag}" data-spotlight="${spotlightFlag}">
+  <div class="bg-gradient" aria-hidden="true">
+    <div class="bg-gradient__layer"></div>
+    <div class="bg-gradient__layer bg-gradient__layer--secondary"></div>
+    <div class="gradient-orb gradient-orb--1"></div>
+    <div class="gradient-orb gradient-orb--2"></div>
+    <div class="gradient-orb gradient-orb--3"></div>
+  </div>
+  <a class="skip-link" href="#main">Skip to content</a>
+  ${renderSubpageNav(activeKey)}
+  <main id="main">
+    ${mainHtml}
+  </main>
+  ${renderSubpageFooter()}
+  <script defer src="../../js/main.js"></script>
+  <script defer src="../../js/animations.js?v=9"></script>
+  <script defer src="../../js/particles.js?v=6"></script>
+</body>
+</html>`;
+  }
+
+  const projectArchiveCards = projects.map((project, index) => {
+    const techList = project.tech ? project.tech.split(',').map(t => t.trim()).filter(Boolean) : [];
+    const rawImage = String(project.image || '').replace(/^\.\.\/assets\//, './assets/');
+    const relImg = toBlogRelPath(sanitizeUrl(rawImage, './assets/images/projects/project-1.png'), '../../assets/images/projects/project-1.png');
+    return `
+      <article class="project-card project-card--has-bg reveal reveal-delay-${Math.min(index + 1, 4)}">
+        <div class="project-card__media">
+          <img class="project-card__img" src="${htmlEscape(relImg)}" alt="${htmlEscape(project.title)} software project screenshot" width="640" height="380" loading="lazy" decoding="async">
+        </div>
+        <div class="project-card__body">
+          <h2 class="project-card__title"><a href="./${htmlEscape(project.filename)}.html">${htmlEscape(project.title)}</a></h2>
+          <p class="project-card__desc">${htmlEscape(project.description)}</p>
+          <ul class="chip-list chip-list--sm">${techList.map(t => `<li class="chip">${htmlEscape(capitalizeFirstLetter(t))}</li>`).join('')}</ul>
+          <div class="project-card__links">
+            <a href="./${htmlEscape(project.filename)}.html" class="project-link">${htmlEscape(project.title)} details</a>
+            ${project.github_url ? `<a href="${htmlEscape(sanitizeUrl(project.github_url))}" class="project-link" target="_blank" rel="noopener noreferrer">GitHub repo</a>` : ''}
+            ${project.demo_url ? `<a href="${htmlEscape(sanitizeUrl(project.demo_url))}" class="project-link" target="_blank" rel="noopener noreferrer">Live site</a>` : ''}
+          </div>
+        </div>
+      </article>`;
+  }).join('');
+
+  const projectIndexSchema = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      personEntity,
+      {
+        '@type': 'CollectionPage',
+        url: `${siteUrl}/pages/projects/index.html`,
+        name: `Projects by ${logoText} | CSE Student at Southeast University`,
+        author: { '@id': `${siteUrl}/#person` }
+      }
+    ]
+  };
+
+  fs.writeFileSync(
+    path.join(projectsPagesDir, 'index.html'),
+    renderSubpageShell({
+      activeKey: 'projects',
+      seoMetaHtml: buildSeoMetaHtml({
+        title: `Projects — ${logoText} | AI/ML & Software Development, Bangladesh`,
+        description: `Software, AI/ML, web, mobile, and embedded engineering projects built by ${logoText}, Computer Science student at Southeast University, Bangladesh.`,
+        canonicalUrl: `${siteUrl}/pages/projects/index.html`,
+        imageUrl: defaultProfileAbs,
+        imageAlt: `${logoText} software projects`
+      }),
+      schemaObj: projectIndexSchema,
+      mainHtml: `<section class="section">
+      <div class="container">
+        <header class="section__header reveal">
+          <h1 class="section__title">Projects by ${htmlEscape(logoText)}</h1>
+          <p class="section__subtitle">Software engineering, web apps, mobile apps, and embedded systems</p>
+        </header>
+        <div class="projects-grid">${projectArchiveCards}</div>
+      </div>
+    </section>`
+    })
+  );
+
+  const generatedProjectFiles = new Set(['index.html']);
+  projects.forEach(project => {
+    const fileName = `${project.filename}.html`;
+    generatedProjectFiles.add(fileName);
+    const rawImage = String(project.image || '').replace(/^\.\.\/assets\//, './assets/');
+    const normImage = sanitizeUrl(rawImage, './assets/images/projects/project-1.png');
+    const relImg = toBlogRelPath(normImage, '../../assets/images/projects/project-1.png');
+    const absImg = toAbsoluteUrl(normImage, siteUrl);
+    const ogImg = /\.svg$/i.test(normImage) ? defaultProfileAbs : absImg;
+    const canonicalProjectUrl = `${siteUrl}/pages/projects/${fileName}`;
+    const techList = project.tech ? project.tech.split(',').map(t => t.trim()).filter(Boolean) : [];
+    const schemaObj = {
+      '@context': 'https://schema.org',
+      '@graph': [
+        personEntity,
+        {
+          '@type': 'SoftwareSourceCode',
+          name: project.title,
+          description: project.description,
+          url: canonicalProjectUrl,
+          codeRepository: project.github_url ? sanitizeUrl(project.github_url) : undefined,
+          sameAs: project.demo_url ? sanitizeUrl(project.demo_url) : undefined,
+          programmingLanguage: techList,
+          author: { '@id': `${siteUrl}/#person` }
+        },
+        {
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: logoText, item: `${siteUrl}/` },
+            { '@type': 'ListItem', position: 2, name: 'Projects', item: `${siteUrl}/pages/projects/index.html` },
+            { '@type': 'ListItem', position: 3, name: project.title, item: canonicalProjectUrl }
+          ]
+        }
+      ]
+    };
+
+    const pageHtml = renderSubpageShell({
+      activeKey: 'projects',
+      seoMetaHtml: buildSeoMetaHtml({
+        title: `${project.title} — Project by ${logoText}`,
+        description: project.description || `${project.title} by ${logoText}, CSE student at Southeast University, Bangladesh.`,
+        canonicalUrl: canonicalProjectUrl,
+        imageUrl: ogImg,
+        imageAlt: `${project.title} preview`
+      }),
+      schemaObj,
+      mainHtml: `<section class="section">
+      <div class="container">
+        <article class="project-detail card-surface">
+          <nav class="project-detail__breadcrumb" aria-label="Breadcrumb">
+            <a href="../../">${htmlEscape(logoText)}</a>
+            <span aria-hidden="true">/</span>
+            <a href="./index.html">Projects</a>
+            <span aria-hidden="true">/</span>
+            <span>${htmlEscape(project.title)}</span>
+          </nav>
+          <h1 class="project-detail__title">${htmlEscape(project.title)}</h1>
+          <ul class="chip-list">${techList.map(t => `<li class="chip">${htmlEscape(capitalizeFirstLetter(t))}</li>`).join('')}</ul>
+          <div class="project-detail__media">
+            <img src="${htmlEscape(relImg)}" alt="${htmlEscape(project.title)} software preview" width="640" height="380">
+          </div>
+          <h2>Overview</h2>
+          <p class="project-detail__desc">${htmlEscape(project.description)}</p>
+          <div class="project-detail__actions">
+            ${project.demo_url ? `<a href="${htmlEscape(sanitizeUrl(project.demo_url))}" class="btn btn--primary" target="_blank" rel="noopener noreferrer">Open ${htmlEscape(project.title)} Live Site</a>` : ''}
+            ${project.github_url ? `<a href="${htmlEscape(sanitizeUrl(project.github_url))}" class="btn btn--secondary" target="_blank" rel="noopener noreferrer">View Source Code on GitHub</a>` : ''}
+            ${project.video_url ? `<a href="${htmlEscape(sanitizeUrl(project.video_url))}" class="btn btn--outline" target="_blank" rel="noopener noreferrer">Watch Demo Video</a>` : ''}
+            <a href="./index.html" class="btn btn--outline">&larr; All Projects</a>
+          </div>
+          <div class="project-detail__author">
+            <h2>About the Developer</h2>
+            <p>Built by <strong>${htmlEscape(logoText)}</strong>, a Computer Science and Engineering (CSE) student at Southeast University in Bangladesh working across AI/ML, full-stack web apps, mobile apps, and embedded engineering.</p>
+            <div class="about__links">
+              <a class="about__link-pill" href="../../">Homepage</a>
+              <a class="about__link-pill" href="../../#open-source">Open Source Contributions</a>
+              <a class="about__link-pill" href="${htmlEscape(resumeRel)}" target="_blank" rel="noopener noreferrer">Resume PDF</a>
+              <a class="about__link-pill" href="${htmlEscape(githubUrl)}" target="_blank" rel="noopener noreferrer">GitHub</a>
+              <a class="about__link-pill" href="${htmlEscape(linkedinUrl)}" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>`
+    });
+
+    fs.writeFileSync(path.join(projectsPagesDir, fileName), pageHtml);
+  });
+
+  fs.readdirSync(projectsPagesDir)
+    .filter(f => f.endsWith('.html') && !generatedProjectFiles.has(f))
+    .forEach(stale => fs.unlinkSync(path.join(projectsPagesDir, stale)));
+
+  const blogPostsDir = path.join(BASE_DIR, 'pages/blogs');
+  if (!fs.existsSync(blogPostsDir)) {
+    fs.mkdirSync(blogPostsDir, { recursive: true });
+  }
+
+  const blogIndexPath = path.join(blogPostsDir, 'index.html');
+  let blogIndexContent = fs.readFileSync(blogIndexPath, 'utf8');
+
+  blogIndexContent = replaceSeoMetaAndSchema(
+    blogIndexContent,
+    buildSeoMetaHtml({
+      title: `Blog — ${logoText} | AI/ML & Software Engineering Articles`,
+      description: `Technical writing and reflections by ${logoText}, Computer Science and Engineering student at Southeast University, Bangladesh.`,
+      canonicalUrl: `${siteUrl}/pages/blogs/index.html`,
+      imageUrl: defaultProfileAbs,
+      imageAlt: `${logoText} technical blog`
+    }),
+    {
+      '@context': 'https://schema.org',
+      '@graph': [
+        personEntity,
+        {
+          '@type': 'Blog',
+          url: `${siteUrl}/pages/blogs/index.html`,
+          name: `${logoText} Blog`,
+          author: { '@id': `${siteUrl}/#person` }
+        }
+      ]
+    }
+  );
 
   blogIndexContent = blogIndexContent
     .replace(/<style id="theme-vars">[\s\S]*?<\/style>/, `<style id="theme-vars">${themeCss}</style>`)
@@ -793,59 +1280,38 @@ function buildPortfolio() {
     const postPath = path.join(blogPostsDir, fileName);
     const tagsHtml = post.tags ? post.tags.map(tag => `<span class="blog-tag">${htmlEscape(tag)}</span>`).join('') : '';
     const coverHtml = post.cover ? `<img src="${htmlEscape(toBlogRelPath(post.cover, ''))}" alt="${htmlEscape(post.title)} cover" class="blog-post__cover">` : '';
-    const blogPostHTML = `<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>${htmlEscape(post.title)} - ${htmlEscape(logoText)} | Portfolio</title>
-  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-  <noscript><link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet"></noscript>
-  <link rel="stylesheet" href="../../css/styles.css?v=7">
-  <link rel="stylesheet" href="../../css/gradients.css">
-  <link rel="stylesheet" href="../../css/animations.css?v=2">
-  <link rel="stylesheet" href="../../css/futuristic.css?v=8">
-  <link rel="stylesheet" href="../../css/blog.css?v=4">
-  <style id="theme-vars">${themeCss}</style>
-</head>
-<body data-particles="${particlesFlag}" data-spotlight="${spotlightFlag}">
-  <div class="bg-gradient" aria-hidden="true">
-    <div class="bg-gradient__layer"></div>
-    <div class="bg-gradient__layer bg-gradient__layer--secondary"></div>
-    <div class="gradient-orb gradient-orb--1"></div>
-    <div class="gradient-orb gradient-orb--2"></div>
-    <div class="gradient-orb gradient-orb--3"></div>
-  </div>
-  <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header" id="top">
-    <nav class="nav container" aria-label="Main navigation">
-      <a class="nav__logo" href="../../">${htmlEscape(logoText)}</a>
-      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu">
-        <span class="nav__toggle-bar"></span>
-        <span class="nav__toggle-bar"></span>
-        <span class="nav__toggle-bar"></span>
-      </button>
-      <ul class="nav__menu" id="nav-menu">
-        <li><a class="nav__link" href="../../#hero">Home</a></li>
-        <li><a class="nav__link" href="../../#about">About</a></li>
-        <li><a class="nav__link" href="../../#education">Education</a></li>
-        <li><a class="nav__link" href="../../#achievements">Awards</a></li>
-        <li><a class="nav__link" href="../../#certifications">Certs</a></li>
-        <li><a class="nav__link" href="../../#skills">Skills</a></li>
-        <li><a class="nav__link" href="../../#projects">Projects</a></li>
-        <li><a class="nav__link" href="../../#university-life">Campus</a></li>
-        <li><a class="nav__link is-active" href="./index.html">Blog</a></li>
-        <li><a class="nav__link" href="../../#testimonials">Reviews</a></li>
-        <li><a class="nav__link" href="../../#contact">Contact</a></li>
-        <li><a class="nav__link nav__link--cta" href="${htmlEscape(resumeRel)}" target="_blank" rel="noopener noreferrer">Resume</a></li>
-      </ul>
-    </nav>
-  </header>
-  <main id="main">
-    <section class="section">
+    const canonicalPostUrl = `${siteUrl}/pages/blogs/${fileName}`;
+    const postImageAbs = post.cover ? toAbsoluteUrl(post.cover, siteUrl) : defaultProfileAbs;
+
+    const blogPostHTML = renderSubpageShell({
+      activeKey: 'blog',
+      includeBlogCss: true,
+      seoMetaHtml: buildSeoMetaHtml({
+        title: `${post.title} — ${logoText} | Portfolio Blog`,
+        description: post.excerpt || `Article by ${logoText} on AI/ML and software engineering.`,
+        canonicalUrl: canonicalPostUrl,
+        ogType: 'article',
+        imageUrl: postImageAbs,
+        imageAlt: `${post.title} cover`,
+        authorName: logoText,
+        publishedTime: String(post.date || '')
+      }),
+      schemaObj: {
+        '@context': 'https://schema.org',
+        '@graph': [
+          personEntity,
+          {
+            '@type': 'BlogPosting',
+            headline: post.title,
+            description: post.excerpt || post.title,
+            datePublished: String(post.date || ''),
+            url: canonicalPostUrl,
+            image: postImageAbs,
+            author: { '@id': `${siteUrl}/#person` }
+          }
+        ]
+      },
+      mainHtml: `<section class="section">
       <div class="container">
         <article class="blog-post">
           <header class="blog-post__header">
@@ -863,27 +1329,12 @@ function buildPortfolio() {
             <div class="blog-post__tags">
               ${tagsHtml}
             </div>
-            <a href="./index.html" class="blog-post__back">← Back to Blog</a>
+            <a href="./index.html" class="blog-post__back">&larr; Back to Blog</a>
           </footer>
         </article>
       </div>
-    </section>
-  </main>
-  <footer class="site-footer">
-    <div class="container site-footer__inner">
-      <p>&copy; <span id="year"></span> ${htmlEscape(footerName)}. All rights reserved.</p>
-      <div class="site-footer__links">
-        <a href="../../#hero" class="footer-link">Back to top</a>
-        <a href="${htmlEscape(githubUrl)}" target="_blank" rel="noopener noreferrer" class="footer-link">GitHub</a>
-        <a href="${htmlEscape(linkedinUrl)}" target="_blank" rel="noopener noreferrer" class="footer-link">LinkedIn</a>
-      </div>
-    </div>
-  </footer>
-  <script defer src="../../js/main.js"></script>
-  <script defer src="../../js/animations.js?v=8"></script>
-  <script defer src="../../js/particles.js?v=6"></script>
-</body>
-</html>`;
+    </section>`
+    });
 
     fs.writeFileSync(postPath, blogPostHTML);
   });
@@ -893,8 +1344,36 @@ function buildPortfolio() {
     .filter(f => f.endsWith('.html') && !generatedFiles.has(f))
     .forEach(stale => fs.unlinkSync(path.join(blogPostsDir, stale)));
 
+  // Generate sitemap.xml dynamically
+  const todayIso = new Date().toISOString().split('T')[0];
+  const sitemapEntries = [
+    { loc: `${siteUrl}/`, lastmod: todayIso, priority: '1.0' },
+    { loc: `${siteUrl}/pages/projects/index.html`, lastmod: todayIso, priority: '0.85' },
+    ...projects.map(p => ({
+      loc: `${siteUrl}/pages/projects/${p.filename}.html`,
+      lastmod: /^\d{4}-\d{2}-\d{2}$/.test(p.date || '') ? p.date : todayIso,
+      priority: '0.8'
+    })),
+    { loc: `${siteUrl}/pages/blogs/index.html`, lastmod: todayIso, priority: '0.8' },
+    ...blogPosts.map(b => ({
+      loc: `${siteUrl}/pages/blogs/${b.filename}.html`,
+      lastmod: /^\d{4}-\d{2}-\d{2}$/.test(String(b.date || '')) ? String(b.date) : todayIso,
+      priority: '0.7'
+    }))
+  ];
+  const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapEntries
+    .map(
+      entry =>
+        `  <url>\n    <loc>${xmlEscape(entry.loc)}</loc>\n    <lastmod>${xmlEscape(entry.lastmod)}</lastmod>\n    <priority>${entry.priority}</priority>\n  </url>`
+    )
+    .join('\n')}\n</urlset>\n`;
+  fs.writeFileSync(path.join(BASE_DIR, 'sitemap.xml'), sitemapXml);
+
   const campusCount = Array.isArray(siteContent.university_life?.photos)
     ? siteContent.university_life.photos.length
+    : 0;
+  const openSourceCount = Array.isArray(siteContent.open_source)
+    ? siteContent.open_source.length
     : 0;
   const achievementCount = Array.isArray(siteContent.achievements)
     ? siteContent.achievements.length
@@ -903,6 +1382,7 @@ function buildPortfolio() {
   const summary = {
     timestamp: new Date().toISOString(),
     projectCount: projects.length,
+    openSourceCount,
     blogPostCount: blogPosts.length,
     campusPhotoCount: campusCount,
     achievementCount,
@@ -915,8 +1395,8 @@ function buildPortfolio() {
   );
 
   console.log('Build completed successfully!');
-  console.log(`- Updated index.html (${projects.length} projects, ${campusCount} campus photos, ${achievementCount} achievements)`);
-  console.log(`- Updated blog index and generated ${blogPosts.length} blog posts`);
+  console.log(`- Updated index.html (${projects.length} projects, ${openSourceCount} open-source entries, ${campusCount} campus photos, ${achievementCount} achievements)`);
+  console.log(`- Generated ${projects.length} project pages, ${blogPosts.length} blog posts, and sitemap.xml`);
   console.log('- Summary: content/build-summary.json');
 
   return summary;

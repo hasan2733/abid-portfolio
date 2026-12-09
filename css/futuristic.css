@@ -888,6 +888,7 @@ body[data-portrait-motion="false"] .hero__avatar-eyes-canvas {
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 4px 12px rgba(44, 82, 130, 0.12));
   animation: titleGlow 6s ease-in-out infinite;
 }
 
@@ -902,7 +903,6 @@ body[data-portrait-motion="false"] .hero__avatar-eyes-canvas {
 
 .hero__title {
   text-shadow: none;
-  filter: drop-shadow(0 4px 12px rgba(44, 82, 130, 0.12));
 }
 
 .hero__card {
@@ -1182,7 +1182,8 @@ body[data-portrait-motion="false"] .hero__avatar-eyes-canvas {
 .achievement-card,
 .cert-card,
 .testimonial-card,
-.blog-card {
+.blog-card,
+.opensource-card {
   position: relative;
 }
 
@@ -1194,7 +1195,8 @@ body[data-portrait-motion="false"] .hero__avatar-eyes-canvas {
 .testimonial-card::after,
 .education-card--large::after,
 .blog-card::after,
-.campus-card::after {
+.campus-card::after,
+.opensource-card::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -1219,7 +1221,8 @@ body[data-portrait-motion="false"] .hero__avatar-eyes-canvas {
   .testimonial-card:hover::after,
   .education-card--large:hover::after,
   .blog-card:hover::after,
-  .campus-card:hover::after {
+  .campus-card:hover::after,
+  .opensource-card:hover::after {
     opacity: 1;
   }
 }
@@ -1343,7 +1346,8 @@ body[data-portrait-motion="false"] .hero__avatar-eyes-canvas {
   .testimonial-card::after,
   .education-card--large::after,
   .blog-card::after,
-  .campus-card::after {
+  .campus-card::after,
+  .opensource-card::after {
     display: none;
   }
 

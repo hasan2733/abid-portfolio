@@ -1,5 +1,9 @@
-site_title: Abid Hasan | Portfolio
-site_description: Abid Hasan — Computer Science student portfolio. Projects, skills, university life, and contact.
+site_title: Abid Hasan — CSE Student at Southeast University | AI/ML & Software Developer, Bangladesh
+site_description: >-
+  Portfolio of Abid Hasan, a Computer Science and Engineering (CSE) student at Southeast University
+  in Bangladesh specializing in AI/ML, Deep Learning, software development, and open-source
+  contribution.
+canonical_url: https://abidhasan27.me/
 logo_text: Abid Hasan
 footer_name: Abid Hasan
 theme:
@@ -36,7 +40,11 @@ sections:
   projects:
     enabled: true
     title: Projects
-    subtitle: Selected work and experiments
+    subtitle: Selected AI/ML, web, mobile, and embedded engineering work
+  open_source:
+    enabled: true
+    title: Open Source Contributions
+    subtitle: Merged pull requests across AI tooling, search utilities, and developer tools
   university_life:
     enabled: true
     title: University Life
@@ -53,12 +61,12 @@ social:
   github: https://github.com/hasan2733
   linkedin: https://www.linkedin.com/in/abidhasan720
   email: abid.hasan.tng@gmail.com
-hero_eyebrow: Open to AI/ML Internships
+hero_eyebrow: CSE Student · Southeast University, Bangladesh
 hero_title: Abid Hasan
-hero_role: Computer Science Student & Aspiring AI/ML Engineer
+hero_role: Computer Science Student at Southeast University · AI/ML & Open-Source Contributor
 hero_tagline: >-
-  Building intelligent systems with a focus on Deep Learning and clean software engineering.
-  Passionate about solving complex problems and continuous learning in the AI space.
+  Computer Science and Engineering (CSE) student in Bangladesh focusing on AI/ML, Deep Learning,
+  full-stack software development, and open-source contribution.
 profile_image: ./assets/images/profile-placeholder.jpg
 profile_image_alt: Abid Hasan — portrait at Southeast University Job Fair 2026
 profile_image_position: 50% 34%
@@ -76,25 +84,21 @@ orbit_badges:
   - ICPC · Deep Learning
 about:
   p1: >-
-    I am a fourth-year Computer Science and Engineering undergraduate at Southeast University and a
-    recipient of a 100% merit-based scholarship. I have developed a strong foundation in C++, Data
-    Structures, and Algorithms, which drives my interest in Artificial Intelligence, Machine
-    Learning, and solving complex computational problems.
+    I am Abid Hasan, a fourth-year Computer Science and Engineering (CSE) undergraduate at Southeast
+    University in Dhaka, Bangladesh, and a recipient of a 100% merit-based tuition scholarship. With
+    a strong foundation in C++, Data Structures, and Algorithms, I focus on AI/ML, software
+    development, and open-source engineering.
   p2: >-
-    My project experience spans software development, embedded systems, and AI/ML. I have built
-    applications such as a Movie Ticket Management System using JavaFX, an Android-based BMI & BMR
-    Calculator integrated with Firebase, and SafeTrail, an ESP32-based embedded safety system
-    featuring GPS tracking, motion sensing, and geofencing. Additionally, I have completed several
-    beginner-to-intermediate Machine Learning and Deep Learning projects and participated in on-site
-    competitive programming contests, further strengthening my practical skills and problem-solving
-    abilities.
+    My software and hardware project experience includes the open-source Panic Support Website
+    (TypeScript and React), SafeTrail (an ESP32-based embedded emergency wearable with GPS tracking
+    and geofencing), a Movie Ticket Management System built with JavaFX and MySQL, and an Android
+    BMI & BMR Calculator integrated with Firebase. I also contribute to open-source repositories on
+    GitHub across Python AI tooling, CLI utilities, and developer infrastructure.
   p3: >-
-    Currently, I am specializing in Artificial Intelligence and Deep Learning, with hands-on
-    experience in machine learning algorithms, neural network architectures, and frameworks such as
-    TensorFlow and PyTorch. I am also working on my undergraduate thesis, exploring advanced AI/ML
-    techniques, privacy-preserving learning, and real-world applications of deep learning. My goal
-    is to pursue a career in AI/ML research, contribute to meaningful innovations, and develop
-    intelligent systems that address real-world challenges.
+    Currently, I am specializing in Artificial Intelligence and Deep Learning using PyTorch,
+    TensorFlow, and scikit-learn while conducting my undergraduate thesis on privacy-preserving
+    learning. Explore my projects, merged open-source contributions, GitHub repositories, and
+    LinkedIn profile to connect regarding software development and AI/ML opportunities.
 education:
   - badge: University
     degree: Bachelor of Science in Computer Science and Engineering
@@ -233,3 +237,54 @@ contact:
   email: abid.hasan.tng@gmail.com
   form_endpoint: https://formsubmit.co/abid.hasan.tng@gmail.com
   redirect_url: https://abidhasan27.me/#contact
+open_source:
+  - project: Under-Research-Labs/CONTINUUM
+    category: Python · AI Agents
+    summary: >-
+      Contributed merged unit-test coverage for semantic recovery context and observability
+      components in Python.
+    pr_url: https://github.com/Under-Research-Labs/CONTINUUM/pull/2387
+    repo_url: https://github.com/Under-Research-Labs/CONTINUUM
+  - project: metraflaxtech-png/mcp-server-docs-search
+    category: Python · MCP Tooling
+    summary: >-
+      Added merged CLI read command, path-glob filtering, JSON output format, and Markdown image
+      alt-text indexing.
+    pr_url: https://github.com/metraflaxtech-png/mcp-server-docs-search/pull/21
+    repo_url: https://github.com/metraflaxtech-png/mcp-server-docs-search
+  - project: Under-Research-Labs/SNAGLINE
+    category: Python · Validation
+    summary: Fixed risk trigger input validation to reject values outside the supported TriggerType set.
+    pr_url: https://github.com/Under-Research-Labs/SNAGLINE/pull/911
+    repo_url: https://github.com/Under-Research-Labs/SNAGLINE
+  - project: sujalmallick/pqc-migration-skill
+    category: Security · Scanner
+    summary: Fixed post-quantum cryptography scanner detection to match tags case-insensitively.
+    pr_url: https://github.com/sujalmallick/pqc-migration-skill/pull/52
+    repo_url: https://github.com/sujalmallick/pqc-migration-skill
+  - project: tisankanj/slop-check
+    category: JavaScript · CLI Linter
+    summary: >-
+      Added Python print leftover detection, max-score input handling, and GitHub Action reliability
+      fixes.
+    pr_url: https://github.com/tisankanj/slop-check/pull/57
+    repo_url: https://github.com/tisankanj/slop-check
+  - project: necoz-oss/is-kit
+    category: TypeScript · Testing
+    summary: >-
+      Added merged core unit tests verifying exception propagation across type-guard refinement
+      helpers.
+    pr_url: https://github.com/necoz-oss/is-kit/pull/518
+    repo_url: https://github.com/necoz-oss/is-kit
+  - project: ProstoAndriuha/codesnap
+    category: Browser Extension
+    summary: >-
+      Contributed merged Fastmail, AOL Mail, and GMX webmail selector profiles for verification code
+      capture.
+    pr_url: https://github.com/ProstoAndriuha/codesnap/pull/58
+    repo_url: https://github.com/ProstoAndriuha/codesnap
+  - project: DahanItamar/DockNest
+    category: Testing · DevOps
+    summary: Added merged unit test coverage for web audit label formatting modules.
+    pr_url: https://github.com/DahanItamar/DockNest/pull/364
+    repo_url: https://github.com/DahanItamar/DockNest

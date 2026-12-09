@@ -146,6 +146,7 @@
     s.skills = Array.isArray(s.skills) ? s.skills : [];
     s.certifications = Array.isArray(s.certifications) ? s.certifications : [];
     s.testimonials = Array.isArray(s.testimonials) ? s.testimonials : [];
+    s.open_source = Array.isArray(s.open_source) ? s.open_source : [];
     s.university_life = s.university_life || { layout: "grid", photos: [] };
     if (!Array.isArray(s.university_life.photos)) s.university_life.photos = [];
   }
@@ -437,6 +438,7 @@
       ["certifications", "Certifications"],
       ["skills", "Skills"],
       ["projects", "Projects"],
+      ["open_source", "Open Source Contributions"],
       ["university_life", "University Life"],
       ["testimonials", "Testimonials"],
       ["contact", "Contact"]
@@ -1366,6 +1368,35 @@
           )
           .join("")}
       </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <h3>Open Source Contributions (${state.site.open_source.length})</h3>
+          <button class="btn btn-primary btn-sm" type="button" id="btn-add-oss">+ Add Merged PR</button>
+        </div>
+        ${state.site.open_source
+          .map(
+            (o, i) => `
+            <div class="item-card">
+              <div class="item-card-bar">
+                <strong>${esc(o.project || "Open Source #" + (i + 1))}</strong>
+                <div class="item-card-actions">
+                  <button class="btn btn-outline btn-sm" type="button" data-oss-move="-1" data-idx="${i}">&uarr;</button>
+                  <button class="btn btn-outline btn-sm" type="button" data-oss-move="1" data-idx="${i}">&darr;</button>
+                  <button class="btn btn-danger btn-sm" type="button" data-oss-del="${i}">Delete</button>
+                </div>
+              </div>
+              <div class="grid-2">
+                <div class="field"><label>Repository (owner/repo)</label><input type="text" data-oss-field="project" data-idx="${i}" value="${esc(o.project || "")}"></div>
+                <div class="field"><label>Category</label><input type="text" data-oss-field="category" data-idx="${i}" value="${esc(o.category || "")}"></div>
+                <div class="field"><label>Merged PR URL</label><input type="url" data-oss-field="pr_url" data-idx="${i}" value="${esc(o.pr_url || "")}"></div>
+                <div class="field"><label>Repository URL</label><input type="url" data-oss-field="repo_url" data-idx="${i}" value="${esc(o.repo_url || "")}"></div>
+              </div>
+              <div class="field" style="margin-bottom:0;"><label>Factual Summary</label><textarea data-oss-field="summary" data-idx="${i}">${esc(o.summary || "")}</textarea></div>
+            </div>`
+          )
+          .join("")}
+      </div>
     `;
 
     document.getElementById("btn-new-proj")?.addEventListener("click", () => { state.editingProjectSlug = null; renderProjectsTab(); });
@@ -1416,6 +1447,29 @@
         toast(err.message, "error");
       }
     }));
+
+    const oss = state.site.open_source;
+    document.getElementById("btn-add-oss")?.addEventListener("click", () => {
+      oss.unshift({ project: "owner/repo", category: "Open Source", summary: "", pr_url: "", repo_url: "" });
+      setDirty(true);
+      renderProjectsTab();
+    });
+    els.studioMain.querySelectorAll("[data-oss-move]").forEach((b) =>
+      b.addEventListener("click", () => moveItem(oss, Number(b.dataset.idx), Number(b.dataset.ossMove)))
+    );
+    els.studioMain.querySelectorAll("[data-oss-del]").forEach((b) =>
+      b.addEventListener("click", () => {
+        oss.splice(Number(b.dataset.ossDel), 1);
+        setDirty(true);
+        renderProjectsTab();
+      })
+    );
+    els.studioMain.querySelectorAll("[data-oss-field]").forEach((el) =>
+      el.addEventListener("input", () => {
+        oss[Number(el.dataset.idx)][el.dataset.ossField] = el.value;
+        setDirty(true);
+      })
+    );
   }
 
   function renderBlogTab() {

@@ -558,7 +558,7 @@
     }
 
     const selector =
-      ".hero__card, .project-card, .achievement-card, .cert-card, .skills-grid__item, .testimonial-card, .education-card--large, .blog-card, .campus-card";
+      ".hero__card, .project-card, .achievement-card, .cert-card, .skills-grid__item, .testimonial-card, .education-card--large, .blog-card, .campus-card, .opensource-card";
 
     document.querySelectorAll(selector).forEach(function (card) {
       card.addEventListener("pointermove", function (e) {
