@@ -853,7 +853,7 @@ function updateHeroSection(content, resumeContent, html, siteUrl) {
         <a href="#hero" class="footer-link">Home</a>
         <a href="./pages/projects/index.html" class="footer-link">Projects</a>
         <a href="#open-source" class="footer-link">Open Source</a>
-        <a href="./pages/blogs/index.html" class="footer-link">Blog</a>
+        <a href="https://learnwithabid.tech/blogs.html" class="footer-link">Blog</a>
         <a href="${htmlEscape(resumeFile)}" target="_blank" rel="noopener noreferrer" class="footer-link">Resume</a>
         <a href="${htmlEscape(githubUrl)}" target="_blank" rel="noopener noreferrer" class="footer-link">GitHub</a>
         <a href="${htmlEscape(linkedinUrl)}" target="_blank" rel="noopener noreferrer" class="footer-link">LinkedIn</a>
@@ -1074,7 +1074,7 @@ function updateContactSection(content, resumeContent, html) {
               <a href="${htmlEscape(linkedinUrl)}" target="_blank" rel="noopener noreferrer">LinkedIn (Abid Hasan)</a>
               ${icpcUrl ? `<a href="${htmlEscape(icpcUrl)}" target="_blank" rel="noopener noreferrer">ICPC ID (${htmlEscape(icpcId || 'Global Profile')})</a>\n              ` : ''}<a href="${htmlEscape(resumeFile)}" target="_blank" rel="noopener noreferrer">Resume PDF</a>
               <a href="./pages/projects/index.html">Project Pages</a>
-              <a href="./pages/blogs/index.html">Blog</a>
+              <a href="https://learnwithabid.tech/blogs.html">Blog</a>
             </div>
           `);
 
@@ -1268,7 +1268,7 @@ function buildPortfolio() {
         <li><a class="nav__link${activeKey === 'projects' ? ' is-active' : ''}" href="${activeKey === 'projects' ? './index.html' : '../projects/index.html'}">Projects</a></li>
         <li><a class="nav__link" href="../../#open-source">Open Source</a></li>
         <li><a class="nav__link" href="../../#university-life">Campus</a></li>
-        <li><a class="nav__link${activeKey === 'blog' ? ' is-active' : ''}" href="${activeKey === 'blog' ? './index.html' : '../blogs/index.html'}">Blog</a></li>
+        <li><a class="nav__link${activeKey === 'blog' ? ' is-active' : ''}" href="https://learnwithabid.tech/blogs.html">Blog</a></li>
         <li><a class="nav__link" href="../../#testimonials">Reviews</a></li>
         <li><a class="nav__link" href="../../#contact">Contact</a></li>
         <li><a class="nav__link nav__link--cta" href="${htmlEscape(resumeRel)}" target="_blank" rel="noopener noreferrer">Resume</a></li>
@@ -1282,7 +1282,7 @@ function buildPortfolio() {
         <a href="${homeHref}" class="footer-link">Portfolio Home</a>
         <a href="../projects/index.html" class="footer-link">Projects</a>
         <a href="../../#open-source" class="footer-link">Open Source</a>
-        <a href="../blogs/index.html" class="footer-link">Blog</a>
+        <a href="https://learnwithabid.tech/blogs.html" class="footer-link">Blog</a>
         <a href="${htmlEscape(resumeRel)}" target="_blank" rel="noopener noreferrer" class="footer-link">Resume</a>
         <a href="${htmlEscape(githubUrl)}" target="_blank" rel="noopener noreferrer" class="footer-link">GitHub</a>
         <a href="${htmlEscape(linkedinUrl)}" target="_blank" rel="noopener noreferrer" class="footer-link">LinkedIn</a>${icpcUrl ? `\n        <a href="${htmlEscape(icpcUrl)}" target="_blank" rel="noopener noreferrer" class="footer-link">ICPC Profile</a>` : ''}
