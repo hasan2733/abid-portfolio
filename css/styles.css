@@ -914,12 +914,325 @@ ul {
   color: var(--color-primary);
 }
 
+.project-card__star-badge {
+  position: absolute;
+  top: 0.7rem;
+  right: 0.7rem;
+  z-index: 2;
+  padding: 0.22rem 0.6rem;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.78);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #fde68a;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.project-card.is-filtered-out,
+.opensource-card.is-filtered-out {
+  display: none;
+}
+
+.filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-bottom: 1.75rem;
+}
+
+.filter-pill {
+  padding: 0.44rem 0.95rem;
+  border-radius: 999px;
+  border: 1px solid var(--color-border);
+  background: rgba(255, 255, 255, 0.88);
+  color: var(--color-text-muted);
+  font-family: var(--font-body);
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background var(--transition), color var(--transition), border-color var(--transition), transform var(--transition);
+}
+
+.filter-pill:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+  transform: translateY(-1px);
+}
+
+.filter-pill.is-active {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: #fff;
+}
+
 .section__footer-link {
   margin-top: 2rem;
   text-align: center;
 }
 
+/* ===== GitHub Activity & Contribution Dashboard ===== */
+.gh-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr));
+  gap: 0.95rem;
+  margin-bottom: 1.5rem;
+}
+
+.gh-stat-card {
+  position: relative;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 1.15rem 1rem;
+  box-shadow: var(--shadow-md);
+  display: flex;
+  flex-direction: column;
+  gap: 0.28rem;
+  overflow: hidden;
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.gh-stat-card::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--color-primary), var(--color-accent-bright, #2563eb));
+}
+
+.gh-stat-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+.gh-stat-card__value {
+  font-family: var(--font-heading);
+  font-size: clamp(1.55rem, 3vw, 2rem);
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--color-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.gh-stat-card__label {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.gh-stat-card__sub {
+  font-size: 0.74rem;
+  color: var(--color-text-muted);
+  line-height: 1.35;
+}
+
+.gh-dashboard-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 1.25rem;
+  margin-bottom: 2.25rem;
+}
+
+.gh-panel {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 1.35rem;
+  box-shadow: var(--shadow-md);
+  min-width: 0;
+}
+
+.gh-panel__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  margin-bottom: 0.95rem;
+}
+
+.gh-panel__title {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.gh-panel__link {
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.gh-heatmap-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 0.35rem;
+}
+
+.gh-heatmap {
+  display: inline-flex;
+  gap: 3px;
+  min-width: max-content;
+}
+
+.gh-heatmap-week {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.gh-heatmap-day {
+  width: 11px;
+  height: 11px;
+  border-radius: 2.5px;
+  border: 1px solid rgba(26, 26, 46, 0.05);
+  background: #edf2f7;
+  padding: 0;
+  cursor: pointer;
+}
+
+.gh-heatmap-day[data-level="1"] { background: #bfdbfe; }
+.gh-heatmap-day[data-level="2"] { background: #60a5fa; }
+.gh-heatmap-day[data-level="3"] { background: #2563eb; }
+.gh-heatmap-day[data-level="4"] { background: #1e3a8a; }
+
+.gh-heatmap-day:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 1px;
+}
+
+.gh-heatmap-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  margin-top: 0.75rem;
+  font-size: 0.78rem;
+  color: var(--color-text-muted);
+}
+
+.gh-heatmap-legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.gh-heatmap-legend span.gh-heatmap-day {
+  display: inline-block;
+  cursor: default;
+}
+
+.gh-contrib-bar {
+  display: flex;
+  height: 10px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: #e2e8f0;
+  margin-bottom: 0.7rem;
+}
+
+.gh-contrib-seg--commits { background: #2563eb; }
+.gh-contrib-seg--issues { background: #0ea5e9; }
+.gh-contrib-seg--prs { background: #10b981; }
+.gh-contrib-seg--reviews { background: #8b5cf6; }
+
+.gh-contrib-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 0.95rem;
+  font-size: 0.78rem;
+  color: var(--color-text-muted);
+  margin-bottom: 1rem;
+}
+
+.gh-contrib-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-right: 4px;
+}
+
+.gh-lang-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 1.05rem;
+}
+
+.gh-lang-pill {
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  background: rgba(44, 82, 130, 0.08);
+  color: var(--color-primary);
+}
+
+.gh-activity-heading {
+  margin: 0 0 0.55rem;
+  font-size: 0.84rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-text-muted);
+}
+
+.gh-activity-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.gh-activity-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.6rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px dashed rgba(44, 82, 130, 0.14);
+  font-size: 0.84rem;
+}
+
+.gh-activity-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.gh-activity-item__main {
+  min-width: 0;
+  color: var(--color-text-muted);
+}
+
+.gh-activity-item__main a {
+  font-weight: 600;
+}
+
+.gh-activity-item__detail {
+  color: var(--color-text-muted);
+}
+
+.gh-activity-item__time {
+  flex-shrink: 0;
+  font-size: 0.74rem;
+  color: var(--color-text-muted);
+}
+
 /* ===== Open Source Contributions ===== */
+.opensource-subheading {
+  text-align: center;
+  font-size: 1.25rem;
+  margin: 0 0 1rem;
+}
+
 .opensource-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
@@ -944,15 +1257,46 @@ ul {
   transform: translateY(-3px);
 }
 
+.opensource-card__meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+}
+
 .opensource-card__badge {
-  align-self: flex-start;
-  font-size: 0.72rem;
+  font-size: 0.71rem;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
   color: var(--color-primary);
   background: rgba(44, 82, 130, 0.1);
-  padding: 0.24rem 0.65rem;
+  padding: 0.24rem 0.62rem;
+  border-radius: 999px;
+}
+
+.opensource-card__pills {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.opensource-card__merged-pill {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #166534;
+  background: rgba(22, 163, 74, 0.12);
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+}
+
+.opensource-card__stars-pill {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #92400e;
+  background: rgba(245, 158, 11, 0.14);
+  padding: 0.2rem 0.55rem;
   border-radius: 999px;
 }
 
@@ -1619,6 +1963,15 @@ ul {
     column-count: 2;
   }
 
+@media (max-width: 900px) {
+  .gh-dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .campus-grid--masonry {
+    column-count: 2;
+  }
+
   .campus-grid--spotlight .campus-card--featured {
     grid-column: span 1;
   }
@@ -1656,7 +2009,19 @@ ul {
   .cert-card,
   .project-card,
   .contact-info,
-  .contact-form-wrap {
-    padding: 1.25rem;
+  .contact-form-wrap,
+  .gh-panel,
+  .opensource-card {
+    padding: 1.15rem;
+  }
+
+  .gh-heatmap-day {
+    width: 9.5px;
+    height: 9.5px;
+  }
+
+  .gh-activity-item {
+    flex-direction: column;
+    gap: 0.2rem;
   }
 }

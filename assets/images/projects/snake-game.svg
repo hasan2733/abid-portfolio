@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380" role="img" aria-label="Snake game in C and playable web version preview">
+  <defs>
+    <linearGradient id="sgBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b132b"/>
+      <stop offset="100%" stop-color="#1c2541"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="380" fill="url(#sgBg)"/>
+  <rect x="190" y="88" width="260" height="156" rx="12" fill="rgba(255,255,255,0.06)" stroke="#5bc0be" stroke-width="2"/>
+  <path d="M235 190 H315 V140 H375" fill="none" stroke="#5bc0be" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="410" cy="140" r="9" fill="#f59e0b"/>
+  <text x="320" y="294" text-anchor="middle" fill="#ffffff" font-family="system-ui, sans-serif" font-size="22" font-weight="700">Snake Game (C &amp; Interactive Web)</text>
+  <text x="320" y="321" text-anchor="middle" fill="#a5f3fc" font-family="system-ui, sans-serif" font-size="13">C Engine · Browser Edition · Levels &amp; Trails</text>
+</svg>

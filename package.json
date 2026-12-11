@@ -7,7 +7,8 @@
     "start": "node server.js",
     "dev": "node server.js",
     "preview": "node server.js",
-    "studio:reset": "node server.js --reset-auth"
+    "studio:reset": "node server.js --reset-auth",
+    "sync:github": "node scripts/sync-github.js"
   },
   "version": "1.0.0",
   "main": "build.js",

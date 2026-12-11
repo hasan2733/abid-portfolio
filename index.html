@@ -32,7 +32,7 @@
     href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400&display=swap"
     rel="stylesheet" media="print" onload="this.media='all'">
   <noscript><link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet"></noscript>
-  <link rel="stylesheet" href="./css/styles.css?v=8">
+  <link rel="stylesheet" href="./css/styles.css?v=9">
   <link rel="stylesheet" href="./css/gradients.css">
   <link rel="stylesheet" href="./css/animations.css?v=2">
   <link rel="stylesheet" href="./css/futuristic.css?v=9">
@@ -435,9 +435,14 @@
         <h2 class="section__title">Projects</h2>
           <p class="section__subtitle">Selected AI/ML, web, mobile, and embedded engineering work</p>
       </header>
+      <div class="filter-pills project-filters" role="tablist" aria-label="Filter projects by category">
+    <button class="filter-pill is-active" type="button" role="tab" aria-selected="true" data-filter="all">All (12)</button>
+    <button class="filter-pill" type="button" role="tab" aria-selected="false" data-filter="Web Apps">Web Apps</button><button class="filter-pill" type="button" role="tab" aria-selected="false" data-filter="AI / ML">AI / ML</button><button class="filter-pill" type="button" role="tab" aria-selected="false" data-filter="Mobile &amp; Java">Mobile &amp; Java</button><button class="filter-pill" type="button" role="tab" aria-selected="false" data-filter="Systems &amp; CS">Systems &amp; CS</button>
+  </div>
       <div class="projects-grid">
-    <article class="project-card project-card--has-bg reveal reveal-delay-1">
+    <article class="project-card project-card--has-bg reveal reveal-delay-1" data-category="Web Apps">
       <div class="project-card__media">
+        <span class="project-card__star-badge" aria-label="1 GitHub stars">&#9733; 1</span>
         <img class="project-card__img" src="./assets/images/projects/panic-support.svg" alt="Panic Support Website software project screenshot" width="640" height="380" loading="lazy" decoding="async">
       </div>
       <div class="project-card__body">
@@ -454,80 +459,217 @@
         </div>
       </div>
     </article>
-    <article class="project-card project-card--has-bg reveal reveal-delay-2">
+    <article class="project-card project-card--has-bg reveal reveal-delay-2" data-category="AI / ML">
       <div class="project-card__media">
+        <span class="project-card__star-badge" aria-label="1 GitHub stars">&#9733; 1</span>
         <picture class="responsive-picture"><source srcset="/assets/images/uploads/screenshot-from-2026-11-06-23-44-57.webp" type="image/webp"><img class="project-card__img" src="/assets/images/uploads/screenshot-from-2026-11-06-23-44-57.png" alt="SafeTrail software project screenshot" width="640" height="380" loading="lazy" decoding="async"></picture>
       </div>
       <div class="project-card__body">
         <h3 class="project-card__title"><a href="./pages/projects/2026-11-06-safetrail.html">SafeTrail</a></h3>
-        <p class="project-card__desc">SafeTrail is a personal safety and emergency-response wearable built around the ESP32 microcontroller. It combines environmental sensing, motion analysis, GPS tracking, geofencing, emergency alerting, and cloud monitoring in a compact embedded system.</p>
+        <p class="project-card__desc">ESP32 smart personal safety wearable combining GPS tracking, GSM SMS emergency alerting, geofencing, KNN risk detection, and ThingSpeak cloud monitoring.</p>
         <ul class="chip-list chip-list--sm">
-          <li class="chip">C++</li><li class="chip">Arduino IDE</li><li class="chip">ESP32</li><li class="chip">GSM module</li><li class="chip">Neo-Gps</li>
+          <li class="chip">C++</li><li class="chip">Arduino IDE</li><li class="chip">ESP32</li><li class="chip">KNN</li><li class="chip">GSM</li><li class="chip">Neo-GPS</li>
         </ul>
         <div class="project-card__links">
           <a href="./pages/projects/2026-11-06-safetrail.html" class="project-link">SafeTrail details</a>
           <a href="https://github.com/hasan2733/SafeTrail" class="project-link" target="_blank" rel="noopener noreferrer" aria-label="View SafeTrail source code on GitHub">GitHub repo</a>
           
-          <a href="https://www.youtube.com/watch?v=zX_D5FCz2U8" class="project-link" target="_blank" rel="noopener noreferrer" aria-label="Watch SafeTrail demo video">Demo video</a>
+          <a href="https://youtu.be/MWFxwZ4AW6Y" class="project-link" target="_blank" rel="noopener noreferrer" aria-label="Watch SafeTrail demo video">Demo video</a>
         </div>
       </div>
     </article>
-    <article class="project-card project-card--has-bg reveal reveal-delay-3">
+    <article class="project-card project-card--has-bg reveal reveal-delay-3" data-category="AI / ML">
       <div class="project-card__media">
-        <picture class="responsive-picture"><source srcset="./assets/images/projects/project-1.webp" type="image/webp"><img class="project-card__img" src="./assets/images/projects/project-1.png" alt="Portfolio Website software project screenshot" width="640" height="380" loading="lazy" decoding="async"></picture>
+        <span class="project-card__star-badge" aria-label="1 GitHub stars">&#9733; 1</span>
+        <img class="project-card__img" src="./assets/images/projects/ai-ml.svg" alt="Artificial Intelligence &amp; ML software project screenshot" width="640" height="380" loading="lazy" decoding="async">
       </div>
       <div class="project-card__body">
-        <h3 class="project-card__title"><a href="./pages/projects/2024-01-15-portfolio-website.html">Portfolio Website</a></h3>
-        <p class="project-card__desc">Responsive static portfolio with futuristic animations, GitHub Pages, and contact forms.</p>
+        <h3 class="project-card__title"><a href="./pages/projects/2026-12-10-artificial-intelligence.html">Artificial Intelligence &amp; ML</a></h3>
+        <p class="project-card__desc">Artificial intelligence and machine learning notebooks, core algorithms, and an interactive learning path built with Python and Jupyter Notebook.</p>
         <ul class="chip-list chip-list--sm">
-          <li class="chip">HTML</li><li class="chip">CSS</li><li class="chip">JavaScript</li><li class="chip">CSS Animations</li>
+          <li class="chip">Python</li><li class="chip">Jupyter Notebook</li><li class="chip">Machine Learning</li><li class="chip">Algorithms</li>
         </ul>
         <div class="project-card__links">
-          <a href="./pages/projects/2024-01-15-portfolio-website.html" class="project-link">Portfolio Website details</a>
-          <a href="https://github.com/hasan2733/abid-portfolio" class="project-link" target="_blank" rel="noopener noreferrer" aria-label="View Portfolio Website source code on GitHub">GitHub repo</a>
-          
+          <a href="./pages/projects/2026-12-10-artificial-intelligence.html" class="project-link">Artificial Intelligence &amp; ML details</a>
+          <a href="https://github.com/hasan2733/artificial-intelligence" class="project-link" target="_blank" rel="noopener noreferrer" aria-label="View Artificial Intelligence &amp; ML source code on GitHub">GitHub repo</a>
+          <a href="https://hasan2733.github.io/artificial-intelligence/" class="project-link" target="_blank" rel="noopener noreferrer" aria-label="Open Artificial Intelligence &amp; ML live site">Live site</a>
           
         </div>
       </div>
     </article>
-    <article class="project-card project-card--has-bg reveal reveal-delay-4">
+    <article class="project-card project-card--has-bg reveal reveal-delay-4" data-category="Mobile &amp; Java">
       <div class="project-card__media">
-        <picture class="responsive-picture"><source srcset="./assets/images/projects/project-2.webp" type="image/webp"><img class="project-card__img" src="./assets/images/projects/project-2.png" alt="Movie Ticket Booking System software project screenshot" width="640" height="380" loading="lazy" decoding="async"></picture>
-      </div>
-      <div class="project-card__body">
-        <h3 class="project-card__title"><a href="./pages/projects/2023-08-20-movie-ticket.html">Movie Ticket Booking System</a></h3>
-        <p class="project-card__desc">A full-stack desktop application for booking movie tickets with user authentication and payment integration.</p>
-        <ul class="chip-list chip-list--sm">
-          <li class="chip">JavaFX</li><li class="chip">MySQL</li><li class="chip">SMTP</li>
-        </ul>
-        <div class="project-card__links">
-          <a href="./pages/projects/2023-08-20-movie-ticket.html" class="project-link">Movie Ticket Booking System details</a>
-          <a href="https://github.com/hasan2733/movie_ticket_management_system" class="project-link" target="_blank" rel="noopener noreferrer" aria-label="View Movie Ticket Booking System source code on GitHub">GitHub repo</a>
-          <a href="https://youtu.be/DkpozmFkwis?si=NxYZAoNPEanmHYBo" class="project-link" target="_blank" rel="noopener noreferrer" aria-label="Open Movie Ticket Booking System live site">Live site</a>
-          
-        </div>
-      </div>
-    </article>
-    <article class="project-card project-card--has-bg reveal reveal-delay-4">
-      <div class="project-card__media">
+        <span class="project-card__star-badge" aria-label="4 GitHub stars">&#9733; 4</span>
         <picture class="responsive-picture"><source srcset="./assets/images/projects/project-3.webp" type="image/webp"><img class="project-card__img" src="./assets/images/projects/project-3.png" alt="BMI &amp; BMR Calculator and Tracker software project screenshot" width="640" height="380" loading="lazy" decoding="async"></picture>
       </div>
       <div class="project-card__body">
         <h3 class="project-card__title"><a href="./pages/projects/2024-06-10-bmi-bmr.html">BMI &amp; BMR Calculator and Tracker</a></h3>
-        <p class="project-card__desc">A simple Android app that calculates and tracks Body Mass Index (BMI) and Basal Metabolic Rate (BMR) with Firebase integration.</p>
+        <p class="project-card__desc">Android BMI and BMR calculator app with Firebase authentication, calculation history, diet guidance, and Material UI (published with APK release).</p>
         <ul class="chip-list chip-list--sm">
-          <li class="chip">Java</li><li class="chip">Firebase</li><li class="chip">Android</li>
+          <li class="chip">Java</li><li class="chip">Firebase</li><li class="chip">Android</li><li class="chip">Material Design</li>
         </ul>
         <div class="project-card__links">
           <a href="./pages/projects/2024-06-10-bmi-bmr.html" class="project-link">BMI &amp; BMR Calculator and Tracker details</a>
           <a href="https://github.com/hasan2733/BMI_and_BMR_calculator_Project" class="project-link" target="_blank" rel="noopener noreferrer" aria-label="View BMI &amp; BMR Calculator and Tracker source code on GitHub">GitHub repo</a>
-          
+          <a href="https://github.com/hasan2733/BMI_and_BMR_calculator_Project/releases/download/v1.0.0/BMI-BMR-Calculator.apk" class="project-link" target="_blank" rel="noopener noreferrer" aria-label="Open BMI &amp; BMR Calculator and Tracker live site">Live site</a>
           <a href="https://youtu.be/DkpozmFkwis?si=NxYZAoNPEanmHYBo" class="project-link" target="_blank" rel="noopener noreferrer" aria-label="Watch BMI &amp; BMR Calculator and Tracker demo video">Demo video</a>
+        </div>
+      </div>
+    </article>
+    <article class="project-card project-card--has-bg reveal reveal-delay-1" data-category="Mobile &amp; Java">
+      <div class="project-card__media">
+        <span class="project-card__star-badge" aria-label="2 GitHub stars">&#9733; 2</span>
+        <picture class="responsive-picture"><source srcset="./assets/images/projects/project-2.webp" type="image/webp"><img class="project-card__img" src="./assets/images/projects/project-2.png" alt="Movie Ticket Booking System software project screenshot" width="640" height="380" loading="lazy" decoding="async"></picture>
+      </div>
+      <div class="project-card__body">
+        <h3 class="project-card__title"><a href="./pages/projects/2023-08-20-movie-ticket.html">Movie Ticket Booking System</a></h3>
+        <p class="project-card__desc">JavaFX desktop movie ticket booking application backed by MySQL — browse films, select seats, book and pay for tickets, and manage shows via an admin panel.</p>
+        <ul class="chip-list chip-list--sm">
+          <li class="chip">Java</li><li class="chip">JavaFX</li><li class="chip">MySQL</li><li class="chip">SMTP</li>
+        </ul>
+        <div class="project-card__links">
+          <a href="./pages/projects/2023-08-20-movie-ticket.html" class="project-link">Movie Ticket Booking System details</a>
+          <a href="https://github.com/hasan2733/movie_ticket_management_system" class="project-link" target="_blank" rel="noopener noreferrer" aria-label="View Movie Ticket Booking System source code on GitHub">GitHub repo</a>
+          <a href="https://github.com/hasan2733/movie_ticket_management_system/releases/tag/latest-demo" class="project-link" target="_blank" rel="noopener noreferrer" aria-label="Open Movie Ticket Booking System live site">Live site</a>
+          <a href="https://youtu.be/DkpozmFkwis?si=NxYZAoNPEanmHYBo" class="project-link" target="_blank" rel="noopener noreferrer" aria-label="Watch Movie Ticket Booking System demo video">Demo video</a>
+        </div>
+      </div>
+    </article>
+    <article class="project-card project-card--has-bg reveal reveal-delay-2" data-category="Web Apps">
+      <div class="project-card__media">
+        
+        <img class="project-card__img" src="./assets/images/projects/findit.svg" alt="FindIt — Lost &amp; Found Web App software project screenshot" width="640" height="380" loading="lazy" decoding="async">
+      </div>
+      <div class="project-card__body">
+        <h3 class="project-card__title"><a href="./pages/projects/2026-12-10-findit.html">FindIt — Lost &amp; Found Web App</a></h3>
+        <p class="project-card__desc">Interactive lost-and-found web application featuring item reporting, search filtering, claims workflow, and responsive design.</p>
+        <ul class="chip-list chip-list--sm">
+          <li class="chip">JavaScript</li><li class="chip">HTML</li><li class="chip">CSS</li><li class="chip">GitHub Pages</li>
+        </ul>
+        <div class="project-card__links">
+          <a href="./pages/projects/2026-12-10-findit.html" class="project-link">FindIt — Lost &amp; Found Web App details</a>
+          <a href="https://github.com/hasan2733/FindIt" class="project-link" target="_blank" rel="noopener noreferrer" aria-label="View FindIt — Lost &amp; Found Web App source code on GitHub">GitHub repo</a>
+          <a href="https://hasan2733.github.io/FindIt/" class="project-link" target="_blank" rel="noopener noreferrer" aria-label="Open FindIt — Lost &amp; Found Web App live site">Live site</a>
+          
+        </div>
+      </div>
+    </article>
+    <article class="project-card project-card--has-bg reveal reveal-delay-3" data-category="Web Apps">
+      <div class="project-card__media">
+        <span class="project-card__star-badge" aria-label="2 GitHub stars">&#9733; 2</span>
+        <picture class="responsive-picture"><source srcset="./assets/images/projects/project-1.webp" type="image/webp"><img class="project-card__img" src="./assets/images/projects/project-1.png" alt="Portfolio Website software project screenshot" width="640" height="380" loading="lazy" decoding="async"></picture>
+      </div>
+      <div class="project-card__body">
+        <h3 class="project-card__title"><a href="./pages/projects/2024-01-15-portfolio-website.html">Portfolio Website</a></h3>
+        <p class="project-card__desc">Personal SEO-optimized portfolio and local/GitHub Studio CMS built with Node.js, semantic HTML, modern CSS animations, and GitHub Pages.</p>
+        <ul class="chip-list chip-list--sm">
+          <li class="chip">JavaScript</li><li class="chip">Node.js</li><li class="chip">HTML</li><li class="chip">CSS</li><li class="chip">Schema.org</li>
+        </ul>
+        <div class="project-card__links">
+          <a href="./pages/projects/2024-01-15-portfolio-website.html" class="project-link">Portfolio Website details</a>
+          <a href="https://github.com/hasan2733/abid-portfolio" class="project-link" target="_blank" rel="noopener noreferrer" aria-label="View Portfolio Website source code on GitHub">GitHub repo</a>
+          <a href="https://abidhasan27.me/" class="project-link" target="_blank" rel="noopener noreferrer" aria-label="Open Portfolio Website live site">Live site</a>
+          
+        </div>
+      </div>
+    </article>
+    <article class="project-card project-card--has-bg reveal reveal-delay-4" data-category="Web Apps">
+      <div class="project-card__media">
+        <span class="project-card__star-badge" aria-label="1 GitHub stars">&#9733; 1</span>
+        <img class="project-card__img" src="./assets/images/projects/cse-resources.svg" alt="CSE Course Resources Hub software project screenshot" width="640" height="380" loading="lazy" decoding="async">
+      </div>
+      <div class="project-card__body">
+        <h3 class="project-card__title"><a href="./pages/projects/2025-07-11-cse-course-resources.html">CSE Course Resources Hub</a></h3>
+        <p class="project-card__desc">Web platform organizing Computer Science &amp; Engineering study materials, notes, and course resources for fellow students.</p>
+        <ul class="chip-list chip-list--sm">
+          <li class="chip">JavaScript</li><li class="chip">Web App</li><li class="chip">Vercel</li>
+        </ul>
+        <div class="project-card__links">
+          <a href="./pages/projects/2025-07-11-cse-course-resources.html" class="project-link">CSE Course Resources Hub details</a>
+          <a href="https://github.com/hasan2733/cse_course_resources" class="project-link" target="_blank" rel="noopener noreferrer" aria-label="View CSE Course Resources Hub source code on GitHub">GitHub repo</a>
+          <a href="https://cse-course-resources.vercel.app" class="project-link" target="_blank" rel="noopener noreferrer" aria-label="Open CSE Course Resources Hub live site">Live site</a>
+          
+        </div>
+      </div>
+    </article>
+    <article class="project-card project-card--has-bg reveal reveal-delay-1" data-category="Systems &amp; CS">
+      <div class="project-card__media">
+        <span class="project-card__star-badge" aria-label="1 GitHub stars">&#9733; 1</span>
+        <img class="project-card__img" src="./assets/images/projects/networking-lab.svg" alt="Java TCP Networking Protocol software project screenshot" width="640" height="380" loading="lazy" decoding="async">
+      </div>
+      <div class="project-card__body">
+        <h3 class="project-card__title"><a href="./pages/projects/2026-12-10-networking-lab.html">Java TCP Networking Protocol</a></h3>
+        <p class="project-card__desc">Java TCP client-server networking implementation with custom length-prefixed framing, server-side validation, simulated transmission errors, and live statistics.</p>
+        <ul class="chip-list chip-list--sm">
+          <li class="chip">Java</li><li class="chip">TCP</li><li class="chip">Socket Programming</li><li class="chip">Networking</li>
+        </ul>
+        <div class="project-card__links">
+          <a href="./pages/projects/2026-12-10-networking-lab.html" class="project-link">Java TCP Networking Protocol details</a>
+          <a href="https://github.com/hasan2733/networking_lab_assignment" class="project-link" target="_blank" rel="noopener noreferrer" aria-label="View Java TCP Networking Protocol source code on GitHub">GitHub repo</a>
+          
+          
+        </div>
+      </div>
+    </article>
+    <article class="project-card project-card--has-bg reveal reveal-delay-2" data-category="Web Apps">
+      <div class="project-card__media">
+        <span class="project-card__star-badge" aria-label="1 GitHub stars">&#9733; 1</span>
+        <img class="project-card__img" src="./assets/images/projects/snake-game.svg" alt="Snake Game (C &amp; Web Edition) software project screenshot" width="640" height="380" loading="lazy" decoding="async">
+      </div>
+      <div class="project-card__body">
+        <h3 class="project-card__title"><a href="./pages/projects/2026-12-10-snake-game.html">Snake Game (C &amp; Web Edition)</a></h3>
+        <p class="project-card__desc">Classic Snake game written in C alongside an interactive browser-playable web version with target chasing, trails, and level progression.</p>
+        <ul class="chip-list chip-list--sm">
+          <li class="chip">C</li><li class="chip">HTML</li><li class="chip">JavaScript</li><li class="chip">GitHub Pages</li>
+        </ul>
+        <div class="project-card__links">
+          <a href="./pages/projects/2026-12-10-snake-game.html" class="project-link">Snake Game (C &amp; Web Edition) details</a>
+          <a href="https://github.com/hasan2733/snake_game" class="project-link" target="_blank" rel="noopener noreferrer" aria-label="View Snake Game (C &amp; Web Edition) source code on GitHub">GitHub repo</a>
+          <a href="https://hasan2733.github.io/snake_game/" class="project-link" target="_blank" rel="noopener noreferrer" aria-label="Open Snake Game (C &amp; Web Edition) live site">Live site</a>
+          
+        </div>
+      </div>
+    </article>
+    <article class="project-card project-card--has-bg reveal reveal-delay-3" data-category="Web Apps">
+      <div class="project-card__media">
+        <span class="project-card__star-badge" aria-label="1 GitHub stars">&#9733; 1</span>
+        <img class="project-card__img" src="./assets/images/projects/graphics-lab.svg" alt="Computer Graphics &amp; Animation software project screenshot" width="640" height="380" loading="lazy" decoding="async">
+      </div>
+      <div class="project-card__body">
+        <h3 class="project-card__title"><a href="./pages/projects/2026-12-01-computer-graphics.html">Computer Graphics &amp; Animation</a></h3>
+        <p class="project-card__desc">Interactive web demos exploring computer graphics primitives, geometry transforms, and visual animations.</p>
+        <ul class="chip-list chip-list--sm">
+          <li class="chip">HTML</li><li class="chip">CSS</li><li class="chip">JavaScript</li><li class="chip">Canvas</li>
+        </ul>
+        <div class="project-card__links">
+          <a href="./pages/projects/2026-12-01-computer-graphics.html" class="project-link">Computer Graphics &amp; Animation details</a>
+          <a href="https://github.com/hasan2733/computer_graphics_and_animation" class="project-link" target="_blank" rel="noopener noreferrer" aria-label="View Computer Graphics &amp; Animation source code on GitHub">GitHub repo</a>
+          <a href="https://hasan2733.github.io/computer_graphics_and_animation/" class="project-link" target="_blank" rel="noopener noreferrer" aria-label="Open Computer Graphics &amp; Animation live site">Live site</a>
+          
+        </div>
+      </div>
+    </article>
+    <article class="project-card project-card--has-bg reveal reveal-delay-4" data-category="Systems &amp; CS">
+      <div class="project-card__media">
+        
+        <img class="project-card__img" src="./assets/images/projects/microprocessor.svg" alt="8086 Smart Super Shop Billing System software project screenshot" width="640" height="380" loading="lazy" decoding="async">
+      </div>
+      <div class="project-card__body">
+        <h3 class="project-card__title"><a href="./pages/projects/2026-12-10-microprocessor-shop.html">8086 Smart Super Shop Billing System</a></h3>
+        <p class="project-card__desc">Menu-driven billing and inventory simulation built in 8086 Assembly for EMU8086 with product categories, discount codes, and a mini-game.</p>
+        <ul class="chip-list chip-list--sm">
+          <li class="chip">8086 Assembly</li><li class="chip">EMU8086</li><li class="chip">DOS Interrupts</li>
+        </ul>
+        <div class="project-card__links">
+          <a href="./pages/projects/2026-12-10-microprocessor-shop.html" class="project-link">8086 Smart Super Shop Billing System details</a>
+          <a href="https://github.com/hasan2733/Microprocessor-project" class="project-link" target="_blank" rel="noopener noreferrer" aria-label="View 8086 Smart Super Shop Billing System source code on GitHub">GitHub repo</a>
+          
+          
         </div>
       </div>
     </article></div>
       <div class="section__footer-link">
-        <a class="btn btn--outline" href="./pages/projects/index.html">Browse all project pages &rarr;</a>
+        <a class="btn btn--outline" href="./pages/projects/index.html">Browse all 12 project pages &rarr;</a>
       </div>
     </div>
   </section>
@@ -535,57 +677,328 @@
     <section class="section" id="open-source">
       <div class="container">
         <header class="section__header reveal">
-          <h2 class="section__title">Open Source Contributions</h2>
-          <p class="section__subtitle">Merged pull requests across AI tooling, search utilities, and developer tools</p>
+          <h2 class="section__title">Open Source &amp; GitHub Activity</h2>
+          <p class="section__subtitle">Merged pull requests, contribution heatmap, stars, and live engineering activity across GitHub</p>
         </header>
+        
+    <div class="gh-stats-grid reveal">
+      <div class="gh-stat-card">
+        <span class="gh-stat-card__value" data-gh-stat="contributions">892</span>
+        <span class="gh-stat-card__label">Contributions (1Y)</span>
+        <span class="gh-stat-card__sub">555 commits · 74 PRs · 130 issues</span>
+      </div>
+      <div class="gh-stat-card">
+        <span class="gh-stat-card__value" data-gh-stat="merged">37</span>
+        <span class="gh-stat-card__label">Merged OSS PRs</span>
+        <span class="gh-stat-card__sub">15 external repos · 51 total merged</span>
+      </div>
+      <div class="gh-stat-card">
+        <span class="gh-stat-card__value" data-gh-stat="stars">29</span>
+        <span class="gh-stat-card__label">GitHub Stars</span>
+        <span class="gh-stat-card__sub">Across public repos · 19 forks</span>
+      </div>
+      <div class="gh-stat-card">
+        <span class="gh-stat-card__value" data-gh-stat="repos">55</span>
+        <span class="gh-stat-card__label">Public Repositories</span>
+        <span class="gh-stat-card__sub">29 original · 26 OSS forks</span>
+      </div>
+      <div class="gh-stat-card">
+        <span class="gh-stat-card__value">15</span>
+        <span class="gh-stat-card__label">OSS Projects Merged</span>
+        <span class="gh-stat-card__sub">Includes Ant Design &amp; Home Assistant</span>
+      </div>
+      <div class="gh-stat-card">
+        <span class="gh-stat-card__value" data-gh-stat="followers">0</span>
+        <span class="gh-stat-card__label">GitHub Followers</span>
+        <span class="gh-stat-card__sub">@hasan2733 · Since Jan 2024</span>
+      </div>
+    </div>
+
+    <div class="gh-dashboard-grid reveal">
+      <div class="gh-panel">
+        <div class="gh-panel__header">
+          <h3 class="gh-panel__title">892 contributions in the last year</h3>
+          <a class="gh-panel__link" href="https://github.com/hasan2733" target="_blank" rel="noopener noreferrer">View @hasan2733 on GitHub &rarr;</a>
+        </div>
+        <div class="gh-heatmap-scroll">
+          <div class="gh-heatmap" role="img" aria-label="GitHub 52-week contribution activity calendar">
+    <div class="gh-heatmap-week">
+      <span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2025-12-07: 0 contributions" title="2025-12-07: 0 contributions" aria-label="2025-12-07: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2025-12-08: 0 contributions" title="2025-12-08: 0 contributions" aria-label="2025-12-08: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2025-12-09: 0 contributions" title="2025-12-09: 0 contributions" aria-label="2025-12-09: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2025-12-10: 0 contributions" title="2025-12-10: 0 contributions" aria-label="2025-12-10: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2025-12-11: 0 contributions" title="2025-12-11: 0 contributions" aria-label="2025-12-11: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2025-12-12: 0 contributions" title="2025-12-12: 0 contributions" aria-label="2025-12-12: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2025-12-13: 0 contributions" title="2025-12-13: 0 contributions" aria-label="2025-12-13: 0 contributions"></span>
+    </div>
+    <div class="gh-heatmap-week">
+      <span class="gh-heatmap-day" tabindex="0" data-level="1" data-tip="2025-12-14: 1 contribution" title="2025-12-14: 1 contribution" aria-label="2025-12-14: 1 contribution"></span><span class="gh-heatmap-day" tabindex="0" data-level="3" data-tip="2025-12-15: 8 contributions" title="2025-12-15: 8 contributions" aria-label="2025-12-15: 8 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="1" data-tip="2025-12-16: 1 contribution" title="2025-12-16: 1 contribution" aria-label="2025-12-16: 1 contribution"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2025-12-17: 0 contributions" title="2025-12-17: 0 contributions" aria-label="2025-12-17: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="2" data-tip="2025-12-18: 4 contributions" title="2025-12-18: 4 contributions" aria-label="2025-12-18: 4 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2025-12-19: 0 contributions" title="2025-12-19: 0 contributions" aria-label="2025-12-19: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="4" data-tip="2025-12-20: 21 contributions" title="2025-12-20: 21 contributions" aria-label="2025-12-20: 21 contributions"></span>
+    </div>
+    <div class="gh-heatmap-week">
+      <span class="gh-heatmap-day" tabindex="0" data-level="1" data-tip="2025-12-21: 2 contributions" title="2025-12-21: 2 contributions" aria-label="2025-12-21: 2 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="4" data-tip="2025-12-22: 14 contributions" title="2025-12-22: 14 contributions" aria-label="2025-12-22: 14 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2025-12-23: 0 contributions" title="2025-12-23: 0 contributions" aria-label="2025-12-23: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2025-12-24: 0 contributions" title="2025-12-24: 0 contributions" aria-label="2025-12-24: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="2" data-tip="2025-12-25: 3 contributions" title="2025-12-25: 3 contributions" aria-label="2025-12-25: 3 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2025-12-26: 0 contributions" title="2025-12-26: 0 contributions" aria-label="2025-12-26: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2025-12-27: 0 contributions" title="2025-12-27: 0 contributions" aria-label="2025-12-27: 0 contributions"></span>
+    </div>
+    <div class="gh-heatmap-week">
+      <span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2025-12-28: 0 contributions" title="2025-12-28: 0 contributions" aria-label="2025-12-28: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2025-12-29: 0 contributions" title="2025-12-29: 0 contributions" aria-label="2025-12-29: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2025-12-30: 0 contributions" title="2025-12-30: 0 contributions" aria-label="2025-12-30: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2025-12-31: 0 contributions" title="2025-12-31: 0 contributions" aria-label="2025-12-31: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="1" data-tip="2026-01-01: 2 contributions" title="2026-01-01: 2 contributions" aria-label="2026-01-01: 2 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-01-02: 0 contributions" title="2026-01-02: 0 contributions" aria-label="2026-01-02: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-01-03: 0 contributions" title="2026-01-03: 0 contributions" aria-label="2026-01-03: 0 contributions"></span>
+    </div>
+    <div class="gh-heatmap-week">
+      <span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-01-04: 0 contributions" title="2026-01-04: 0 contributions" aria-label="2026-01-04: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-01-05: 0 contributions" title="2026-01-05: 0 contributions" aria-label="2026-01-05: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-01-06: 0 contributions" title="2026-01-06: 0 contributions" aria-label="2026-01-06: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="2" data-tip="2026-01-07: 4 contributions" title="2026-01-07: 4 contributions" aria-label="2026-01-07: 4 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="3" data-tip="2026-01-08: 6 contributions" title="2026-01-08: 6 contributions" aria-label="2026-01-08: 6 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-01-09: 0 contributions" title="2026-01-09: 0 contributions" aria-label="2026-01-09: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="1" data-tip="2026-01-10: 1 contribution" title="2026-01-10: 1 contribution" aria-label="2026-01-10: 1 contribution"></span>
+    </div>
+    <div class="gh-heatmap-week">
+      <span class="gh-heatmap-day" tabindex="0" data-level="1" data-tip="2026-01-11: 1 contribution" title="2026-01-11: 1 contribution" aria-label="2026-01-11: 1 contribution"></span><span class="gh-heatmap-day" tabindex="0" data-level="1" data-tip="2026-01-12: 2 contributions" title="2026-01-12: 2 contributions" aria-label="2026-01-12: 2 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-01-13: 0 contributions" title="2026-01-13: 0 contributions" aria-label="2026-01-13: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-01-14: 0 contributions" title="2026-01-14: 0 contributions" aria-label="2026-01-14: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-01-15: 0 contributions" title="2026-01-15: 0 contributions" aria-label="2026-01-15: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-01-16: 0 contributions" title="2026-01-16: 0 contributions" aria-label="2026-01-16: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="1" data-tip="2026-01-17: 2 contributions" title="2026-01-17: 2 contributions" aria-label="2026-01-17: 2 contributions"></span>
+    </div>
+    <div class="gh-heatmap-week">
+      <span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-01-18: 0 contributions" title="2026-01-18: 0 contributions" aria-label="2026-01-18: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-01-19: 0 contributions" title="2026-01-19: 0 contributions" aria-label="2026-01-19: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-01-20: 0 contributions" title="2026-01-20: 0 contributions" aria-label="2026-01-20: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-01-21: 0 contributions" title="2026-01-21: 0 contributions" aria-label="2026-01-21: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-01-22: 0 contributions" title="2026-01-22: 0 contributions" aria-label="2026-01-22: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-01-23: 0 contributions" title="2026-01-23: 0 contributions" aria-label="2026-01-23: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-01-24: 0 contributions" title="2026-01-24: 0 contributions" aria-label="2026-01-24: 0 contributions"></span>
+    </div>
+    <div class="gh-heatmap-week">
+      <span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-01-25: 0 contributions" title="2026-01-25: 0 contributions" aria-label="2026-01-25: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-01-26: 0 contributions" title="2026-01-26: 0 contributions" aria-label="2026-01-26: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-01-27: 0 contributions" title="2026-01-27: 0 contributions" aria-label="2026-01-27: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-01-28: 0 contributions" title="2026-01-28: 0 contributions" aria-label="2026-01-28: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-01-29: 0 contributions" title="2026-01-29: 0 contributions" aria-label="2026-01-29: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-01-30: 0 contributions" title="2026-01-30: 0 contributions" aria-label="2026-01-30: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-01-31: 0 contributions" title="2026-01-31: 0 contributions" aria-label="2026-01-31: 0 contributions"></span>
+    </div>
+    <div class="gh-heatmap-week">
+      <span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-02-01: 0 contributions" title="2026-02-01: 0 contributions" aria-label="2026-02-01: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-02-02: 0 contributions" title="2026-02-02: 0 contributions" aria-label="2026-02-02: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-02-03: 0 contributions" title="2026-02-03: 0 contributions" aria-label="2026-02-03: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-02-04: 0 contributions" title="2026-02-04: 0 contributions" aria-label="2026-02-04: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-02-05: 0 contributions" title="2026-02-05: 0 contributions" aria-label="2026-02-05: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-02-06: 0 contributions" title="2026-02-06: 0 contributions" aria-label="2026-02-06: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-02-07: 0 contributions" title="2026-02-07: 0 contributions" aria-label="2026-02-07: 0 contributions"></span>
+    </div>
+    <div class="gh-heatmap-week">
+      <span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-02-08: 0 contributions" title="2026-02-08: 0 contributions" aria-label="2026-02-08: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-02-09: 0 contributions" title="2026-02-09: 0 contributions" aria-label="2026-02-09: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-02-10: 0 contributions" title="2026-02-10: 0 contributions" aria-label="2026-02-10: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-02-11: 0 contributions" title="2026-02-11: 0 contributions" aria-label="2026-02-11: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-02-12: 0 contributions" title="2026-02-12: 0 contributions" aria-label="2026-02-12: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-02-13: 0 contributions" title="2026-02-13: 0 contributions" aria-label="2026-02-13: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-02-14: 0 contributions" title="2026-02-14: 0 contributions" aria-label="2026-02-14: 0 contributions"></span>
+    </div>
+    <div class="gh-heatmap-week">
+      <span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-02-15: 0 contributions" title="2026-02-15: 0 contributions" aria-label="2026-02-15: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-02-16: 0 contributions" title="2026-02-16: 0 contributions" aria-label="2026-02-16: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-02-17: 0 contributions" title="2026-02-17: 0 contributions" aria-label="2026-02-17: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-02-18: 0 contributions" title="2026-02-18: 0 contributions" aria-label="2026-02-18: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-02-19: 0 contributions" title="2026-02-19: 0 contributions" aria-label="2026-02-19: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-02-20: 0 contributions" title="2026-02-20: 0 contributions" aria-label="2026-02-20: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-02-21: 0 contributions" title="2026-02-21: 0 contributions" aria-label="2026-02-21: 0 contributions"></span>
+    </div>
+    <div class="gh-heatmap-week">
+      <span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-02-22: 0 contributions" title="2026-02-22: 0 contributions" aria-label="2026-02-22: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-02-23: 0 contributions" title="2026-02-23: 0 contributions" aria-label="2026-02-23: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-02-24: 0 contributions" title="2026-02-24: 0 contributions" aria-label="2026-02-24: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-02-25: 0 contributions" title="2026-02-25: 0 contributions" aria-label="2026-02-25: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-02-26: 0 contributions" title="2026-02-26: 0 contributions" aria-label="2026-02-26: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-02-27: 0 contributions" title="2026-02-27: 0 contributions" aria-label="2026-02-27: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-02-28: 0 contributions" title="2026-02-28: 0 contributions" aria-label="2026-02-28: 0 contributions"></span>
+    </div>
+    <div class="gh-heatmap-week">
+      <span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-03-01: 0 contributions" title="2026-03-01: 0 contributions" aria-label="2026-03-01: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-03-02: 0 contributions" title="2026-03-02: 0 contributions" aria-label="2026-03-02: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-03-03: 0 contributions" title="2026-03-03: 0 contributions" aria-label="2026-03-03: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-03-04: 0 contributions" title="2026-03-04: 0 contributions" aria-label="2026-03-04: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-03-05: 0 contributions" title="2026-03-05: 0 contributions" aria-label="2026-03-05: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-03-06: 0 contributions" title="2026-03-06: 0 contributions" aria-label="2026-03-06: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-03-07: 0 contributions" title="2026-03-07: 0 contributions" aria-label="2026-03-07: 0 contributions"></span>
+    </div>
+    <div class="gh-heatmap-week">
+      <span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-03-08: 0 contributions" title="2026-03-08: 0 contributions" aria-label="2026-03-08: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-03-09: 0 contributions" title="2026-03-09: 0 contributions" aria-label="2026-03-09: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-03-10: 0 contributions" title="2026-03-10: 0 contributions" aria-label="2026-03-10: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-03-11: 0 contributions" title="2026-03-11: 0 contributions" aria-label="2026-03-11: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-03-12: 0 contributions" title="2026-03-12: 0 contributions" aria-label="2026-03-12: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-03-13: 0 contributions" title="2026-03-13: 0 contributions" aria-label="2026-03-13: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-03-14: 0 contributions" title="2026-03-14: 0 contributions" aria-label="2026-03-14: 0 contributions"></span>
+    </div>
+    <div class="gh-heatmap-week">
+      <span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-03-15: 0 contributions" title="2026-03-15: 0 contributions" aria-label="2026-03-15: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-03-16: 0 contributions" title="2026-03-16: 0 contributions" aria-label="2026-03-16: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-03-17: 0 contributions" title="2026-03-17: 0 contributions" aria-label="2026-03-17: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-03-18: 0 contributions" title="2026-03-18: 0 contributions" aria-label="2026-03-18: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-03-19: 0 contributions" title="2026-03-19: 0 contributions" aria-label="2026-03-19: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-03-20: 0 contributions" title="2026-03-20: 0 contributions" aria-label="2026-03-20: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-03-21: 0 contributions" title="2026-03-21: 0 contributions" aria-label="2026-03-21: 0 contributions"></span>
+    </div>
+    <div class="gh-heatmap-week">
+      <span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-03-22: 0 contributions" title="2026-03-22: 0 contributions" aria-label="2026-03-22: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-03-23: 0 contributions" title="2026-03-23: 0 contributions" aria-label="2026-03-23: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-03-24: 0 contributions" title="2026-03-24: 0 contributions" aria-label="2026-03-24: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-03-25: 0 contributions" title="2026-03-25: 0 contributions" aria-label="2026-03-25: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-03-26: 0 contributions" title="2026-03-26: 0 contributions" aria-label="2026-03-26: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-03-27: 0 contributions" title="2026-03-27: 0 contributions" aria-label="2026-03-27: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-03-28: 0 contributions" title="2026-03-28: 0 contributions" aria-label="2026-03-28: 0 contributions"></span>
+    </div>
+    <div class="gh-heatmap-week">
+      <span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-03-29: 0 contributions" title="2026-03-29: 0 contributions" aria-label="2026-03-29: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-03-30: 0 contributions" title="2026-03-30: 0 contributions" aria-label="2026-03-30: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-03-31: 0 contributions" title="2026-03-31: 0 contributions" aria-label="2026-03-31: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-04-01: 0 contributions" title="2026-04-01: 0 contributions" aria-label="2026-04-01: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-04-02: 0 contributions" title="2026-04-02: 0 contributions" aria-label="2026-04-02: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-04-03: 0 contributions" title="2026-04-03: 0 contributions" aria-label="2026-04-03: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-04-04: 0 contributions" title="2026-04-04: 0 contributions" aria-label="2026-04-04: 0 contributions"></span>
+    </div>
+    <div class="gh-heatmap-week">
+      <span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-04-05: 0 contributions" title="2026-04-05: 0 contributions" aria-label="2026-04-05: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-04-06: 0 contributions" title="2026-04-06: 0 contributions" aria-label="2026-04-06: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-04-07: 0 contributions" title="2026-04-07: 0 contributions" aria-label="2026-04-07: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-04-08: 0 contributions" title="2026-04-08: 0 contributions" aria-label="2026-04-08: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-04-09: 0 contributions" title="2026-04-09: 0 contributions" aria-label="2026-04-09: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-04-10: 0 contributions" title="2026-04-10: 0 contributions" aria-label="2026-04-10: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-04-11: 0 contributions" title="2026-04-11: 0 contributions" aria-label="2026-04-11: 0 contributions"></span>
+    </div>
+    <div class="gh-heatmap-week">
+      <span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-04-12: 0 contributions" title="2026-04-12: 0 contributions" aria-label="2026-04-12: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-04-13: 0 contributions" title="2026-04-13: 0 contributions" aria-label="2026-04-13: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-04-14: 0 contributions" title="2026-04-14: 0 contributions" aria-label="2026-04-14: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-04-15: 0 contributions" title="2026-04-15: 0 contributions" aria-label="2026-04-15: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-04-16: 0 contributions" title="2026-04-16: 0 contributions" aria-label="2026-04-16: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-04-17: 0 contributions" title="2026-04-17: 0 contributions" aria-label="2026-04-17: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-04-18: 0 contributions" title="2026-04-18: 0 contributions" aria-label="2026-04-18: 0 contributions"></span>
+    </div>
+    <div class="gh-heatmap-week">
+      <span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-04-19: 0 contributions" title="2026-04-19: 0 contributions" aria-label="2026-04-19: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-04-20: 0 contributions" title="2026-04-20: 0 contributions" aria-label="2026-04-20: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-04-21: 0 contributions" title="2026-04-21: 0 contributions" aria-label="2026-04-21: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-04-22: 0 contributions" title="2026-04-22: 0 contributions" aria-label="2026-04-22: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-04-23: 0 contributions" title="2026-04-23: 0 contributions" aria-label="2026-04-23: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-04-24: 0 contributions" title="2026-04-24: 0 contributions" aria-label="2026-04-24: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="4" data-tip="2026-04-25: 16 contributions" title="2026-04-25: 16 contributions" aria-label="2026-04-25: 16 contributions"></span>
+    </div>
+    <div class="gh-heatmap-week">
+      <span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-04-26: 0 contributions" title="2026-04-26: 0 contributions" aria-label="2026-04-26: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="2" data-tip="2026-04-27: 4 contributions" title="2026-04-27: 4 contributions" aria-label="2026-04-27: 4 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="1" data-tip="2026-04-28: 1 contribution" title="2026-04-28: 1 contribution" aria-label="2026-04-28: 1 contribution"></span><span class="gh-heatmap-day" tabindex="0" data-level="1" data-tip="2026-04-29: 1 contribution" title="2026-04-29: 1 contribution" aria-label="2026-04-29: 1 contribution"></span><span class="gh-heatmap-day" tabindex="0" data-level="1" data-tip="2026-04-30: 2 contributions" title="2026-04-30: 2 contributions" aria-label="2026-04-30: 2 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-05-01: 0 contributions" title="2026-05-01: 0 contributions" aria-label="2026-05-01: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-05-02: 0 contributions" title="2026-05-02: 0 contributions" aria-label="2026-05-02: 0 contributions"></span>
+    </div>
+    <div class="gh-heatmap-week">
+      <span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-05-03: 0 contributions" title="2026-05-03: 0 contributions" aria-label="2026-05-03: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-05-04: 0 contributions" title="2026-05-04: 0 contributions" aria-label="2026-05-04: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-05-05: 0 contributions" title="2026-05-05: 0 contributions" aria-label="2026-05-05: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="1" data-tip="2026-05-06: 1 contribution" title="2026-05-06: 1 contribution" aria-label="2026-05-06: 1 contribution"></span><span class="gh-heatmap-day" tabindex="0" data-level="2" data-tip="2026-05-07: 3 contributions" title="2026-05-07: 3 contributions" aria-label="2026-05-07: 3 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-05-08: 0 contributions" title="2026-05-08: 0 contributions" aria-label="2026-05-08: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-05-09: 0 contributions" title="2026-05-09: 0 contributions" aria-label="2026-05-09: 0 contributions"></span>
+    </div>
+    <div class="gh-heatmap-week">
+      <span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-05-10: 0 contributions" title="2026-05-10: 0 contributions" aria-label="2026-05-10: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-05-11: 0 contributions" title="2026-05-11: 0 contributions" aria-label="2026-05-11: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="2" data-tip="2026-05-12: 3 contributions" title="2026-05-12: 3 contributions" aria-label="2026-05-12: 3 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="3" data-tip="2026-05-13: 6 contributions" title="2026-05-13: 6 contributions" aria-label="2026-05-13: 6 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-05-14: 0 contributions" title="2026-05-14: 0 contributions" aria-label="2026-05-14: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-05-15: 0 contributions" title="2026-05-15: 0 contributions" aria-label="2026-05-15: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-05-16: 0 contributions" title="2026-05-16: 0 contributions" aria-label="2026-05-16: 0 contributions"></span>
+    </div>
+    <div class="gh-heatmap-week">
+      <span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-05-17: 0 contributions" title="2026-05-17: 0 contributions" aria-label="2026-05-17: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-05-18: 0 contributions" title="2026-05-18: 0 contributions" aria-label="2026-05-18: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="4" data-tip="2026-05-19: 24 contributions" title="2026-05-19: 24 contributions" aria-label="2026-05-19: 24 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="2" data-tip="2026-05-20: 3 contributions" title="2026-05-20: 3 contributions" aria-label="2026-05-20: 3 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-05-21: 0 contributions" title="2026-05-21: 0 contributions" aria-label="2026-05-21: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="2" data-tip="2026-05-22: 4 contributions" title="2026-05-22: 4 contributions" aria-label="2026-05-22: 4 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="1" data-tip="2026-05-23: 1 contribution" title="2026-05-23: 1 contribution" aria-label="2026-05-23: 1 contribution"></span>
+    </div>
+    <div class="gh-heatmap-week">
+      <span class="gh-heatmap-day" tabindex="0" data-level="2" data-tip="2026-05-24: 3 contributions" title="2026-05-24: 3 contributions" aria-label="2026-05-24: 3 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="1" data-tip="2026-05-25: 2 contributions" title="2026-05-25: 2 contributions" aria-label="2026-05-25: 2 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="1" data-tip="2026-05-26: 1 contribution" title="2026-05-26: 1 contribution" aria-label="2026-05-26: 1 contribution"></span><span class="gh-heatmap-day" tabindex="0" data-level="1" data-tip="2026-05-27: 1 contribution" title="2026-05-27: 1 contribution" aria-label="2026-05-27: 1 contribution"></span><span class="gh-heatmap-day" tabindex="0" data-level="2" data-tip="2026-05-28: 5 contributions" title="2026-05-28: 5 contributions" aria-label="2026-05-28: 5 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-05-29: 0 contributions" title="2026-05-29: 0 contributions" aria-label="2026-05-29: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="3" data-tip="2026-05-30: 6 contributions" title="2026-05-30: 6 contributions" aria-label="2026-05-30: 6 contributions"></span>
+    </div>
+    <div class="gh-heatmap-week">
+      <span class="gh-heatmap-day" tabindex="0" data-level="2" data-tip="2026-05-31: 4 contributions" title="2026-05-31: 4 contributions" aria-label="2026-05-31: 4 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="2" data-tip="2026-06-01: 4 contributions" title="2026-06-01: 4 contributions" aria-label="2026-06-01: 4 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="1" data-tip="2026-06-02: 2 contributions" title="2026-06-02: 2 contributions" aria-label="2026-06-02: 2 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="4" data-tip="2026-06-03: 11 contributions" title="2026-06-03: 11 contributions" aria-label="2026-06-03: 11 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="1" data-tip="2026-06-04: 1 contribution" title="2026-06-04: 1 contribution" aria-label="2026-06-04: 1 contribution"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-06-05: 0 contributions" title="2026-06-05: 0 contributions" aria-label="2026-06-05: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="2" data-tip="2026-06-06: 4 contributions" title="2026-06-06: 4 contributions" aria-label="2026-06-06: 4 contributions"></span>
+    </div>
+    <div class="gh-heatmap-week">
+      <span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-06-07: 0 contributions" title="2026-06-07: 0 contributions" aria-label="2026-06-07: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-06-08: 0 contributions" title="2026-06-08: 0 contributions" aria-label="2026-06-08: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-06-09: 0 contributions" title="2026-06-09: 0 contributions" aria-label="2026-06-09: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="3" data-tip="2026-06-10: 9 contributions" title="2026-06-10: 9 contributions" aria-label="2026-06-10: 9 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-06-11: 0 contributions" title="2026-06-11: 0 contributions" aria-label="2026-06-11: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="2" data-tip="2026-06-12: 5 contributions" title="2026-06-12: 5 contributions" aria-label="2026-06-12: 5 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="1" data-tip="2026-06-13: 1 contribution" title="2026-06-13: 1 contribution" aria-label="2026-06-13: 1 contribution"></span>
+    </div>
+    <div class="gh-heatmap-week">
+      <span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-06-14: 0 contributions" title="2026-06-14: 0 contributions" aria-label="2026-06-14: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-06-15: 0 contributions" title="2026-06-15: 0 contributions" aria-label="2026-06-15: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-06-16: 0 contributions" title="2026-06-16: 0 contributions" aria-label="2026-06-16: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-06-17: 0 contributions" title="2026-06-17: 0 contributions" aria-label="2026-06-17: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-06-18: 0 contributions" title="2026-06-18: 0 contributions" aria-label="2026-06-18: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-06-19: 0 contributions" title="2026-06-19: 0 contributions" aria-label="2026-06-19: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-06-20: 0 contributions" title="2026-06-20: 0 contributions" aria-label="2026-06-20: 0 contributions"></span>
+    </div>
+    <div class="gh-heatmap-week">
+      <span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-06-21: 0 contributions" title="2026-06-21: 0 contributions" aria-label="2026-06-21: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-06-22: 0 contributions" title="2026-06-22: 0 contributions" aria-label="2026-06-22: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-06-23: 0 contributions" title="2026-06-23: 0 contributions" aria-label="2026-06-23: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-06-24: 0 contributions" title="2026-06-24: 0 contributions" aria-label="2026-06-24: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-06-25: 0 contributions" title="2026-06-25: 0 contributions" aria-label="2026-06-25: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-06-26: 0 contributions" title="2026-06-26: 0 contributions" aria-label="2026-06-26: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-06-27: 0 contributions" title="2026-06-27: 0 contributions" aria-label="2026-06-27: 0 contributions"></span>
+    </div>
+    <div class="gh-heatmap-week">
+      <span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-06-28: 0 contributions" title="2026-06-28: 0 contributions" aria-label="2026-06-28: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-06-29: 0 contributions" title="2026-06-29: 0 contributions" aria-label="2026-06-29: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-06-30: 0 contributions" title="2026-06-30: 0 contributions" aria-label="2026-06-30: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-07-01: 0 contributions" title="2026-07-01: 0 contributions" aria-label="2026-07-01: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="1" data-tip="2026-07-02: 1 contribution" title="2026-07-02: 1 contribution" aria-label="2026-07-02: 1 contribution"></span><span class="gh-heatmap-day" tabindex="0" data-level="3" data-tip="2026-07-03: 6 contributions" title="2026-07-03: 6 contributions" aria-label="2026-07-03: 6 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-07-04: 0 contributions" title="2026-07-04: 0 contributions" aria-label="2026-07-04: 0 contributions"></span>
+    </div>
+    <div class="gh-heatmap-week">
+      <span class="gh-heatmap-day" tabindex="0" data-level="2" data-tip="2026-07-05: 3 contributions" title="2026-07-05: 3 contributions" aria-label="2026-07-05: 3 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="1" data-tip="2026-07-06: 1 contribution" title="2026-07-06: 1 contribution" aria-label="2026-07-06: 1 contribution"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-07-07: 0 contributions" title="2026-07-07: 0 contributions" aria-label="2026-07-07: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-07-08: 0 contributions" title="2026-07-08: 0 contributions" aria-label="2026-07-08: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-07-09: 0 contributions" title="2026-07-09: 0 contributions" aria-label="2026-07-09: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-07-10: 0 contributions" title="2026-07-10: 0 contributions" aria-label="2026-07-10: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-07-11: 0 contributions" title="2026-07-11: 0 contributions" aria-label="2026-07-11: 0 contributions"></span>
+    </div>
+    <div class="gh-heatmap-week">
+      <span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-07-12: 0 contributions" title="2026-07-12: 0 contributions" aria-label="2026-07-12: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-07-13: 0 contributions" title="2026-07-13: 0 contributions" aria-label="2026-07-13: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-07-14: 0 contributions" title="2026-07-14: 0 contributions" aria-label="2026-07-14: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-07-15: 0 contributions" title="2026-07-15: 0 contributions" aria-label="2026-07-15: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-07-16: 0 contributions" title="2026-07-16: 0 contributions" aria-label="2026-07-16: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-07-17: 0 contributions" title="2026-07-17: 0 contributions" aria-label="2026-07-17: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-07-18: 0 contributions" title="2026-07-18: 0 contributions" aria-label="2026-07-18: 0 contributions"></span>
+    </div>
+    <div class="gh-heatmap-week">
+      <span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-07-19: 0 contributions" title="2026-07-19: 0 contributions" aria-label="2026-07-19: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-07-20: 0 contributions" title="2026-07-20: 0 contributions" aria-label="2026-07-20: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-07-21: 0 contributions" title="2026-07-21: 0 contributions" aria-label="2026-07-21: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-07-22: 0 contributions" title="2026-07-22: 0 contributions" aria-label="2026-07-22: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-07-23: 0 contributions" title="2026-07-23: 0 contributions" aria-label="2026-07-23: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-07-24: 0 contributions" title="2026-07-24: 0 contributions" aria-label="2026-07-24: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-07-25: 0 contributions" title="2026-07-25: 0 contributions" aria-label="2026-07-25: 0 contributions"></span>
+    </div>
+    <div class="gh-heatmap-week">
+      <span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-07-26: 0 contributions" title="2026-07-26: 0 contributions" aria-label="2026-07-26: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-07-27: 0 contributions" title="2026-07-27: 0 contributions" aria-label="2026-07-27: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-07-28: 0 contributions" title="2026-07-28: 0 contributions" aria-label="2026-07-28: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-07-29: 0 contributions" title="2026-07-29: 0 contributions" aria-label="2026-07-29: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="2" data-tip="2026-07-30: 3 contributions" title="2026-07-30: 3 contributions" aria-label="2026-07-30: 3 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="1" data-tip="2026-07-31: 1 contribution" title="2026-07-31: 1 contribution" aria-label="2026-07-31: 1 contribution"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-08-01: 0 contributions" title="2026-08-01: 0 contributions" aria-label="2026-08-01: 0 contributions"></span>
+    </div>
+    <div class="gh-heatmap-week">
+      <span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-08-02: 0 contributions" title="2026-08-02: 0 contributions" aria-label="2026-08-02: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="1" data-tip="2026-08-03: 1 contribution" title="2026-08-03: 1 contribution" aria-label="2026-08-03: 1 contribution"></span><span class="gh-heatmap-day" tabindex="0" data-level="1" data-tip="2026-08-04: 2 contributions" title="2026-08-04: 2 contributions" aria-label="2026-08-04: 2 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="1" data-tip="2026-08-05: 1 contribution" title="2026-08-05: 1 contribution" aria-label="2026-08-05: 1 contribution"></span><span class="gh-heatmap-day" tabindex="0" data-level="3" data-tip="2026-08-06: 8 contributions" title="2026-08-06: 8 contributions" aria-label="2026-08-06: 8 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="1" data-tip="2026-08-07: 1 contribution" title="2026-08-07: 1 contribution" aria-label="2026-08-07: 1 contribution"></span><span class="gh-heatmap-day" tabindex="0" data-level="3" data-tip="2026-08-08: 8 contributions" title="2026-08-08: 8 contributions" aria-label="2026-08-08: 8 contributions"></span>
+    </div>
+    <div class="gh-heatmap-week">
+      <span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-08-09: 0 contributions" title="2026-08-09: 0 contributions" aria-label="2026-08-09: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-08-10: 0 contributions" title="2026-08-10: 0 contributions" aria-label="2026-08-10: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="2" data-tip="2026-08-11: 5 contributions" title="2026-08-11: 5 contributions" aria-label="2026-08-11: 5 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="2" data-tip="2026-08-12: 4 contributions" title="2026-08-12: 4 contributions" aria-label="2026-08-12: 4 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-08-13: 0 contributions" title="2026-08-13: 0 contributions" aria-label="2026-08-13: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-08-14: 0 contributions" title="2026-08-14: 0 contributions" aria-label="2026-08-14: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-08-15: 0 contributions" title="2026-08-15: 0 contributions" aria-label="2026-08-15: 0 contributions"></span>
+    </div>
+    <div class="gh-heatmap-week">
+      <span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-08-16: 0 contributions" title="2026-08-16: 0 contributions" aria-label="2026-08-16: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-08-17: 0 contributions" title="2026-08-17: 0 contributions" aria-label="2026-08-17: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-08-18: 0 contributions" title="2026-08-18: 0 contributions" aria-label="2026-08-18: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-08-19: 0 contributions" title="2026-08-19: 0 contributions" aria-label="2026-08-19: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-08-20: 0 contributions" title="2026-08-20: 0 contributions" aria-label="2026-08-20: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-08-21: 0 contributions" title="2026-08-21: 0 contributions" aria-label="2026-08-21: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-08-22: 0 contributions" title="2026-08-22: 0 contributions" aria-label="2026-08-22: 0 contributions"></span>
+    </div>
+    <div class="gh-heatmap-week">
+      <span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-08-23: 0 contributions" title="2026-08-23: 0 contributions" aria-label="2026-08-23: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="1" data-tip="2026-08-24: 1 contribution" title="2026-08-24: 1 contribution" aria-label="2026-08-24: 1 contribution"></span><span class="gh-heatmap-day" tabindex="0" data-level="4" data-tip="2026-08-25: 12 contributions" title="2026-08-25: 12 contributions" aria-label="2026-08-25: 12 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-08-26: 0 contributions" title="2026-08-26: 0 contributions" aria-label="2026-08-26: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-08-27: 0 contributions" title="2026-08-27: 0 contributions" aria-label="2026-08-27: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-08-28: 0 contributions" title="2026-08-28: 0 contributions" aria-label="2026-08-28: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="1" data-tip="2026-08-29: 1 contribution" title="2026-08-29: 1 contribution" aria-label="2026-08-29: 1 contribution"></span>
+    </div>
+    <div class="gh-heatmap-week">
+      <span class="gh-heatmap-day" tabindex="0" data-level="2" data-tip="2026-08-30: 3 contributions" title="2026-08-30: 3 contributions" aria-label="2026-08-30: 3 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-08-31: 0 contributions" title="2026-08-31: 0 contributions" aria-label="2026-08-31: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="1" data-tip="2026-09-01: 1 contribution" title="2026-09-01: 1 contribution" aria-label="2026-09-01: 1 contribution"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-09-02: 0 contributions" title="2026-09-02: 0 contributions" aria-label="2026-09-02: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-09-03: 0 contributions" title="2026-09-03: 0 contributions" aria-label="2026-09-03: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-09-04: 0 contributions" title="2026-09-04: 0 contributions" aria-label="2026-09-04: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-09-05: 0 contributions" title="2026-09-05: 0 contributions" aria-label="2026-09-05: 0 contributions"></span>
+    </div>
+    <div class="gh-heatmap-week">
+      <span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-09-06: 0 contributions" title="2026-09-06: 0 contributions" aria-label="2026-09-06: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="3" data-tip="2026-09-07: 8 contributions" title="2026-09-07: 8 contributions" aria-label="2026-09-07: 8 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-09-08: 0 contributions" title="2026-09-08: 0 contributions" aria-label="2026-09-08: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="1" data-tip="2026-09-09: 2 contributions" title="2026-09-09: 2 contributions" aria-label="2026-09-09: 2 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="1" data-tip="2026-09-10: 2 contributions" title="2026-09-10: 2 contributions" aria-label="2026-09-10: 2 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-09-11: 0 contributions" title="2026-09-11: 0 contributions" aria-label="2026-09-11: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="1" data-tip="2026-09-12: 2 contributions" title="2026-09-12: 2 contributions" aria-label="2026-09-12: 2 contributions"></span>
+    </div>
+    <div class="gh-heatmap-week">
+      <span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-09-13: 0 contributions" title="2026-09-13: 0 contributions" aria-label="2026-09-13: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-09-14: 0 contributions" title="2026-09-14: 0 contributions" aria-label="2026-09-14: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-09-15: 0 contributions" title="2026-09-15: 0 contributions" aria-label="2026-09-15: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="3" data-tip="2026-09-16: 7 contributions" title="2026-09-16: 7 contributions" aria-label="2026-09-16: 7 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="3" data-tip="2026-09-17: 7 contributions" title="2026-09-17: 7 contributions" aria-label="2026-09-17: 7 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-09-18: 0 contributions" title="2026-09-18: 0 contributions" aria-label="2026-09-18: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-09-19: 0 contributions" title="2026-09-19: 0 contributions" aria-label="2026-09-19: 0 contributions"></span>
+    </div>
+    <div class="gh-heatmap-week">
+      <span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-09-20: 0 contributions" title="2026-09-20: 0 contributions" aria-label="2026-09-20: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="1" data-tip="2026-09-21: 2 contributions" title="2026-09-21: 2 contributions" aria-label="2026-09-21: 2 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-09-22: 0 contributions" title="2026-09-22: 0 contributions" aria-label="2026-09-22: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-09-23: 0 contributions" title="2026-09-23: 0 contributions" aria-label="2026-09-23: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="1" data-tip="2026-09-24: 1 contribution" title="2026-09-24: 1 contribution" aria-label="2026-09-24: 1 contribution"></span><span class="gh-heatmap-day" tabindex="0" data-level="3" data-tip="2026-09-25: 7 contributions" title="2026-09-25: 7 contributions" aria-label="2026-09-25: 7 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="3" data-tip="2026-09-26: 7 contributions" title="2026-09-26: 7 contributions" aria-label="2026-09-26: 7 contributions"></span>
+    </div>
+    <div class="gh-heatmap-week">
+      <span class="gh-heatmap-day" tabindex="0" data-level="2" data-tip="2026-09-27: 4 contributions" title="2026-09-27: 4 contributions" aria-label="2026-09-27: 4 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="1" data-tip="2026-09-28: 1 contribution" title="2026-09-28: 1 contribution" aria-label="2026-09-28: 1 contribution"></span><span class="gh-heatmap-day" tabindex="0" data-level="1" data-tip="2026-09-29: 1 contribution" title="2026-09-29: 1 contribution" aria-label="2026-09-29: 1 contribution"></span><span class="gh-heatmap-day" tabindex="0" data-level="1" data-tip="2026-09-30: 2 contributions" title="2026-09-30: 2 contributions" aria-label="2026-09-30: 2 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="2" data-tip="2026-10-01: 4 contributions" title="2026-10-01: 4 contributions" aria-label="2026-10-01: 4 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="2" data-tip="2026-10-02: 3 contributions" title="2026-10-02: 3 contributions" aria-label="2026-10-02: 3 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-10-03: 0 contributions" title="2026-10-03: 0 contributions" aria-label="2026-10-03: 0 contributions"></span>
+    </div>
+    <div class="gh-heatmap-week">
+      <span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-10-04: 0 contributions" title="2026-10-04: 0 contributions" aria-label="2026-10-04: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-10-05: 0 contributions" title="2026-10-05: 0 contributions" aria-label="2026-10-05: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-10-06: 0 contributions" title="2026-10-06: 0 contributions" aria-label="2026-10-06: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-10-07: 0 contributions" title="2026-10-07: 0 contributions" aria-label="2026-10-07: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-10-08: 0 contributions" title="2026-10-08: 0 contributions" aria-label="2026-10-08: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-10-09: 0 contributions" title="2026-10-09: 0 contributions" aria-label="2026-10-09: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-10-10: 0 contributions" title="2026-10-10: 0 contributions" aria-label="2026-10-10: 0 contributions"></span>
+    </div>
+    <div class="gh-heatmap-week">
+      <span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-10-11: 0 contributions" title="2026-10-11: 0 contributions" aria-label="2026-10-11: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-10-12: 0 contributions" title="2026-10-12: 0 contributions" aria-label="2026-10-12: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-10-13: 0 contributions" title="2026-10-13: 0 contributions" aria-label="2026-10-13: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="2" data-tip="2026-10-14: 3 contributions" title="2026-10-14: 3 contributions" aria-label="2026-10-14: 3 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="1" data-tip="2026-10-15: 2 contributions" title="2026-10-15: 2 contributions" aria-label="2026-10-15: 2 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-10-16: 0 contributions" title="2026-10-16: 0 contributions" aria-label="2026-10-16: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="3" data-tip="2026-10-17: 8 contributions" title="2026-10-17: 8 contributions" aria-label="2026-10-17: 8 contributions"></span>
+    </div>
+    <div class="gh-heatmap-week">
+      <span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-10-18: 0 contributions" title="2026-10-18: 0 contributions" aria-label="2026-10-18: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-10-19: 0 contributions" title="2026-10-19: 0 contributions" aria-label="2026-10-19: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="1" data-tip="2026-10-20: 1 contribution" title="2026-10-20: 1 contribution" aria-label="2026-10-20: 1 contribution"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-10-21: 0 contributions" title="2026-10-21: 0 contributions" aria-label="2026-10-21: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-10-22: 0 contributions" title="2026-10-22: 0 contributions" aria-label="2026-10-22: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-10-23: 0 contributions" title="2026-10-23: 0 contributions" aria-label="2026-10-23: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-10-24: 0 contributions" title="2026-10-24: 0 contributions" aria-label="2026-10-24: 0 contributions"></span>
+    </div>
+    <div class="gh-heatmap-week">
+      <span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-10-25: 0 contributions" title="2026-10-25: 0 contributions" aria-label="2026-10-25: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="2" data-tip="2026-10-26: 4 contributions" title="2026-10-26: 4 contributions" aria-label="2026-10-26: 4 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="1" data-tip="2026-10-27: 1 contribution" title="2026-10-27: 1 contribution" aria-label="2026-10-27: 1 contribution"></span><span class="gh-heatmap-day" tabindex="0" data-level="1" data-tip="2026-10-28: 1 contribution" title="2026-10-28: 1 contribution" aria-label="2026-10-28: 1 contribution"></span><span class="gh-heatmap-day" tabindex="0" data-level="2" data-tip="2026-10-29: 5 contributions" title="2026-10-29: 5 contributions" aria-label="2026-10-29: 5 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="1" data-tip="2026-10-30: 1 contribution" title="2026-10-30: 1 contribution" aria-label="2026-10-30: 1 contribution"></span><span class="gh-heatmap-day" tabindex="0" data-level="3" data-tip="2026-10-31: 6 contributions" title="2026-10-31: 6 contributions" aria-label="2026-10-31: 6 contributions"></span>
+    </div>
+    <div class="gh-heatmap-week">
+      <span class="gh-heatmap-day" tabindex="0" data-level="4" data-tip="2026-11-01: 19 contributions" title="2026-11-01: 19 contributions" aria-label="2026-11-01: 19 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-11-02: 0 contributions" title="2026-11-02: 0 contributions" aria-label="2026-11-02: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-11-03: 0 contributions" title="2026-11-03: 0 contributions" aria-label="2026-11-03: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-11-04: 0 contributions" title="2026-11-04: 0 contributions" aria-label="2026-11-04: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-11-05: 0 contributions" title="2026-11-05: 0 contributions" aria-label="2026-11-05: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="3" data-tip="2026-11-06: 10 contributions" title="2026-11-06: 10 contributions" aria-label="2026-11-06: 10 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="1" data-tip="2026-11-07: 2 contributions" title="2026-11-07: 2 contributions" aria-label="2026-11-07: 2 contributions"></span>
+    </div>
+    <div class="gh-heatmap-week">
+      <span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-11-08: 0 contributions" title="2026-11-08: 0 contributions" aria-label="2026-11-08: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-11-09: 0 contributions" title="2026-11-09: 0 contributions" aria-label="2026-11-09: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-11-10: 0 contributions" title="2026-11-10: 0 contributions" aria-label="2026-11-10: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="2" data-tip="2026-11-11: 3 contributions" title="2026-11-11: 3 contributions" aria-label="2026-11-11: 3 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-11-12: 0 contributions" title="2026-11-12: 0 contributions" aria-label="2026-11-12: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-11-13: 0 contributions" title="2026-11-13: 0 contributions" aria-label="2026-11-13: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="1" data-tip="2026-11-14: 1 contribution" title="2026-11-14: 1 contribution" aria-label="2026-11-14: 1 contribution"></span>
+    </div>
+    <div class="gh-heatmap-week">
+      <span class="gh-heatmap-day" tabindex="0" data-level="1" data-tip="2026-11-15: 1 contribution" title="2026-11-15: 1 contribution" aria-label="2026-11-15: 1 contribution"></span><span class="gh-heatmap-day" tabindex="0" data-level="1" data-tip="2026-11-16: 2 contributions" title="2026-11-16: 2 contributions" aria-label="2026-11-16: 2 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="3" data-tip="2026-11-17: 10 contributions" title="2026-11-17: 10 contributions" aria-label="2026-11-17: 10 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="2" data-tip="2026-11-18: 4 contributions" title="2026-11-18: 4 contributions" aria-label="2026-11-18: 4 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-11-19: 0 contributions" title="2026-11-19: 0 contributions" aria-label="2026-11-19: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-11-20: 0 contributions" title="2026-11-20: 0 contributions" aria-label="2026-11-20: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="2" data-tip="2026-11-21: 4 contributions" title="2026-11-21: 4 contributions" aria-label="2026-11-21: 4 contributions"></span>
+    </div>
+    <div class="gh-heatmap-week">
+      <span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-11-22: 0 contributions" title="2026-11-22: 0 contributions" aria-label="2026-11-22: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-11-23: 0 contributions" title="2026-11-23: 0 contributions" aria-label="2026-11-23: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="3" data-tip="2026-11-24: 8 contributions" title="2026-11-24: 8 contributions" aria-label="2026-11-24: 8 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="2" data-tip="2026-11-25: 5 contributions" title="2026-11-25: 5 contributions" aria-label="2026-11-25: 5 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-11-26: 0 contributions" title="2026-11-26: 0 contributions" aria-label="2026-11-26: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-11-27: 0 contributions" title="2026-11-27: 0 contributions" aria-label="2026-11-27: 0 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="0" data-tip="2026-11-28: 0 contributions" title="2026-11-28: 0 contributions" aria-label="2026-11-28: 0 contributions"></span>
+    </div>
+    <div class="gh-heatmap-week">
+      <span class="gh-heatmap-day" tabindex="0" data-level="3" data-tip="2026-11-29: 8 contributions" title="2026-11-29: 8 contributions" aria-label="2026-11-29: 8 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="4" data-tip="2026-11-30: 12 contributions" title="2026-11-30: 12 contributions" aria-label="2026-11-30: 12 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="3" data-tip="2026-12-01: 7 contributions" title="2026-12-01: 7 contributions" aria-label="2026-12-01: 7 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="1" data-tip="2026-12-02: 2 contributions" title="2026-12-02: 2 contributions" aria-label="2026-12-02: 2 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="2" data-tip="2026-12-03: 3 contributions" title="2026-12-03: 3 contributions" aria-label="2026-12-03: 3 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="4" data-tip="2026-12-04: 27 contributions" title="2026-12-04: 27 contributions" aria-label="2026-12-04: 27 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="4" data-tip="2026-12-05: 20 contributions" title="2026-12-05: 20 contributions" aria-label="2026-12-05: 20 contributions"></span>
+    </div>
+    <div class="gh-heatmap-week">
+      <span class="gh-heatmap-day" tabindex="0" data-level="4" data-tip="2026-12-06: 125 contributions" title="2026-12-06: 125 contributions" aria-label="2026-12-06: 125 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="4" data-tip="2026-12-07: 60 contributions" title="2026-12-07: 60 contributions" aria-label="2026-12-07: 60 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="4" data-tip="2026-12-08: 73 contributions" title="2026-12-08: 73 contributions" aria-label="2026-12-08: 73 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="4" data-tip="2026-12-09: 37 contributions" title="2026-12-09: 37 contributions" aria-label="2026-12-09: 37 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="4" data-tip="2026-12-10: 70 contributions" title="2026-12-10: 70 contributions" aria-label="2026-12-10: 70 contributions"></span><span class="gh-heatmap-day" tabindex="0" data-level="4" data-tip="2026-12-11: 24 contributions" title="2026-12-11: 24 contributions" aria-label="2026-12-11: 24 contributions"></span>
+    </div></div>
+        </div>
+        <div class="gh-heatmap-footer">
+          <span id="gh-heatmap-status">Hover or tap any square to inspect daily contributions</span>
+          <span class="gh-heatmap-legend">Less
+            <span class="gh-heatmap-day" data-level="0" aria-hidden="true"></span>
+            <span class="gh-heatmap-day" data-level="1" aria-hidden="true"></span>
+            <span class="gh-heatmap-day" data-level="2" aria-hidden="true"></span>
+            <span class="gh-heatmap-day" data-level="3" aria-hidden="true"></span>
+            <span class="gh-heatmap-day" data-level="4" aria-hidden="true"></span>
+          More</span>
+        </div>
+        <div style="margin-top:1.15rem;">
+          <div class="gh-contrib-bar" aria-hidden="true">
+            <span class="gh-contrib-seg--commits" style="width:70.4%"></span>
+            <span class="gh-contrib-seg--issues" style="width:16.5%"></span>
+            <span class="gh-contrib-seg--prs" style="width:9.4%"></span>
+            <span class="gh-contrib-seg--reviews" style="width:3.7%"></span>
+          </div>
+          <div class="gh-contrib-meta">
+            <span><i class="gh-contrib-dot" style="background:#2563eb;"></i>Commits: 555</span>
+            <span><i class="gh-contrib-dot" style="background:#0ea5e9;"></i>Issues: 130</span>
+            <span><i class="gh-contrib-dot" style="background:#10b981;"></i>Pull Requests: 74</span>
+            <span><i class="gh-contrib-dot" style="background:#8b5cf6;"></i>Code Reviews: 29</span>
+          </div>
+          <div class="gh-lang-pills"><span class="gh-lang-pill">Java (6)</span><span class="gh-lang-pill">C++ (5)</span><span class="gh-lang-pill">JavaScript (4)</span><span class="gh-lang-pill">HTML (4)</span><span class="gh-lang-pill">Jupyter Notebook (2)</span><span class="gh-lang-pill">TypeScript (1)</span><span class="gh-lang-pill">Python (1)</span></div>
+        </div>
+      </div>
+
+      <div class="gh-panel">
+        <div class="gh-panel__header">
+          <h3 class="gh-panel__title">Recent GitHub &amp; Merged Activity</h3>
+          <a class="gh-panel__link" href="https://github.com/pulls?q=is%3Apr+author%3Ahasan2733+is%3Amerged" target="_blank" rel="noopener noreferrer">All merged PRs &rarr;</a>
+        </div>
+        <ul class="gh-activity-list" id="gh-activity-feed">
+          
+    <li class="gh-activity-item">
+      <div class="gh-activity-item__main">
+        Merged <a href="https://github.com/DahanItamar/DockNest/pull/424" target="_blank" rel="noopener noreferrer">#424 in DahanItamar/DockNest</a>
+        <span class="gh-activity-item__detail"> — test: cover pdfBody and reauth in recovery-guide client</span>
+      </div>
+      <time class="gh-activity-item__time" datetime="2026-12-10">2026-12-10</time>
+    </li>
+    <li class="gh-activity-item">
+      <div class="gh-activity-item__main">
+        Merged <a href="https://github.com/sujalmallick/pqc-migration-skill/pull/158" target="_blank" rel="noopener noreferrer">#158 in sujalmallick/pqc-migration-skill</a>
+        <span class="gh-activity-item__detail"> — fix: key-files DSA/PGP headers and docs scope corrections</span>
+      </div>
+      <time class="gh-activity-item__time" datetime="2026-12-10">2026-12-10</time>
+    </li>
+    <li class="gh-activity-item">
+      <div class="gh-activity-item__main">
+        Merged <a href="https://github.com/linedesk/linedesk/pull/245" target="_blank" rel="noopener noreferrer">#245 in linedesk/linedesk</a>
+        <span class="gh-activity-item__detail"> — fix(telephony): dial warm transfers out through Twilio</span>
+      </div>
+      <time class="gh-activity-item__time" datetime="2026-12-10">2026-12-10</time>
+    </li>
+    <li class="gh-activity-item">
+      <div class="gh-activity-item__main">
+        Merged <a href="https://github.com/home-assistant/core/pull/197522" target="_blank" rel="noopener noreferrer">#197522 in home-assistant/core</a>
+        <span class="gh-activity-item__detail"> — Fix Portainer device removal identifiers</span>
+      </div>
+      <time class="gh-activity-item__time" datetime="2026-12-10">2026-12-10</time>
+    </li>
+    <li class="gh-activity-item">
+      <div class="gh-activity-item__main">
+        Merged <a href="https://github.com/tisankanj/slop-check/pull/158" target="_blank" rel="noopener noreferrer">#158 in tisankanj/slop-check</a>
+        <span class="gh-activity-item__detail"> — fix(comments): find Rust comments after a lifetime (#37)</span>
+      </div>
+      <time class="gh-activity-item__time" datetime="2026-12-10">2026-12-10</time>
+    </li>
+        </ul>
+      </div>
+    </div>
+  
+        <h3 class="opensource-subheading">Merged Open-Source Repositories (15)</h3>
+        <div class="filter-pills oss-filters" role="tablist" aria-label="Filter open source contributions">
+    <button class="filter-pill is-active" type="button" role="tab" aria-selected="true" data-filter="all">All Repos (15)</button>
+    <button class="filter-pill" type="button" role="tab" aria-selected="false" data-filter="Flagship OSS">Flagship OSS</button><button class="filter-pill" type="button" role="tab" aria-selected="false" data-filter="Testing &amp; QA">Testing &amp; QA</button><button class="filter-pill" type="button" role="tab" aria-selected="false" data-filter="AI &amp; Security">AI &amp; Security</button><button class="filter-pill" type="button" role="tab" aria-selected="false" data-filter="DevTools &amp; Web">DevTools &amp; Web</button>
+  </div>
         <div class="opensource-grid">
-        <article class="opensource-card reveal reveal-delay-1">
-          <span class="opensource-card__badge">Python · AI Agents</span>
-          <h3 class="opensource-card__title">Under-Research-Labs/CONTINUUM</h3>
-          <p class="opensource-card__desc">Contributed merged unit-test coverage for semantic recovery context and observability components in Python.</p>
+        <article class="opensource-card reveal reveal-delay-1" data-category="Flagship OSS">
+          <div class="opensource-card__meta-row">
+            <span class="opensource-card__badge">TypeScript · Flagship OSS</span>
+            <div class="opensource-card__pills">
+              <span class="opensource-card__merged-pill">1 merged PR</span>
+              <span class="opensource-card__stars-pill" title="100543 GitHub stars on upstream repository">&#9733; 100.5k</span>
+            </div>
+          </div>
+          <h3 class="opensource-card__title">ant-design/ant-design</h3>
+          <p class="opensource-card__desc">Contributed Bengali (bn_BD) localization labels for clear actions and OTP input accessibility in Ant Design.</p>
           <div class="opensource-card__links">
-            <a href="https://github.com/Under-Research-Labs/CONTINUUM/pull/2387" target="_blank" rel="noopener noreferrer" aria-label="View merged pull request in Under-Research-Labs/CONTINUUM">Merged PR on GitHub</a>
-            <a href="https://github.com/Under-Research-Labs/CONTINUUM" target="_blank" rel="noopener noreferrer" aria-label="Open Under-Research-Labs/CONTINUUM GitHub repository">Repository</a>
+            <a href="https://github.com/ant-design/ant-design/pull/60100" target="_blank" rel="noopener noreferrer" aria-label="View merged pull request in ant-design/ant-design">Merged PR on GitHub</a>
+            <a href="https://github.com/ant-design/ant-design" target="_blank" rel="noopener noreferrer" aria-label="Open ant-design/ant-design GitHub repository">Repository</a>
           </div>
         </article>
-        <article class="opensource-card reveal reveal-delay-2">
-          <span class="opensource-card__badge">Python · MCP Tooling</span>
-          <h3 class="opensource-card__title">metraflaxtech-png/mcp-server-docs-search</h3>
-          <p class="opensource-card__desc">Added merged CLI read command, path-glob filtering, JSON output format, and Markdown image alt-text indexing.</p>
+        <article class="opensource-card reveal reveal-delay-2" data-category="Flagship OSS">
+          <div class="opensource-card__meta-row">
+            <span class="opensource-card__badge">Python · Flagship OSS</span>
+            <div class="opensource-card__pills">
+              <span class="opensource-card__merged-pill">1 merged PR</span>
+              <span class="opensource-card__stars-pill" title="92769 GitHub stars on upstream repository">&#9733; 92.8k</span>
+            </div>
+          </div>
+          <h3 class="opensource-card__title">home-assistant/core</h3>
+          <p class="opensource-card__desc">Fixed Portainer integration device removal identifiers in Home Assistant Core.</p>
           <div class="opensource-card__links">
-            <a href="https://github.com/metraflaxtech-png/mcp-server-docs-search/pull/21" target="_blank" rel="noopener noreferrer" aria-label="View merged pull request in metraflaxtech-png/mcp-server-docs-search">Merged PR on GitHub</a>
-            <a href="https://github.com/metraflaxtech-png/mcp-server-docs-search" target="_blank" rel="noopener noreferrer" aria-label="Open metraflaxtech-png/mcp-server-docs-search GitHub repository">Repository</a>
+            <a href="https://github.com/home-assistant/core/pull/197522" target="_blank" rel="noopener noreferrer" aria-label="View merged pull request in home-assistant/core">Merged PR on GitHub</a>
+            <a href="https://github.com/home-assistant/core" target="_blank" rel="noopener noreferrer" aria-label="Open home-assistant/core GitHub repository">Repository</a>
           </div>
         </article>
-        <article class="opensource-card reveal reveal-delay-3">
-          <span class="opensource-card__badge">Python · Validation</span>
-          <h3 class="opensource-card__title">Under-Research-Labs/SNAGLINE</h3>
-          <p class="opensource-card__desc">Fixed risk trigger input validation to reject values outside the supported TriggerType set.</p>
-          <div class="opensource-card__links">
-            <a href="https://github.com/Under-Research-Labs/SNAGLINE/pull/911" target="_blank" rel="noopener noreferrer" aria-label="View merged pull request in Under-Research-Labs/SNAGLINE">Merged PR on GitHub</a>
-            <a href="https://github.com/Under-Research-Labs/SNAGLINE" target="_blank" rel="noopener noreferrer" aria-label="Open Under-Research-Labs/SNAGLINE GitHub repository">Repository</a>
+        <article class="opensource-card reveal reveal-delay-3" data-category="Testing &amp; QA">
+          <div class="opensource-card__meta-row">
+            <span class="opensource-card__badge">TypeScript · Testing</span>
+            <div class="opensource-card__pills">
+              <span class="opensource-card__merged-pill">1 merged PR</span>
+              <span class="opensource-card__stars-pill" title="275 GitHub stars on upstream repository">&#9733; 275</span>
+            </div>
           </div>
-        </article>
-        <article class="opensource-card reveal reveal-delay-1">
-          <span class="opensource-card__badge">Security · Scanner</span>
-          <h3 class="opensource-card__title">sujalmallick/pqc-migration-skill</h3>
-          <p class="opensource-card__desc">Fixed post-quantum cryptography scanner detection to match tags case-insensitively.</p>
-          <div class="opensource-card__links">
-            <a href="https://github.com/sujalmallick/pqc-migration-skill/pull/52" target="_blank" rel="noopener noreferrer" aria-label="View merged pull request in sujalmallick/pqc-migration-skill">Merged PR on GitHub</a>
-            <a href="https://github.com/sujalmallick/pqc-migration-skill" target="_blank" rel="noopener noreferrer" aria-label="Open sujalmallick/pqc-migration-skill GitHub repository">Repository</a>
-          </div>
-        </article>
-        <article class="opensource-card reveal reveal-delay-2">
-          <span class="opensource-card__badge">JavaScript · CLI Linter</span>
-          <h3 class="opensource-card__title">tisankanj/slop-check</h3>
-          <p class="opensource-card__desc">Added Python print leftover detection, max-score input handling, and GitHub Action reliability fixes.</p>
-          <div class="opensource-card__links">
-            <a href="https://github.com/tisankanj/slop-check/pull/57" target="_blank" rel="noopener noreferrer" aria-label="View merged pull request in tisankanj/slop-check">Merged PR on GitHub</a>
-            <a href="https://github.com/tisankanj/slop-check" target="_blank" rel="noopener noreferrer" aria-label="Open tisankanj/slop-check GitHub repository">Repository</a>
-          </div>
-        </article>
-        <article class="opensource-card reveal reveal-delay-3">
-          <span class="opensource-card__badge">TypeScript · Testing</span>
           <h3 class="opensource-card__title">necoz-oss/is-kit</h3>
           <p class="opensource-card__desc">Added merged core unit tests verifying exception propagation across type-guard refinement helpers.</p>
           <div class="opensource-card__links">
@@ -593,22 +1006,184 @@
             <a href="https://github.com/necoz-oss/is-kit" target="_blank" rel="noopener noreferrer" aria-label="Open necoz-oss/is-kit GitHub repository">Repository</a>
           </div>
         </article>
-        <article class="opensource-card reveal reveal-delay-1">
-          <span class="opensource-card__badge">Browser Extension</span>
+        <article class="opensource-card reveal reveal-delay-1" data-category="Testing &amp; QA">
+          <div class="opensource-card__meta-row">
+            <span class="opensource-card__badge">JavaScript · DevOps Testing</span>
+            <div class="opensource-card__pills">
+              <span class="opensource-card__merged-pill">3 merged PRs</span>
+              <span class="opensource-card__stars-pill" title="81 GitHub stars on upstream repository">&#9733; 81</span>
+            </div>
+          </div>
+          <h3 class="opensource-card__title">DahanItamar/DockNest</h3>
+          <p class="opensource-card__desc">Contributed unit tests for web audit labels and recovery-guide client flows alongside documentation updates.</p>
+          <div class="opensource-card__links">
+            <a href="https://github.com/DahanItamar/DockNest/pull/424" target="_blank" rel="noopener noreferrer" aria-label="View merged pull request in DahanItamar/DockNest">Merged PR on GitHub</a>
+            <a href="https://github.com/DahanItamar/DockNest" target="_blank" rel="noopener noreferrer" aria-label="Open DahanItamar/DockNest GitHub repository">Repository</a>
+          </div>
+        </article>
+        <article class="opensource-card reveal reveal-delay-2" data-category="AI &amp; Security">
+          <div class="opensource-card__meta-row">
+            <span class="opensource-card__badge">TypeScript · AI Receptionist</span>
+            <div class="opensource-card__pills">
+              <span class="opensource-card__merged-pill">2 merged PRs</span>
+              <span class="opensource-card__stars-pill" title="34 GitHub stars on upstream repository">&#9733; 34</span>
+            </div>
+          </div>
+          <h3 class="opensource-card__title">linedesk/linedesk</h3>
+          <p class="opensource-card__desc">Fixed outbound Twilio warm transfer telephony routing and added server call-export unit tests.</p>
+          <div class="opensource-card__links">
+            <a href="https://github.com/linedesk/linedesk/pull/245" target="_blank" rel="noopener noreferrer" aria-label="View merged pull request in linedesk/linedesk">Merged PR on GitHub</a>
+            <a href="https://github.com/linedesk/linedesk" target="_blank" rel="noopener noreferrer" aria-label="Open linedesk/linedesk GitHub repository">Repository</a>
+          </div>
+        </article>
+        <article class="opensource-card reveal reveal-delay-3" data-category="AI &amp; Security">
+          <div class="opensource-card__meta-row">
+            <span class="opensource-card__badge">Python · AI Agents</span>
+            <div class="opensource-card__pills">
+              <span class="opensource-card__merged-pill">3 merged PRs</span>
+              <span class="opensource-card__stars-pill" title="26 GitHub stars on upstream repository">&#9733; 26</span>
+            </div>
+          </div>
+          <h3 class="opensource-card__title">Under-Research-Labs/CONTINUUM</h3>
+          <p class="opensource-card__desc">Added merged test coverage for semantic recovery context, blocker descriptions, and observability dashboards.</p>
+          <div class="opensource-card__links">
+            <a href="https://github.com/Under-Research-Labs/CONTINUUM/pull/2387" target="_blank" rel="noopener noreferrer" aria-label="View merged pull request in Under-Research-Labs/CONTINUUM">Merged PR on GitHub</a>
+            <a href="https://github.com/Under-Research-Labs/CONTINUUM" target="_blank" rel="noopener noreferrer" aria-label="Open Under-Research-Labs/CONTINUUM GitHub repository">Repository</a>
+          </div>
+        </article>
+        <article class="opensource-card reveal reveal-delay-1" data-category="AI &amp; Security">
+          <div class="opensource-card__meta-row">
+            <span class="opensource-card__badge">Security · PQC Scanner</span>
+            <div class="opensource-card__pills">
+              <span class="opensource-card__merged-pill">3 merged PRs</span>
+              <span class="opensource-card__stars-pill" title="19 GitHub stars on upstream repository">&#9733; 19</span>
+            </div>
+          </div>
+          <h3 class="opensource-card__title">sujalmallick/pqc-migration-skill</h3>
+          <p class="opensource-card__desc">Fixed case-insensitive scanner matching, backtick Markdown fencing, and DSA/PGP key-file scope detection.</p>
+          <div class="opensource-card__links">
+            <a href="https://github.com/sujalmallick/pqc-migration-skill/pull/158" target="_blank" rel="noopener noreferrer" aria-label="View merged pull request in sujalmallick/pqc-migration-skill">Merged PR on GitHub</a>
+            <a href="https://github.com/sujalmallick/pqc-migration-skill" target="_blank" rel="noopener noreferrer" aria-label="Open sujalmallick/pqc-migration-skill GitHub repository">Repository</a>
+          </div>
+        </article>
+        <article class="opensource-card reveal reveal-delay-2" data-category="Testing &amp; QA">
+          <div class="opensource-card__meta-row">
+            <span class="opensource-card__badge">Python · Scientific Computing</span>
+            <div class="opensource-card__pills">
+              <span class="opensource-card__merged-pill">1 merged PR</span>
+              <span class="opensource-card__stars-pill" title="16 GitHub stars on upstream repository">&#9733; 16</span>
+            </div>
+          </div>
+          <h3 class="opensource-card__title">rcgiri-physics/physverify</h3>
+          <p class="opensource-card__desc">Fixed numerical overflow and underflow edge cases in geometric Brownian motion verification.</p>
+          <div class="opensource-card__links">
+            <a href="https://github.com/rcgiri-physics/physverify/pull/169" target="_blank" rel="noopener noreferrer" aria-label="View merged pull request in rcgiri-physics/physverify">Merged PR on GitHub</a>
+            <a href="https://github.com/rcgiri-physics/physverify" target="_blank" rel="noopener noreferrer" aria-label="Open rcgiri-physics/physverify GitHub repository">Repository</a>
+          </div>
+        </article>
+        <article class="opensource-card reveal reveal-delay-3" data-category="AI &amp; Security">
+          <div class="opensource-card__meta-row">
+            <span class="opensource-card__badge">Python · AI Agent Safety</span>
+            <div class="opensource-card__pills">
+              <span class="opensource-card__merged-pill">1 merged PR</span>
+              <span class="opensource-card__stars-pill" title="15 GitHub stars on upstream repository">&#9733; 15</span>
+            </div>
+          </div>
+          <h3 class="opensource-card__title">Under-Research-Labs/SNAGLINE</h3>
+          <p class="opensource-card__desc">Fixed risk trigger input validation to reject values outside the supported TriggerType set.</p>
+          <div class="opensource-card__links">
+            <a href="https://github.com/Under-Research-Labs/SNAGLINE/pull/911" target="_blank" rel="noopener noreferrer" aria-label="View merged pull request in Under-Research-Labs/SNAGLINE">Merged PR on GitHub</a>
+            <a href="https://github.com/Under-Research-Labs/SNAGLINE" target="_blank" rel="noopener noreferrer" aria-label="Open Under-Research-Labs/SNAGLINE GitHub repository">Repository</a>
+          </div>
+        </article>
+        <article class="opensource-card reveal reveal-delay-1" data-category="DevTools &amp; Web">
+          <div class="opensource-card__meta-row">
+            <span class="opensource-card__badge">JavaScript · Code Quality CLI</span>
+            <div class="opensource-card__pills">
+              <span class="opensource-card__merged-pill">7 merged PRs</span>
+              <span class="opensource-card__stars-pill" title="3 GitHub stars on upstream repository">&#9733; 3</span>
+            </div>
+          </div>
+          <h3 class="opensource-card__title">tisankanj/slop-check</h3>
+          <p class="opensource-card__desc">Shipped 7 merged PRs covering Rust comment parsing, Python leftover detection, rule flags, and GitHub Action inputs.</p>
+          <div class="opensource-card__links">
+            <a href="https://github.com/tisankanj/slop-check/pull/160" target="_blank" rel="noopener noreferrer" aria-label="View merged pull request in tisankanj/slop-check">Merged PR on GitHub</a>
+            <a href="https://github.com/tisankanj/slop-check" target="_blank" rel="noopener noreferrer" aria-label="Open tisankanj/slop-check GitHub repository">Repository</a>
+          </div>
+        </article>
+        <article class="opensource-card reveal reveal-delay-2" data-category="AI &amp; Security">
+          <div class="opensource-card__meta-row">
+            <span class="opensource-card__badge">Python · MCP Server</span>
+            <div class="opensource-card__pills">
+              <span class="opensource-card__merged-pill">6 merged PRs</span>
+              
+            </div>
+          </div>
+          <h3 class="opensource-card__title">metraflaxtech-png/mcp-server-docs-search</h3>
+          <p class="opensource-card__desc">Added CLI read command, case-sensitive search, path-glob filtering, JSON output, and alt-text indexing.</p>
+          <div class="opensource-card__links">
+            <a href="https://github.com/metraflaxtech-png/mcp-server-docs-search/pull/44" target="_blank" rel="noopener noreferrer" aria-label="View merged pull request in metraflaxtech-png/mcp-server-docs-search">Merged PR on GitHub</a>
+            <a href="https://github.com/metraflaxtech-png/mcp-server-docs-search" target="_blank" rel="noopener noreferrer" aria-label="Open metraflaxtech-png/mcp-server-docs-search GitHub repository">Repository</a>
+          </div>
+        </article>
+        <article class="opensource-card reveal reveal-delay-3" data-category="AI &amp; Security">
+          <div class="opensource-card__meta-row">
+            <span class="opensource-card__badge">Python · Local AI Tutor</span>
+            <div class="opensource-card__pills">
+              <span class="opensource-card__merged-pill">3 merged PRs</span>
+              <span class="opensource-card__stars-pill" title="1 GitHub stars on upstream repository">&#9733; 1</span>
+            </div>
+          </div>
+          <h3 class="opensource-card__title">nisaral/Knowledge_forge</h3>
+          <p class="opensource-card__desc">Added linear-algebra and intro-statistics domain packs plus Docker Compose Ollama offline documentation.</p>
+          <div class="opensource-card__links">
+            <a href="https://github.com/nisaral/Knowledge_forge/pull/21" target="_blank" rel="noopener noreferrer" aria-label="View merged pull request in nisaral/Knowledge_forge">Merged PR on GitHub</a>
+            <a href="https://github.com/nisaral/Knowledge_forge" target="_blank" rel="noopener noreferrer" aria-label="Open nisaral/Knowledge_forge GitHub repository">Repository</a>
+          </div>
+        </article>
+        <article class="opensource-card reveal reveal-delay-1" data-category="DevTools &amp; Web">
+          <div class="opensource-card__meta-row">
+            <span class="opensource-card__badge">JavaScript · Chrome Extension</span>
+            <div class="opensource-card__pills">
+              <span class="opensource-card__merged-pill">3 merged PRs</span>
+              <span class="opensource-card__stars-pill" title="2 GitHub stars on upstream repository">&#9733; 2</span>
+            </div>
+          </div>
           <h3 class="opensource-card__title">ProstoAndriuha/codesnap</h3>
-          <p class="opensource-card__desc">Contributed merged Fastmail, AOL Mail, and GMX webmail selector profiles for verification code capture.</p>
+          <p class="opensource-card__desc">Contributed Fastmail, AOL Mail, and GMX webmail selector profiles for verification code detection.</p>
           <div class="opensource-card__links">
             <a href="https://github.com/ProstoAndriuha/codesnap/pull/58" target="_blank" rel="noopener noreferrer" aria-label="View merged pull request in ProstoAndriuha/codesnap">Merged PR on GitHub</a>
             <a href="https://github.com/ProstoAndriuha/codesnap" target="_blank" rel="noopener noreferrer" aria-label="Open ProstoAndriuha/codesnap GitHub repository">Repository</a>
           </div>
         </article>
-        <article class="opensource-card reveal reveal-delay-2">
-          <span class="opensource-card__badge">Testing · DevOps</span>
-          <h3 class="opensource-card__title">DahanItamar/DockNest</h3>
-          <p class="opensource-card__desc">Added merged unit test coverage for web audit label formatting modules.</p>
+        <article class="opensource-card reveal reveal-delay-2" data-category="AI &amp; Security">
+          <div class="opensource-card__meta-row">
+            <span class="opensource-card__badge">Python · LLM Testing CLI</span>
+            <div class="opensource-card__pills">
+              <span class="opensource-card__merged-pill">1 merged PR</span>
+              
+            </div>
+          </div>
+          <h3 class="opensource-card__title">metraflaxtech-png/prompttest</h3>
+          <p class="opensource-card__desc">Implemented the contains_ignore_case prompt assertion for LLM regression test suites.</p>
           <div class="opensource-card__links">
-            <a href="https://github.com/DahanItamar/DockNest/pull/364" target="_blank" rel="noopener noreferrer" aria-label="View merged pull request in DahanItamar/DockNest">Merged PR on GitHub</a>
-            <a href="https://github.com/DahanItamar/DockNest" target="_blank" rel="noopener noreferrer" aria-label="Open DahanItamar/DockNest GitHub repository">Repository</a>
+            <a href="https://github.com/metraflaxtech-png/prompttest/pull/42" target="_blank" rel="noopener noreferrer" aria-label="View merged pull request in metraflaxtech-png/prompttest">Merged PR on GitHub</a>
+            <a href="https://github.com/metraflaxtech-png/prompttest" target="_blank" rel="noopener noreferrer" aria-label="Open metraflaxtech-png/prompttest GitHub repository">Repository</a>
+          </div>
+        </article>
+        <article class="opensource-card reveal reveal-delay-3" data-category="DevTools &amp; Web">
+          <div class="opensource-card__meta-row">
+            <span class="opensource-card__badge">Java · CLI App</span>
+            <div class="opensource-card__pills">
+              <span class="opensource-card__merged-pill">1 merged PR</span>
+              
+            </div>
+          </div>
+          <h3 class="opensource-card__title">rabbi1067/Java_Console_Based_Student_Management_System.java</h3>
+          <p class="opensource-card__desc">Contributed feature code enhancements and documentation updates.</p>
+          <div class="opensource-card__links">
+            <a href="https://github.com/rabbi1067/Java_Console_Based_Student_Management_System.java/pull/1" target="_blank" rel="noopener noreferrer" aria-label="View merged pull request in rabbi1067/Java_Console_Based_Student_Management_System.java">Merged PR on GitHub</a>
+            <a href="https://github.com/rabbi1067/Java_Console_Based_Student_Management_System.java" target="_blank" rel="noopener noreferrer" aria-label="Open rabbi1067/Java_Console_Based_Student_Management_System.java GitHub repository">Repository</a>
           </div>
         </article></div>
       </div>
@@ -844,6 +1419,7 @@
   <script defer src="./js/animations.js?v=9"></script>
   <script defer src="./js/particles.js?v=6"></script>
   <script defer src="./js/gallery.js?v=2"></script>
+  <script defer src="./js/github-live.js?v=1"></script>
   <script defer src="./js/contact.js"></script>
 </body>
 

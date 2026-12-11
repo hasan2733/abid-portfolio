@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380" role="img" aria-label="8086 assembly microprocessor smart super shop billing preview">
+  <defs>
+    <linearGradient id="mpBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#111827"/>
+      <stop offset="100%" stop-color="#1e3a5f"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="380" fill="url(#mpBg)"/>
+  <rect x="245" y="96" width="150" height="126" rx="10" fill="rgba(255,255,255,0.08)" stroke="#93c5fd" stroke-width="2.5"/>
+  <text x="320" y="166" text-anchor="middle" fill="#e0f2fe" font-family="monospace" font-size="28" font-weight="700">8086</text>
+  <text x="320" y="294" text-anchor="middle" fill="#ffffff" font-family="system-ui, sans-serif" font-size="22" font-weight="700">Smart Super Shop (8086 Assembly)</text>
+  <text x="320" y="321" text-anchor="middle" fill="#bfdbfe" font-family="system-ui, sans-serif" font-size="13">EMU8086 · Billing System · Discount &amp; DOS Interrupts</text>
+</svg>

@@ -1311,6 +1311,9 @@
       demo_url: "",
       video_url: "",
       image: "./assets/images/projects/project-1.png",
+      category: "Web Apps",
+      stars: 0,
+      forks: 0,
       order: 0,
       date: new Date().toISOString().split("T")[0],
       featured: true
@@ -1344,6 +1347,10 @@
             <div class="field"><label>GitHub URL</label><input id="pj-github" type="url" value="${esc(current.github_url)}"></div>
             <div class="field"><label>Demo URL</label><input id="pj-demo" type="url" value="${esc(current.demo_url)}"></div>
             <div class="field"><label>Video URL</label><input id="pj-video" type="url" value="${esc(current.video_url)}"></div>
+          </div>
+          <div class="grid-2">
+            <div class="field"><label>Category</label><input id="pj-category" type="text" value="${esc(current.category || "Web Apps")}" placeholder="AI / ML, Web Apps, Mobile & Java, Systems & CS"></div>
+            <div class="field"><label>GitHub Stars</label><input id="pj-stars" type="number" min="0" value="${esc(current.stars || 0)}"></div>
           </div>
           <label class="toggle-row"><input id="pj-featured" type="checkbox" ${current.featured ? "checked" : ""}> Featured Project</label>
           <button class="btn btn-primary" type="submit">${current.slug ? "Update Project & Rebuild" : "Create Project & Rebuild"}</button>
@@ -1412,6 +1419,9 @@
         description: document.getElementById("pj-desc").value,
         tech: document.getElementById("pj-tech").value,
         image: document.getElementById("pj-image").value,
+        category: document.getElementById("pj-category").value,
+        stars: Number(document.getElementById("pj-stars").value) || 0,
+        forks: Number(current.forks) || 0,
         github_url: document.getElementById("pj-github").value,
         demo_url: document.getElementById("pj-demo").value,
         video_url: document.getElementById("pj-video").value,

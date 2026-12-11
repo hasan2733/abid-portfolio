@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380" role="img" aria-label="Computer graphics and animation showcase preview">
+  <defs>
+    <linearGradient id="cgBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1e1b4b"/>
+      <stop offset="100%" stop-color="#2c5282"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="380" fill="url(#cgBg)"/>
+  <polygon points="320,86 402,226 238,226" fill="rgba(147,197,253,0.18)" stroke="#93c5fd" stroke-width="3"/>
+  <circle cx="320" cy="170" r="46" fill="none" stroke="#38bdf8" stroke-width="3" stroke-dasharray="6 5"/>
+  <text x="320" y="294" text-anchor="middle" fill="#ffffff" font-family="system-ui, sans-serif" font-size="22" font-weight="700">Computer Graphics &amp; Animation</text>
+  <text x="320" y="321" text-anchor="middle" fill="#c7d2fe" font-family="system-ui, sans-serif" font-size="13">Canvas Rendering · Motion Geometry · Interactive Web</text>
+</svg>

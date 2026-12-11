@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380" role="img" aria-label="CSE Course Resources Hub preview">
+  <defs>
+    <linearGradient id="crBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#2c5282"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="380" fill="url(#crBg)"/>
+  <rect x="225" y="96" width="190" height="136" rx="12" fill="rgba(255,255,255,0.1)" stroke="#93c5fd" stroke-width="2"/>
+  <line x1="250" y1="130" x2="390" y2="130" stroke="#bfdbfe" stroke-width="6" stroke-linecap="round"/>
+  <line x1="250" y1="158" x2="365" y2="158" stroke="#93c5fd" stroke-width="5" stroke-linecap="round"/>
+  <line x1="250" y1="186" x2="345" y2="186" stroke="#60a5fa" stroke-width="5" stroke-linecap="round"/>
+  <text x="320" y="294" text-anchor="middle" fill="#ffffff" font-family="system-ui, sans-serif" font-size="22" font-weight="700">CSE Course Resources Hub</text>
+  <text x="320" y="321" text-anchor="middle" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="13">Organized Study Notes · Lab Guides · Web Portal</text>
+</svg>

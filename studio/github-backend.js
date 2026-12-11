@@ -370,6 +370,9 @@
           demo_url: data.demo_url || "",
           video_url: data.video_url || "",
           image: data.image || "",
+          category: data.category || "Software",
+          stars: Number(data.stars) || 0,
+          forks: Number(data.forks) || 0,
           featured: Boolean(data.featured),
           order: Number(data.order) || 0,
           date: data.date ? String(data.date) : ""
@@ -495,6 +498,9 @@
         demo_url: String(body.demo_url || ""),
         video_url: String(body.video_url || ""),
         image: String(body.image || "./assets/images/projects/project-1.png"),
+        category: String(body.category || "Software").trim(),
+        stars: Number(body.stars) || 0,
+        forks: Number(body.forks) || 0,
         featured: Boolean(body.featured),
         order: Number(body.order) || 0,
         date: dateStr
@@ -519,6 +525,9 @@
           demo_url: String(body.demo_url || ""),
           video_url: String(body.video_url || ""),
           image: String(body.image || "./assets/images/projects/project-1.png"),
+          category: String(body.category || "Software").trim(),
+          stars: Number(body.stars) || 0,
+          forks: Number(body.forks) || 0,
           featured: Boolean(body.featured),
           order: Number(body.order) || 0,
           date: String(body.date || "")

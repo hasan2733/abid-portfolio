@@ -1,13 +1,14 @@
 ---
-title: SafeTrail
-description: SafeTrail is a personal safety and emergency-response wearable
-  built around the ESP32 microcontroller. It combines environmental sensing,
-  motion analysis, GPS tracking, geofencing, emergency alerting, and cloud
-  monitoring in a compact embedded system.
-tech: C++, Arduino IDE, ESP32, GSM module, Neo-Gps
-github_url: https://github.com/hasan2733/SafeTrail
-video_url: https://www.youtube.com/watch?v=zX_D5FCz2U8
-image: /assets/images/uploads/screenshot-from-2026-11-06-23-44-57.png
+title: "SafeTrail"
+description: "ESP32 smart personal safety wearable combining GPS tracking, GSM SMS emergency alerting, geofencing, KNN risk detection, and ThingSpeak cloud monitoring."
+tech: "C++, Arduino IDE, ESP32, KNN, GSM, Neo-GPS"
+category: "AI / ML"
+stars: 1
+github_url: "https://github.com/hasan2733/SafeTrail"
+demo_url: ""
+video_url: "https://youtu.be/MWFxwZ4AW6Y"
+image: "/assets/images/uploads/screenshot-from-2026-11-06-23-44-57.png"
 featured: true
-order: 0
+order: 1
+date: 2026-12-10
 ---

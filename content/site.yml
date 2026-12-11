@@ -43,8 +43,8 @@ sections:
     subtitle: Selected AI/ML, web, mobile, and embedded engineering work
   open_source:
     enabled: true
-    title: Open Source Contributions
-    subtitle: Merged pull requests across AI tooling, search utilities, and developer tools
+    title: Open Source & GitHub Activity
+    subtitle: Merged pull requests, contribution heatmap, stars, and live engineering activity across GitHub
   university_life:
     enabled: true
     title: University Life
@@ -238,53 +238,141 @@ contact:
   form_endpoint: https://formsubmit.co/abid.hasan.tng@gmail.com
   redirect_url: https://abidhasan27.me/#contact
 open_source:
-  - project: Under-Research-Labs/CONTINUUM
-    category: Python · AI Agents
+  - project: ant-design/ant-design
+    category: TypeScript · Flagship OSS
+    filter: Flagship OSS
+    merged_count: 1
+    repo_stars: 100543
     summary: >-
-      Contributed merged unit-test coverage for semantic recovery context and observability
-      components in Python.
-    pr_url: https://github.com/Under-Research-Labs/CONTINUUM/pull/2387
-    repo_url: https://github.com/Under-Research-Labs/CONTINUUM
-  - project: metraflaxtech-png/mcp-server-docs-search
-    category: Python · MCP Tooling
-    summary: >-
-      Added merged CLI read command, path-glob filtering, JSON output format, and Markdown image
-      alt-text indexing.
-    pr_url: https://github.com/metraflaxtech-png/mcp-server-docs-search/pull/21
-    repo_url: https://github.com/metraflaxtech-png/mcp-server-docs-search
-  - project: Under-Research-Labs/SNAGLINE
-    category: Python · Validation
-    summary: Fixed risk trigger input validation to reject values outside the supported TriggerType set.
-    pr_url: https://github.com/Under-Research-Labs/SNAGLINE/pull/911
-    repo_url: https://github.com/Under-Research-Labs/SNAGLINE
-  - project: sujalmallick/pqc-migration-skill
-    category: Security · Scanner
-    summary: Fixed post-quantum cryptography scanner detection to match tags case-insensitively.
-    pr_url: https://github.com/sujalmallick/pqc-migration-skill/pull/52
-    repo_url: https://github.com/sujalmallick/pqc-migration-skill
-  - project: tisankanj/slop-check
-    category: JavaScript · CLI Linter
-    summary: >-
-      Added Python print leftover detection, max-score input handling, and GitHub Action reliability
-      fixes.
-    pr_url: https://github.com/tisankanj/slop-check/pull/57
-    repo_url: https://github.com/tisankanj/slop-check
+      Contributed Bengali (bn_BD) localization labels for clear actions and OTP input accessibility
+      in Ant Design.
+    pr_url: https://github.com/ant-design/ant-design/pull/60100
+    repo_url: https://github.com/ant-design/ant-design
+  - project: home-assistant/core
+    category: Python · Flagship OSS
+    filter: Flagship OSS
+    merged_count: 1
+    repo_stars: 92769
+    summary: Fixed Portainer integration device removal identifiers in Home Assistant Core.
+    pr_url: https://github.com/home-assistant/core/pull/197522
+    repo_url: https://github.com/home-assistant/core
   - project: necoz-oss/is-kit
     category: TypeScript · Testing
+    filter: Testing & QA
+    merged_count: 1
+    repo_stars: 275
     summary: >-
       Added merged core unit tests verifying exception propagation across type-guard refinement
       helpers.
     pr_url: https://github.com/necoz-oss/is-kit/pull/518
     repo_url: https://github.com/necoz-oss/is-kit
-  - project: ProstoAndriuha/codesnap
-    category: Browser Extension
+  - project: DahanItamar/DockNest
+    category: JavaScript · DevOps Testing
+    filter: Testing & QA
+    merged_count: 3
+    repo_stars: 81
     summary: >-
-      Contributed merged Fastmail, AOL Mail, and GMX webmail selector profiles for verification code
-      capture.
+      Contributed unit tests for web audit labels and recovery-guide client flows alongside
+      documentation updates.
+    pr_url: https://github.com/DahanItamar/DockNest/pull/424
+    repo_url: https://github.com/DahanItamar/DockNest
+  - project: linedesk/linedesk
+    category: TypeScript · AI Receptionist
+    filter: AI & Security
+    merged_count: 2
+    repo_stars: 34
+    summary: Fixed outbound Twilio warm transfer telephony routing and added server call-export unit tests.
+    pr_url: https://github.com/linedesk/linedesk/pull/245
+    repo_url: https://github.com/linedesk/linedesk
+  - project: Under-Research-Labs/CONTINUUM
+    category: Python · AI Agents
+    filter: AI & Security
+    merged_count: 3
+    repo_stars: 26
+    summary: >-
+      Added merged test coverage for semantic recovery context, blocker descriptions, and
+      observability dashboards.
+    pr_url: https://github.com/Under-Research-Labs/CONTINUUM/pull/2387
+    repo_url: https://github.com/Under-Research-Labs/CONTINUUM
+  - project: sujalmallick/pqc-migration-skill
+    category: Security · PQC Scanner
+    filter: AI & Security
+    merged_count: 3
+    repo_stars: 19
+    summary: >-
+      Fixed case-insensitive scanner matching, backtick Markdown fencing, and DSA/PGP key-file scope
+      detection.
+    pr_url: https://github.com/sujalmallick/pqc-migration-skill/pull/158
+    repo_url: https://github.com/sujalmallick/pqc-migration-skill
+  - project: rcgiri-physics/physverify
+    category: Python · Scientific Computing
+    filter: Testing & QA
+    merged_count: 1
+    repo_stars: 16
+    summary: Fixed numerical overflow and underflow edge cases in geometric Brownian motion verification.
+    pr_url: https://github.com/rcgiri-physics/physverify/pull/169
+    repo_url: https://github.com/rcgiri-physics/physverify
+  - project: Under-Research-Labs/SNAGLINE
+    category: Python · AI Agent Safety
+    filter: AI & Security
+    merged_count: 1
+    repo_stars: 15
+    summary: Fixed risk trigger input validation to reject values outside the supported TriggerType set.
+    pr_url: https://github.com/Under-Research-Labs/SNAGLINE/pull/911
+    repo_url: https://github.com/Under-Research-Labs/SNAGLINE
+  - project: tisankanj/slop-check
+    category: JavaScript · Code Quality CLI
+    filter: DevTools & Web
+    merged_count: 7
+    repo_stars: 3
+    summary: >-
+      Shipped 7 merged PRs covering Rust comment parsing, Python leftover detection, rule flags, and
+      GitHub Action inputs.
+    pr_url: https://github.com/tisankanj/slop-check/pull/160
+    repo_url: https://github.com/tisankanj/slop-check
+  - project: metraflaxtech-png/mcp-server-docs-search
+    category: Python · MCP Server
+    filter: AI & Security
+    merged_count: 6
+    repo_stars: 0
+    summary: >-
+      Added CLI read command, case-sensitive search, path-glob filtering, JSON output, and alt-text
+      indexing.
+    pr_url: https://github.com/metraflaxtech-png/mcp-server-docs-search/pull/44
+    repo_url: https://github.com/metraflaxtech-png/mcp-server-docs-search
+  - project: nisaral/Knowledge_forge
+    category: Python · Local AI Tutor
+    filter: AI & Security
+    merged_count: 3
+    repo_stars: 1
+    summary: >-
+      Added linear-algebra and intro-statistics domain packs plus Docker Compose Ollama offline
+      documentation.
+    pr_url: https://github.com/nisaral/Knowledge_forge/pull/21
+    repo_url: https://github.com/nisaral/Knowledge_forge
+  - project: ProstoAndriuha/codesnap
+    category: JavaScript · Chrome Extension
+    filter: DevTools & Web
+    merged_count: 3
+    repo_stars: 2
+    summary: >-
+      Contributed Fastmail, AOL Mail, and GMX webmail selector profiles for verification code
+      detection.
     pr_url: https://github.com/ProstoAndriuha/codesnap/pull/58
     repo_url: https://github.com/ProstoAndriuha/codesnap
-  - project: DahanItamar/DockNest
-    category: Testing · DevOps
-    summary: Added merged unit test coverage for web audit label formatting modules.
-    pr_url: https://github.com/DahanItamar/DockNest/pull/364
-    repo_url: https://github.com/DahanItamar/DockNest
+  - project: metraflaxtech-png/prompttest
+    category: Python · LLM Testing CLI
+    filter: AI & Security
+    merged_count: 1
+    repo_stars: 0
+    summary: Implemented the contains_ignore_case prompt assertion for LLM regression test suites.
+    pr_url: https://github.com/metraflaxtech-png/prompttest/pull/42
+    repo_url: https://github.com/metraflaxtech-png/prompttest
+  - project: rabbi1067/Java_Console_Based_Student_Management_System.java
+    category: Java · CLI App
+    filter: DevTools & Web
+    merged_count: 1
+    repo_stars: 0
+    summary: Contributed feature code enhancements and documentation updates.
+    pr_url: https://github.com/rabbi1067/Java_Console_Based_Student_Management_System.java/pull/1
+    repo_url: https://github.com/rabbi1067/Java_Console_Based_Student_Management_System.java

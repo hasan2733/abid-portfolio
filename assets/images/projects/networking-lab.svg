@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380" role="img" aria-label="Java TCP client-server networking lab preview">
+  <defs>
+    <linearGradient id="nlBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e40af"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="380" fill="url(#nlBg)"/>
+  <rect x="145" y="120" width="110" height="84" rx="10" fill="rgba(255,255,255,0.1)" stroke="#93c5fd" stroke-width="2"/>
+  <rect x="385" y="120" width="110" height="84" rx="10" fill="rgba(255,255,255,0.1)" stroke="#93c5fd" stroke-width="2"/>
+  <line x1="255" y1="148" x2="385" y2="148" stroke="#60a5fa" stroke-width="3" stroke-dasharray="8 6"/>
+  <line x1="255" y1="176" x2="385" y2="176" stroke="#38bdf8" stroke-width="3" stroke-dasharray="8 6"/>
+  <text x="200" y="167" text-anchor="middle" fill="#ffffff" font-family="monospace" font-size="14" font-weight="700">CLIENT</text>
+  <text x="440" y="167" text-anchor="middle" fill="#ffffff" font-family="monospace" font-size="14" font-weight="700">SERVER</text>
+  <text x="320" y="294" text-anchor="middle" fill="#ffffff" font-family="system-ui, sans-serif" font-size="22" font-weight="700">Java TCP Networking Protocol</text>
+  <text x="320" y="321" text-anchor="middle" fill="#bfdbfe" font-family="system-ui, sans-serif" font-size="13">Length-Prefixed Framing · Validation · Error Simulation</text>
+</svg>

@@ -386,13 +386,18 @@ function generateProjectsHTML(projects) {
     const rawImage = String(project.image || '').replace(/^\.\.\/assets\//, './assets/');
     const imageSrc = sanitizeUrl(rawImage, './assets/images/projects/project-1.png');
     const detailHref = `./pages/projects/${htmlEscape(project.filename)}.html`;
+    const category = project.category || 'Software';
+    const starBadge = project.stars > 0
+      ? `<span class="project-card__star-badge" aria-label="${project.stars} GitHub stars">&#9733; ${project.stars}</span>`
+      : '';
     const imgHtml = renderPicture(
       imageSrc,
       `<img class="project-card__img" src="${htmlEscape(imageSrc)}" alt="${htmlEscape(project.title)} software project screenshot" width="640" height="380" loading="lazy" decoding="async">`
     );
     return `
-    <article class="project-card project-card--has-bg reveal reveal-delay-${Math.min(index + 1, 4)}">
+    <article class="project-card project-card--has-bg reveal reveal-delay-${Math.min((index % 4) + 1, 4)}" data-category="${htmlEscape(category)}">
       <div class="project-card__media">
+        ${starBadge}
         ${imgHtml}
       </div>
       <div class="project-card__body">
@@ -412,15 +417,200 @@ function generateProjectsHTML(projects) {
   }).join('');
 }
 
+function generateProjectFiltersHTML(projects) {
+  const categories = [];
+  projects.forEach(p => {
+    const cat = String(p.category || '').trim();
+    if (cat && !categories.some(c => c.toLowerCase() === cat.toLowerCase())) {
+      categories.push(cat);
+    }
+  });
+  if (!categories.length) return '';
+  return `<div class="filter-pills project-filters" role="tablist" aria-label="Filter projects by category">
+    <button class="filter-pill is-active" type="button" role="tab" aria-selected="true" data-filter="all">All (${projects.length})</button>
+    ${categories.map(c => `<button class="filter-pill" type="button" role="tab" aria-selected="false" data-filter="${htmlEscape(c)}">${htmlEscape(c)}</button>`).join('')}
+  </div>`;
+}
+
+function formatCompactStars(n) {
+  const num = Number(n) || 0;
+  if (num >= 1000) return `${(num / 1000).toFixed(1).replace(/\.0$/, '')}k`;
+  return String(num);
+}
+
+function heatmapLevel(count) {
+  if (count <= 0) return 0;
+  if (count <= 2) return 1;
+  if (count <= 5) return 2;
+  if (count <= 10) return 3;
+  return 4;
+}
+
+function generateGitHubDashboardHTML(ghData, content) {
+  const stats = ghData?.stats || {};
+  const yearlyContrib = stats.yearlyContributions ?? 0;
+  const yearlyCommits = stats.yearlyCommits ?? 0;
+  const yearlyPRs = stats.yearlyPullRequests ?? 0;
+  const yearlyIssues = stats.yearlyIssues ?? 0;
+  const yearlyReviews = stats.yearlyReviews ?? 0;
+  const externalMerged = stats.externalMergedPRs ?? 0;
+  const externalRepos = stats.externalReposCount ?? (Array.isArray(content.open_source) ? content.open_source.length : 0);
+  const totalMergedAll = stats.totalMergedPRsAll ?? externalMerged;
+  const totalStars = stats.totalStars ?? 0;
+  const totalForks = stats.totalForks ?? 0;
+  const publicRepos = stats.publicRepos ?? 0;
+  const ownedRepos = stats.ownedRepos ?? 0;
+  const forkedRepos = stats.forkedRepos ?? 0;
+  const followers = stats.followers ?? 0;
+  const githubUrl = sanitizeUrl(content.social?.github, 'https://github.com/hasan2733');
+
+  const weeks = Array.isArray(ghData?.calendarWeeks) ? ghData.calendarWeeks : [];
+  const heatmapWeeksHtml = weeks.map(week => `
+    <div class="gh-heatmap-week">
+      ${week.map(day => {
+        const tip = `${day.date}: ${day.count} contribution${day.count === 1 ? '' : 's'}`;
+        return `<span class="gh-heatmap-day" tabindex="0" data-level="${heatmapLevel(day.count)}" data-tip="${htmlEscape(tip)}" title="${htmlEscape(tip)}" aria-label="${htmlEscape(tip)}"></span>`;
+      }).join('')}
+    </div>`).join('');
+
+  const breakdownSum = Math.max(1, yearlyCommits + yearlyIssues + yearlyPRs + yearlyReviews);
+  const pctCommits = ((yearlyCommits / breakdownSum) * 100).toFixed(1);
+  const pctIssues = ((yearlyIssues / breakdownSum) * 100).toFixed(1);
+  const pctPRs = ((yearlyPRs / breakdownSum) * 100).toFixed(1);
+  const pctReviews = ((yearlyReviews / breakdownSum) * 100).toFixed(1);
+
+  const langsHtml = (Array.isArray(ghData?.topLanguages) ? ghData.topLanguages : [])
+    .map(l => `<span class="gh-lang-pill">${htmlEscape(l.name)} (${l.repos})</span>`)
+    .join('');
+
+  const mergedActivityItems = (Array.isArray(ghData?.recentMergedPRs) ? ghData.recentMergedPRs.slice(0, 5) : []).map(pr => `
+    <li class="gh-activity-item">
+      <div class="gh-activity-item__main">
+        Merged <a href="${htmlEscape(sanitizeUrl(pr.url))}" target="_blank" rel="noopener noreferrer">#${pr.number} in ${htmlEscape(pr.repo)}</a>
+        <span class="gh-activity-item__detail"> — ${htmlEscape(pr.title)}</span>
+      </div>
+      <time class="gh-activity-item__time" datetime="${htmlEscape((pr.closed_at || '').slice(0, 10))}">${htmlEscape((pr.closed_at || '').slice(0, 10))}</time>
+    </li>`).join('');
+
+  return `
+    <div class="gh-stats-grid reveal">
+      <div class="gh-stat-card">
+        <span class="gh-stat-card__value" data-gh-stat="contributions">${yearlyContrib}</span>
+        <span class="gh-stat-card__label">Contributions (1Y)</span>
+        <span class="gh-stat-card__sub">${yearlyCommits} commits · ${yearlyPRs} PRs · ${yearlyIssues} issues</span>
+      </div>
+      <div class="gh-stat-card">
+        <span class="gh-stat-card__value" data-gh-stat="merged">${externalMerged}</span>
+        <span class="gh-stat-card__label">Merged OSS PRs</span>
+        <span class="gh-stat-card__sub">${externalRepos} external repos · ${totalMergedAll} total merged</span>
+      </div>
+      <div class="gh-stat-card">
+        <span class="gh-stat-card__value" data-gh-stat="stars">${totalStars}</span>
+        <span class="gh-stat-card__label">GitHub Stars</span>
+        <span class="gh-stat-card__sub">Across public repos · ${totalForks} forks</span>
+      </div>
+      <div class="gh-stat-card">
+        <span class="gh-stat-card__value" data-gh-stat="repos">${publicRepos}</span>
+        <span class="gh-stat-card__label">Public Repositories</span>
+        <span class="gh-stat-card__sub">${ownedRepos} original · ${forkedRepos} OSS forks</span>
+      </div>
+      <div class="gh-stat-card">
+        <span class="gh-stat-card__value">${externalRepos}</span>
+        <span class="gh-stat-card__label">OSS Projects Merged</span>
+        <span class="gh-stat-card__sub">Includes Ant Design &amp; Home Assistant</span>
+      </div>
+      <div class="gh-stat-card">
+        <span class="gh-stat-card__value" data-gh-stat="followers">${followers}</span>
+        <span class="gh-stat-card__label">GitHub Followers</span>
+        <span class="gh-stat-card__sub">@hasan2733 · Since Jan 2024</span>
+      </div>
+    </div>
+
+    <div class="gh-dashboard-grid reveal">
+      <div class="gh-panel">
+        <div class="gh-panel__header">
+          <h3 class="gh-panel__title">${yearlyContrib} contributions in the last year</h3>
+          <a class="gh-panel__link" href="${htmlEscape(githubUrl)}" target="_blank" rel="noopener noreferrer">View @hasan2733 on GitHub &rarr;</a>
+        </div>
+        <div class="gh-heatmap-scroll">
+          <div class="gh-heatmap" role="img" aria-label="GitHub 52-week contribution activity calendar">${heatmapWeeksHtml}</div>
+        </div>
+        <div class="gh-heatmap-footer">
+          <span id="gh-heatmap-status">Hover or tap any square to inspect daily contributions</span>
+          <span class="gh-heatmap-legend">Less
+            <span class="gh-heatmap-day" data-level="0" aria-hidden="true"></span>
+            <span class="gh-heatmap-day" data-level="1" aria-hidden="true"></span>
+            <span class="gh-heatmap-day" data-level="2" aria-hidden="true"></span>
+            <span class="gh-heatmap-day" data-level="3" aria-hidden="true"></span>
+            <span class="gh-heatmap-day" data-level="4" aria-hidden="true"></span>
+          More</span>
+        </div>
+        <div style="margin-top:1.15rem;">
+          <div class="gh-contrib-bar" aria-hidden="true">
+            <span class="gh-contrib-seg--commits" style="width:${pctCommits}%"></span>
+            <span class="gh-contrib-seg--issues" style="width:${pctIssues}%"></span>
+            <span class="gh-contrib-seg--prs" style="width:${pctPRs}%"></span>
+            <span class="gh-contrib-seg--reviews" style="width:${pctReviews}%"></span>
+          </div>
+          <div class="gh-contrib-meta">
+            <span><i class="gh-contrib-dot" style="background:#2563eb;"></i>Commits: ${yearlyCommits}</span>
+            <span><i class="gh-contrib-dot" style="background:#0ea5e9;"></i>Issues: ${yearlyIssues}</span>
+            <span><i class="gh-contrib-dot" style="background:#10b981;"></i>Pull Requests: ${yearlyPRs}</span>
+            <span><i class="gh-contrib-dot" style="background:#8b5cf6;"></i>Code Reviews: ${yearlyReviews}</span>
+          </div>
+          <div class="gh-lang-pills">${langsHtml}</div>
+        </div>
+      </div>
+
+      <div class="gh-panel">
+        <div class="gh-panel__header">
+          <h3 class="gh-panel__title">Recent GitHub &amp; Merged Activity</h3>
+          <a class="gh-panel__link" href="https://github.com/pulls?q=is%3Apr+author%3Ahasan2733+is%3Amerged" target="_blank" rel="noopener noreferrer">All merged PRs &rarr;</a>
+        </div>
+        <ul class="gh-activity-list" id="gh-activity-feed">
+          ${mergedActivityItems}
+        </ul>
+      </div>
+    </div>
+  `;
+}
+
+function generateOpenSourceFiltersHTML(list) {
+  const filters = [];
+  list.forEach(item => {
+    const f = String(item.filter || item.category || '').trim();
+    if (f && !filters.some(x => x.toLowerCase() === f.toLowerCase())) {
+      filters.push(f);
+    }
+  });
+  if (!filters.length) return '';
+  return `<div class="filter-pills oss-filters" role="tablist" aria-label="Filter open source contributions">
+    <button class="filter-pill is-active" type="button" role="tab" aria-selected="true" data-filter="all">All Repos (${list.length})</button>
+    ${filters.map(f => `<button class="filter-pill" type="button" role="tab" aria-selected="false" data-filter="${htmlEscape(f)}">${htmlEscape(f)}</button>`).join('')}
+  </div>`;
+}
+
 function generateOpenSourceHTML(list) {
   if (!Array.isArray(list) || list.length === 0) return '';
   return list.map((item, index) => {
     const repoName = item.project || 'Open Source Project';
     const repoUrl = sanitizeUrl(item.repo_url, 'https://github.com/hasan2733');
     const prUrl = sanitizeUrl(item.pr_url, repoUrl);
+    const filterCat = item.filter || item.category || 'Open Source';
+    const mergedCount = Number(item.merged_count) || 1;
+    const mergedLabel = `${mergedCount} merged PR${mergedCount === 1 ? '' : 's'}`;
+    const starPill = Number(item.repo_stars) > 0
+      ? `<span class="opensource-card__stars-pill" title="${item.repo_stars} GitHub stars on upstream repository">&#9733; ${formatCompactStars(item.repo_stars)}</span>`
+      : '';
     return `
-        <article class="opensource-card reveal reveal-delay-${Math.min((index % 3) + 1, 3)}">
-          <span class="opensource-card__badge">${htmlEscape(item.category || 'Open Source')}</span>
+        <article class="opensource-card reveal reveal-delay-${Math.min((index % 3) + 1, 3)}" data-category="${htmlEscape(filterCat)}">
+          <div class="opensource-card__meta-row">
+            <span class="opensource-card__badge">${htmlEscape(item.category || 'Open Source')}</span>
+            <div class="opensource-card__pills">
+              <span class="opensource-card__merged-pill">${htmlEscape(mergedLabel)}</span>
+              ${starPill}
+            </div>
+          </div>
           <h3 class="opensource-card__title">${htmlEscape(repoName)}</h3>
           <p class="opensource-card__desc">${htmlEscape(item.summary || '')}</p>
           <div class="opensource-card__links">
@@ -850,6 +1040,7 @@ function updateProjectsOnMainPage(content, projects, html) {
   const secCfg = content.sections?.projects || {};
   const title = secCfg.title || 'Projects';
   const subtitle = secCfg.subtitle || 'Selected AI/ML, web, mobile, and embedded engineering work';
+  const filtersHtml = generateProjectFiltersHTML(projects);
   const projectsGrid = generateProjectsHTML(projects);
 
   return replaceSectionContents(html, 'projects', `
@@ -858,19 +1049,22 @@ function updateProjectsOnMainPage(content, projects, html) {
         <h2 class="section__title">${htmlEscape(title)}</h2>
         <p class="section__subtitle">${htmlEscape(subtitle)}</p>
       </header>
+      ${filtersHtml}
       <div class="projects-grid">${projectsGrid}</div>
       <div class="section__footer-link">
-        <a class="btn btn--outline" href="./pages/projects/index.html">Browse all project pages &rarr;</a>
+        <a class="btn btn--outline" href="./pages/projects/index.html">Browse all ${projects.length} project pages &rarr;</a>
       </div>
     </div>
   `);
 }
 
-function updateOpenSourceSection(content, html) {
+function updateOpenSourceSection(content, ghData, html) {
   const secCfg = content.sections?.open_source || {};
-  const title = secCfg.title || 'Open Source Contributions';
-  const subtitle = secCfg.subtitle || 'Merged pull requests across AI tooling, search utilities, and developer tools';
+  const title = secCfg.title || 'Open Source & GitHub Activity';
+  const subtitle = secCfg.subtitle || 'Merged pull requests, contribution heatmap, stars, and live engineering activity across GitHub';
   const list = Array.isArray(content.open_source) ? content.open_source : [];
+  const dashboardHtml = generateGitHubDashboardHTML(ghData, content);
+  const filtersHtml = generateOpenSourceFiltersHTML(list);
   const cardsHtml = generateOpenSourceHTML(list);
 
   return replaceSectionContents(html, 'open-source', `
@@ -879,6 +1073,9 @@ function updateOpenSourceSection(content, html) {
           <h2 class="section__title">${htmlEscape(title)}</h2>
           <p class="section__subtitle">${htmlEscape(subtitle)}</p>
         </header>
+        ${dashboardHtml}
+        <h3 class="opensource-subheading">Merged Open-Source Repositories (${list.length})</h3>
+        ${filtersHtml}
         <div class="opensource-grid">${cardsHtml}</div>
       </div>
     `);
@@ -927,12 +1124,25 @@ function buildPortfolio() {
       demo_url: data.demo_url || '',
       video_url: data.video_url || '',
       image: data.image || '',
+      category: data.category || 'Software',
+      stars: Number(data.stars) || 0,
+      forks: Number(data.forks) || 0,
       date: data.date ? String(data.date) : '',
       featured: Boolean(data.featured),
       order: Number(data.order) || 0
     };
   });
   projects.sort((a, b) => a.order - b.order);
+
+  const ghDataPath = path.join(BASE_DIR, 'content/github-data.json');
+  let ghData = {};
+  if (fs.existsSync(ghDataPath)) {
+    try {
+      ghData = JSON.parse(fs.readFileSync(ghDataPath, 'utf8'));
+    } catch {
+      ghData = {};
+    }
+  }
 
   const blogDir = path.join(BASE_DIR, 'content/blog');
   const blogFiles = fs.existsSync(blogDir) ? fs.readdirSync(blogDir).filter(f => f.endsWith('.md')).sort() : [];
@@ -972,7 +1182,7 @@ function buildPortfolio() {
   finalIndex = updateSkillsSection(siteContent, finalIndex);
   finalIndex = updateCertificationsSection(siteContent, finalIndex);
   finalIndex = updateProjectsOnMainPage(siteContent, projects, finalIndex);
-  finalIndex = updateOpenSourceSection(siteContent, finalIndex);
+  finalIndex = updateOpenSourceSection(siteContent, ghData, finalIndex);
   finalIndex = updateUniversityLifeSection(siteContent, finalIndex);
   finalIndex = updateTestimonialsSection(siteContent, finalIndex);
   finalIndex = updateContactSection(siteContent, resumeContent, finalIndex);
@@ -1043,7 +1253,7 @@ function buildPortfolio() {
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <noscript><link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet"></noscript>
-  <link rel="stylesheet" href="../../css/styles.css?v=8">
+  <link rel="stylesheet" href="../../css/styles.css?v=9">
   <link rel="stylesheet" href="../../css/gradients.css">
   <link rel="stylesheet" href="../../css/animations.css?v=2">
   <link rel="stylesheet" href="../../css/futuristic.css?v=9">${includeBlogCss ? '\n  <link rel="stylesheet" href="../../css/blog.css?v=4">' : ''}
