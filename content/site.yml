@@ -60,6 +60,7 @@ sections:
 social:
   github: https://github.com/hasan2733
   linkedin: https://www.linkedin.com/in/abidhasan720
+  icpc: https://icpc.global/ICPCID/FPYY32E6NOGV
   email: abid.hasan.tng@gmail.com
 hero_eyebrow: CSE Student · Southeast University, Bangladesh
 hero_title: Abid Hasan
@@ -97,8 +98,9 @@ about:
   p3: >-
     Currently, I am specializing in Artificial Intelligence and Deep Learning using PyTorch,
     TensorFlow, and scikit-learn while conducting my undergraduate thesis on privacy-preserving
-    learning. Explore my projects, merged open-source contributions, GitHub repositories, and
-    LinkedIn profile to connect regarding software development and AI/ML opportunities.
+    learning. Explore my projects, merged open-source contributions, GitHub repositories, LinkedIn
+    profile, and official ICPC Global contestant profile to connect regarding software development
+    and AI/ML opportunities.
 education:
   - badge: University
     degree: Bachelor of Science in Computer Science and Engineering
@@ -152,6 +154,14 @@ achievements:
     description: Maintaining a perfect 4.00 GPA in core CS modules including DSA and Java.
     year: '2025'
     icon: cap
+  - title: ICPC Preliminaries Contestant
+    description: >-
+      Official International Collegiate Programming Contest participant representing Southeast
+      University.
+    year: 2025 – 2026
+    icon: trophy
+    url: https://icpc.global/ICPCID/FPYY32E6NOGV
+    link_label: 'ICPC ID: FPYY32E6NOGV'
 university_life:
   layout: grid
   photos:

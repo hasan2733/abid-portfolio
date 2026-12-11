@@ -759,9 +759,10 @@
         </div>
         <div class="field"><label>Hero Tagline</label><textarea id="hero-tagline">${esc(s.hero_tagline || "")}</textarea></div>
         <div class="field"><label>Meta Description</label><input id="site-desc" type="text" value="${esc(s.site_description || "")}"></div>
-        <div class="grid-3">
+        <div class="grid-2">
           <div class="field"><label>GitHub URL</label><input id="social-github" type="url" value="${esc(s.social.github || "")}"></div>
           <div class="field"><label>LinkedIn URL</label><input id="social-linkedin" type="url" value="${esc(s.social.linkedin || "")}"></div>
+          <div class="field"><label>ICPC Global Profile URL</label><input id="social-icpc" type="url" placeholder="https://icpc.global/ICPCID/..." value="${esc(s.social.icpc || "")}"></div>
           <div class="field"><label>Email</label><input id="social-email" type="email" value="${esc(s.social.email || s.contact.email || "")}"></div>
         </div>
       </div>
@@ -866,6 +867,7 @@
     bindVal("site-desc", (v) => { s.site_description = v; });
     bindVal("social-github", (v) => { s.social.github = v; });
     bindVal("social-linkedin", (v) => { s.social.linkedin = v; });
+    bindVal("social-icpc", (v) => { s.social.icpc = v; });
     bindVal("social-email", (v) => { s.social.email = v; });
   }
 
@@ -1151,7 +1153,11 @@
                   </select>
                 </div>
               </div>
-              <div class="field" style="margin-bottom:0;"><label>Description</label><textarea data-ach-field="description" data-idx="${i}">${esc(item.description || "")}</textarea></div>
+              <div class="field"><label>Description</label><textarea data-ach-field="description" data-idx="${i}">${esc(item.description || "")}</textarea></div>
+              <div class="grid-2" style="margin-bottom:0;">
+                <div class="field" style="margin-bottom:0;"><label>Verification / Profile URL (optional)</label><input type="url" data-ach-field="url" data-idx="${i}" placeholder="https://icpc.global/ICPCID/..." value="${esc(item.url || "")}"></div>
+                <div class="field" style="margin-bottom:0;"><label>Link Label (optional)</label><input type="text" data-ach-field="link_label" data-idx="${i}" placeholder="Verify Credential" value="${esc(item.link_label || "")}"></div>
+              </div>
             </div>`
           )
           .join("")}

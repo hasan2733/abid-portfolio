@@ -124,6 +124,53 @@ function toAbsoluteUrl(urlOrPath, siteUrl) {
   return `${siteUrl}/${val}`;
 }
 
+function resolveSocialProfiles(content) {
+  const social = content?.social || {};
+  const githubUrl = sanitizeUrl(social.github, 'https://github.com/hasan2733');
+  const linkedinUrl = sanitizeUrl(social.linkedin, 'https://www.linkedin.com/in/abidhasan720');
+  const icpcRaw = social.icpc === undefined ? 'https://icpc.global/ICPCID/FPYY32E6NOGV' : social.icpc;
+  const icpcUrl = icpcRaw ? sanitizeUrl(icpcRaw, '') : '';
+  const icpcIdMatch = icpcUrl.match(/\/ICPCID\/([A-Za-z0-9_-]+)/i);
+  const icpcId = icpcIdMatch ? icpcIdMatch[1] : '';
+  const emailAddr = social.email || content?.contact?.email || 'abid.hasan.tng@gmail.com';
+  return { githubUrl, linkedinUrl, icpcUrl, icpcId, emailAddr };
+}
+
+function renderHeroSocialLinks({ githubUrl, linkedinUrl, icpcUrl, icpcId, emailAddr }) {
+  const icpcLabel = icpcId ? `ICPC Global Profile (${icpcId})` : 'ICPC Global Profile';
+  const icpcLink = icpcUrl
+    ? `
+                <a href="${htmlEscape(icpcUrl)}" class="social-link social-link--icpc" target="_blank" rel="noopener noreferrer"
+                  title="${htmlEscape(icpcLabel)}" aria-label="${htmlEscape(icpcLabel)}">
+                  <svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true">
+                    <path fill="currentColor" d="M19 5h-2V3H7v2H5c-1.1 0-2 .9-2 2v1c0 2.55 1.92 4.63 4.39 4.94.63 1.5 1.98 2.63 3.61 2.96V19H7v2h10v-2h-4v-3.1c1.63-.33 2.98-1.46 3.61-2.96C19.08 12.63 21 10.55 21 8V7c0-1.1-.9-2-2-2zM5 8V7h2v3.82C5.84 10.4 5 9.3 5 8zm14 0c0 1.3-.84 2.4-2 2.82V7h2v1z" />
+                  </svg>
+                </a>`
+    : '';
+  return `<div class="hero__social">
+                <a href="${htmlEscape(githubUrl)}" class="social-link" target="_blank" rel="noopener noreferrer"
+                  title="GitHub (@hasan2733)" aria-label="GitHub profile">
+                  <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+                    <path fill="currentColor"
+                      d="M12 2C6.477 2 2 6.484 2 12.021c0 4.428 2.865 8.166 6.839 9.492.5.092.682-.217.682-.483 0-.237-.009-.868-.014-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.021C22 6.484 17.522 2 12 2z" />
+                  </svg>
+                </a>
+                <a href="${htmlEscape(linkedinUrl)}" class="social-link" target="_blank" rel="noopener noreferrer"
+                  title="LinkedIn (Abid Hasan)" aria-label="LinkedIn profile">
+                  <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+                    <path fill="currentColor"
+                      d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+                  </svg>
+                </a>${icpcLink}
+                <a href="mailto:${htmlEscape(emailAddr)}" class="social-link" title="Send email" aria-label="Send email">
+                  <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+                    <path fill="currentColor"
+                      d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" />
+                  </svg>
+                </a>
+              </div>`;
+}
+
 function xmlEscape(str) {
   return String(str || '')
     .replace(/&/g, '&amp;')
@@ -170,10 +217,9 @@ function buildSeoMetaHtml({
 
 function buildPersonEntity(content, siteUrl) {
   const name = content.hero_title || 'Abid Hasan';
-  const githubUrl = sanitizeUrl(content.social?.github, 'https://github.com/hasan2733');
-  const linkedinUrl = sanitizeUrl(content.social?.linkedin, 'https://www.linkedin.com/in/abidhasan720');
+  const { githubUrl, linkedinUrl, icpcUrl, icpcId } = resolveSocialProfiles(content);
   const profileImg = toAbsoluteUrl(sanitizeUrl(content.profile_image, './assets/images/profile-placeholder.jpg'), siteUrl);
-  const sameAs = [githubUrl, linkedinUrl].filter(u => u && u !== '#');
+  const sameAs = [githubUrl, linkedinUrl, icpcUrl].filter(u => u && u !== '#');
   const skillNames = (Array.isArray(content.skills) ? content.skills : [])
     .flatMap(s => String(s?.items || '').split(',').map(i => i.trim()).filter(Boolean));
   const knowsAbout = Array.from(new Set([
@@ -181,9 +227,11 @@ function buildPersonEntity(content, siteUrl) {
     'Machine Learning',
     'Deep Learning',
     'Software Development',
+    'Competitive Programming',
+    'ICPC',
     'Open Source Software',
     ...skillNames
-  ])).slice(0, 20);
+  ])).slice(0, 22);
 
   return {
     '@type': 'Person',
@@ -193,6 +241,13 @@ function buildPersonEntity(content, siteUrl) {
     image: profileImg,
     jobTitle: content.hero_role || 'Computer Science Student & AI/ML Software Developer',
     description: content.site_description || 'Computer Science and Engineering student at Southeast University, Bangladesh.',
+    identifier: icpcUrl && icpcId ? {
+      '@type': 'PropertyValue',
+      propertyID: 'ICPCID',
+      name: 'ICPC Global ID',
+      value: icpcId,
+      url: icpcUrl
+    } : undefined,
     affiliation: {
       '@type': 'CollegeOrUniversity',
       name: 'Southeast University',
@@ -649,9 +704,8 @@ function updateHeroSection(content, resumeContent, html, siteUrl) {
   const resumeLabel = resumeContent?.display_text || 'View Resume';
   const resumeDownload = resumeContent?.download_filename || 'Abid-Hasan-Resume.pdf';
 
-  const githubUrl = sanitizeUrl(content.social?.github, 'https://github.com/hasan2733');
-  const linkedinUrl = sanitizeUrl(content.social?.linkedin, 'https://www.linkedin.com/in/abidhasan720');
-  const emailAddr = content.social?.email || content.contact?.email || 'abid.hasan.tng@gmail.com';
+  const socialProfiles = resolveSocialProfiles(content);
+  const { githubUrl, linkedinUrl, icpcUrl } = socialProfiles;
   const profileImage = sanitizeUrl(content.profile_image, './assets/images/profile-placeholder.jpg');
   const profileAlt = content.profile_image_alt || `${logoText} — portrait`;
   const siteTitle = content.site_title || `${logoText} — CSE Student at Southeast University | AI/ML & Software Developer, Bangladesh`;
@@ -674,6 +728,10 @@ function updateHeroSection(content, resumeContent, html, siteUrl) {
   result = result.replace(
     /<style id="theme-vars">[\s\S]*?<\/style>/,
     `<style id="theme-vars">${buildThemeCss(content.theme)}</style>`
+  );
+  result = result.replace(
+    /href="\.\/css\/styles\.css\?v=\d+"/,
+    'href="./css/styles.css?v=10"'
   );
 
   const theme = content.theme || {};
@@ -729,16 +787,8 @@ function updateHeroSection(content, resumeContent, html, siteUrl) {
   );
 
   result = result.replace(
-    /(<div class="hero__social">[\s\S]*?<a href=")[^"]*(" class="social-link"[^>]*aria-label="GitHub profile")/,
-    `$1${htmlEscape(githubUrl)}$2`
-  );
-  result = result.replace(
-    /(aria-label="GitHub profile"[\s\S]*?<a href=")[^"]*(" class="social-link"[^>]*aria-label="LinkedIn profile")/,
-    `$1${htmlEscape(linkedinUrl)}$2`
-  );
-  result = result.replace(
-    /(<a href=")mailto:[^"]*(" class="social-link" aria-label="Send email")/,
-    `$1mailto:${htmlEscape(emailAddr)}$2`
+    /<div class="hero__social">[\s\S]*?<\/div>/,
+    renderHeroSocialLinks(socialProfiles)
   );
 
   const profilePos = String(content.profile_image_position || '50% 34%').replace(/[^0-9a-zA-Z%., -]/g, '');
@@ -807,7 +857,7 @@ function updateHeroSection(content, resumeContent, html, siteUrl) {
         <a href="${htmlEscape(resumeFile)}" target="_blank" rel="noopener noreferrer" class="footer-link">Resume</a>
         <a href="${htmlEscape(githubUrl)}" target="_blank" rel="noopener noreferrer" class="footer-link">GitHub</a>
         <a href="${htmlEscape(linkedinUrl)}" target="_blank" rel="noopener noreferrer" class="footer-link">LinkedIn</a>
-        <a href="#contact" class="footer-link">Contact</a>
+        ${icpcUrl ? `<a href="${htmlEscape(icpcUrl)}" target="_blank" rel="noopener noreferrer" class="footer-link">ICPC Profile</a>\n        ` : ''}<a href="#contact" class="footer-link">Contact</a>
       `
   );
 
@@ -823,8 +873,7 @@ function updateAboutSection(content, resumeContent, html) {
         content.about?.p3 || ''
       ].filter(Boolean);
 
-  const githubUrl = sanitizeUrl(content.social?.github, 'https://github.com/hasan2733');
-  const linkedinUrl = sanitizeUrl(content.social?.linkedin, 'https://www.linkedin.com/in/abidhasan720');
+  const { githubUrl, linkedinUrl, icpcUrl } = resolveSocialProfiles(content);
   const resumeFile = `./assets/${String(resumeContent?.filename || 'resume.pdf').replace(/^\/+/, '')}`;
 
   const aboutContent = `\n      ${paragraphs.map(p => `<p>${htmlEscape(p)}</p>`).join('\n      ')}
@@ -833,7 +882,7 @@ function updateAboutSection(content, resumeContent, html) {
         <a class="about__link-pill" href="#open-source">Open Source Contributions</a>
         <a class="about__link-pill" href="${htmlEscape(resumeFile)}" target="_blank" rel="noopener noreferrer">View Resume PDF</a>
         <a class="about__link-pill" href="${htmlEscape(githubUrl)}" target="_blank" rel="noopener noreferrer">GitHub Profile</a>
-        <a class="about__link-pill" href="${htmlEscape(linkedinUrl)}" target="_blank" rel="noopener noreferrer">LinkedIn Profile</a>
+        <a class="about__link-pill" href="${htmlEscape(linkedinUrl)}" target="_blank" rel="noopener noreferrer">LinkedIn Profile</a>${icpcUrl ? `\n        <a class="about__link-pill" href="${htmlEscape(icpcUrl)}" target="_blank" rel="noopener noreferrer">ICPC Global Profile</a>` : ''}
       </div>\n    `;
   return replaceDivContents(html, 'about__content', aboutContent);
 }
@@ -865,6 +914,10 @@ function updateAchievementsSection(content, html) {
 
   const items = list.map((ach, idx) => {
     const iconSvg = ACHIEVEMENT_ICONS[ach.icon] || ACHIEVEMENT_ICONS.star;
+    const rawUrl = ach.url ? sanitizeUrl(ach.url, '') : '';
+    const linkHtml = rawUrl
+      ? `<a class="achievement-card__link" href="${htmlEscape(rawUrl)}" target="_blank" rel="noopener noreferrer">${htmlEscape(ach.link_label || 'Verify Credential')} &rarr;</a>`
+      : '';
     return `
           <article class="achievement-card reveal reveal-delay-${Math.min(idx + 1, 3)}">
             <div class="achievement-card__icon" aria-hidden="true">
@@ -874,7 +927,10 @@ function updateAchievementsSection(content, html) {
             </div>
             <h3 class="achievement-card__title">${htmlEscape(ach.title || '')}</h3>
             <p class="achievement-card__desc">${htmlEscape(ach.description || '')}</p>
-            <span class="achievement-card__year">${htmlEscape(ach.year || '')}</span>
+            <div class="achievement-card__meta">
+              <span class="achievement-card__year">${htmlEscape(ach.year || '')}</span>
+              ${linkHtml}
+            </div>
           </article>`;
   }).join('');
 
@@ -1007,8 +1063,7 @@ function updateContactSection(content, resumeContent, html) {
   const contactEmail = content.contact?.email || content.social?.email || 'abid.hasan.tng@gmail.com';
   const redirectUrl = sanitizeUrl(content.contact?.redirect_url, 'https://abidhasan27.me/#contact');
   const formEndpoint = sanitizeUrl(content.contact?.form_endpoint, 'https://formsubmit.co/abid.hasan.tng@gmail.com');
-  const githubUrl = sanitizeUrl(content.social?.github, 'https://github.com/hasan2733');
-  const linkedinUrl = sanitizeUrl(content.social?.linkedin, 'https://www.linkedin.com/in/abidhasan720');
+  const { githubUrl, linkedinUrl, icpcUrl, icpcId } = resolveSocialProfiles(content);
   const resumeFile = `./assets/${String(resumeContent?.filename || 'resume.pdf').replace(/^\/+/, '')}`;
 
   result = replaceDivContents(result, 'contact-info', `
@@ -1017,7 +1072,7 @@ function updateContactSection(content, resumeContent, html) {
             <div class="contact-info__links">
               <a href="${htmlEscape(githubUrl)}" target="_blank" rel="noopener noreferrer">GitHub (@hasan2733)</a>
               <a href="${htmlEscape(linkedinUrl)}" target="_blank" rel="noopener noreferrer">LinkedIn (Abid Hasan)</a>
-              <a href="${htmlEscape(resumeFile)}" target="_blank" rel="noopener noreferrer">Resume PDF</a>
+              ${icpcUrl ? `<a href="${htmlEscape(icpcUrl)}" target="_blank" rel="noopener noreferrer">ICPC ID (${htmlEscape(icpcId || 'Global Profile')})</a>\n              ` : ''}<a href="${htmlEscape(resumeFile)}" target="_blank" rel="noopener noreferrer">Resume PDF</a>
               <a href="./pages/projects/index.html">Project Pages</a>
               <a href="./pages/blogs/index.html">Blog</a>
             </div>
@@ -1164,8 +1219,7 @@ function buildPortfolio() {
   const siteUrl = normalizeSiteUrl(siteContent.canonical_url);
   const logoText = siteContent.logo_text || siteContent.hero_title || 'Abid Hasan';
   const footerName = siteContent.footer_name || siteContent.hero_title || 'Abid Hasan';
-  const githubUrl = sanitizeUrl(siteContent.social?.github, 'https://github.com/hasan2733');
-  const linkedinUrl = sanitizeUrl(siteContent.social?.linkedin, 'https://www.linkedin.com/in/abidhasan720');
+  const { githubUrl, linkedinUrl, icpcUrl } = resolveSocialProfiles(siteContent);
   const resumeRel = toBlogRelPath(`./assets/${String(resumeContent?.filename || 'resume.pdf').replace(/^\/+/, '')}`, '../../assets/resume.pdf');
   const themeCss = buildThemeCss(siteContent.theme);
   const particlesFlag = siteContent.theme?.enable_particles === false ? 'false' : 'true';
@@ -1223,19 +1277,23 @@ function buildPortfolio() {
   </header>`;
   }
 
-  function renderSubpageFooter() {
-    return `<footer class="site-footer">
-    <div class="container site-footer__inner">
-      <p>&copy; <span id="year"></span> ${htmlEscape(footerName)}. All rights reserved.</p>
-      <div class="site-footer__links">
-        <a href="../../" class="footer-link">Portfolio Home</a>
+  function renderSubpageFooterLinks(homeHref = '../../') {
+    return `
+        <a href="${homeHref}" class="footer-link">Portfolio Home</a>
         <a href="../projects/index.html" class="footer-link">Projects</a>
         <a href="../../#open-source" class="footer-link">Open Source</a>
         <a href="../blogs/index.html" class="footer-link">Blog</a>
         <a href="${htmlEscape(resumeRel)}" target="_blank" rel="noopener noreferrer" class="footer-link">Resume</a>
         <a href="${htmlEscape(githubUrl)}" target="_blank" rel="noopener noreferrer" class="footer-link">GitHub</a>
-        <a href="${htmlEscape(linkedinUrl)}" target="_blank" rel="noopener noreferrer" class="footer-link">LinkedIn</a>
-      </div>
+        <a href="${htmlEscape(linkedinUrl)}" target="_blank" rel="noopener noreferrer" class="footer-link">LinkedIn</a>${icpcUrl ? `\n        <a href="${htmlEscape(icpcUrl)}" target="_blank" rel="noopener noreferrer" class="footer-link">ICPC Profile</a>` : ''}
+      `;
+  }
+
+  function renderSubpageFooter() {
+    return `<footer class="site-footer">
+    <div class="container site-footer__inner">
+      <p>&copy; <span id="year"></span> ${htmlEscape(footerName)}. All rights reserved.</p>
+      <div class="site-footer__links">${renderSubpageFooterLinks('../../')}</div>
     </div>
   </footer>`;
   }
@@ -1253,7 +1311,7 @@ function buildPortfolio() {
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <noscript><link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet"></noscript>
-  <link rel="stylesheet" href="../../css/styles.css?v=9">
+  <link rel="stylesheet" href="../../css/styles.css?v=10">
   <link rel="stylesheet" href="../../css/gradients.css">
   <link rel="stylesheet" href="../../css/animations.css?v=2">
   <link rel="stylesheet" href="../../css/futuristic.css?v=9">${includeBlogCss ? '\n  <link rel="stylesheet" href="../../css/blog.css?v=4">' : ''}
@@ -1417,7 +1475,7 @@ function buildPortfolio() {
               <a class="about__link-pill" href="../../#open-source">Open Source Contributions</a>
               <a class="about__link-pill" href="${htmlEscape(resumeRel)}" target="_blank" rel="noopener noreferrer">Resume PDF</a>
               <a class="about__link-pill" href="${htmlEscape(githubUrl)}" target="_blank" rel="noopener noreferrer">GitHub</a>
-              <a class="about__link-pill" href="${htmlEscape(linkedinUrl)}" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+              <a class="about__link-pill" href="${htmlEscape(linkedinUrl)}" target="_blank" rel="noopener noreferrer">LinkedIn</a>${icpcUrl ? `\n              <a class="about__link-pill" href="${htmlEscape(icpcUrl)}" target="_blank" rel="noopener noreferrer">ICPC Profile</a>` : ''}
             </div>
           </div>
         </article>
@@ -1466,9 +1524,12 @@ function buildPortfolio() {
   blogIndexContent = blogIndexContent
     .replace(/<style id="theme-vars">[\s\S]*?<\/style>/, `<style id="theme-vars">${themeCss}</style>`)
     .replace(/<body[^>]*>/, `<body data-particles="${particlesFlag}" data-spotlight="${spotlightFlag}">`)
+    .replace(/href="\.\.\/\.\.\/css\/styles\.css\?v=\d+"/, 'href="../../css/styles.css?v=10"')
     .replace(/<a class="nav__logo" href="\.\.\/\.\.\/">[\s\S]*?<\/a>/, `<a class="nav__logo" href="../../">${htmlEscape(logoText)}</a>`)
     .replace(/<a class="nav__link nav__link--cta" href="[^"]*"/, `<a class="nav__link nav__link--cta" href="${htmlEscape(resumeRel)}"`)
     .replace(/<p>&copy; <span id="year"><\/span> .*?\. All rights reserved\.<\/p>/, `<p>&copy; <span id="year"></span> ${htmlEscape(footerName)}. All rights reserved.</p>`);
+
+  blogIndexContent = replaceDivContents(blogIndexContent, 'site-footer__links', renderSubpageFooterLinks('../../#hero'));
 
   blogIndexContent = replaceSectionContents(blogIndexContent, 'blog-posts', `
     <div class="container">
