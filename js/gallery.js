@@ -27,6 +27,9 @@
       card.classList.toggle("is-filtered-out", !match);
     });
 
+    var track = section.querySelector(".campus-grid");
+    if (track) track.scrollLeft = 0;
+
     if (filterBar) {
       filterBar.querySelectorAll(".campus-filter-btn").forEach(function (btn) {
         const isCurrent = (btn.dataset.filter || "").toLowerCase() === category.toLowerCase();
@@ -124,6 +127,96 @@
     if (e.key === "ArrowLeft") renderLightbox(currentIndex - 1);
     if (e.key === "ArrowRight") renderLightbox(currentIndex + 1);
   });
+
+
+  /* --- Highlights-style slow auto-slide for ALL University Life cards ---
+     Continuous slow drift with a seamless loop (cloned cards), prev/next
+     shift one card, pause/play toggle. Manual swipe/wheel holds it briefly;
+     keyboard focus pauses it. Respects prefers-reduced-motion. */
+  (function autoSlide() {
+    var track = section.querySelector(".campus-grid");
+    if (!track) return;
+
+    // Clone cards once for the seamless loop; clones open the same lightbox.
+    cards.forEach(function (card) {
+      var clone = card.cloneNode(true);
+      clone.classList.add("campus-card--clone");
+      clone.classList.remove("reveal", "reveal-delay-1", "reveal-delay-2", "reveal-delay-3");
+      clone.setAttribute("aria-hidden", "true");
+      clone.tabIndex = -1;
+      clone.addEventListener("click", function () { openLightbox(card); });
+      track.appendChild(clone);
+    });
+    var clones = Array.from(track.querySelectorAll(".campus-card--clone"));
+
+    function syncClones() {
+      clones.forEach(function (clone, i) {
+        clone.classList.toggle("is-filtered-out", cards[i].classList.contains("is-filtered-out"));
+      });
+    }
+    if (filterBar) filterBar.addEventListener("click", function () { setTimeout(syncClones, 0); });
+    syncClones();
+
+    var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var SPEED = 10; // px per second — slow drift, like a highlights marquee
+    var playing = !reduced;
+    var holdUntil = 0;
+    var last = null;
+
+    var toggleBtn = section.querySelector("[data-campus-toggle]");
+    var toggleIcon = section.querySelector("[data-campus-toggle-icon]");
+    function renderToggle() {
+      if (toggleIcon) toggleIcon.innerHTML = playing ? "&#10073;&#10073;" : "&#9654;";
+      if (toggleBtn) {
+        toggleBtn.setAttribute("aria-label", playing ? "Pause auto-slide" : "Play auto-slide");
+        toggleBtn.setAttribute("aria-pressed", String(!playing));
+      }
+    }
+    if (toggleBtn) toggleBtn.addEventListener("click", function () { playing = !playing; renderToggle(); });
+    renderToggle();
+
+    function cardPitch() {
+      var visible = visibleCards();
+      if (!visible.length) return 318;
+      return visible[0].getBoundingClientRect().width + 18;
+    }
+    function shift(dir) {
+      holdUntil = Date.now() + 3500;
+      track.scrollBy({ left: dir * cardPitch(), behavior: "smooth" });
+    }
+    var prevBtn = section.querySelector("[data-campus-prev]");
+    var nextBtn = section.querySelector("[data-campus-next]");
+    if (prevBtn) prevBtn.addEventListener("click", function () { shift(-1); });
+    if (nextBtn) nextBtn.addEventListener("click", function () { shift(1); });
+
+    function hold(ms) { holdUntil = Date.now() + ms; }
+    track.addEventListener("pointerdown", function () { hold(5000); });
+    track.addEventListener("touchstart", function () { hold(5000); }, { passive: true });
+    track.addEventListener("wheel", function () { hold(5000); }, { passive: true });
+    track.addEventListener("focusin", function () { hold(60000); });
+    track.addEventListener("focusout", function () { hold(1000); });
+
+    function loopWidth() {
+      // Width of one full set of visible original cards (incl. gaps).
+      return visibleCards().reduce(function (sum, card) {
+        return sum + card.getBoundingClientRect().width + 18;
+      }, 0);
+    }
+
+    function step(now) {
+      requestAnimationFrame(step);
+      if (last === null) { last = now; return; }
+      var dt = Math.min(now - last, 100) / 1000;
+      last = now;
+      if (!playing || document.hidden || Date.now() < holdUntil) return;
+      if (lightbox && !lightbox.hidden) return;
+      var loop = loopWidth();
+      if (loop <= track.clientWidth + 4) return; // everything fits, no need to move
+      track.scrollLeft += SPEED * dt;
+      if (track.scrollLeft >= loop) track.scrollLeft -= loop; // seamless loop
+    }
+    requestAnimationFrame(step);
+  })();
 
   applyFilter(activeCategory);
 })();

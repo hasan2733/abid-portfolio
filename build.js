@@ -1031,28 +1031,40 @@ function updateUniversityLifeSection(content, html) {
             data-caption="${htmlEscape(photo.caption || '')}">
             <span class="campus-card__media">
               ${campusImgHtml}
-              <span class="campus-card__expand" aria-hidden="true">&#x2922;</span>
             </span>
+            <span class="campus-card__badge">${htmlEscape(cat)}</span>
+            <span class="campus-card__expand" aria-hidden="true">&#8599;</span>
             <span class="campus-card__body">
-              <span class="campus-card__meta">
-                <span class="campus-card__badge">${htmlEscape(cat)}</span>
-                <span class="campus-card__date">${htmlEscape(photo.date || '')}</span>
+              <span class="campus-card__index" aria-hidden="true">${String(idx + 1).padStart(2, '0')}</span>
+              <span class="campus-card__text">
+                <h3 class="campus-card__title">${htmlEscape(photo.title || '')}</h3>
+                <p class="campus-card__caption">${htmlEscape(photo.caption || '')}</p>
+                <span class="campus-card__meta">${htmlEscape(photo.date || '')}${photo.location ? ` &middot; ${htmlEscape(photo.location)}` : ''}</span>
               </span>
-              <h3 class="campus-card__title">${htmlEscape(photo.title || '')}</h3>
-              <p class="campus-card__caption">${htmlEscape(photo.caption || '')}</p>
-              ${photo.location ? `<span class="campus-card__location">${htmlEscape(photo.location)}</span>` : ''}
             </span>
           </button>`;
   }).join('');
 
   return replaceSectionContents(html, 'university-life', `
       <div class="container">
-        <header class="section__header reveal">
-          <h2 class="section__title">${htmlEscape(title)}</h2>
-          <p class="section__subtitle">${htmlEscape(subtitle)}</p>
-        </header>
+        <div class="campus-head reveal">
+          <header class="section__header campus-head__text">
+            <p class="campus-eyebrow"><span class="campus-eyebrow__dot" aria-hidden="true"></span>A curated snapshot</p>
+            <h2 class="section__title">${htmlEscape(title)}</h2>
+            <p class="section__subtitle">${htmlEscape(subtitle)}</p>
+          </header>
+          <div class="campus-controls">
+            <button class="campus-control-btn" type="button" data-campus-prev aria-label="Previous cards">&#8592;</button>
+            <button class="campus-control-btn" type="button" data-campus-toggle aria-label="Pause auto-slide" aria-pressed="false"><span data-campus-toggle-icon aria-hidden="true">&#10073;&#10073;</span></button>
+            <button class="campus-control-btn" type="button" data-campus-next aria-label="Next cards">&#8594;</button>
+          </div>
+        </div>
         <div class="campus-filters" role="tablist" aria-label="Filter university photos">${filtersHtml}</div>
         <div class="campus-grid campus-grid--${layout}">${cardsHtml}</div>
+        <div class="campus-meta-row">
+          <span><span class="campus-eyebrow__dot" aria-hidden="true"></span>Click any card to explore</span>
+          <span>${photos.length} selected stories</span>
+        </div>
       </div>
     `);
 }
