@@ -173,7 +173,7 @@
     syncClones();
 
     var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    var SPEED = 10; // px per second — slow drift, like a highlights marquee
+    var SPEED = 32; // px per second — slow drift, like a highlights marquee
     var playing = !reduced;
     var holdUntil = 0;
     var last = null;
