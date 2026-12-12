@@ -1,34 +1,30 @@
 {
-  "syncedAt": "2026-12-12T13:42:02.537Z",
+  "syncedAt": "2026-12-12T13:40:00.000Z",
   "profile": {
     "login": "hasan2733",
     "name": "Abid Hasan",
     "url": "https://github.com/hasan2733",
-    "followers": 12,
+    "followers": 11,
     "following": 17,
     "createdAt": "2024-01-07T17:43:27Z"
   },
   "stats": {
-    "publicRepos": 56,
-    "ownedRepos": 30,
+    "publicRepos": 55,
+    "ownedRepos": 29,
     "forkedRepos": 26,
     "totalStars": 29,
-    "totalForks": 20,
-    "yearlyContributions": 1008,
-    "yearlyCommits": 673,
-    "yearlyPullRequests": 81,
+    "totalForks": 19,
+    "yearlyContributions": 892,
+    "yearlyCommits": 555,
+    "yearlyPullRequests": 74,
     "yearlyIssues": 130,
-    "yearlyReviews": 31,
-    "externalMergedPRs": 45,
-    "externalReposCount": 16,
-    "totalMergedPRsAll": 56,
-    "openExternalPRs": 8
+    "yearlyReviews": 29,
+    "externalMergedPRs": 44,
+    "externalReposCount": 15,
+    "totalMergedPRsAll": 58,
+    "openExternalPRs": 9
   },
   "topLanguages": [
-    {
-      "name": "HTML",
-      "repos": 6
-    },
     {
       "name": "Java",
       "repos": 6
@@ -39,7 +35,11 @@
     },
     {
       "name": "JavaScript",
-      "repos": 3
+      "repos": 4
+    },
+    {
+      "name": "HTML",
+      "repos": 4
     },
     {
       "name": "Jupyter Notebook",
@@ -1304,11 +1304,11 @@
       },
       {
         "date": "2026-09-24",
-        "count": 2
+        "count": 1
       },
       {
         "date": "2026-09-25",
-        "count": 6
+        "count": 7
       },
       {
         "date": "2026-09-26",
@@ -1566,11 +1566,11 @@
       },
       {
         "date": "2026-11-24",
-        "count": 9
+        "count": 8
       },
       {
         "date": "2026-11-25",
-        "count": 4
+        "count": 5
       },
       {
         "date": "2026-11-26",
@@ -1612,13 +1612,13 @@
       },
       {
         "date": "2026-12-05",
-        "count": 22
+        "count": 20
       }
     ],
     [
       {
         "date": "2026-12-06",
-        "count": 123
+        "count": 125
       },
       {
         "date": "2026-12-07",
@@ -1630,30 +1630,19 @@
       },
       {
         "date": "2026-12-09",
-        "count": 40
+        "count": 37
       },
       {
         "date": "2026-12-10",
-        "count": 86
+        "count": 70
       },
       {
         "date": "2026-12-11",
-        "count": 86
-      },
-      {
-        "date": "2026-12-12",
-        "count": 35
+        "count": 24
       }
     ]
   ],
   "recentMergedPRs": [
-    {
-      "repo": "desplega-ai/agent-fs",
-      "number": 291,
-      "title": "fix(fts): return validation error for invalid FTS5 pattern (#289)",
-      "url": "https://github.com/desplega-ai/agent-fs/pull/291",
-      "closed_at": "2026-12-12T12:16:37Z"
-    },
     {
       "repo": "necoz-oss/is-kit",
       "number": 553,
@@ -1704,13 +1693,6 @@
       "closed_at": "2026-12-11T13:43:01Z"
     },
     {
-      "repo": "home-assistant/core",
-      "number": 197522,
-      "title": "Fix Portainer device removal identifiers",
-      "url": "https://github.com/home-assistant/core/pull/197522",
-      "closed_at": "2026-12-10T08:24:45Z"
-    },
-    {
       "repo": "DahanItamar/DockNest",
       "number": 424,
       "title": "test: cover pdfBody and reauth in recovery-guide client",
@@ -1730,56 +1712,70 @@
       "title": "fix(telephony): dial warm transfers out through Twilio",
       "url": "https://github.com/linedesk/linedesk/pull/245",
       "closed_at": "2026-12-10T08:53:55Z"
+    },
+    {
+      "repo": "home-assistant/core",
+      "number": 197522,
+      "title": "Fix Portainer device removal identifiers",
+      "url": "https://github.com/home-assistant/core/pull/197522",
+      "closed_at": "2026-12-10T08:24:45Z"
+    },
+    {
+      "repo": "tisankanj/slop-check",
+      "number": 158,
+      "title": "fix(comments): find Rust comments after a lifetime (#37)",
+      "url": "https://github.com/tisankanj/slop-check/pull/158",
+      "closed_at": "2026-12-10T05:39:41Z"
     }
   ],
   "recentEvents": [
     {
-      "type": "PullRequestEvent",
-      "repo": "desplega-ai/agent-fs",
-      "created_at": "2026-12-12T12:16:37Z",
-      "payloadAction": "merged"
+      "type": "PullRequestReviewEvent",
+      "repo": "hasan2733/panic-support-website",
+      "created_at": "2026-12-11T05:03:47Z",
+      "payloadAction": "created"
     },
     {
       "type": "PushEvent",
-      "repo": "hasan2733/is-kit",
-      "created_at": "2026-12-10T16:46:01Z",
-      "ref": "refs/heads/docs/inherited-array-elements"
-    },
-    {
-      "type": "PushEvent",
-      "repo": "hasan2733/learnwithabid",
-      "created_at": "2026-12-11T13:18:02Z",
+      "repo": "hasan2733/web-lab",
+      "created_at": "2026-12-10T07:05:42Z",
       "ref": "refs/heads/main"
     },
     {
-      "type": "PushEvent",
-      "repo": "hasan2733/learnwithabid",
-      "created_at": "2026-12-11T13:00:38Z",
-      "ref": "refs/heads/main"
-    },
-    {
-      "type": "PushEvent",
-      "repo": "hasan2733/learnwithabid",
-      "created_at": "2026-12-11T13:03:09Z",
-      "ref": "refs/heads/main"
+      "type": "IssuesEvent",
+      "repo": "hasan2733/panic-support-website",
+      "created_at": "2026-12-11T04:57:43Z",
+      "payloadAction": "closed"
     },
     {
       "type": "PullRequestReviewEvent",
-      "repo": "home-assistant/core",
-      "created_at": "2026-12-12T09:24:23Z",
+      "repo": "hasan2733/panic-support-website",
+      "created_at": "2026-12-11T04:57:34Z",
       "payloadAction": "created"
     },
     {
-      "type": "PullRequestReviewCommentEvent",
-      "repo": "home-assistant/core",
-      "created_at": "2026-12-12T09:24:21Z",
-      "payloadAction": "created"
+      "type": "IssuesEvent",
+      "repo": "hasan2733/panic-support-website",
+      "created_at": "2026-12-11T04:56:50Z",
+      "payloadAction": "labeled"
     },
     {
-      "type": "PushEvent",
-      "repo": "hasan2733/learnwithabid",
-      "created_at": "2026-12-11T12:46:10Z",
-      "ref": "refs/heads/main"
+      "type": "IssuesEvent",
+      "repo": "hasan2733/panic-support-website",
+      "created_at": "2026-12-11T04:56:49Z",
+      "payloadAction": "labeled"
+    },
+    {
+      "type": "IssuesEvent",
+      "repo": "hasan2733/panic-support-website",
+      "created_at": "2026-12-11T04:56:49Z",
+      "payloadAction": "opened"
+    },
+    {
+      "type": "IssuesEvent",
+      "repo": "hasan2733/panic-support-website",
+      "created_at": "2026-12-11T04:56:34Z",
+      "payloadAction": "labeled"
     }
   ]
 }
