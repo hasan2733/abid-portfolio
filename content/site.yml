@@ -189,11 +189,11 @@ university_life:
         Certificate of Achievement: Honorable Mention in the ICPC Online Preliminary Contest
         (3 October – 9 November 2024), representing Southeast University, Bangladesh — with my
         team and coach. Click to see the certificate and all photos.
-      image: ./assets/images/university/icpc-preliminary-2024-contest-lab.jpg
+      image: ./assets/images/university/icpc-preliminary-2024-solving.jpg
       gallery:
+        - ./assets/images/university/icpc-preliminary-2024-solving.jpg
         - ./assets/images/university/icpc-preliminary-2024-certificate.jpg
         - ./assets/images/university/icpc-preliminary-2024-contest-lab.jpg
-        - ./assets/images/university/icpc-preliminary-2024-writing.jpg
         - ./assets/images/university/icpc-preliminary-2024-3.jpg
         - ./assets/images/university/icpc-preliminary-2024-2.jpg
         - ./assets/images/university/icpc-preliminary-2024-1.jpg
