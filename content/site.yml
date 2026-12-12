@@ -154,11 +154,11 @@ achievements:
     description: Maintaining a perfect 4.00 GPA in core CS modules including DSA and Java.
     year: '2025'
     icon: cap
-  - title: ICPC Preliminaries Contestant
+  - title: ICPC Preliminary 2024 — Honorable Mention
     description: >-
-      Official International Collegiate Programming Contest participant representing Southeast
-      University.
-    year: 2025 – 2026
+      Certificate of Achievement: Honorable Mention in the ICPC Online Preliminary Contest
+      (3 October – 9 November 2024), representing Southeast University, Bangladesh.
+    year: '2024'
     icon: trophy
     url: https://icpc.global/ICPCID/FPYY32E6NOGV
     link_label: 'ICPC ID: FPYY32E6NOGV'
@@ -181,15 +181,19 @@ university_life:
       image: ./assets/images/university/seu-campus.svg
       position: 50% 50%
       featured: false
-    - title: ICPC Preliminary 2024
+    - title: ICPC Preliminary 2024 — Honorable Mention
       category: Contests
       date: 9 November 2024
-      location: Southeast University, Dhaka
+      location: Southeast University, Bangladesh
       caption: >-
-        Representing Southeast University at the ICPC Asia Dhaka Regional Preliminary Contest
-        2024 — my team, our coach, and the full SEU contingent. Click to see all 3 photos.
-      image: ./assets/images/university/icpc-preliminary-2024-3.jpg
+        Certificate of Achievement: Honorable Mention in the ICPC Online Preliminary Contest
+        (3 October – 9 November 2024), representing Southeast University, Bangladesh — with my
+        team and coach. Click to see the certificate and all photos.
+      image: ./assets/images/university/icpc-preliminary-2024-contest-lab.jpg
       gallery:
+        - ./assets/images/university/icpc-preliminary-2024-certificate.jpg
+        - ./assets/images/university/icpc-preliminary-2024-contest-lab.jpg
+        - ./assets/images/university/icpc-preliminary-2024-writing.jpg
         - ./assets/images/university/icpc-preliminary-2024-3.jpg
         - ./assets/images/university/icpc-preliminary-2024-2.jpg
         - ./assets/images/university/icpc-preliminary-2024-1.jpg
@@ -255,30 +259,32 @@ open_source:
   - project: ant-design/ant-design
     category: TypeScript · Flagship OSS
     filter: Flagship OSS
-    merged_count: 1
+    merged_count: 2
     repo_stars: 100543
     summary: >-
-      Contributed Bengali (bn_BD) localization labels for clear actions and OTP input accessibility
-      in Ant Design.
-    pr_url: https://github.com/ant-design/ant-design/pull/60100
+      Bengali (bn_BD) localization labels for clear actions and OTP accessibility, plus keeping
+      component overview covers readable in dark mode.
+    pr_url: https://github.com/ant-design/ant-design/pull/60117
     repo_url: https://github.com/ant-design/ant-design
   - project: home-assistant/core
     category: Python · Flagship OSS
     filter: Flagship OSS
-    merged_count: 1
+    merged_count: 2
     repo_stars: 92769
-    summary: Fixed Portainer integration device removal identifiers in Home Assistant Core.
-    pr_url: https://github.com/home-assistant/core/pull/197522
+    summary: >-
+      Migrated the Palazzetti integration away from deprecated pypalazzetti APIs and fixed
+      Portainer device removal identifiers in Home Assistant Core.
+    pr_url: https://github.com/home-assistant/core/pull/196910
     repo_url: https://github.com/home-assistant/core
   - project: necoz-oss/is-kit
     category: TypeScript · Testing
     filter: Testing & QA
-    merged_count: 1
+    merged_count: 4
     repo_stars: 275
     summary: >-
-      Added merged core unit tests verifying exception propagation across type-guard refinement
-      helpers.
-    pr_url: https://github.com/necoz-oss/is-kit/pull/518
+      Core unit tests for type-guard refinement helpers, inherited array element semantics,
+      optional keys overlapping Object.prototype, and a shared API reference layout.
+    pr_url: https://github.com/necoz-oss/is-kit/pull/553
     repo_url: https://github.com/necoz-oss/is-kit
   - project: DahanItamar/DockNest
     category: JavaScript · DevOps Testing
@@ -311,20 +317,22 @@ open_source:
   - project: sujalmallick/pqc-migration-skill
     category: Security · PQC Scanner
     filter: AI & Security
-    merged_count: 3
+    merged_count: 4
     repo_stars: 19
     summary: >-
-      Fixed case-insensitive scanner matching, backtick Markdown fencing, and DSA/PGP key-file scope
-      detection.
-    pr_url: https://github.com/sujalmallick/pqc-migration-skill/pull/158
+      Fixed case-insensitive scanner matching, Markdown fencing, DSA/PGP key-file scope detection,
+      and TLS targets with an empty port.
+    pr_url: https://github.com/sujalmallick/pqc-migration-skill/pull/213
     repo_url: https://github.com/sujalmallick/pqc-migration-skill
   - project: rcgiri-physics/physverify
     category: Python · Scientific Computing
     filter: Testing & QA
-    merged_count: 1
+    merged_count: 2
     repo_stars: 16
-    summary: Fixed numerical overflow and underflow edge cases in geometric Brownian motion verification.
-    pr_url: https://github.com/rcgiri-physics/physverify/pull/169
+    summary: >-
+      Fixed numerical overflow/underflow edge cases in geometric Brownian motion verification and
+      added a KdV single-soliton reference.
+    pr_url: https://github.com/rcgiri-physics/physverify/pull/210
     repo_url: https://github.com/rcgiri-physics/physverify
   - project: Under-Research-Labs/SNAGLINE
     category: Python · AI Agent Safety

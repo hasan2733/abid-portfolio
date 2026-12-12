@@ -8,18 +8,53 @@ const { execFileSync } = require('child_process');
 const BASE_DIR = path.resolve(__dirname, '..');
 const USERNAME = 'hasan2733';
 
+const TOKEN = process.env.GITHUB_TOKEN || process.env.GH_TOKEN || '';
+
 async function fetchJson(url) {
   const res = await fetch(url, {
     headers: {
       'User-Agent': 'abid-portfolio-sync',
-      Accept: 'application/vnd.github+json'
+      Accept: 'application/vnd.github+json',
+      ...(TOKEN ? { Authorization: `Bearer ${TOKEN}` } : {})
     }
   });
   if (!res.ok) throw new Error(`GitHub API ${res.status} for ${url}`);
   return res.json();
 }
 
-function tryGhGraphQL() {
+async function tryGraphQL() {
+  // Preferred: GraphQL API with GITHUB_TOKEN (works in GitHub Actions).
+  if (TOKEN) {
+    try {
+      const query = `query {
+        user(login: "${USERNAME}") {
+          contributionsCollection {
+            totalCommitContributions
+            totalIssueContributions
+            totalPullRequestContributions
+            totalPullRequestReviewContributions
+            contributionCalendar {
+              totalContributions
+              weeks { contributionDays { contributionCount date } }
+            }
+          }
+          pullRequests(states: MERGED, first: 1) { totalCount }
+          repositoriesContributedTo(contributionTypes: [COMMIT, PULL_REQUEST], first: 50, includeUserRepositories: false) {
+            totalCount
+          }
+        }
+      }`;
+      const res = await fetch('https://api.github.com/graphql', {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${TOKEN}`, 'Content-Type': 'application/json', 'User-Agent': 'abid-portfolio-sync' },
+        body: JSON.stringify({ query })
+      });
+      if (res.ok) {
+        const json = await res.json();
+        if (json?.data?.user) return json.data.user;
+      }
+    } catch { /* fall through to gh CLI */ }
+  }
   try {
     const query = `query {
       user(login: "${USERNAME}") {
@@ -50,11 +85,12 @@ function tryGhGraphQL() {
   const prevPath = path.join(BASE_DIR, 'content/github-data.json');
   const prev = fs.existsSync(prevPath) ? JSON.parse(fs.readFileSync(prevPath, 'utf8')) : {};
 
-  const [user, repos, extPrs, events] = await Promise.all([
+  const [user, repos, extPrs, events, openPrs] = await Promise.all([
     fetchJson(`https://api.github.com/users/${USERNAME}`),
     fetchJson(`https://api.github.com/users/${USERNAME}/repos?per_page=100&sort=updated`),
-    fetchJson(`https://api.github.com/search/issues?q=type:pr+is:merged+author:${USERNAME}+-user:${USERNAME}&sort=updated&order=desc&per_page=50`),
-    fetchJson(`https://api.github.com/users/${USERNAME}/events/public?per_page=12`)
+    fetchJson(`https://api.github.com/search/issues?q=type:pr+is:merged+author:${USERNAME}+-user:${USERNAME}&sort=updated&order=desc&per_page=100`),
+    fetchJson(`https://api.github.com/users/${USERNAME}/events/public?per_page=12`),
+    fetchJson(`https://api.github.com/search/issues?q=type:pr+is:open+author:${USERNAME}+-user:${USERNAME}&per_page=1`).catch(() => null)
   ]);
 
   const owned = repos.filter(r => !r.fork);
@@ -65,7 +101,7 @@ function tryGhGraphQL() {
     .slice(0, 7)
     .map(([name, reposCount]) => ({ name, repos: reposCount }));
 
-  const gqlUser = tryGhGraphQL();
+  const gqlUser = await tryGraphQL();
   const contribCol = gqlUser?.contributionsCollection;
 
   const uniqueExtRepos = new Set((extPrs.items || []).map(i => i.repository_url.split('/').slice(-2).join('/')));
@@ -94,7 +130,7 @@ function tryGhGraphQL() {
       externalMergedPRs: extPrs.total_count ?? prev.stats?.externalMergedPRs ?? 0,
       externalReposCount: uniqueExtRepos.size || prev.stats?.externalReposCount || 0,
       totalMergedPRsAll: gqlUser?.pullRequests?.totalCount ?? prev.stats?.totalMergedPRsAll ?? extPrs.total_count ?? 0,
-      openExternalPRs: prev.stats?.openExternalPRs ?? 0
+      openExternalPRs: openPrs?.total_count ?? prev.stats?.openExternalPRs ?? 0
     },
     topLanguages,
     calendarWeeks: contribCol?.contributionCalendar?.weeks

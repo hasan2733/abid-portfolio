@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-11T05:38:51.960Z",
+  "syncedAt": "2026-12-12T13:40:00.000Z",
   "profile": {
     "login": "hasan2733",
     "name": "Abid Hasan",
@@ -19,10 +19,10 @@
     "yearlyPullRequests": 74,
     "yearlyIssues": 130,
     "yearlyReviews": 29,
-    "externalMergedPRs": 37,
+    "externalMergedPRs": 44,
     "externalReposCount": 15,
-    "totalMergedPRsAll": 51,
-    "openExternalPRs": 11
+    "totalMergedPRsAll": 58,
+    "openExternalPRs": 9
   },
   "topLanguages": [
     {
@@ -1644,6 +1644,55 @@
   ],
   "recentMergedPRs": [
     {
+      "repo": "necoz-oss/is-kit",
+      "number": 553,
+      "title": "refactor(docs): extract shared API reference layout",
+      "url": "https://github.com/necoz-oss/is-kit/pull/553",
+      "closed_at": "2026-12-12T08:36:06Z"
+    },
+    {
+      "repo": "sujalmallick/pqc-migration-skill",
+      "number": 213,
+      "title": "fix(check_tls): reject targets with an empty port",
+      "url": "https://github.com/sujalmallick/pqc-migration-skill/pull/213",
+      "closed_at": "2026-12-12T07:29:16Z"
+    },
+    {
+      "repo": "ant-design/ant-design",
+      "number": 60117,
+      "title": "docs: keep overview covers readable in dark mode",
+      "url": "https://github.com/ant-design/ant-design/pull/60117",
+      "closed_at": "2026-12-12T06:25:01Z"
+    },
+    {
+      "repo": "necoz-oss/is-kit",
+      "number": 548,
+      "title": "fix(types): optional keys overlapping Object.prototype",
+      "url": "https://github.com/necoz-oss/is-kit/pull/548",
+      "closed_at": "2026-12-12T05:26:19Z"
+    },
+    {
+      "repo": "necoz-oss/is-kit",
+      "number": 547,
+      "title": "docs: clarify inherited array element semantics",
+      "url": "https://github.com/necoz-oss/is-kit/pull/547",
+      "closed_at": "2026-12-11T16:46:16Z"
+    },
+    {
+      "repo": "rcgiri-physics/physverify",
+      "number": 210,
+      "title": "Add KdV single-soliton reference",
+      "url": "https://github.com/rcgiri-physics/physverify/pull/210",
+      "closed_at": "2026-12-11T15:56:43Z"
+    },
+    {
+      "repo": "home-assistant/core",
+      "number": 196910,
+      "title": "Migrate Palazzetti integration away from deprecated pypalazzetti APIs",
+      "url": "https://github.com/home-assistant/core/pull/196910",
+      "closed_at": "2026-12-11T13:43:01Z"
+    },
+    {
       "repo": "DahanItamar/DockNest",
       "number": 424,
       "title": "test: cover pdfBody and reauth in recovery-guide client",
@@ -1677,55 +1726,6 @@
       "title": "fix(comments): find Rust comments after a lifetime (#37)",
       "url": "https://github.com/tisankanj/slop-check/pull/158",
       "closed_at": "2026-12-10T05:39:41Z"
-    },
-    {
-      "repo": "tisankanj/slop-check",
-      "number": 159,
-      "title": "fix(rules): flag chat-answer narration openers (#76)",
-      "url": "https://github.com/tisankanj/slop-check/pull/159",
-      "closed_at": "2026-12-10T05:33:53Z"
-    },
-    {
-      "repo": "tisankanj/slop-check",
-      "number": 160,
-      "title": "feat(action): add working-directory input (#94)",
-      "url": "https://github.com/tisankanj/slop-check/pull/160",
-      "closed_at": "2026-12-10T05:16:54Z"
-    },
-    {
-      "repo": "metraflaxtech-png/prompttest",
-      "number": 42,
-      "title": "Add contains_ignore_case assertion",
-      "url": "https://github.com/metraflaxtech-png/prompttest/pull/42",
-      "closed_at": "2026-12-10T03:45:55Z"
-    },
-    {
-      "repo": "ant-design/ant-design",
-      "number": 60100,
-      "title": "fix(locale): add bn_BD clear and OTP cell labels",
-      "url": "https://github.com/ant-design/ant-design/pull/60100",
-      "closed_at": "2026-12-10T00:38:34Z"
-    },
-    {
-      "repo": "linedesk/linedesk",
-      "number": 221,
-      "title": "test(api): unit tests for the server call export",
-      "url": "https://github.com/linedesk/linedesk/pull/221",
-      "closed_at": "2026-12-09T16:10:12Z"
-    },
-    {
-      "repo": "metraflaxtech-png/mcp-server-docs-search",
-      "number": 44,
-      "title": "Add --case-sensitive search",
-      "url": "https://github.com/metraflaxtech-png/mcp-server-docs-search/pull/44",
-      "closed_at": "2026-12-09T14:05:57Z"
-    },
-    {
-      "repo": "sujalmallick/pqc-migration-skill",
-      "number": 156,
-      "title": "fix(scanner): use longer Markdown fence for backtick snippets",
-      "url": "https://github.com/sujalmallick/pqc-migration-skill/pull/156",
-      "closed_at": "2026-12-09T13:45:23Z"
     }
   ],
   "recentEvents": [
