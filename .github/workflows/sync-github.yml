@@ -1,0 +1,44 @@
+name: Sync GitHub open-source data
+
+# Keeps the Open Source section fresh automatically:
+# GitHub REST + GraphQL API -> content/github-data.json -> rebuild -> commit.
+# The commit then triggers the existing GitHub Pages deploy workflow.
+on:
+  schedule:
+    - cron: "30 1 * * *" # daily 07:30 Asia/Dhaka (01:30 UTC)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-github
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Sync GitHub data (REST + GraphQL API)
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: npm run sync:github
+      - name: Rebuild site
+        run: npm run build
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add content/github-data.json content/build-summary.json index.html pages sitemap.xml
+          if git diff --cached --quiet; then
+            echo "No GitHub data changes."
+          else
+            git commit -m "chore: auto-sync GitHub open-source data"
+            git push
+          fi
