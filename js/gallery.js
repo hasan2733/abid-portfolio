@@ -59,23 +59,34 @@
   const prevBtn = lightbox.querySelector("[data-lightbox-prev]");
   const nextBtn = lightbox.querySelector("[data-lightbox-next]");
 
+  let galleryIndex = 0;
+
+  function cardGallery(card) {
+    return card && card.dataset.gallery ? card.dataset.gallery.split("|").filter(Boolean) : [];
+  }
+
   function renderLightbox(index) {
     const list = visibleCards();
     if (!list.length) return;
     currentIndex = (index + list.length) % list.length;
     const card = list[currentIndex];
+    const gallery = cardGallery(card);
+    if (galleryIndex >= gallery.length) galleryIndex = 0;
 
     if (imgEl) {
-      imgEl.src = card.dataset.image || "";
+      imgEl.src = gallery.length ? gallery[galleryIndex] : (card.dataset.image || "");
       imgEl.alt = card.dataset.title || "Campus memory";
     }
     if (titleEl) titleEl.textContent = card.dataset.title || "";
     if (badgeEl) badgeEl.textContent = card.dataset.category || "";
     if (dateEl) dateEl.textContent = card.dataset.date || "";
     if (locEl) locEl.textContent = card.dataset.location ? "• " + card.dataset.location : "";
-    if (captionEl) captionEl.textContent = card.dataset.caption || "";
+    if (captionEl) {
+      captionEl.textContent = (card.dataset.caption || "") +
+        (gallery.length > 1 ? " (Photo " + (galleryIndex + 1) + " of " + gallery.length + " — use arrows to see all)" : "");
+    }
 
-    const single = list.length <= 1;
+    const single = list.length <= 1 && gallery.length <= 1;
     if (prevBtn) prevBtn.hidden = single;
     if (nextBtn) nextBtn.hidden = single;
   }
@@ -85,6 +96,7 @@
     const idx = list.indexOf(card);
     if (idx === -1) return;
     lastFocused = document.activeElement;
+    galleryIndex = 0;
     renderLightbox(idx);
     lightbox.hidden = false;
     document.body.style.overflow = "hidden";
@@ -109,23 +121,26 @@
     el.addEventListener("click", closeLightbox);
   });
 
-  if (prevBtn) {
-    prevBtn.addEventListener("click", function () {
-      renderLightbox(currentIndex - 1);
-    });
+  function stepLightbox(dir) {
+    const card = visibleCards()[currentIndex];
+    const gallery = cardGallery(card);
+    if (gallery.length > 1) {
+      galleryIndex = (galleryIndex + dir + gallery.length) % gallery.length;
+      renderLightbox(currentIndex);
+    } else {
+      galleryIndex = 0;
+      renderLightbox(currentIndex + dir);
+    }
   }
 
-  if (nextBtn) {
-    nextBtn.addEventListener("click", function () {
-      renderLightbox(currentIndex + 1);
-    });
-  }
+  if (prevBtn) prevBtn.addEventListener("click", function () { stepLightbox(-1); });
+  if (nextBtn) nextBtn.addEventListener("click", function () { stepLightbox(1); });
 
   document.addEventListener("keydown", function (e) {
     if (lightbox.hidden) return;
     if (e.key === "Escape") closeLightbox();
-    if (e.key === "ArrowLeft") renderLightbox(currentIndex - 1);
-    if (e.key === "ArrowRight") renderLightbox(currentIndex + 1);
+    if (e.key === "ArrowLeft") stepLightbox(-1);
+    if (e.key === "ArrowRight") stepLightbox(1);
   });
 
 

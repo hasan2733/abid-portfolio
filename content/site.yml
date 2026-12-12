@@ -181,34 +181,18 @@ university_life:
       image: ./assets/images/university/seu-campus.svg
       position: 50% 50%
       featured: false
-    - title: ICPC Preliminary 2024 — Team
+    - title: ICPC Preliminary 2024
       category: Contests
       date: 9 November 2024
       location: Southeast University, Dhaka
       caption: >-
         Representing Southeast University at the ICPC Asia Dhaka Regional Preliminary Contest
-        2024 with my teammates.
+        2024 — my team, our coach, and the full SEU contingent. Click to see all 3 photos.
       image: ./assets/images/university/icpc-preliminary-2024-3.jpg
-      position: 50% 50%
-      featured: false
-    - title: ICPC Preliminary 2024 — With Our Coach
-      category: Contests
-      date: 9 November 2024
-      location: Southeast University, Dhaka
-      caption: >-
-        Our team with our coach at the ICPC Asia Dhaka Regional Preliminary Contest 2024,
-        representing Southeast University.
-      image: ./assets/images/university/icpc-preliminary-2024-2.jpg
-      position: 50% 50%
-      featured: false
-    - title: ICPC Preliminary 2024 — SEU Contingent
-      category: Contests
-      date: 9 November 2024
-      location: Southeast University, Dhaka
-      caption: >-
-        The full Southeast University contingent at the ICPC Asia Dhaka Regional Preliminary
-        Contest 2024.
-      image: ./assets/images/university/icpc-preliminary-2024-1.jpg
+      gallery:
+        - ./assets/images/university/icpc-preliminary-2024-3.jpg
+        - ./assets/images/university/icpc-preliminary-2024-2.jpg
+        - ./assets/images/university/icpc-preliminary-2024-1.jpg
       position: 50% 50%
       featured: false
     - title: AI/ML Thesis & SafeTrail Lab

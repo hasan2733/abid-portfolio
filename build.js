@@ -1016,6 +1016,7 @@ function updateUniversityLifeSection(content, html) {
     const pos = String(photo.position || '50% 50%').replace(/[^0-9a-zA-Z%., -]/g, '');
     const cat = String(photo.category || 'Campus').trim();
     const featuredClass = photo.featured ? ' campus-card--featured' : '';
+    const gallery = Array.isArray(photo.gallery) ? photo.gallery.map(g => findWebpVariant(sanitizeUrl(g, imgSrc)) || sanitizeUrl(g, imgSrc)) : [];
     const campusImgHtml = renderPicture(
       imgSrc,
       `<img class="campus-card__img" src="${htmlEscape(imgSrc)}" alt="${htmlEscape(photo.title || 'University life photo')}" width="640" height="400" loading="lazy" decoding="async" style="object-position: ${htmlEscape(pos)};">`
@@ -1028,7 +1029,8 @@ function updateUniversityLifeSection(content, html) {
             data-title="${htmlEscape(photo.title || '')}"
             data-date="${htmlEscape(photo.date || '')}"
             data-location="${htmlEscape(photo.location || '')}"
-            data-caption="${htmlEscape(photo.caption || '')}">
+            data-caption="${htmlEscape(photo.caption || '')}"${gallery.length > 1 ? `
+            data-gallery="${htmlEscape(gallery.join('|'))}"` : ''}>
             <span class="campus-card__media">
               ${campusImgHtml}
             </span>
@@ -1039,7 +1041,7 @@ function updateUniversityLifeSection(content, html) {
               <span class="campus-card__text">
                 <h3 class="campus-card__title">${htmlEscape(photo.title || '')}</h3>
                 <p class="campus-card__caption">${htmlEscape(photo.caption || '')}</p>
-                <span class="campus-card__meta">${htmlEscape(photo.date || '')}${photo.location ? ` &middot; ${htmlEscape(photo.location)}` : ''}</span>
+                <span class="campus-card__meta">${htmlEscape(photo.date || '')}${photo.location ? ` &middot; ${htmlEscape(photo.location)}` : ''}${gallery.length > 1 ? ` &middot; ${gallery.length} photos` : ''}</span>
               </span>
             </span>
           </button>`;
