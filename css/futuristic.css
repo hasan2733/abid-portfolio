@@ -1387,3 +1387,13 @@ body[data-portrait-motion="false"] .hero__avatar-eyes-canvas {
     transition: none;
   }
 }
+
+/* Natural scroll reveal: fast, no blur, no stagger delay */
+.reveal {
+  transform: translateY(10px) !important;
+  filter: none !important;
+  transition: opacity .35s ease, transform .35s ease !important;
+  will-change: auto !important;
+}
+.reveal.is-visible { transform: translateY(0) !important; filter: none !important; }
+.reveal-delay-1, .reveal-delay-2, .reveal-delay-3, .reveal-delay-4 { transition-delay: 0s !important; }
