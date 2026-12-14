@@ -2061,3 +2061,4 @@ body.has-custom-cursor, body.has-custom-cursor a, body.has-custom-cursor button 
 .cursor-ring.is-down { background: rgba(20,184,166,.25); }
 @media (pointer: coarse) { .cursor-dot, .cursor-ring { display: none; } }
 body.has-custom-cursor, body.has-custom-cursor * { cursor: none !important; }
+.mouse-glow { display: none !important; }

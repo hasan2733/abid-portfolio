@@ -27,19 +27,6 @@
   document.addEventListener("mousedown", function () { ring.classList.add("is-down"); });
   document.addEventListener("mouseup", function () { ring.classList.remove("is-down"); });
 
-  // Soft glow that follows the mouse with a gentle lag
-  var glow = document.createElement("div");
-  glow.className = "mouse-glow";
-  glow.setAttribute("aria-hidden", "true");
-  document.body.appendChild(glow);
-  var gx = innerWidth / 2, gy = innerHeight / 2, tx = gx, ty = gy;
-  document.addEventListener("mousemove", function (e) { tx = e.clientX; ty = e.clientY; }, { passive: true });
-  (function loop() {
-    gx += (tx - gx) * 0.08;
-    gy += (ty - gy) * 0.08;
-    glow.style.transform = "translate(" + (gx - 220) + "px," + (gy - 220) + "px)";
-    requestAnimationFrame(loop);
-  })();
 
   // Subtle 3D tilt on cards
   var tiltSel = ".project-card, .opensource-card, .cert-card, .achievement-card, .gh-stat-card";
