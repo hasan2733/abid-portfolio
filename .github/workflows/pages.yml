@@ -4,6 +4,9 @@ on:
   push:
     branches: [main, master]
   workflow_dispatch:
+  workflow_run:
+    workflows: ["Sync GitHub open-source data"]
+    types: [completed]
 
 permissions:
   contents: read
