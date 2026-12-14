@@ -771,7 +771,7 @@ function updateHeroSection(content, resumeContent, html, siteUrl) {
   );
   result = result.replace(
     /href="\.\/css\/styles\.css\?v=\d+"/,
-    'href="./css/styles.css?v=25"'
+    'href="./css/styles.css?v=26"'
   );
 
   const theme = content.theme || {};
@@ -1038,22 +1038,24 @@ function updateTestimonialsSection(content, html) {
       : '';
     const profileUrl = test.profile_url ? sanitizeUrl(test.profile_url) : '';
     const email = String(test.email || '').trim();
-    const nameHtml = profileUrl
-      ? `<a class="testimonial-card__name testimonial-card__name--link" href="${htmlEscape(profileUrl)}" target="_blank" rel="noopener noreferrer">${htmlEscape(test.name || '')} <span aria-hidden="true">↗</span></a>`
-      : `<span class="testimonial-card__name">${htmlEscape(test.name || '')}</span>`;
+    const nameHtml = `<span class="testimonial-card__name">${htmlEscape(test.name || '')}</span>`;
     const emailHtml = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
       ? `<a class="testimonial-card__email" href="mailto:${htmlEscape(email)}">${htmlEscape(email)}</a>` : '';
     return `
     <article class="testimonial-card">
-      ${imgHtml}
+      <span class="testimonial-card__quote-mark" aria-hidden="true">&rdquo;</span>
       <blockquote class="testimonial-card__quote">
-        <p>&ldquo;${htmlEscape(test.quote || '')}&rdquo;</p>
+        <p>${htmlEscape(test.quote || '')}</p>
       </blockquote>
-      <cite class="testimonial-card__cite">
-        ${nameHtml}
-        <span class="testimonial-card__role">${htmlEscape(test.role || '')}</span>
-        ${emailHtml}
-      </cite>
+      <div class="testimonial-card__footer">
+        ${imgHtml}
+        <cite class="testimonial-card__cite">
+          ${nameHtml}
+          <span class="testimonial-card__role">${htmlEscape(test.role || '')}</span>
+          ${emailHtml}
+        </cite>
+      </div>
+      ${profileUrl ? `<a class="testimonial-card__profile" href="${htmlEscape(profileUrl)}" target="_blank" rel="noopener noreferrer">View profile <span aria-hidden="true">↗</span></a>` : ''}
     </article>`;
   }).join('');
 
@@ -1065,7 +1067,9 @@ function updateTestimonialsSection(content, html) {
           <p class="section__subtitle">${htmlEscape(secCfg.subtitle || 'What people say about me')}</p>
         </header>
         <div class="testi-carousel reveal">
+          <button class="testi-nav testi-prev" type="button" aria-label="Previous testimonial">‹</button>
           <div class="testi-viewport"><div class="testi-track">${testimonialItems}</div></div>
+          <button class="testi-nav testi-next" type="button" aria-label="Next testimonial">›</button>
         </div>
       </div>
     `);
@@ -1413,7 +1417,7 @@ function buildPortfolio() {
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <noscript><link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet"></noscript>
-  <link rel="stylesheet" href="../../css/styles.css?v=25">
+  <link rel="stylesheet" href="../../css/styles.css?v=26">
   <link rel="stylesheet" href="../../css/gradients.css">
   <link rel="stylesheet" href="../../css/animations.css?v=2">
   <link rel="stylesheet" href="../../css/futuristic.css?v=9">${includeBlogCss ? '\n  <link rel="stylesheet" href="../../css/blog.css?v=4">' : ''}
@@ -1688,7 +1692,7 @@ function buildPortfolio() {
   blogIndexContent = blogIndexContent
     .replace(/<style id="theme-vars">[\s\S]*?<\/style>/, `<style id="theme-vars">${themeCss}</style>`)
     .replace(/<body[^>]*>/, `<body data-particles="${particlesFlag}" data-spotlight="${spotlightFlag}">`)
-    .replace(/href="\.\.\/\.\.\/css\/styles\.css\?v=\d+"/, 'href="../../css/styles.css?v=25"')
+    .replace(/href="\.\.\/\.\.\/css\/styles\.css\?v=\d+"/, 'href="../../css/styles.css?v=26"')
     .replace(/<a class="nav__logo" href="\.\.\/\.\.\/">[\s\S]*?<\/a>/, `<a class="nav__logo" href="../../">${htmlEscape(logoText)}</a>`)
     .replace(/<a class="nav__link nav__link--cta" href="[^"]*"/, `<a class="nav__link nav__link--cta" href="${htmlEscape(resumeRel)}"`)
     .replace(/<p>&copy; <span id="year"><\/span> .*?\. All rights reserved\.<\/p>/, `<p>&copy; <span id="year"></span> ${htmlEscape(footerName)}. All rights reserved.</p>`);

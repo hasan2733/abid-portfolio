@@ -32,12 +32,20 @@
     cards.forEach(function (card) {
       var r = card.getBoundingClientRect();
       var dist = Math.min(1, Math.abs(r.left + r.width / 2 - centerX) / (vpRect.width / 2));
-      card.style.transform = "scale(" + (1.07 - dist * 0.17).toFixed(3) + ")";
+      card.style.transform = "translateY(" + (dist * 34).toFixed(1) + "px) scale(" + (1.08 - dist * 0.16).toFixed(3) + ")";
       card.style.opacity = String(1 - dist * 0.45);
     });
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
+  var prevBtn = root.querySelector(".testi-prev");
+  var nextBtn = root.querySelector(".testi-next");
+  function nudge(dir) {
+    var w = originals[0].offsetWidth + gap;
+    offset = ((offset + dir * w) % setWidth + setWidth) % setWidth;
+  }
+  if (prevBtn) prevBtn.addEventListener("click", function () { nudge(-1); });
+  if (nextBtn) nextBtn.addEventListener("click", function () { nudge(1); });
   root.addEventListener("mouseenter", function () { paused = true; });
   root.addEventListener("mouseleave", function () { paused = false; });
   root.addEventListener("focusin", function () { paused = true; });
