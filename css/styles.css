@@ -2036,3 +2036,10 @@ ul {
   will-change: transform;
 }
 @media (prefers-reduced-motion: reduce) { .mouse-glow { display: none; } }
+
+/* --- Testimonial carousel hardening + stronger mouse glow --- */
+.testi-viewport { overflow: hidden !important; }
+.testi-track { display: flex !important; flex-direction: row !important; flex-wrap: nowrap !important; width: max-content; }
+.testi-track > .testimonial-card { flex: 0 0 min(420px, 82vw) !important; width: min(420px, 82vw); }
+.testi-controls { display: flex !important; flex-direction: row !important; align-items: center; justify-content: center; }
+.mouse-glow { z-index: 999 !important; background: radial-gradient(circle, rgba(45,212,191,.20) 0%, rgba(56,189,248,.10) 40%, transparent 70%) !important; }
