@@ -219,7 +219,7 @@ function buildPersonEntity(content, siteUrl) {
   const name = content.hero_title || 'Abid Hasan';
   const { githubUrl, linkedinUrl, icpcUrl, icpcId } = resolveSocialProfiles(content);
   const profileImg = toAbsoluteUrl(sanitizeUrl(content.profile_image, './assets/images/profile-placeholder.jpg'), siteUrl);
-  const sameAs = [githubUrl, linkedinUrl, icpcUrl].filter(u => u && u !== '#');
+  const sameAs = [githubUrl, linkedinUrl, icpcUrl, 'https://learnwithabid.tech'].filter(u => u && u !== '#');
   const skillNames = (Array.isArray(content.skills) ? content.skills : [])
     .flatMap(s => String(s?.items || '').split(',').map(i => i.trim()).filter(Boolean));
   const knowsAbout = Array.from(new Set([
@@ -893,7 +893,7 @@ function updateHeroSection(content, resumeContent, html, siteUrl) {
         <a href="#hero" class="footer-link">Home</a>
         <a href="./pages/projects/index.html" class="footer-link">Projects</a>
         <a href="#open-source" class="footer-link">Open Source</a>
-        <a href="https://learnwithabid.tech/blogs.html" class="footer-link">Blog</a>
+        <a href="https://learnwithabid.tech/blogs.html" class="footer-link">LearnWithAbid Blog</a>
         <a href="${htmlEscape(resumeFile)}" target="_blank" rel="noopener noreferrer" class="footer-link">Resume</a>
         <a href="${htmlEscape(githubUrl)}" target="_blank" rel="noopener noreferrer" class="footer-link">GitHub</a>
         <a href="${htmlEscape(linkedinUrl)}" target="_blank" rel="noopener noreferrer" class="footer-link">LinkedIn</a>
@@ -922,7 +922,8 @@ function updateAboutSection(content, resumeContent, html) {
         <a class="about__link-pill" href="#open-source">Open Source Contributions</a>
         <a class="about__link-pill" href="${htmlEscape(resumeFile)}" target="_blank" rel="noopener noreferrer">View Resume PDF</a>
         <a class="about__link-pill" href="${htmlEscape(githubUrl)}" target="_blank" rel="noopener noreferrer">GitHub Profile</a>
-        <a class="about__link-pill" href="${htmlEscape(linkedinUrl)}" target="_blank" rel="noopener noreferrer">LinkedIn Profile</a>${icpcUrl ? `\n        <a class="about__link-pill" href="${htmlEscape(icpcUrl)}" target="_blank" rel="noopener noreferrer">ICPC Global Profile</a>` : ''}
+        <a class="about__link-pill" href="${htmlEscape(linkedinUrl)}" target="_blank" rel="noopener noreferrer">LinkedIn Profile</a>
+        <a class="about__link-pill" href="https://learnwithabid.tech" target="_blank" rel="noopener noreferrer">Read my blog — LearnWithAbid</a>${icpcUrl ? `\n        <a class="about__link-pill" href="${htmlEscape(icpcUrl)}" target="_blank" rel="noopener noreferrer">ICPC Global Profile</a>` : ''}
       </div>\n    `;
   return replaceDivContents(html, 'about__content', aboutContent);
 }
