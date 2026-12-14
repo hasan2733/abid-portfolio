@@ -210,29 +210,96 @@ university_life:
       position: 50% 50%
       featured: false
 certifications:
-  - platform: AI CERTs®
-    title: AI+ Prompt Engineer Level 1™
-    description: Foundational prompt engineering and AI-assisted workflows.
-    date: '2025'
-  - platform: Coursera
-    title: Data Science Math Skills - Duke University
-    description: Algebra, calculus, and statistics for data science.
-    date: '2025'
-  - platform: IBM
-    title: Introduction to Web Development (HTML, CSS, JS)
-    description: Core front-end building blocks and responsive layouts.
-    date: '2024'
-  - platform: Educative
-    title: Fundamentals of Machine Learning for Software Engineers
-    description: >-
-      Explore machine learning's essentials for software engineers, delve into supervised learning,
-      neural networks, and deep learning, and gain skills to tackle real-world data challenges
-      effectively.
-    date: '2026'
-  - platform: Google
-    title: Google Cloud Fundamentals
-    description: Core Google Cloud services and infrastructure.
-    date: '2024'
+  - platform: 'Anthropic'
+    title: 'AI Fluency Framework & Foundations'
+    description: 'Certificate of Completion — AI fluency framework and foundations. Credential ID: tgropshybq4i'
+    date: 'Oct 2026'
+    url: 'https://www.linkedin.com/in/abidhasan720/details/certifications/'
+  - platform: 'Asian Development Bank Institute'
+    title: 'Cybersecurity'
+    description: 'Cybersecurity fundamentals. Credential ID: 212355-179-274-4579'
+    date: 'Oct 2026'
+    url: 'https://www.linkedin.com/in/abidhasan720/details/certifications/'
+  - platform: 'Educative'
+    title: 'Cloud Computing Fundamentals'
+    description: 'Core cloud computing concepts and services. Credential ID: 3OYPBDFGLB'
+    date: 'Oct 2026'
+    url: 'https://www.linkedin.com/in/abidhasan720/details/certifications/'
+  - platform: 'Educative'
+    title: 'Web Development: Unraveling HTML, CSS, and JavaScript'
+    description: 'Front-end web development with HTML, CSS and JavaScript. Credential ID: M6B27CKWM2'
+    date: 'Oct 2026'
+    url: 'https://www.linkedin.com/in/abidhasan720/details/certifications/'
+  - platform: 'Educative'
+    title: 'Fundamentals of Machine Learning for Software Engineers'
+    description: 'Machine learning essentials for software engineers. Credential ID: XFWB2JF7F0'
+    date: 'Oct 2026'
+    url: 'https://www.linkedin.com/in/abidhasan720/details/certifications/'
+  - platform: 'Anthropic'
+    title: 'AI Fluency for Students'
+    description: 'Certificate of Completion — AI fluency for students. Credential ID: u9ponu6hnazi'
+    date: 'Jun 2026'
+    url: 'https://www.linkedin.com/in/abidhasan720/details/certifications/'
+  - platform: 'HP LIFE'
+    title: 'Introduction to Cybersecurity Awareness'
+    description: 'Cybersecurity awareness essentials. Credential ID: 00e4308e-beae-4528-9180-146ecf15fefe'
+    date: 'Jun 2026'
+    url: 'https://www.linkedin.com/in/abidhasan720/details/certifications/'
+  - platform: 'HP LIFE'
+    title: 'Critical Thinking in the AI Era'
+    description: 'Critical thinking skills for the AI era. Credential ID: d7249e8f-d8c9-46bb-8766-1949f648be46'
+    date: 'Jun 2026'
+    url: 'https://www.linkedin.com/in/abidhasan720/details/certifications/'
+  - platform: 'Educative'
+    title: 'Database Design Fundamentals for Software Engineers'
+    description: 'Database design fundamentals. Credential ID: UN9A80BQBG'
+    date: 'Jun 2026'
+    url: 'https://www.linkedin.com/in/abidhasan720/details/certifications/'
+  - platform: 'Educative'
+    title: 'Introduction to Human-Computer Interaction'
+    description: 'HCI principles and design. Credential ID: KS1OQIJHGO'
+    date: 'Jun 2026'
+    url: 'https://www.linkedin.com/in/abidhasan720/details/certifications/'
+  - platform: 'Educative'
+    title: 'Generative AI Handbook'
+    description: 'Generative AI concepts and applications. Credential ID: MC5TEDDU03'
+    date: 'Jun 2026'
+    url: 'https://www.linkedin.com/in/abidhasan720/details/certifications/'
+  - platform: 'AI CERTs®'
+    title: 'AI+ Prompt Engineer Level 1™'
+    description: 'Foundational prompt engineering and AI-assisted workflows. Credential ID: 1f87e29f4164'
+    date: 'Jul 2025'
+    url: 'https://www.linkedin.com/in/abidhasan720/details/certifications/'
+  - platform: 'Microsoft'
+    title: 'Introduction to Microsoft 365 Copilot'
+    description: 'Microsoft 365 Copilot essentials. Credential ID: J3K5J9'
+    date: 'Jun 2025'
+    url: 'https://www.linkedin.com/in/abidhasan720/details/certifications/'
+  - platform: 'HP LIFE'
+    title: 'AI for Beginners'
+    description: 'AI fundamentals for beginners. Credential ID: c99f77b9-86a0-4832-88a9-288833726fcf'
+    date: 'Mar 2025'
+    url: 'https://www.linkedin.com/in/abidhasan720/details/certifications/'
+  - platform: 'IBM'
+    title: 'Getting Started with Git and GitHub'
+    description: 'Git and GitHub version control basics. Credential ID: 6K6OVMZY9O9O'
+    date: 'Feb 2025'
+    url: 'https://www.linkedin.com/in/abidhasan720/details/certifications/'
+  - platform: 'United Latino Students Association'
+    title: 'Data Science Math Skills'
+    description: 'Algebra, calculus, and statistics for data science. Credential ID: LIUIT7F60UNP'
+    date: 'Jan 2025'
+    url: 'https://www.linkedin.com/in/abidhasan720/details/certifications/'
+  - platform: 'United Latino Students Association'
+    title: 'Introduction to Web Development with HTML, CSS, JavaScript'
+    description: 'Core front-end building blocks and responsive layouts. Credential ID: KRO2PVI4UTL1'
+    date: 'Jan 2025'
+    url: 'https://www.linkedin.com/in/abidhasan720/details/certifications/'
+  - platform: 'ICPC'
+    title: 'ICPCID — International Collegiate Programming Contest'
+    description: 'ICPC Preliminary 2024 — Honorable Mention, Southeast University. Credential ID: FPYY32E6NOGV'
+    date: 'Nov 2024'
+    url: 'https://www.linkedin.com/in/abidhasan720/details/certifications/'
 testimonials:
   - image: ./assets/images/testimonials/fazely_rabbi.jpg
     quote: Abid is a great team player and always contributes positively to our group discussions.
