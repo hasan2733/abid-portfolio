@@ -1968,6 +1968,8 @@ ul {
   }
 }
 
+} /* close @media (max-width: 900px) opened above */
+
 /* --- Simple, pleasing motion (2026-12-14) --- */
 .project-card, .opensource-card, .cert-card {
   transition: transform .35s cubic-bezier(.22,.61,.36,1), box-shadow .35s ease, border-color .35s ease;
