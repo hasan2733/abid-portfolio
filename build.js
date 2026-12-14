@@ -538,7 +538,7 @@ function generateGitHubDashboardHTML(ghData, content) {
     .map(l => `<span class="gh-lang-pill">${htmlEscape(l.name)} (${l.repos})</span>`)
     .join('');
 
-  const mergedActivityItems = (Array.isArray(ghData?.recentMergedPRs) ? ghData.recentMergedPRs.slice(0, 5) : []).map(pr => `
+  const mergedActivityItems = (Array.isArray(ghData?.recentMergedPRs) ? [...ghData.recentMergedPRs].sort((a, b) => String(b.closed_at).localeCompare(String(a.closed_at))).slice(0, 5) : []).map(pr => `
     <li class="gh-activity-item">
       <div class="gh-activity-item__main">
         Merged <a href="${htmlEscape(sanitizeUrl(pr.url))}" target="_blank" rel="noopener noreferrer">#${pr.number} in ${htmlEscape(pr.repo)}</a>
@@ -630,6 +630,46 @@ function generateGitHubDashboardHTML(ghData, content) {
   `;
 }
 
+
+// Merge curated open-source cards (content/site.yml) with auto-synced repo
+// data (content/github-data.json -> ossRepos, written by scripts/sync-github.js).
+// Counts, stars and latest PR always come from the API sync; curated
+// summary/category are kept, and brand-new repos appear automatically.
+function mergeOpenSourceList(content, ghData) {
+  const curated = Array.isArray(content.open_source) ? content.open_source : [];
+  const auto = Array.isArray(ghData?.ossRepos) ? ghData.ossRepos : [];
+  const autoByRepo = new Map(auto.map(r => [String(r.project || '').toLowerCase(), r]));
+  const seen = new Set();
+  const merged = curated.map(item => {
+    const key = String(item.project || '').toLowerCase();
+    seen.add(key);
+    const a = autoByRepo.get(key);
+    if (!a) return item;
+    return {
+      ...item,
+      merged_count: a.merged_count ?? item.merged_count,
+      repo_stars: a.repo_stars ?? item.repo_stars,
+      pr_url: a.pr_url || item.pr_url,
+      repo_url: a.repo_url || item.repo_url
+    };
+  });
+  auto.forEach(a => {
+    const key = String(a.project || '').toLowerCase();
+    if (!key || seen.has(key)) return;
+    merged.push({
+      project: a.project,
+      category: (a.language ? a.language + ' · ' : '') + 'Open Source',
+      filter: 'Open Source',
+      merged_count: a.merged_count || 1,
+      repo_stars: a.repo_stars || 0,
+      summary: a.latest_title ? 'Latest merged PR: ' + a.latest_title : 'Merged pull request contribution.',
+      pr_url: a.pr_url,
+      repo_url: a.repo_url
+    });
+  });
+  return merged;
+}
+
 function generateOpenSourceFiltersHTML(list) {
   const filters = [];
   list.forEach(item => {
@@ -658,7 +698,7 @@ function generateOpenSourceHTML(list) {
       ? `<span class="opensource-card__stars-pill" title="${item.repo_stars} GitHub stars on upstream repository">&#9733; ${formatCompactStars(item.repo_stars)}</span>`
       : '';
     return `
-        <article class="opensource-card reveal reveal-delay-${Math.min((index % 3) + 1, 3)}" data-category="${htmlEscape(filterCat)}">
+        <article class="opensource-card reveal reveal-delay-${Math.min((index % 3) + 1, 3)}" data-category="${htmlEscape(filterCat)}" data-repo="${htmlEscape(repoName)}">
           <div class="opensource-card__meta-row">
             <span class="opensource-card__badge">${htmlEscape(item.category || 'Open Source')}</span>
             <div class="opensource-card__pills">
@@ -731,7 +771,7 @@ function updateHeroSection(content, resumeContent, html, siteUrl) {
   );
   result = result.replace(
     /href="\.\/css\/styles\.css\?v=\d+"/,
-    'href="./css/styles.css?v=15"'
+    'href="./css/styles.css?v=16"'
   );
 
   const theme = content.theme || {};
@@ -953,17 +993,40 @@ function updateSkillsSection(content, html) {
   return replaceDivContents(html, 'skills-grid', skillsItems);
 }
 
-function updateCertificationsSection(content, html) {
-  const certList = content.certifications || [];
-  const certItems = certList.map((cert) => `
-    <article class="cert-card reveal">
+function certSortKey(cert) {
+  const raw = String(cert.date || '');
+  const months = { jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6, jul: 7, aug: 8, sep: 9, oct: 10, nov: 11, dec: 12 };
+  const m = raw.match(/(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\s+(\d{4})/i);
+  if (m) return Number(m[2]) * 100 + months[m[1].toLowerCase()];
+  const y = raw.match(/(\d{4})/);
+  return y ? Number(y[1]) * 100 : 0;
+}
+
+function sortedCertifications(content) {
+  return [...(content.certifications || [])].sort((a, b) => certSortKey(b) - certSortKey(a));
+}
+
+function generateCertCardsHTML(certList) {
+  return certList.map((cert, i) => `
+    <article class="cert-card reveal reveal-delay-${Math.min((i % 3) + 1, 3)}">
       <span class="cert-card__platform">${htmlEscape(cert.platform || '')}</span>
       <h3 class="cert-card__title">${htmlEscape(cert.title || '')}</h3>
       <p class="cert-card__desc">${htmlEscape(cert.description || '')}</p>
       <span class="cert-card__date">${htmlEscape(cert.date || '')}</span>
+      ${cert.url ? `<a class="cert-card__link" href="${htmlEscape(sanitizeUrl(cert.url))}" target="_blank" rel="noopener noreferrer">View credential</a>` : ''}
     </article>`).join('');
+}
 
-  return replaceDivContents(html, 'cert-grid', certItems);
+function updateCertificationsSection(content, html) {
+  const certList = sortedCertifications(content);
+  const shown = certList.slice(0, 6);
+  let result = replaceDivContents(html, 'cert-grid', generateCertCardsHTML(shown));
+  const footer = certList.length > shown.length
+    ? `\n        <div class="section__footer-link"><a class="btn btn--outline" href="./pages/certifications/index.html">All certifications (${certList.length}) &rarr;</a></div>`
+    : '';
+  result = result.replace(/(<div class="cert-grid">[\s\S]*?<\/div>)(\s*<div class="section__footer-link">[\s\S]*?<\/div>)?(\s*<\/div>\s*<\/section>)/,
+    (m, grid, _old, tail) => grid + footer + tail);
+  return result;
 }
 
 function updateTestimonialsSection(content, html) {
@@ -1109,8 +1172,12 @@ function updateProjectsOnMainPage(content, projects, html) {
   const secCfg = content.sections?.projects || {};
   const title = secCfg.title || 'Projects';
   const subtitle = secCfg.subtitle || 'Selected AI/ML, web, mobile, and embedded engineering work';
-  const filtersHtml = generateProjectFiltersHTML(projects);
-  const projectsGrid = generateProjectsHTML(projects);
+  const featured = [...projects].sort((a, b) =>
+    (Number(b.featured) - Number(a.featured)) ||
+    ((a.order || 99) - (b.order || 99)) ||
+    String(b.date || b.filename).localeCompare(String(a.date || a.filename))
+  ).slice(0, 6);
+  const projectsGrid = generateProjectsHTML(featured);
 
   return replaceSectionContents(html, 'projects', `
     <div class="container">
@@ -1118,10 +1185,9 @@ function updateProjectsOnMainPage(content, projects, html) {
         <h2 class="section__title">${htmlEscape(title)}</h2>
         <p class="section__subtitle">${htmlEscape(subtitle)}</p>
       </header>
-      ${filtersHtml}
       <div class="projects-grid">${projectsGrid}</div>
       <div class="section__footer-link">
-        <a class="btn btn--outline" href="./pages/projects/index.html">Browse all ${projects.length} project pages &rarr;</a>
+        <a class="btn btn--outline" href="./pages/projects/index.html">All projects (${projects.length}) &rarr;</a>
       </div>
     </div>
   `);
@@ -1131,10 +1197,11 @@ function updateOpenSourceSection(content, ghData, html) {
   const secCfg = content.sections?.open_source || {};
   const title = secCfg.title || 'Open Source & GitHub Activity';
   const subtitle = secCfg.subtitle || 'Merged pull requests, contribution heatmap, stars, and live engineering activity across GitHub';
-  const list = Array.isArray(content.open_source) ? content.open_source : [];
+  const list = mergeOpenSourceList(content, ghData);
   const dashboardHtml = generateGitHubDashboardHTML(ghData, content);
-  const filtersHtml = generateOpenSourceFiltersHTML(list);
-  const cardsHtml = generateOpenSourceHTML(list);
+  const shown = list.slice(0, 6);
+  const cardsHtml = generateOpenSourceHTML(shown);
+  const totalMerged = ghData?.stats?.externalMergedPRs ?? list.reduce((n, i) => n + (Number(i.merged_count) || 0), 0);
 
   return replaceSectionContents(html, 'open-source', `
       <div class="container">
@@ -1143,9 +1210,11 @@ function updateOpenSourceSection(content, ghData, html) {
           <p class="section__subtitle">${htmlEscape(subtitle)}</p>
         </header>
         ${dashboardHtml}
-        <h3 class="opensource-subheading">Merged Open-Source Repositories (${list.length})</h3>
-        ${filtersHtml}
+        <h3 class="opensource-subheading">Top Merged Open-Source Repositories</h3>
         <div class="opensource-grid">${cardsHtml}</div>
+        <div class="section__footer-link">
+          <a class="btn btn--outline" href="./pages/open-source/index.html">All open source contributions (${list.length} repos · ${totalMerged} merged PRs) &rarr;</a>
+        </div>
       </div>
     `);
 }
@@ -1325,7 +1394,7 @@ function buildPortfolio() {
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <noscript><link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet"></noscript>
-  <link rel="stylesheet" href="../../css/styles.css?v=15">
+  <link rel="stylesheet" href="../../css/styles.css?v=16">
   <link rel="stylesheet" href="../../css/gradients.css">
   <link rel="stylesheet" href="../../css/animations.css?v=2">
   <link rel="stylesheet" href="../../css/futuristic.css?v=9">${includeBlogCss ? '\n  <link rel="stylesheet" href="../../css/blog.css?v=4">' : ''}
@@ -1407,6 +1476,66 @@ function buildPortfolio() {
           <p class="section__subtitle">Software engineering, web apps, mobile apps, and embedded systems</p>
         </header>
         <div class="projects-grid">${projectArchiveCards}</div>
+      </div>
+    </section>`
+    })
+  );
+
+  // Dedicated All Open Source Contributions page
+  const ossListAll = mergeOpenSourceList(siteContent, ghData);
+  const ossPagesDir = path.join(BASE_DIR, 'pages/open-source');
+  fs.mkdirSync(ossPagesDir, { recursive: true });
+  fs.writeFileSync(
+    path.join(ossPagesDir, 'index.html'),
+    renderSubpageShell({
+      activeKey: 'open-source',
+      seoMetaHtml: buildSeoMetaHtml({
+        title: `Open Source Contributions — ${logoText} | Merged Pull Requests`,
+        description: `All merged open-source pull requests by ${logoText} across ${ossListAll.length} repositories, including Ant Design and Home Assistant.`,
+        canonicalUrl: `${siteUrl}/pages/open-source/index.html`,
+        imageUrl: defaultProfileAbs,
+        imageAlt: `${logoText} open source contributions`
+      }),
+      schemaObj: { '@context': 'https://schema.org', '@graph': [personEntity, { '@type': 'CollectionPage', url: `${siteUrl}/pages/open-source/index.html`, name: `Open Source Contributions by ${logoText}`, author: { '@id': `${siteUrl}/#person` } }] },
+      mainHtml: `<section class="section">
+      <div class="container">
+        <header class="section__header reveal">
+          <h1 class="section__title">All Open Source Contributions</h1>
+          <p class="section__subtitle">${ghData?.stats?.externalMergedPRs ?? ''} merged pull requests across ${ossListAll.length} repositories — auto-synced from GitHub</p>
+        </header>
+        ${generateOpenSourceFiltersHTML(ossListAll)}
+        <div class="opensource-grid">${generateOpenSourceHTML(ossListAll)}</div>
+        <div class="section__footer-link"><a class="btn btn--outline" href="../../#open-source">&larr; Back to GitHub activity</a></div>
+      </div>
+    </section>
+    <script defer src="../../js/github-live.js?v=2"></script>`
+    })
+  );
+
+  // Dedicated All Certifications page
+  const certListAll = sortedCertifications(siteContent);
+  const certPagesDir = path.join(BASE_DIR, 'pages/certifications');
+  fs.mkdirSync(certPagesDir, { recursive: true });
+  fs.writeFileSync(
+    path.join(certPagesDir, 'index.html'),
+    renderSubpageShell({
+      activeKey: 'certifications',
+      seoMetaHtml: buildSeoMetaHtml({
+        title: `Certifications — ${logoText} | Licenses & Credentials`,
+        description: `All licenses and certifications earned by ${logoText}, Computer Science student at Southeast University, Bangladesh.`,
+        canonicalUrl: `${siteUrl}/pages/certifications/index.html`,
+        imageUrl: defaultProfileAbs,
+        imageAlt: `${logoText} certifications`
+      }),
+      schemaObj: { '@context': 'https://schema.org', '@graph': [personEntity, { '@type': 'CollectionPage', url: `${siteUrl}/pages/certifications/index.html`, name: `Certifications by ${logoText}`, author: { '@id': `${siteUrl}/#person` } }] },
+      mainHtml: `<section class="section">
+      <div class="container">
+        <header class="section__header reveal">
+          <h1 class="section__title">All Certifications</h1>
+          <p class="section__subtitle">${certListAll.length} licenses &amp; credentials, newest first</p>
+        </header>
+        <div class="cert-grid">${generateCertCardsHTML(certListAll)}</div>
+        <div class="section__footer-link"><a class="btn btn--outline" href="../../#certifications">&larr; Back to portfolio</a></div>
       </div>
     </section>`
     })
@@ -1538,7 +1667,7 @@ function buildPortfolio() {
   blogIndexContent = blogIndexContent
     .replace(/<style id="theme-vars">[\s\S]*?<\/style>/, `<style id="theme-vars">${themeCss}</style>`)
     .replace(/<body[^>]*>/, `<body data-particles="${particlesFlag}" data-spotlight="${spotlightFlag}">`)
-    .replace(/href="\.\.\/\.\.\/css\/styles\.css\?v=\d+"/, 'href="../../css/styles.css?v=15"')
+    .replace(/href="\.\.\/\.\.\/css\/styles\.css\?v=\d+"/, 'href="../../css/styles.css?v=16"')
     .replace(/<a class="nav__logo" href="\.\.\/\.\.\/">[\s\S]*?<\/a>/, `<a class="nav__logo" href="../../">${htmlEscape(logoText)}</a>`)
     .replace(/<a class="nav__link nav__link--cta" href="[^"]*"/, `<a class="nav__link nav__link--cta" href="${htmlEscape(resumeRel)}"`)
     .replace(/<p>&copy; <span id="year"><\/span> .*?\. All rights reserved\.<\/p>/, `<p>&copy; <span id="year"></span> ${htmlEscape(footerName)}. All rights reserved.</p>`);
@@ -1634,6 +1763,8 @@ function buildPortfolio() {
   const sitemapEntries = [
     { loc: `${siteUrl}/`, lastmod: todayIso, priority: '1.0' },
     { loc: `${siteUrl}/pages/projects/index.html`, lastmod: todayIso, priority: '0.85' },
+    { loc: `${siteUrl}/pages/open-source/index.html`, lastmod: todayIso, priority: '0.85' },
+    { loc: `${siteUrl}/pages/certifications/index.html`, lastmod: todayIso, priority: '0.8' },
     ...projects.map(p => ({
       loc: `${siteUrl}/pages/projects/${p.filename}.html`,
       lastmod: /^\d{4}-\d{2}-\d{2}$/.test(p.date || '') ? p.date : todayIso,

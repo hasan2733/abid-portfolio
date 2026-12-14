@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-13T14:39:10.000Z",
+  "syncedAt": "2026-12-14T14:37:27.205Z",
   "profile": {
     "login": "hasan2733",
     "name": "Abid Hasan",
@@ -1624,13 +1624,6 @@
   ],
   "recentMergedPRs": [
     {
-      "repo": "home-assistant/core",
-      "number": 196910,
-      "title": "Migrate Palazzetti integration away from deprecated pypalazzetti APIs",
-      "url": "https://github.com/home-assistant/core/pull/196910",
-      "closed_at": "2026-12-11T13:43:01Z"
-    },
-    {
       "repo": "desplega-ai/agent-fs",
       "number": 291,
       "title": "fix(fts): return validation error for invalid FTS5 pattern (#289)",
@@ -1681,10 +1674,10 @@
     },
     {
       "repo": "home-assistant/core",
-      "number": 197522,
-      "title": "Fix Portainer device removal identifiers",
-      "url": "https://github.com/home-assistant/core/pull/197522",
-      "closed_at": "2026-12-10T08:24:45Z"
+      "number": 196910,
+      "title": "Migrate Palazzetti integration away from deprecated pypalazzetti APIs",
+      "url": "https://github.com/home-assistant/core/pull/196910",
+      "closed_at": "2026-12-11T13:43:01Z"
     },
     {
       "repo": "DahanItamar/DockNest",
@@ -1706,56 +1699,225 @@
       "title": "fix(telephony): dial warm transfers out through Twilio",
       "url": "https://github.com/linedesk/linedesk/pull/245",
       "closed_at": "2026-12-10T08:53:55Z"
+    },
+    {
+      "repo": "home-assistant/core",
+      "number": 197522,
+      "title": "Fix Portainer device removal identifiers",
+      "url": "https://github.com/home-assistant/core/pull/197522",
+      "closed_at": "2026-12-10T08:24:45Z"
+    }
+  ],
+  "ossRepos": [
+    {
+      "project": "ant-design/ant-design",
+      "merged_count": 2,
+      "pr_url": "https://github.com/ant-design/ant-design/pull/60117",
+      "repo_url": "https://github.com/ant-design/ant-design",
+      "latest_title": "docs: keep overview covers readable in dark mode",
+      "latest_closed_at": "2026-12-12T06:25:01Z",
+      "repo_stars": 100582,
+      "language": "TypeScript"
+    },
+    {
+      "project": "home-assistant/core",
+      "merged_count": 2,
+      "pr_url": "https://github.com/home-assistant/core/pull/196910",
+      "repo_url": "https://github.com/home-assistant/core",
+      "latest_title": "Migrate Palazzetti integration away from deprecated pypalazzetti APIs",
+      "latest_closed_at": "2026-12-11T13:43:01Z",
+      "repo_stars": 92858,
+      "language": "Python"
+    },
+    {
+      "project": "necoz-oss/is-kit",
+      "merged_count": 4,
+      "pr_url": "https://github.com/necoz-oss/is-kit/pull/553",
+      "repo_url": "https://github.com/necoz-oss/is-kit",
+      "latest_title": "refactor(docs): extract shared API reference layout",
+      "latest_closed_at": "2026-12-12T08:36:06Z",
+      "repo_stars": 282,
+      "language": "TypeScript"
+    },
+    {
+      "project": "DahanItamar/DockNest",
+      "merged_count": 3,
+      "pr_url": "https://github.com/DahanItamar/DockNest/pull/424",
+      "repo_url": "https://github.com/DahanItamar/DockNest",
+      "latest_title": "test: cover pdfBody and reauth in recovery-guide client",
+      "latest_closed_at": "2026-12-10T16:30:11Z",
+      "repo_stars": 83,
+      "language": "JavaScript"
+    },
+    {
+      "project": "linedesk/linedesk",
+      "merged_count": 2,
+      "pr_url": "https://github.com/linedesk/linedesk/pull/245",
+      "repo_url": "https://github.com/linedesk/linedesk",
+      "latest_title": "fix(telephony): dial warm transfers out through Twilio",
+      "latest_closed_at": "2026-12-10T08:53:55Z",
+      "repo_stars": 39,
+      "language": "TypeScript"
+    },
+    {
+      "project": "desplega-ai/agent-fs",
+      "merged_count": 1,
+      "pr_url": "https://github.com/desplega-ai/agent-fs/pull/291",
+      "repo_url": "https://github.com/desplega-ai/agent-fs",
+      "latest_title": "fix(fts): return validation error for invalid FTS5 pattern (#289)",
+      "latest_closed_at": "2026-12-12T12:16:37Z",
+      "repo_stars": 28,
+      "language": "TypeScript"
+    },
+    {
+      "project": "Under-Research-Labs/CONTINUUM",
+      "merged_count": 3,
+      "pr_url": "https://github.com/Under-Research-Labs/CONTINUUM/pull/2387",
+      "repo_url": "https://github.com/Under-Research-Labs/CONTINUUM",
+      "latest_title": "test: cover _blocker_descriptions arms (#2376)",
+      "latest_closed_at": "2026-12-08T04:14:05Z",
+      "repo_stars": 27,
+      "language": "Python"
+    },
+    {
+      "project": "sujalmallick/pqc-migration-skill",
+      "merged_count": 4,
+      "pr_url": "https://github.com/sujalmallick/pqc-migration-skill/pull/213",
+      "repo_url": "https://github.com/sujalmallick/pqc-migration-skill",
+      "latest_title": "fix(check_tls): reject targets with an empty port",
+      "latest_closed_at": "2026-12-12T07:29:16Z",
+      "repo_stars": 23,
+      "language": "Python"
+    },
+    {
+      "project": "rcgiri-physics/physverify",
+      "merged_count": 2,
+      "pr_url": "https://github.com/rcgiri-physics/physverify/pull/210",
+      "repo_url": "https://github.com/rcgiri-physics/physverify",
+      "latest_title": "Add KdV single-soliton reference",
+      "latest_closed_at": "2026-12-11T15:56:43Z",
+      "repo_stars": 17,
+      "language": "Python"
+    },
+    {
+      "project": "Under-Research-Labs/SNAGLINE",
+      "merged_count": 1,
+      "pr_url": "https://github.com/Under-Research-Labs/SNAGLINE/pull/911",
+      "repo_url": "https://github.com/Under-Research-Labs/SNAGLINE",
+      "latest_title": "fix(risk): reject trigger values outside the TriggerType set (#908)",
+      "latest_closed_at": "2026-12-07T16:12:15Z",
+      "repo_stars": 17,
+      "language": "Python"
+    },
+    {
+      "project": "tisankanj/slop-check",
+      "merged_count": 7,
+      "pr_url": "https://github.com/tisankanj/slop-check/pull/158",
+      "repo_url": "https://github.com/tisankanj/slop-check",
+      "latest_title": "fix(comments): find Rust comments after a lifetime (#37)",
+      "latest_closed_at": "2026-12-10T05:39:41Z",
+      "repo_stars": 3,
+      "language": "JavaScript"
+    },
+    {
+      "project": "ProstoAndriuha/codesnap",
+      "merged_count": 3,
+      "pr_url": "https://github.com/ProstoAndriuha/codesnap/pull/58",
+      "repo_url": "https://github.com/ProstoAndriuha/codesnap",
+      "latest_title": "Add GMX / Mail.com webmail selector profile (#44)",
+      "latest_closed_at": "2026-12-08T16:32:51Z",
+      "repo_stars": 2,
+      "language": "JavaScript"
+    },
+    {
+      "project": "nisaral/Knowledge_forge",
+      "merged_count": 3,
+      "pr_url": "https://github.com/nisaral/Knowledge_forge/pull/21",
+      "repo_url": "https://github.com/nisaral/Knowledge_forge",
+      "latest_title": "Docs: run fully offline with Ollama in Docker Compose",
+      "latest_closed_at": "2026-12-07T08:37:23Z",
+      "repo_stars": 1,
+      "language": "Python"
+    },
+    {
+      "project": "metraflaxtech-png/prompttest",
+      "merged_count": 1,
+      "pr_url": "https://github.com/metraflaxtech-png/prompttest/pull/42",
+      "repo_url": "https://github.com/metraflaxtech-png/prompttest",
+      "latest_title": "Add contains_ignore_case assertion",
+      "latest_closed_at": "2026-12-10T03:45:55Z",
+      "repo_stars": 0,
+      "language": "Python"
+    },
+    {
+      "project": "metraflaxtech-png/mcp-server-docs-search",
+      "merged_count": 6,
+      "pr_url": "https://github.com/metraflaxtech-png/mcp-server-docs-search/pull/44",
+      "repo_url": "https://github.com/metraflaxtech-png/mcp-server-docs-search",
+      "latest_title": "Add --case-sensitive search",
+      "latest_closed_at": "2026-12-09T14:05:57Z",
+      "repo_stars": 0,
+      "language": "Python"
+    },
+    {
+      "project": "rabbi1067/Java_Console_Based_Student_Management_System.java",
+      "merged_count": 1,
+      "pr_url": "https://github.com/rabbi1067/Java_Console_Based_Student_Management_System.java/pull/1",
+      "repo_url": "https://github.com/rabbi1067/Java_Console_Based_Student_Management_System.java",
+      "latest_title": "Feature update code and docs",
+      "latest_closed_at": "2025-12-20T15:16:56Z",
+      "repo_stars": 0,
+      "language": "Java"
     }
   ],
   "recentEvents": [
     {
-      "type": "PushEvent",
-      "repo": "hasan2733/ant-design",
-      "created_at": "2026-12-11T14:21:53Z",
-      "ref": "refs/heads/fix/listy-virtual-scrollbar-padding"
+      "type": "IssueCommentEvent",
+      "repo": "hasan2733/FindIt",
+      "created_at": "2026-12-14T14:35:14Z",
+      "payloadAction": "created"
     },
     {
-      "type": "PushEvent",
+      "type": "IssuesEvent",
+      "repo": "hasan2733/FindIt",
+      "created_at": "2026-12-14T14:35:14Z",
+      "payloadAction": "closed"
+    },
+    {
+      "type": "PullRequestReviewEvent",
+      "repo": "home-assistant/core",
+      "created_at": "2026-12-14T14:25:43Z",
+      "payloadAction": "created"
+    },
+    {
+      "type": "IssueCommentEvent",
+      "repo": "hasan2733/FindIt",
+      "created_at": "2026-12-14T14:01:57Z",
+      "payloadAction": "created"
+    },
+    {
+      "type": "IssueCommentEvent",
+      "repo": "hasan2733/FindIt",
+      "created_at": "2026-12-14T14:01:16Z",
+      "payloadAction": "created"
+    },
+    {
+      "type": "IssueCommentEvent",
+      "repo": "hasan2733/FindIt",
+      "created_at": "2026-12-14T14:00:48Z",
+      "payloadAction": "created"
+    },
+    {
+      "type": "IssuesEvent",
       "repo": "hasan2733/panic-support-website",
-      "created_at": "2026-12-12T09:19:28Z",
-      "ref": "refs/heads/main"
+      "created_at": "2026-12-14T14:00:27Z",
+      "payloadAction": "closed"
     },
     {
-      "type": "PushEvent",
-      "repo": "hasan2733/learnwithabid",
-      "created_at": "2026-12-11T13:18:36Z",
-      "ref": "refs/heads/main"
-    },
-    {
-      "type": "PushEvent",
-      "repo": "hasan2733/abid-portfolio",
-      "created_at": "2026-12-12T13:48:16Z",
-      "ref": "refs/heads/main"
-    },
-    {
-      "type": "PushEvent",
-      "repo": "hasan2733/is-kit",
-      "created_at": "2026-12-12T07:13:06Z",
-      "ref": "refs/heads/fix/recordof-inherited-narrowing"
-    },
-    {
-      "type": "PushEvent",
-      "repo": "hasan2733/abid-portfolio",
-      "created_at": "2026-12-12T13:36:36Z",
-      "ref": "refs/heads/main"
-    },
-    {
-      "type": "PushEvent",
-      "repo": "hasan2733/panic-support-website",
-      "created_at": "2026-12-12T06:49:45Z",
-      "ref": "refs/heads/main"
-    },
-    {
-      "type": "PushEvent",
-      "repo": "hasan2733/panic-support-website",
-      "created_at": "2026-12-12T06:45:54Z",
-      "ref": "refs/heads/main"
+      "type": "IssueCommentEvent",
+      "repo": "hasan2733/FindIt",
+      "created_at": "2026-12-14T14:00:24Z",
+      "payloadAction": "created"
     }
   ]
 }

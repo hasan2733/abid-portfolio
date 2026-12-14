@@ -138,13 +138,35 @@ async function tryGraphQL() {
           w.contributionDays.map(d => ({ date: d.date, count: d.contributionCount }))
         )
       : prev.calendarWeeks || [],
-    recentMergedPRs: (extPrs.items || []).slice(0, 12).map(i => ({
+    recentMergedPRs: [...(extPrs.items || [])]
+      .sort((a, b) => String(b.closed_at).localeCompare(String(a.closed_at)))
+      .slice(0, 12).map(i => ({
       repo: i.repository_url.split('/').slice(-2).join('/'),
       number: i.number,
       title: i.title,
       url: i.html_url,
       closed_at: i.closed_at
     })),
+    ossRepos: await (async () => {
+      const byRepo = new Map();
+      [...(extPrs.items || [])]
+        .sort((a, b) => String(b.closed_at).localeCompare(String(a.closed_at)))
+        .forEach(i => {
+          const repo = i.repository_url.split('/').slice(-2).join('/');
+          const cur = byRepo.get(repo) || { project: repo, merged_count: 0, pr_url: i.html_url, repo_url: 'https://github.com/' + repo, latest_title: i.title, latest_closed_at: i.closed_at };
+          cur.merged_count += 1;
+          byRepo.set(repo, cur);
+        });
+      const list = [...byRepo.values()];
+      await Promise.all(list.map(async r => {
+        try {
+          const meta = await fetchJson('https://api.github.com/repos/' + r.project);
+          r.repo_stars = meta.stargazers_count || 0;
+          r.language = meta.language || '';
+        } catch { r.repo_stars = 0; r.language = ''; }
+      }));
+      return list.sort((a, b) => (b.repo_stars - a.repo_stars) || String(b.latest_closed_at).localeCompare(String(a.latest_closed_at)));
+    })(),
     recentEvents: (events || []).slice(0, 8).map(e => ({
       type: e.type,
       repo: e.repo?.name,

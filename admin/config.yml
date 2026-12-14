@@ -72,6 +72,8 @@ collections:
               - {label: "Description", name: "description", widget: "text"}
               - {label: "Year", name: "year", widget: "string"}
               - {label: "Icon", name: "icon", widget: "select", options: ["star", "award", "cap", "code", "trophy"], default: "star"}
+              - {label: "Link URL", name: "url", widget: "string", required: false}
+              - {label: "Link Label", name: "link_label", widget: "string", required: false}
           - label: "University Life Gallery"
             name: "university_life"
             widget: "object"
@@ -87,7 +89,12 @@ collections:
                   - {label: "Date", name: "date", widget: "string"}
                   - {label: "Location", name: "location", widget: "string", required: false}
                   - {label: "Caption", name: "caption", widget: "text"}
-                  - {label: "Image", name: "image", widget: "image"}
+                  - {label: "Cover Image", name: "image", widget: "image"}
+                  - label: "Gallery Photos (click korle sob photo dekhabe, prothomta age)"
+                    name: "gallery"
+                    widget: "list"
+                    required: false
+                    field: {label: "Photo", name: "photo", widget: "image"}
                   - {label: "Crop Position (e.g. 50% 30%)", name: "position", widget: "string", default: "50% 50%", required: false}
                   - {label: "Featured", name: "featured", widget: "boolean", default: false}
           - label: "Certifications"
@@ -97,7 +104,8 @@ collections:
               - {label: "Platform", name: "platform", widget: "string"}
               - {label: "Title", name: "title", widget: "string"}
               - {label: "Description", name: "description", widget: "text"}
-              - {label: "Date", name: "date", widget: "string"}
+              - {label: "Date (e.g. Dec 2026)", name: "date", widget: "string"}
+              - {label: "Credential URL", name: "url", widget: "string", required: false}
           - label: "Testimonials"
             name: "testimonials"
             widget: "list"

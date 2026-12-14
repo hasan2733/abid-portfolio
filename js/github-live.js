@@ -56,7 +56,7 @@
   }
 
   // 3. Progressive live GitHub refresh (uses public REST API with 20-minute cache)
-  const CACHE_KEY = "abid_github_live_v1";
+  const CACHE_KEY = "abid_github_live_v2";
   const CACHE_TTL_MS = 20 * 60 * 1000;
   const GH_USER = "hasan2733";
 
@@ -109,6 +109,36 @@
     if (typeof data.publicRepos === "number") setStat("repos", data.publicRepos);
     if (typeof data.followers === "number") setStat("followers", data.followers);
     if (typeof data.externalMergedPRs === "number") setStat("merged", data.externalMergedPRs);
+    if (typeof data.yearlyContributions === "number") {
+      setStat("contributions", data.yearlyContributions);
+      const title = document.querySelector(".gh-panel__title");
+      if (title && /contributions in the last year/.test(title.textContent)) {
+        title.textContent = data.yearlyContributions + " contributions in the last year";
+      }
+    }
+    if (Array.isArray(data.contributionDays) && data.contributionDays.length) {
+      const heatmap = document.querySelector(".gh-heatmap");
+      if (heatmap) {
+        const byDate = {};
+        data.contributionDays.forEach(function (d) { byDate[d.date] = d.count; });
+        heatmap.querySelectorAll(".gh-heatmap-day[data-tip]").forEach(function (cell) {
+          const date = (cell.dataset.tip || "").slice(0, 10);
+          if (date in byDate) {
+            const c = byDate[date];
+            cell.dataset.level = c <= 0 ? 0 : c <= 2 ? 1 : c <= 5 ? 2 : c <= 10 ? 3 : 4;
+            const tip = date + ": " + c + " contribution" + (c === 1 ? "" : "s");
+            cell.dataset.tip = tip; cell.title = tip; cell.setAttribute("aria-label", tip);
+          }
+        });
+      }
+    }
+    if (data.ossCounts && typeof data.ossCounts === "object") {
+      document.querySelectorAll(".opensource-card[data-repo]").forEach(function (card) {
+        const n = data.ossCounts[(card.dataset.repo || "").toLowerCase()];
+        const pill = card.querySelector(".opensource-card__merged-pill");
+        if (typeof n === "number" && pill) pill.textContent = n + " merged PR" + (n === 1 ? "" : "s");
+      });
+    }
 
     const feed = document.getElementById("gh-activity-feed");
     if (feed && Array.isArray(data.events) && data.events.length) {
@@ -160,11 +190,12 @@
     } catch {}
 
     try {
-      const [userRes, reposRes, prRes, eventsRes] = await Promise.all([
+      const [userRes, reposRes, prRes, eventsRes, contribRes] = await Promise.all([
         fetch("https://api.github.com/users/" + GH_USER),
         fetch("https://api.github.com/users/" + GH_USER + "/repos?per_page=100"),
-        fetch("https://api.github.com/search/issues?q=type:pr+is:merged+author:" + GH_USER + "+-user:" + GH_USER + "&per_page=1"),
-        fetch("https://api.github.com/users/" + GH_USER + "/events/public?per_page=8")
+        fetch("https://api.github.com/search/issues?q=type:pr+is:merged+author:" + GH_USER + "+-user:" + GH_USER + "&per_page=100"),
+        fetch("https://api.github.com/users/" + GH_USER + "/events/public?per_page=8"),
+        fetch("https://github-contributions-api.jogruber.de/v4/" + GH_USER + "?y=last").catch(function () { return null; })
       ]);
       if (!userRes.ok || !reposRes.ok) return;
 
@@ -176,11 +207,31 @@
       const prJson = prRes.ok ? await prRes.json() : null;
       const eventsJson = eventsRes.ok ? await eventsRes.json() : [];
 
+      const ossCounts = {};
+      if (prJson && Array.isArray(prJson.items)) {
+        prJson.items.forEach(function (i) {
+          const repo = (i.repository_url || "").split("/").slice(-2).join("/").toLowerCase();
+          if (repo) ossCounts[repo] = (ossCounts[repo] || 0) + 1;
+        });
+      }
+      let yearlyContributions = null;
+      let contributionDays = [];
+      if (contribRes && contribRes.ok) {
+        const cj = await contribRes.json().catch(function () { return null; });
+        if (cj && cj.total && typeof cj.total.lastYear === "number") yearlyContributions = cj.total.lastYear;
+        if (cj && Array.isArray(cj.contributions)) {
+          contributionDays = cj.contributions.map(function (d) { return { date: d.date, count: d.count }; });
+          if (yearlyContributions === null) yearlyContributions = contributionDays.reduce(function (n, d) { return n + d.count; }, 0);
+        }
+      }
       const payload = {
         totalStars: totalStars,
         publicRepos: user.public_repos,
         followers: user.followers,
         externalMergedPRs: prJson && typeof prJson.total_count === "number" ? prJson.total_count : null,
+        yearlyContributions: yearlyContributions,
+        contributionDays: contributionDays,
+        ossCounts: ossCounts,
         events: Array.isArray(eventsJson) ? eventsJson : []
       };
       try {
@@ -191,6 +242,29 @@
       // Fall back silently to statically built GitHub snapshot
     }
   }
+
+  // Gentle count-up when stat cards scroll into view
+  (function initCountUp() {
+    const els = document.querySelectorAll(".gh-stat-card__value");
+    if (!els.length || !("IntersectionObserver" in window) ||
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        io.unobserve(en.target);
+        const target = parseInt(en.target.textContent, 10);
+        if (!isFinite(target) || target <= 0) return;
+        const start = performance.now(), dur = 900;
+        function tick(now) {
+          const t = Math.min(1, (now - start) / dur);
+          en.target.textContent = String(Math.round(target * (1 - Math.pow(1 - t, 3))));
+          if (t < 1) requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+      });
+    }, { threshold: 0.4 });
+    els.forEach(function (el) { io.observe(el); });
+  })();
 
   if ("requestIdleCallback" in window) {
     window.requestIdleCallback(refreshGitHubStats, { timeout: 2500 });
