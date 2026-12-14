@@ -771,7 +771,7 @@ function updateHeroSection(content, resumeContent, html, siteUrl) {
   );
   result = result.replace(
     /href="\.\/css\/styles\.css\?v=\d+"/,
-    'href="./css/styles.css?v=23"'
+    'href="./css/styles.css?v=24"'
   );
 
   const theme = content.theme || {};
@@ -1066,11 +1066,6 @@ function updateTestimonialsSection(content, html) {
         </header>
         <div class="testi-carousel reveal">
           <div class="testi-viewport"><div class="testi-track">${testimonialItems}</div></div>
-          <div class="testi-controls">
-            <button class="testi-btn testi-prev" type="button" aria-label="Previous testimonial">←</button>
-            <div class="testi-dots"></div>
-            <button class="testi-btn testi-next" type="button" aria-label="Next testimonial">→</button>
-          </div>
         </div>
       </div>
     `);
@@ -1418,7 +1413,7 @@ function buildPortfolio() {
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <noscript><link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet"></noscript>
-  <link rel="stylesheet" href="../../css/styles.css?v=23">
+  <link rel="stylesheet" href="../../css/styles.css?v=24">
   <link rel="stylesheet" href="../../css/gradients.css">
   <link rel="stylesheet" href="../../css/animations.css?v=2">
   <link rel="stylesheet" href="../../css/futuristic.css?v=9">${includeBlogCss ? '\n  <link rel="stylesheet" href="../../css/blog.css?v=4">' : ''}
@@ -1499,6 +1494,7 @@ function buildPortfolio() {
           <h1 class="section__title">Projects by ${htmlEscape(logoText)}</h1>
           <p class="section__subtitle">Software engineering, web apps, mobile apps, and embedded systems</p>
         </header>
+        <p class="back-row"><a class="btn btn--outline back-btn" href="../../#projects">&larr; Back to Portfolio</a></p>
         <div class="projects-grid">${projectArchiveCards}</div>
       </div>
     </section>`
@@ -1613,6 +1609,7 @@ function buildPortfolio() {
       schemaObj,
       mainHtml: `<section class="section">
       <div class="container">
+        <p class="back-row"><a class="btn btn--outline back-btn" href="./index.html" onclick="if(history.length>1){history.back();return false;}">&larr; Back</a></p>
         <article class="project-detail card-surface">
           <nav class="project-detail__breadcrumb" aria-label="Breadcrumb">
             <a href="../../">${htmlEscape(logoText)}</a>
@@ -1691,7 +1688,7 @@ function buildPortfolio() {
   blogIndexContent = blogIndexContent
     .replace(/<style id="theme-vars">[\s\S]*?<\/style>/, `<style id="theme-vars">${themeCss}</style>`)
     .replace(/<body[^>]*>/, `<body data-particles="${particlesFlag}" data-spotlight="${spotlightFlag}">`)
-    .replace(/href="\.\.\/\.\.\/css\/styles\.css\?v=\d+"/, 'href="../../css/styles.css?v=23"')
+    .replace(/href="\.\.\/\.\.\/css\/styles\.css\?v=\d+"/, 'href="../../css/styles.css?v=24"')
     .replace(/<a class="nav__logo" href="\.\.\/\.\.\/">[\s\S]*?<\/a>/, `<a class="nav__logo" href="../../">${htmlEscape(logoText)}</a>`)
     .replace(/<a class="nav__link nav__link--cta" href="[^"]*"/, `<a class="nav__link nav__link--cta" href="${htmlEscape(resumeRel)}"`)
     .replace(/<p>&copy; <span id="year"><\/span> .*?\. All rights reserved\.<\/p>/, `<p>&copy; <span id="year"></span> ${htmlEscape(footerName)}. All rights reserved.</p>`);

@@ -2062,3 +2062,9 @@ body.has-custom-cursor, body.has-custom-cursor a, body.has-custom-cursor button 
 @media (pointer: coarse) { .cursor-dot, .cursor-ring { display: none; } }
 body.has-custom-cursor, body.has-custom-cursor * { cursor: none !important; }
 .mouse-glow { display: none !important; }
+
+/* Testimonial continuous flow: narrower cards so sides are not cut */
+.testi-track > .testimonial-card { flex-basis: min(360px, 82vw) !important; width: min(360px, 82vw) !important; }
+.testi-track { transition: none !important; }
+.back-row { margin: 0 0 1rem; }
+.back-btn { display: inline-flex; align-items: center; gap: .4rem; }
