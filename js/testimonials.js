@@ -33,7 +33,7 @@
       var r = card.getBoundingClientRect();
       var dist = Math.min(1, Math.abs(r.left + r.width / 2 - centerX) / (vpRect.width / 2));
       card.style.transform = "translateY(" + (dist * 34).toFixed(1) + "px) scale(" + (1.08 - dist * 0.16).toFixed(3) + ")";
-      card.style.opacity = String(1 - dist * 0.45);
+      card.style.opacity = String(1 - dist * 0.15);
     });
     requestAnimationFrame(frame);
   }
