@@ -771,7 +771,7 @@ function updateHeroSection(content, resumeContent, html, siteUrl) {
   );
   result = result.replace(
     /href="\.\/css\/styles\.css\?v=\d+"/,
-    'href="./css/styles.css?v=16"'
+    'href="./css/styles.css?v=17"'
   );
 
   const theme = content.theme || {};
@@ -1031,25 +1031,49 @@ function updateCertificationsSection(content, html) {
 
 function updateTestimonialsSection(content, html) {
   const testimonialList = content.testimonials || [];
-  const testimonialItems = testimonialList.map((test, i) => {
+  const testimonialItems = testimonialList.map((test) => {
     const imgSrc = test.image ? sanitizeUrl(test.image) : '';
     const imgHtml = imgSrc
       ? renderPicture(imgSrc, `<img class="testimonial-card__photo" src="${htmlEscape(imgSrc)}" alt="${htmlEscape(test.name || 'Testimonial author')}" width="72" height="72" loading="lazy" decoding="async">`)
       : '';
+    const profileUrl = test.profile_url ? sanitizeUrl(test.profile_url) : '';
+    const email = String(test.email || '').trim();
+    const nameHtml = profileUrl
+      ? `<a class="testimonial-card__name testimonial-card__name--link" href="${htmlEscape(profileUrl)}" target="_blank" rel="noopener noreferrer">${htmlEscape(test.name || '')} <span aria-hidden="true">↗</span></a>`
+      : `<span class="testimonial-card__name">${htmlEscape(test.name || '')}</span>`;
+    const emailHtml = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
+      ? `<a class="testimonial-card__email" href="mailto:${htmlEscape(email)}">${htmlEscape(email)}</a>` : '';
     return `
-    <article class="testimonial-card reveal reveal-delay-${Math.min(i + 1, 3)}">
+    <article class="testimonial-card">
       ${imgHtml}
       <blockquote class="testimonial-card__quote">
         <p>&ldquo;${htmlEscape(test.quote || '')}&rdquo;</p>
       </blockquote>
       <cite class="testimonial-card__cite">
-        <span class="testimonial-card__name">${htmlEscape(test.name || '')}</span>
+        ${nameHtml}
         <span class="testimonial-card__role">${htmlEscape(test.role || '')}</span>
+        ${emailHtml}
       </cite>
     </article>`;
   }).join('');
 
-  return replaceDivContents(html, 'testimonials-scroll', testimonialItems);
+  const secCfg = content.sections?.testimonials || {};
+  return replaceSectionContents(html, 'testimonials', `
+      <div class="container">
+        <header class="section__header reveal">
+          <h2 class="section__title">${htmlEscape(secCfg.title || 'Testimonials')}</h2>
+          <p class="section__subtitle">${htmlEscape(secCfg.subtitle || 'What people say about me')}</p>
+        </header>
+        <div class="testi-carousel reveal">
+          <div class="testi-viewport"><div class="testi-track">${testimonialItems}</div></div>
+          <div class="testi-controls">
+            <button class="testi-btn testi-prev" type="button" aria-label="Previous testimonial">←</button>
+            <div class="testi-dots"></div>
+            <button class="testi-btn testi-next" type="button" aria-label="Next testimonial">→</button>
+          </div>
+        </div>
+      </div>
+    `);
 }
 
 function updateUniversityLifeSection(content, html) {
@@ -1394,7 +1418,7 @@ function buildPortfolio() {
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <noscript><link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet"></noscript>
-  <link rel="stylesheet" href="../../css/styles.css?v=16">
+  <link rel="stylesheet" href="../../css/styles.css?v=17">
   <link rel="stylesheet" href="../../css/gradients.css">
   <link rel="stylesheet" href="../../css/animations.css?v=2">
   <link rel="stylesheet" href="../../css/futuristic.css?v=9">${includeBlogCss ? '\n  <link rel="stylesheet" href="../../css/blog.css?v=4">' : ''}
@@ -1667,7 +1691,7 @@ function buildPortfolio() {
   blogIndexContent = blogIndexContent
     .replace(/<style id="theme-vars">[\s\S]*?<\/style>/, `<style id="theme-vars">${themeCss}</style>`)
     .replace(/<body[^>]*>/, `<body data-particles="${particlesFlag}" data-spotlight="${spotlightFlag}">`)
-    .replace(/href="\.\.\/\.\.\/css\/styles\.css\?v=\d+"/, 'href="../../css/styles.css?v=16"')
+    .replace(/href="\.\.\/\.\.\/css\/styles\.css\?v=\d+"/, 'href="../../css/styles.css?v=17"')
     .replace(/<a class="nav__logo" href="\.\.\/\.\.\/">[\s\S]*?<\/a>/, `<a class="nav__logo" href="../../">${htmlEscape(logoText)}</a>`)
     .replace(/<a class="nav__link nav__link--cta" href="[^"]*"/, `<a class="nav__link nav__link--cta" href="${htmlEscape(resumeRel)}"`)
     .replace(/<p>&copy; <span id="year"><\/span> .*?\. All rights reserved\.<\/p>/, `<p>&copy; <span id="year"></span> ${htmlEscape(footerName)}. All rights reserved.</p>`);

@@ -1996,3 +1996,34 @@ ul {
   .project-card:hover, .opensource-card:hover, .cert-card:hover, .btn:hover { transform: none; }
   .project-card:hover .project-card__img { transform: none; }
 }
+
+/* --- Testimonial center-focus carousel (2026-12-14) --- */
+.testi-carousel { position: relative; }
+.testi-viewport { overflow: hidden; padding: 1.5rem 0; mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.testi-track { display: flex; gap: 24px; transition: transform .65s cubic-bezier(.22,.61,.36,1); will-change: transform; }
+.testi-track .testimonial-card {
+  flex: 0 0 min(420px, 82vw); opacity: .45; transform: scale(.9);
+  transition: transform .65s cubic-bezier(.22,.61,.36,1), opacity .65s ease, box-shadow .65s ease;
+}
+.testi-track .testimonial-card.is-side { opacity: .75; transform: scale(.95); }
+.testi-track .testimonial-card.is-center {
+  opacity: 1; transform: scale(1.06);
+  box-shadow: 0 24px 50px rgba(8,47,73,.18); border-color: rgba(13,148,136,.45);
+}
+.testi-track .testimonial-card:hover { transform: scale(.92); }
+.testi-track .testimonial-card.is-center:hover { transform: scale(1.06); }
+.testimonial-card__name--link { text-decoration: none; }
+.testimonial-card__name--link:hover { color: #0d9488; text-decoration: underline; }
+.testimonial-card__email { font-size: .8rem; color: #0d9488; word-break: break-all; }
+.testi-controls { display: flex; align-items: center; justify-content: center; gap: 1rem; margin-top: .5rem; }
+.testi-btn {
+  width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--color-border);
+  background: #fff; cursor: pointer; font-size: 1rem; transition: transform .25s ease, box-shadow .25s ease;
+}
+.testi-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(8,47,73,.15); }
+.testi-dots { display: flex; gap: .45rem; }
+.testi-dot { width: 9px; height: 9px; border-radius: 999px; border: none; background: #cbd5e1; cursor: pointer; transition: all .35s ease; padding: 0; }
+.testi-dot.is-active { width: 26px; background: #0d9488; }
+@media (prefers-reduced-motion: reduce) {
+  .testi-track, .testi-track .testimonial-card { transition: none; }
+}

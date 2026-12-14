@@ -32,7 +32,7 @@
     href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400&display=swap"
     rel="stylesheet" media="print" onload="this.media='all'">
   <noscript><link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet"></noscript>
-  <link rel="stylesheet" href="./css/styles.css?v=16">
+  <link rel="stylesheet" href="./css/styles.css?v=17">
   <link rel="stylesheet" href="./css/gradients.css">
   <link rel="stylesheet" href="./css/animations.css?v=2">
   <link rel="stylesheet" href="./css/futuristic.css?v=9">
@@ -1105,8 +1105,9 @@
           <h2 class="section__title">Testimonials</h2>
           <p class="section__subtitle">What people say about me</p>
         </header>
-        <div class="testimonials-scroll">
-    <article class="testimonial-card reveal reveal-delay-1">
+        <div class="testi-carousel reveal">
+          <div class="testi-viewport"><div class="testi-track">
+    <article class="testimonial-card">
       <picture class="responsive-picture"><source srcset="./assets/images/testimonials/fazely_rabbi.webp" type="image/webp"><img class="testimonial-card__photo" src="./assets/images/testimonials/fazely_rabbi.jpg" alt="Md Fazly Rabbi" width="72" height="72" loading="lazy" decoding="async"></picture>
       <blockquote class="testimonial-card__quote">
         <p>&ldquo;Abid is a great team player and always contributes positively to our group discussions.&rdquo;</p>
@@ -1114,9 +1115,10 @@
       <cite class="testimonial-card__cite">
         <span class="testimonial-card__name">Md Fazly Rabbi</span>
         <span class="testimonial-card__role">Group Member, ICPC preliminaries 2025 &amp; 2026</span>
+        
       </cite>
     </article>
-    <article class="testimonial-card reveal reveal-delay-2">
+    <article class="testimonial-card">
       <picture class="responsive-picture"><source srcset="./assets/images/testimonials/shanto.webp" type="image/webp"><img class="testimonial-card__photo" src="./assets/images/testimonials/shanto.jpeg" alt="Ashraful Islam Shanto" width="72" height="72" loading="lazy" decoding="async"></picture>
       <blockquote class="testimonial-card__quote">
         <p>&ldquo;Abid always brings a positive attitude and valuable insights to our team meetings.&rdquo;</p>
@@ -1124,9 +1126,10 @@
       <cite class="testimonial-card__cite">
         <span class="testimonial-card__name">Ashraful Islam Shanto</span>
         <span class="testimonial-card__role">Group Member, ICPC preliminaries 2025</span>
+        
       </cite>
     </article>
-    <article class="testimonial-card reveal reveal-delay-3">
+    <article class="testimonial-card">
       <picture class="responsive-picture"><source srcset="./assets/images/testimonials/atikur_rahman.webp" type="image/webp"><img class="testimonial-card__photo" src="./assets/images/testimonials/atikur_rahman.jpg" alt="Md Atikur Rahman" width="72" height="72" loading="lazy" decoding="async"></picture>
       <blockquote class="testimonial-card__quote">
         <p>&ldquo;Abid was a valuable member of our team, always contributing ideas and supporting his teammates.&rdquo;</p>
@@ -1134,8 +1137,15 @@
       <cite class="testimonial-card__cite">
         <span class="testimonial-card__name">Md Atikur Rahman</span>
         <span class="testimonial-card__role">Team Member, University group project</span>
+        
       </cite>
-    </article></div>
+    </article></div></div>
+          <div class="testi-controls">
+            <button class="testi-btn testi-prev" type="button" aria-label="Previous testimonial">←</button>
+            <div class="testi-dots"></div>
+            <button class="testi-btn testi-next" type="button" aria-label="Next testimonial">→</button>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -1233,6 +1243,7 @@
   <script defer src="./js/particles.js?v=6"></script>
   <script defer src="./js/gallery.js?v=3"></script>
   <script defer src="./js/github-live.js?v=2"></script>
+  <script defer src="./js/testimonials.js?v=1"></script>
   <script defer src="./js/contact.js"></script>
 </body>
 

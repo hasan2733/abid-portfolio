@@ -114,6 +114,8 @@ collections:
               - {label: "Quote", name: "quote", widget: "text"}
               - {label: "Name", name: "name", widget: "string"}
               - {label: "Role", name: "role", widget: "string"}
+              - {label: "Public Profile Link (LinkedIn/GitHub/portfolio)", name: "profile_url", widget: "string", required: false}
+              - {label: "Public Email (optional)", name: "email", widget: "string", required: false}
           - label: "Contact"
             name: "contact"
             widget: "object"
