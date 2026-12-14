@@ -3,6 +3,30 @@
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   if (!window.matchMedia("(pointer: fine)").matches) return;
 
+  // Custom cursor: teal dot + trailing ring (like Rabbi's portfolio)
+  var dot = document.createElement("div");
+  dot.className = "cursor-dot"; dot.setAttribute("aria-hidden", "true");
+  var ring = document.createElement("div");
+  ring.className = "cursor-ring"; ring.setAttribute("aria-hidden", "true");
+  document.body.appendChild(dot); document.body.appendChild(ring);
+  document.body.classList.add("has-custom-cursor");
+  var rx = innerWidth / 2, ry = innerHeight / 2, mx = rx, my = ry;
+  document.addEventListener("mousemove", function (e) {
+    mx = e.clientX; my = e.clientY;
+    dot.style.transform = "translate(" + (mx - 4) + "px," + (my - 4) + "px)";
+  }, { passive: true });
+  (function ringLoop() {
+    rx += (mx - rx) * 0.16; ry += (my - ry) * 0.16;
+    ring.style.transform = "translate(" + (rx - 18) + "px," + (ry - 18) + "px) scale(" + (ring.dataset.hover ? 1.6 : 1) + ")";
+    requestAnimationFrame(ringLoop);
+  })();
+  document.querySelectorAll("a, button, .project-card, .opensource-card, .cert-card, .campus-card, input, textarea, select, label").forEach(function (el) {
+    el.addEventListener("mouseenter", function () { ring.dataset.hover = "1"; ring.classList.add("is-hover"); });
+    el.addEventListener("mouseleave", function () { delete ring.dataset.hover; ring.classList.remove("is-hover"); });
+  });
+  document.addEventListener("mousedown", function () { ring.classList.add("is-down"); });
+  document.addEventListener("mouseup", function () { ring.classList.remove("is-down"); });
+
   // Soft glow that follows the mouse with a gentle lag
   var glow = document.createElement("div");
   glow.className = "mouse-glow";

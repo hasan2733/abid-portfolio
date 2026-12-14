@@ -2043,3 +2043,18 @@ ul {
 .testi-track > .testimonial-card { flex: 0 0 min(420px, 82vw) !important; width: min(420px, 82vw); }
 .testi-controls { display: flex !important; flex-direction: row !important; align-items: center; justify-content: center; }
 .mouse-glow { z-index: 999 !important; background: radial-gradient(circle, rgba(45,212,191,.20) 0%, rgba(56,189,248,.10) 40%, transparent 70%) !important; }
+
+/* --- Custom cursor dot + ring --- */
+body.has-custom-cursor, body.has-custom-cursor a, body.has-custom-cursor button { cursor: none; }
+.cursor-dot {
+  position: fixed; left: 0; top: 0; width: 8px; height: 8px; border-radius: 50%;
+  background: #14b8a6; pointer-events: none; z-index: 10000; will-change: transform;
+}
+.cursor-ring {
+  position: fixed; left: 0; top: 0; width: 36px; height: 36px; border-radius: 50%;
+  border: 1.5px solid rgba(20,184,166,.75); pointer-events: none; z-index: 9999;
+  will-change: transform; transition: background .25s ease, border-color .25s ease;
+}
+.cursor-ring.is-hover { background: rgba(20,184,166,.12); border-color: rgba(20,184,166,.95); }
+.cursor-ring.is-down { background: rgba(20,184,166,.25); }
+@media (pointer: coarse) { .cursor-dot, .cursor-ring { display: none; } }
