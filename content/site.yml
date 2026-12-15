@@ -181,6 +181,14 @@ university_life:
         - ./assets/images/university/icpc-preliminary-2026-4.jpg
         - ./assets/images/university/icpc-preliminary-2026-6.jpg
         - ./assets/images/university/icpc-preliminary-2026-7.jpg
+      gallery_captions:
+        - Team SEU Dynamites at our workstation — ready to take on the ICPC Preliminary 2026 problem set together.
+        - Deep concentration, problem sheet analysis, and collaborative debugging during the heat of competition.
+        - Post-contest smiles with my teammates — SEU Dynamites after giving it our all.
+        - Contest officials and faculty briefing the teams before the preliminary round began.
+        - Organizers walking through the contest rules and clarifications with the participating teams.
+        - Inside the contest lab — teams locked in while officials oversee the preliminary round.
+        - Faculty and organizers visiting the lab during the ICPC Preliminary 2026 at Southeast University.
       position: 50% 50%
       featured: true
     - title: Southeast University Job Fair 2026

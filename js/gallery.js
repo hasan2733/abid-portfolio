@@ -65,6 +65,10 @@
     return card && card.dataset.gallery ? card.dataset.gallery.split("|").filter(Boolean) : [];
   }
 
+  function cardCaptions(card) {
+    return card && card.dataset.galleryCaptions ? card.dataset.galleryCaptions.split("|") : [];
+  }
+
   function renderLightbox(index) {
     const list = visibleCards();
     if (!list.length) return;
@@ -82,7 +86,7 @@
     if (dateEl) dateEl.textContent = card.dataset.date || "";
     if (locEl) locEl.textContent = card.dataset.location ? "• " + card.dataset.location : "";
     if (captionEl) {
-      captionEl.textContent = (card.dataset.caption || "") +
+      captionEl.textContent = (cardCaptions(card)[galleryIndex] || card.dataset.caption || "") +
         (gallery.length > 1 ? " (Photo " + (galleryIndex + 1) + " of " + gallery.length + " — use arrows to see all)" : "");
     }
 
@@ -250,6 +254,8 @@
     fade.alt = ""; fade.setAttribute("aria-hidden", "true");
     fade.loading = "lazy"; fade.decoding = "async";
     media.appendChild(fade);
+    var captions = card.dataset.galleryCaptions ? card.dataset.galleryCaptions.split("|") : [];
+    var captionEl = card.querySelector(".campus-card__caption");
     var idx = 0, paused = false;
     card.addEventListener("mouseenter", function () { paused = true; });
     card.addEventListener("mouseleave", function () { paused = false; });
@@ -262,6 +268,13 @@
         fade.src = photos[idx];
         fade.onload = function () {
           fade.classList.add("is-visible");
+          if (captionEl && captions[idx]) {
+            captionEl.classList.add("is-fading");
+            setTimeout(function () {
+              captionEl.textContent = captions[idx];
+              captionEl.classList.remove("is-fading");
+            }, 380);
+          }
           setTimeout(function () { base.src = photos[idx]; fade.classList.remove("is-visible"); }, 1700);
         };
       }, 4500);

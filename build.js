@@ -771,7 +771,7 @@ function updateHeroSection(content, resumeContent, html, siteUrl) {
   );
   result = result.replace(
     /href="\.\/css\/styles\.css\?v=\d+"/,
-    'href="./css/styles.css?v=28"'
+    'href="./css/styles.css?v=29"'
   );
 
   const theme = content.theme || {};
@@ -1103,6 +1103,7 @@ function updateUniversityLifeSection(content, html) {
     const cat = String(photo.category || 'Campus').trim();
     const featuredClass = photo.featured ? ' campus-card--featured' : '';
     const gallery = Array.isArray(photo.gallery) ? photo.gallery.map(g => findWebpVariant(sanitizeUrl(g, imgSrc)) || sanitizeUrl(g, imgSrc)) : [];
+    const galleryCaptions = Array.isArray(photo.gallery_captions) ? photo.gallery_captions.map(c => String(c || '').replace(/\|/g, '/').trim()) : [];
     const campusImgHtml = renderPicture(
       imgSrc,
       `<img class="campus-card__img" src="${htmlEscape(imgSrc)}" alt="${htmlEscape(photo.title || 'University life photo')}" width="640" height="400" loading="lazy" decoding="async" style="object-position: ${htmlEscape(pos)};">`
@@ -1116,7 +1117,8 @@ function updateUniversityLifeSection(content, html) {
             data-date="${htmlEscape(photo.date || '')}"
             data-location="${htmlEscape(photo.location || '')}"
             data-caption="${htmlEscape(photo.caption || '')}"${gallery.length > 1 ? `
-            data-gallery="${htmlEscape(gallery.join('|'))}"` : ''}>
+            data-gallery="${htmlEscape(gallery.join('|'))}"${galleryCaptions.length ? `
+            data-gallery-captions="${htmlEscape(galleryCaptions.join('|'))}"` : ''}` : ''}>
             <span class="campus-card__media">
               ${campusImgHtml}
             </span>
@@ -1126,7 +1128,7 @@ function updateUniversityLifeSection(content, html) {
               <span class="campus-card__index" aria-hidden="true">${String(idx + 1).padStart(2, '0')}</span>
               <span class="campus-card__text">
                 <h3 class="campus-card__title">${htmlEscape(photo.title || '')}</h3>
-                <p class="campus-card__caption">${htmlEscape(photo.caption || '')}</p>
+                <p class="campus-card__caption">${htmlEscape(galleryCaptions[0] || photo.caption || '')}</p>
                 <span class="campus-card__meta">${htmlEscape(photo.date || '')}${photo.location ? ` &middot; ${htmlEscape(photo.location)}` : ''}${gallery.length > 1 ? ` &middot; ${gallery.length} photos` : ''}</span>
               </span>
             </span>
@@ -1417,7 +1419,7 @@ function buildPortfolio() {
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <noscript><link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet"></noscript>
-  <link rel="stylesheet" href="../../css/styles.css?v=28">
+  <link rel="stylesheet" href="../../css/styles.css?v=29">
   <link rel="stylesheet" href="../../css/gradients.css">
   <link rel="stylesheet" href="../../css/animations.css?v=2">
   <link rel="stylesheet" href="../../css/futuristic.css?v=10">${includeBlogCss ? '\n  <link rel="stylesheet" href="../../css/blog.css?v=4">' : ''}
@@ -1692,7 +1694,7 @@ function buildPortfolio() {
   blogIndexContent = blogIndexContent
     .replace(/<style id="theme-vars">[\s\S]*?<\/style>/, `<style id="theme-vars">${themeCss}</style>`)
     .replace(/<body[^>]*>/, `<body data-particles="${particlesFlag}" data-spotlight="${spotlightFlag}">`)
-    .replace(/href="\.\.\/\.\.\/css\/styles\.css\?v=\d+"/, 'href="../../css/styles.css?v=28"')
+    .replace(/href="\.\.\/\.\.\/css\/styles\.css\?v=\d+"/, 'href="../../css/styles.css?v=29"')
     .replace(/<a class="nav__logo" href="\.\.\/\.\.\/">[\s\S]*?<\/a>/, `<a class="nav__logo" href="../../">${htmlEscape(logoText)}</a>`)
     .replace(/<a class="nav__link nav__link--cta" href="[^"]*"/, `<a class="nav__link nav__link--cta" href="${htmlEscape(resumeRel)}"`)
     .replace(/<p>&copy; <span id="year"><\/span> .*?\. All rights reserved\.<\/p>/, `<p>&copy; <span id="year"></span> ${htmlEscape(footerName)}. All rights reserved.</p>`);
