@@ -23,7 +23,7 @@ function suggestions(state){
 function defaults(state){
  const s=state.site||{}, sug=suggestions(state);
  const picked={}; sug.forEach(x=>{ if((x.group==="Projects"&&x.score>=84)||(x.group==="Open Source"&&x.score>=78)||x.group==="Skills"||(x.group==="Achievements"&&x.score>=84)||(x.group==="Certifications"&&x.score>=70)) picked[x.id]=true; });
- return {template:"classic",density:100,autoMode:"suggest",name:s.hero_title||"Abid Hasan",role:s.hero_role||"",email:s.social?.email||s.contact?.email||"",summary:RICH_SUMMARY,picked,updatedAt:null};
+ return {template:"classic",density:100,autoMode:"suggest",name:s.hero_title||"Abid Hasan",role:s.hero_role||"",email:s.social?.email||s.contact?.email||"",summary:RICH_SUMMARY,picked,languages:"Bengali (Native) | English (Intermediate)",showReferences:false,references:[{name:"",title:"",org:"",email:""},{name:"",title:"",org:"",email:""}],updatedAt:null};
 }
 function load(state){ try{const d=JSON.parse(localStorage.getItem(KEY)); if(d&&d.picked){const m={...defaults(state),...d}; if(!m.summary||m.summary.length<200)m.summary=RICH_SUMMARY; return m;}}catch{} return defaults(state); }
 function sheet(state,d){
@@ -34,8 +34,11 @@ function sheet(state,d){
  return `<article class="rb-sheet rb-${esc(d.template)}" style="font-size:${10.5*d.density/100}pt">
  <header><h1>${esc(d.name)}</h1><p class="rb-role">${esc(d.role)}</p><p class="rb-contact">${esc(d.email)} · abidhasan27.me · github.com/hasan2733 · linkedin.com/in/abidhasan720</p></header>
  ${d.summary?`<section><h2>Summary</h2><p>${esc(d.summary)}</p></section>`:""}
+ ${sec("Skills",by("Skills"))}${sec("Projects",[...by("Projects"),...by("Open Source")])}
  ${edu?`<section><h2>Education</h2>${edu}</section>`:""}
- ${sec("Technical Skills",by("Skills"))}${sec("Projects",by("Projects"))}${sec("Open Source",by("Open Source"))}${sec("Achievements",by("Achievements"))}${sec("Certifications",by("Certifications"))}
+ ${sec("Key Achievements",by("Achievements"))}${sec("Certifications",by("Certifications"))}
+ ${d.languages?`<section><h2>Languages</h2><p>${esc(d.languages)}</p></section>`:""}
+ ${d.showReferences&&arr(d.references).some(r=>r.name)?`<section><h2>References</h2>${arr(d.references).filter(r=>r.name).map(r=>`<div class="rb-item"><strong>${esc(r.name)}</strong>${r.title||r.org?`<p>${esc([r.title,r.org].filter(Boolean).join(", "))}</p>`:""}${r.email?`<p>${esc(r.email)}</p>`:""}</div>`).join("")}</section>`:""}
  </article>`;
 }
 window.ResumeBuilder={render(main,state,helpers){
@@ -51,7 +54,12 @@ window.ResumeBuilder={render(main,state,helpers){
  <p class="muted small">Portfolio update hole notun project/OSS/cert suggestion-e ashbe. Tomar pick/edit kokhono overwrite hobe na.</p></div>
  <div class="panel"><h3>Basics (changeable)</h3>
  <label>Name<input id="rb-name" value="${esc(d.name)}"></label><label>Role<input id="rb-role" value="${esc(d.role)}"></label>
- <label>Email<input id="rb-email" value="${esc(d.email)}"></label><label>Summary<textarea id="rb-summary" rows="4">${esc(d.summary)}</textarea></label></div>
+ <label>Email<input id="rb-email" value="${esc(d.email)}"></label><label>Summary<textarea id="rb-summary" rows="6">${esc(d.summary)}</textarea></label>
+ <label>Languages<input id="rb-languages" value="${esc(d.languages||"")}"></label></div>
+ <div class="panel"><h3>References (optional)</h3>
+ <label class="rb-sug"><input type="checkbox" id="rb-showrefs" ${d.showReferences?"checked":""}><span><strong>Show References section</strong><small>Default off. Faculty/expert-er permission niye name boshao — placeholder, kono invented manush nai.</small></span></label>
+ ${arr(d.references).map((r,i)=>`<div class="rb-ref"><label>Reference ${i+1} name<input data-ref="${i}" data-k="name" placeholder="Faculty / expert name" value="${esc(r.name)}"></label><label>Title<input data-ref="${i}" data-k="title" placeholder="e.g. Assistant Professor" value="${esc(r.title)}"></label><label>Organisation<input data-ref="${i}" data-k="org" placeholder="University / organisation" value="${esc(r.org)}"></label><label>Email<input data-ref="${i}" data-k="email" placeholder="name@university.edu" value="${esc(r.email)}"></label></div>`).join("")}
+ </div>
  ${groups.map(g=>`<div class="panel"><h3>${g} suggestions</h3>${sug.filter(x=>x.group===g).map(x=>`<label class="rb-sug"><input type="checkbox" data-id="${esc(x.id)}" ${d.picked[x.id]?"checked":""}><span><strong>${esc(x.title)}</strong> <em>${esc(x.reason)} · ${x.score}</em><small>${esc(x.detail)}</small></span></label>`).join("")}</div>`).join("")}
  </div><div class="rb-preview"><div class="rb-fitbar"><span id="rb-fitpill"></span><span class="muted small">Print dialog-e “Save as PDF”, margins None, background graphics on.</span></div><div id="rb-sheet"></div>
  <div class="panel"><h3>Publish updated resume</h3><p class="muted small">PDF download kore About &amp; Resume tab theke upload korlei live resume update hobe. Draft ei browser-e autosave thake.</p></div>
@@ -69,8 +77,12 @@ window.ResumeBuilder={render(main,state,helpers){
  }
  main.querySelectorAll(".rb-tpl").forEach(b=>b.onclick=()=>{d.template=b.dataset.tpl;draw();});
  $("#rb-density").oninput=e=>{d.density=+e.target.value;draw();};
- $("#rb-auto").onchange=e=>{d.autoMode=e.target.value;if(d.autoMode==="auto-draft"){const fresh=defaults(state);d.picked={...fresh.picked,...d.picked};main.querySelectorAll("[data-id]").forEach(c=>c.checked=!!d.picked[c.dataset.id]);}draw();helpers?.toast?.("Auto-update mode saved","success");};
- ["name","role","email","summary"].forEach(k=>{$("#rb-"+k).oninput=e=>{d[k]=e.target.value;draw();};});
+ $("#rb-auto").onchange=e=>{d.autoMode=e.target.value;if(d.autoMode==="auto-draft"){const fresh=defaults(state);d.picked={...fresh.picked,...d.picked};$("#rb-showrefs").onchange=e=>{d.showReferences=e.target.checked;draw();};
+ main.querySelectorAll("[data-ref]").forEach(inp=>inp.oninput=()=>{d.references[+inp.dataset.ref][inp.dataset.k]=inp.value;draw();});
+ main.querySelectorAll("[data-id]").forEach(c=>c.checked=!!d.picked[c.dataset.id]);}draw();helpers?.toast?.("Auto-update mode saved","success");};
+ ["name","role","email","summary","languages"].forEach(k=>{$("#rb-"+k).oninput=e=>{d[k]=e.target.value;draw();};});
+ $("#rb-showrefs").onchange=e=>{d.showReferences=e.target.checked;draw();};
+ main.querySelectorAll("[data-ref]").forEach(inp=>inp.oninput=()=>{d.references[+inp.dataset.ref][inp.dataset.k]=inp.value;draw();});
  main.querySelectorAll("[data-id]").forEach(c=>c.onchange=()=>{d.picked[c.dataset.id]=c.checked;draw();});
  $("#rb-fit").onclick=()=>{let guard=0;while(main.querySelector(".rb-sheet").scrollHeight>1123&&d.density>82&&guard++<20){d.density-=2;$("#rb-density").value=d.density;draw();}helpers?.toast?.(main.querySelector(".rb-sheet").scrollHeight<=1123?"Fits 1 page now":"Still over — kichu suggestion uncheck koro","info");};
  $("#rb-json").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(d,null,2)],{type:"application/json"}));a.download="Abid-Hasan-Resume.json";a.click();};
