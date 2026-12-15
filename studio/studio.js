@@ -1684,7 +1684,8 @@
       skills: renderSkillsTab,
       projects: renderProjectsTab,
       blog: renderBlogTab,
-      media: renderMediaTab
+      media: renderMediaTab,
+      "resume-builder": () => window.ResumeBuilder.render(els.studioMain, state, { toast })
     };
     (renderers[state.activeTab] || renderOverviewTab)();
   }
