@@ -169,11 +169,29 @@
     var clones = Array.from(track.querySelectorAll(".campus-card--clone"));
 
     function syncClones() {
+      // Clones only make the auto-slide loop seamless, which needs the
+      // visible cards to overflow the track. When the filtered set fits
+      // (e.g. Events = the single Job Fair card), a visible clone is a
+      // duplicate next to the original, so hide clones until overflow.
+      var visible = visibleCards();
+      var contentWidth = visible.reduce(function (sum, card) {
+        return sum + card.getBoundingClientRect().width;
+      }, 0) + Math.max(visible.length - 1, 0) * 18; // 18px flex gap
+      var clonesNeeded = contentWidth > track.clientWidth + 4;
       clones.forEach(function (clone, i) {
-        clone.classList.toggle("is-filtered-out", cards[i].classList.contains("is-filtered-out"));
+        clone.classList.toggle(
+          "is-filtered-out",
+          !clonesNeeded || cards[i].classList.contains("is-filtered-out")
+        );
       });
+      if (!clonesNeeded) track.scrollLeft = 0;
     }
     if (filterBar) filterBar.addEventListener("click", function () { setTimeout(syncClones, 0); });
+    var cloneResizeTimer;
+    window.addEventListener("resize", function () {
+      clearTimeout(cloneResizeTimer);
+      cloneResizeTimer = setTimeout(syncClones, 150);
+    }, { passive: true });
     syncClones();
 
     var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;

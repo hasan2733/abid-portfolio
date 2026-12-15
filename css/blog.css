@@ -442,3 +442,69 @@
     width: 100%;
   }
 }
+
+/* Blog subpages night/mobile residuals — append END of css/blog.css
+   (loaded last on blog pages; theme.css rules lose to blog.css at
+   equal specificity). Bump blog.css?v=4 -> v5 in build.js + pages.
+   Day design/colours unchanged. */
+
+/* P1: 44px tap targets (was ~21px / ~24px) */
+.blog-card__link,
+.blog-post__back,
+.blog-post__nav-link {
+  min-height: 44px;
+  align-items: center;
+}
+.blog-post__back,
+.blog-post__nav-link { display: inline-flex; }
+
+/* P1: no sticky lifted card after tap on touch */
+@media (hover: none) {
+  .blog-card:hover { transform: none; }
+}
+
+/* P1: overflow-wrap is not inherited — wrap long code/URLs in children */
+.blog-post__content p,
+.blog-post__content li,
+.blog-post__content h2,
+.blog-post__content h3,
+.blog-post__content h4,
+.blog-post__content a,
+.blog-post__content code {
+  overflow-wrap: anywhere;
+}
+.blog-post__content pre code { overflow-wrap: normal; }
+
+/* P2: code/table swipe must not chain to page scroll / back-nav */
+.blog-post__content pre {
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+@media (max-width: 768px) {
+  /* P1: content headings shrink with the title */
+  .blog-post__content h2 { font-size: 1.45rem; }
+  .blog-post__content h3 { font-size: 1.15rem; }
+  /* P2: table columns scroll instead of squeezing to slivers */
+  .blog-post__content th,
+  .blog-post__content td { min-width: 7rem; }
+  .blog-post__content table { overscroll-behavior-x: contain; }
+}
+
+/* P2 night: tags get a visible surface; hover border/shadow visible.
+   Own navy/blue, dark-scoped only. */
+html[data-theme="dark"] .blog-tag {
+  color: #a9c6ea;
+  background: rgba(143, 184, 236, .13);
+}
+html[data-theme="dark"] .blog-card:hover {
+  border-color: rgba(143, 184, 236, .45);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, .45);
+}
+html[data-theme="dark"] .blog-card__link:focus-visible,
+html[data-theme="dark"] .blog-post__back:focus-visible,
+html[data-theme="dark"] .blog-post__nav-link:focus-visible {
+  outline: 2px solid #8fb8ec;
+  outline-offset: 3px;
+  border-radius: 4px;
+}

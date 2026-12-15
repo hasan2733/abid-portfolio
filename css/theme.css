@@ -68,7 +68,9 @@ html[data-theme="dark"] .campus-card,
 html[data-theme="dark"] .blog-card,
 html[data-theme="dark"] .education-card,
 html[data-theme="dark"] .cert-card {
-  background: rgba(20,31,54,.88);
+  background: rgba(20,31,54,.96);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
 }
 html[data-theme="dark"] .campus-control-btn,
 html[data-theme="dark"] .testi-btn,
@@ -150,11 +152,20 @@ html[data-theme="dark"] .bg-gradient__layer--secondary {
 }
 html[data-theme="dark"] .bg-gradient::after {
   background-image:
-    linear-gradient(rgba(143, 184, 236, 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(143, 184, 236, 0.05) 1px, transparent 1px);
+    linear-gradient(rgba(143, 184, 236, 0.09) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(143, 184, 236, 0.09) 1px, transparent 1px);
   background-size: 48px 48px;
-  -webkit-mask-image: radial-gradient(ellipse 95% 72% at 50% 12%, black 0%, rgba(0,0,0,.45) 55%, transparent 88%);
-  mask-image: radial-gradient(ellipse 95% 72% at 50% 12%, black 0%, rgba(0,0,0,.45) 55%, transparent 88%);
+  -webkit-mask-image: radial-gradient(ellipse 110% 90% at 50% 0%, black 0%, rgba(0,0,0,.75) 55%, rgba(0,0,0,.35) 82%, transparent 100%);
+  mask-image: radial-gradient(ellipse 110% 90% at 50% 0%, black 0%, rgba(0,0,0,.75) 55%, rgba(0,0,0,.35) 82%, transparent 100%);
+  inset: -48px;
+  animation: gridDriftNight 34s linear infinite;
+}
+@keyframes gridDriftNight {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(48px, 48px, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme="dark"] .bg-gradient::after { animation: none; }
 }
 html[data-theme="dark"] .gradient-orb { opacity: .12; }
 html[data-theme="dark"] .hero.section::before { background: none; }
@@ -162,9 +173,9 @@ html[data-theme="dark"] .section--alt {
   background: transparent;
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
-  border-block-color: rgba(39, 57, 92, .35);
+  border-block-color: transparent;
 }
-html[data-theme="dark"] .site-footer { background: transparent; }
+html[data-theme="dark"] .site-footer { background: transparent; border-top-color: rgba(39, 57, 92, .18); }
 
 /* ---------- Motion smoothness (visual design unchanged) ----------
    Testimonial emphasis is interpolated per frame in js/testimonials.js;
@@ -719,4 +730,248 @@ html[data-theme="dark"] .testi-nav:focus-visible { outline-color: #2dd4bf; }
   .cert-card.reveal:hover, .achievement-card.reveal:hover {
     transform: translateY(0) !important;
   }
+}
+
+
+/* --- mobile 360/390 fixes --- */
+/* Mobile 360/390 residual patch — APPEND to END of css/theme.css
+   (loaded last), bump theme.css?v= in build.js + regenerated pages.
+   Day desktop design preserved: rules are <=768px, dark-scoped,
+   reduced-motion, or anchor-offset only. NO push — staged for integrator. */
+
+/* P1 Anchor double offset: html scroll-padding-top (76px) and
+   section scroll-margin-top (76px) stack to 152px. Keep one. */
+section[id] { scroll-margin-top: 0; }
+
+/* P1 Reduced-motion hero invisible: initial opacity:0 (0,2,0) beats the
+   reduced-motion reset (0,1,0) while animation:none !important stops
+   the entrance that would restore opacity. */
+@media (prefers-reduced-motion: reduce) {
+  .hero__content > *, .hero__photo-wrap {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* P1 Night filter pills kept day-white surface (only .is-active was
+   themed); muted night text on white is unreadable. */
+html[data-theme="dark"] .filter-pill {
+  background: rgba(20, 31, 54, .88);
+  color: var(--color-text-muted);
+  border-color: var(--color-border);
+}
+html[data-theme="dark"] .filter-pill:hover {
+  color: #c9dcf5;
+  border-color: rgba(143, 184, 236, .55);
+}
+html[data-theme="dark"] .filter-pill.is-active {
+  background: #2f5b96; border-color: #2f5b96; color: #fff;
+}
+
+/* P2 Night surfaces missed: skip-link (white on light accent),
+   project-detail media slab, heatmap level-0 / contrib track. */
+html[data-theme="dark"] .skip-link { background: #1c2c4d; color: #e9eff8; }
+html[data-theme="dark"] .project-detail__media {
+  background: linear-gradient(135deg, rgba(44, 82, 130, .35), rgba(20, 31, 54, .6));
+}
+html[data-theme="dark"] .gh-heatmap-day {
+  background: #1a2947;
+  border-color: rgba(143, 184, 236, .08);
+}
+html[data-theme="dark"] .gh-contrib-bar { background: #1a2947; }
+
+@media (max-width: 768px) {
+  /* Tap targets <44px: filter pills ~36, testi-btn 40, back-to-top 40
+     (futuristic.css shrinks it), mood btn ~30, bare inline card links. */
+  .filter-pill { min-height: 44px; display: inline-flex; align-items: center; }
+  .testi-btn { width: 44px; height: 44px; }
+  .back-to-top { width: 44px; height: 44px; }
+  .hero__mood-btn { min-height: 44px; }
+  .opensource-card__links a,
+  .achievement-card__link,
+  .blog-card__link,
+  .blog-post__nav-link,
+  .blog-post__back,
+  .project-detail__breadcrumb a {
+    display: inline-flex; align-items: center; min-height: 44px;
+  }
+
+  /* Hero eyebrow: wrap inside the overflow:hidden card instead of clipping. */
+  .hero__eyebrow {
+    max-width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+
+  /* Long repo names / URLs must not push cards past the container. */
+  .project-card__title, .project-card__desc,
+  .opensource-card__desc, .cert-card__title, .cert-card__desc,
+  .achievement-card__title, .achievement-card__desc,
+  .education-card__degree, .education-card__school {
+    overflow-wrap: anywhere;
+  }
+
+  /* Lightbox clear of notch / home indicator. */
+  .campus-lightbox {
+    padding-top: max(.65rem, env(safe-area-inset-top));
+    padding-bottom: max(.65rem, env(safe-area-inset-bottom));
+    padding-left: max(.65rem, env(safe-area-inset-left));
+    padding-right: max(.65rem, env(safe-area-inset-right));
+  }
+}
+
+/* Back-to-top (z120) floats over the open mobile menu (header z100). */
+body.nav-open .back-to-top { opacity: 0; pointer-events: none; }
+
+@media (max-width: 600px) {
+  /* About/contact padding: the existing <=600px 1.15rem list loses on
+     specificity to .contact-info.card-surface and omits .contact-form;
+     .card-surface stays 2rem. Inner column was ~265px at 360px. */
+  .card-surface,
+  .contact-info.card-surface,
+  .contact-form { padding: 1.25rem; }
+
+  /* Campus card 86vw leaves ~3px peek of next card at 360px — reads as
+     cut off, not swipeable. 82vw gives an 18-21px peek. */
+  .campus-grid .campus-card { flex-basis: min(340px, 82vw); }
+}
+
+@media (max-width: 480px) {
+  /* GitHub stats: minmax(160px) needs 335px, container is 331px at
+     360px, so cards stack full-width (2x2 only from ~390px). Force 2x2. */
+  .gh-stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+  .gh-stat-card { padding: .9rem .8rem; }
+  .gh-stat-card__value { font-size: 1.4rem; }
+
+  /* Testimonial card 80vw + 44px nav at left:2px overlaps ~24px,
+     past the 20px card padding onto text. 76vw keeps overlap < padding.
+     !important needed: styles.css card basis is !important. */
+  .testi-track > .testimonial-card {
+    flex-basis: min(320px, 76vw) !important;
+    width: min(320px, 76vw) !important;
+  }
+}
+
+
+/* --- typography overflow + night rendering --- */
+.achievement-card__desc, .cert-card__desc, .project-card__desc,
+.opensource-card__desc, .testimonial-card__quote p,
+.campus-card__caption { overflow-wrap: break-word; }
+html[data-theme="dark"] body { -webkit-font-smoothing: subpixel-antialiased; }
+html[data-theme="dark"] ::selection { background: rgba(143, 184, 236, 0.35); }
+
+
+/* --- touch perf --- */
+/* Perf/jank stage patch — append to css/theme.css, bump theme.css?v=8 -> ?v=9
+   in build.js + regenerated pages. Desktop/day/night design unchanged.
+   Base audited: ~/workspace/portfolio-audit-integrate (theme.css already
+   carries the earlier coarse-pointer backdrop/orb patch at ~line 620;
+   this only closes the selectors that patch missed). */
+
+@media (pointer: coarse), (max-width: 768px) {
+  /* Backdrop blur still active on touch in the audited snapshot:
+     styles.css .project-card__star-badge (blur 8px, x6 cards),
+     styles.css .campus-lightbox__backdrop (blur 8px, full-screen),
+     futuristic.css .hero__orbit-badge (blur 10px) and
+     futuristic.css .back-to-top (blur 10px, fixed, always over
+     scrolling content). All sit on near-opaque backgrounds
+     (0.78-0.92 alpha), so dropping the sampling is visually
+     negligible and removes per-scroll-frame backdrop repaints. */
+  .project-card__star-badge,
+  .campus-lightbox__backdrop,
+  .hero__orbit-badge,
+  .back-to-top {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  /* Hero photo glow: blur(14px) layer breathing forever
+     (futuristic.css glowBreathe 5s). Keep the static glow,
+     stop the perpetual repaint on touch devices. */
+  .hero__photo-glow { animation: none; }
+}
+
+
+/* --- contact/footer --- */
+/* Contact/footer residuals — append END of css/theme.css,
+   bump theme.css?v=8 -> v9 in build.js + regenerated pages.
+   Day design unchanged. */
+
+/* P2: 44px footer/contact targets on touch tablets/laptops too
+   (was only <=768px; 769-960px hamburger tier was missed) */
+@media (pointer: coarse) {
+  .footer-link,
+  .contact-info__links a,
+  .contact-info__email a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  /* Back-to-top must not cover the last footer links */
+  .site-footer { padding-bottom: calc(5.5rem + env(safe-area-inset-bottom)); }
+}
+
+/* P2: contact 1-col mobile — tighter gap/padding at small widths
+   (was 2.5rem gap + 1.75rem card padding at 320px) */
+@media (max-width: 640px) {
+  .contact-layout { gap: 1.25rem; }
+  .contact-form,
+  .contact-info.card-surface { padding: 1.25rem 1.05rem; }
+  .contact-info__links { gap: .25rem .9rem; }
+}
+
+
+/* --- hero/nav residuals --- */
+/* ---------- Hero/nav audit residuals (day design preserved) ----------
+   1. Night: html[data-theme="dark"] a (#8fb8ec) out-specifies the
+      single-class day rules, so logo, every nav link, social icons,
+      outline button and scroll hint all turned the same light blue
+      and the day hierarchy (dark logo / muted links / blue CTA) was
+      lost. Restore the hierarchy with night tokens; all >=8:1.
+   2. Night hero card kept its day border rgba(255,255,255,.9) plus a
+      white inset shadow: a bright white outline around the dark card.
+   3. Role typing clears the H1 role line, then types it back over
+      ~2.6s; min-height reserved one line while the final text is
+      three lines (two at 431-768px), so tagline/buttons/card shifted
+      down ~56px desktop / ~46px mobile on every load, day and night.
+      Reserve the final
+      height; final rendered day layout is unchanged.
+   4. Mobile eyebrow pill stretched full card width with the dot
+      stranded at the left edge and text wrapped to two lines.
+   5. Cutout hover filter replaced its drop-shadow (shadow popped
+      off on hover); night shadow was day-coloured and invisible. */
+html[data-theme="dark"] .nav__logo { color: var(--color-text); }
+html[data-theme="dark"] .nav__logo:hover { color: #8fb8ec; }
+html[data-theme="dark"] .nav__link { color: var(--color-text-muted); }
+html[data-theme="dark"] .nav__link:hover,
+html[data-theme="dark"] .nav__link.is-active { color: var(--color-text); background: rgba(143, 184, 236, .10); }
+html[data-theme="dark"] .nav__link--cta { color: #8fb8ec; }
+html[data-theme="dark"] .hero__social .social-link { color: var(--color-text-muted); }
+html[data-theme="dark"] .btn--outline { color: var(--color-text); }
+html[data-theme="dark"] .hero__scroll-hint { color: var(--color-text-muted); }
+html[data-theme="dark"] .hero__card {
+  border-color: var(--color-border);
+  box-shadow: var(--shadow-xl), 0 0 0 1px rgba(143, 184, 236, .08), 0 8px 60px rgba(0, 0, 0, .35);
+}
+.hero__role { min-height: 4.2em; }
+@media (min-width: 431px) and (max-width: 768px) {
+  .hero__role { min-height: 2.8em; }
+}
+@media (max-width: 480px) {
+  .hero__eyebrow {
+    justify-content: center; text-align: center;
+    font-size: .60rem; letter-spacing: .04em;
+    padding-inline: .7rem; max-width: 100%;
+  }
+}
+.hero__photo-wrap[data-portrait-view="real"]:hover .hero__photo--real {
+  filter: contrast(1.03) saturate(1.04) drop-shadow(0 10px 18px rgba(26, 26, 46, .18));
+}
+html[data-theme="dark"] .hero__photo-wrap[data-portrait-view="real"] .hero__photo--real {
+  filter: drop-shadow(0 12px 20px rgba(0, 0, 0, .5));
+}
+html[data-theme="dark"] .hero__photo-wrap[data-portrait-view="real"]:hover .hero__photo--real {
+  filter: contrast(1.03) saturate(1.04) drop-shadow(0 12px 20px rgba(0, 0, 0, .5));
 }

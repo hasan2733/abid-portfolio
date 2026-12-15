@@ -9,21 +9,27 @@
   function apply(theme, save) {
     root.setAttribute("data-theme", theme);
     if (save) { try { localStorage.setItem(KEY, theme); } catch (e) {} }
-    var btn = document.querySelector(".theme-toggle");
-    if (btn) {
-      var dark = theme === "dark";
+    var dark = theme === "dark";
+    document.querySelectorAll(".theme-toggle").forEach(function (btn) {
+      btn.setAttribute("aria-pressed", String(dark));
       btn.setAttribute("aria-label", dark ? "Switch to day mode" : "Switch to night mode");
       btn.title = dark ? "Day mode" : "Night mode";
       var icon = btn.querySelector(".theme-toggle__icon");
       if (icon) icon.textContent = dark ? "☀️" : "🌙";
-    }
-    var meta = document.querySelector('meta[name="theme-color"]');
-    if (!meta) {
-      meta = document.createElement("meta");
+    });
+    /* Two theme-color metas ship (media light/dark); updating only the
+       first left system-dark + site-light with dark browser chrome.
+       Pin every meta to the chosen site theme. */
+    var metas = document.querySelectorAll('meta[name="theme-color"]');
+    if (!metas.length) {
+      var meta = document.createElement("meta");
       meta.setAttribute("name", "theme-color");
       document.head.appendChild(meta);
+      metas = [meta];
     }
-    meta.setAttribute("content", theme === "dark" ? "#0d1526" : "#f8f9fa");
+    metas.forEach(function (meta) {
+      meta.setAttribute("content", dark ? "#0d1526" : "#ffffff");
+    });
   }
 
   function mount() {

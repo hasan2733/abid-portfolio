@@ -776,20 +776,20 @@ function updateHeroSection(content, resumeContent, html, siteUrl) {
     /href="\.\/css\/styles\.css\?v=\d+"/,
     'href="./css/styles.css?v=31"'
   );
-  result = result.replace(/css\/theme\.css\?v=\d+/, 'css/theme.css?v=9');
+  result = result.replace(/css\/theme\.css\?v=\d+/, 'css/theme.css?v=10');
   result = result.replace(/css\/futuristic\.css\?v=\d+/, 'css/futuristic.css?v=11');
-  result = result.replace(/js\/theme\.js\?v=\d+/, 'js/theme.js?v=4');
+  result = result.replace(/js\/theme\.js\?v=\d+/, 'js/theme.js?v=5');
   result = result.replace(/js\/animations\.js\?v=\d+/, 'js/animations.js?v=12');
   result = result.replace(/js\/main\.js(\?v=\d+)?/, 'js/main.js?v=1');
   result = result.replace(/js\/particles\.js\?v=\d+/, 'js/particles.js?v=8');
-  result = result.replace(/js\/gallery\.js\?v=\d+/, 'js/gallery.js?v=11');
+  result = result.replace(/js\/gallery\.js\?v=\d+/, 'js/gallery.js?v=12');
   result = result.replace(/js\/testimonials\.js\?v=\d+/, 'js/testimonials.js?v=7');
   result = result.replace(/js\/contact\.js(\?v=\d+)?/, 'js/contact.js?v=2');
   result = result.replace(/js\/mouse-fx\.js\?v=\d+/, 'js/mouse-fx.js?v=5');
   if (!result.includes('css/theme.css')) {
     result = result.replace(
       /(<link rel="stylesheet" href="\.\/css\/futuristic\.css[^>]*>)/,
-      '$1\n  <link rel="stylesheet" href="./css/theme.css?v=9">'
+      '$1\n  <link rel="stylesheet" href="./css/theme.css?v=10">'
     );
   }
   if (!result.includes("abid-theme")) {
@@ -801,7 +801,7 @@ function updateHeroSection(content, resumeContent, html, siteUrl) {
   if (!result.includes('js/theme.js')) {
     result = result.replace(
       /(<script defer src="\.\/js\/main\.js[^"]*"><\/script>)/,
-      '<script defer src="./js/theme.js?v=4"></script>\n  $1'
+      '<script defer src="./js/theme.js?v=5"></script>\n  $1'
     );
   }
 
@@ -1466,7 +1466,7 @@ function buildPortfolio() {
   <link rel="stylesheet" href="../../css/gradients.css">
   <link rel="stylesheet" href="../../css/animations.css?v=2">
   <link rel="stylesheet" href="../../css/futuristic.css?v=11">
-  <link rel="stylesheet" href="../../css/theme.css?v=9">${includeBlogCss ? '\n  <link rel="stylesheet" href="../../css/blog.css?v=4">' : ''}
+  <link rel="stylesheet" href="../../css/theme.css?v=10">${includeBlogCss ? '\n  <link rel="stylesheet" href="../../css/blog.css?v=5">' : ''}
   <style id="theme-vars">${themeCss}</style>
   <script type="application/ld+json" id="structured-data">\n${jsonLd}\n  </script>
 </head>
@@ -1484,7 +1484,7 @@ function buildPortfolio() {
     ${mainHtml}
   </main>
   ${renderSubpageFooter()}
-  <script defer src="../../js/theme.js?v=4"></script>
+  <script defer src="../../js/theme.js?v=5"></script>
   <script defer src="../../js/main.js?v=1"></script>
   <script defer src="../../js/animations.js?v=12"></script>
   <script defer src="../../js/particles.js?v=8"></script>
@@ -1743,8 +1743,8 @@ function buildPortfolio() {
     .replace(/css\/futuristic\.css\?v=\d+/, 'css/futuristic.css?v=11')
     .replace(/js\/animations\.js\?v=\d+/, 'js/animations.js?v=12')
     .replace(/js\/main\.js(\?v=\d+)?/, 'js/main.js?v=1')
-    .replace(/css\/theme\.css\?v=\d+/, 'css/theme.css?v=9')
-    .replace(/js\/theme\.js\?v=\d+/, 'js/theme.js?v=4')
+    .replace(/css\/theme\.css\?v=\d+/, 'css/theme.css?v=10')
+    .replace(/js\/theme\.js\?v=\d+/, 'js/theme.js?v=5')
     .replace(/<a class="nav__logo" href="\.\.\/\.\.\/">[\s\S]*?<\/a>/, `<a class="nav__logo" href="../../">${htmlEscape(logoText)}</a>`)
     .replace(/<a class="nav__link nav__link--cta" href="[^"]*"/, `<a class="nav__link nav__link--cta" href="${htmlEscape(resumeRel)}"`)
     .replace(/<p>&copy; <span id="year">\d*<\/span> .*?\. All rights reserved\.<\/p>/, `<p>&copy; <span id="year">2026</span> ${htmlEscape(footerName)}. All rights reserved.</p>`);
@@ -1752,7 +1752,7 @@ function buildPortfolio() {
   if (!blogIndexContent.includes('css/theme.css')) {
     blogIndexContent = blogIndexContent.replace(
       /(<link rel="stylesheet" href="\.\.\/\.\.\/css\/futuristic\.css[^>]*>)/,
-      '$1\n  <link rel="stylesheet" href="../../css/theme.css?v=9">'
+      '$1\n  <link rel="stylesheet" href="../../css/theme.css?v=10">'
     );
   }
   if (!blogIndexContent.includes('abid-theme')) {
@@ -1764,7 +1764,7 @@ function buildPortfolio() {
   if (!blogIndexContent.includes('js/theme.js')) {
     blogIndexContent = blogIndexContent.replace(
       /(<script defer src="\.\.\/\.\.\/js\/main\.js[^"]*"><\/script>)/,
-      '<script defer src="../../js/theme.js?v=4"></script>\n  $1'
+      '<script defer src="../../js/theme.js?v=5"></script>\n  $1'
     );
   }
 
