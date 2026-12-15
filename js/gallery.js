@@ -240,8 +240,9 @@
   applyFilter(activeCategory);
 })();
 
-/* Slow crossfade: gallery cards gently cycle their photos every 7.5s
-   (demo-style), staggered per card; pauses on hover/focus, hidden tab,
+/* Slow crossfade: every gallery card cycles photos on one shared 7.5s
+   timer (uniform speed, regardless of photo count or card position);
+   pauses on hover/focus, hidden tab,
    open lightbox and filtered-out cards. Clickable dash indicators under
    the photo jump straight to that photo (caption stays in sync) and
    restart the timer. Reduced motion: no auto-cycle, dashes still work. */
@@ -249,7 +250,16 @@
   var INTERVAL = 7500;
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var lightbox = document.getElementById("campus-lightbox");
-  document.querySelectorAll(".campus-card[data-gallery]").forEach(function (card, ci) {
+  var controllers = [];
+  var globalTimer = null;
+  function restartTimer() {
+    if (reduced) return;
+    if (globalTimer) clearInterval(globalTimer);
+    globalTimer = setInterval(function () {
+      controllers.forEach(function (c) { c.tick(); });
+    }, INTERVAL);
+  }
+  document.querySelectorAll(".campus-card[data-gallery]").forEach(function (card) {
     var photos = card.dataset.gallery.split("|").filter(Boolean);
     var media = card.querySelector(".campus-card__media");
     var base = card.querySelector(".campus-card__img");
@@ -276,7 +286,7 @@
         e.preventDefault();
         e.stopPropagation();
         show(i);
-        schedule(INTERVAL);
+        restartTimer();
       });
       dotsWrap.appendChild(dot);
       return dot;
@@ -288,7 +298,7 @@
     counter.textContent = "1 / " + photos.length;
     media.appendChild(counter);
 
-    var idx = 0, paused = false, timer = null, token = 0;
+    var idx = 0, paused = false, token = 0;
     card.addEventListener("mouseenter", function () { paused = true; });
     card.addEventListener("mouseleave", function () { paused = false; });
     card.addEventListener("focus", function () { paused = true; });
@@ -323,20 +333,13 @@
       if (fade.complete && fade.naturalWidth) reveal();
     }
 
-    function schedule(delay) {
-      if (reduced) return;
-      if (timer) clearTimeout(timer);
-      timer = setTimeout(tick, delay);
-    }
-    function tick() {
-      if (paused || document.hidden || card.classList.contains("is-filtered-out") ||
-          (lightbox && !lightbox.hidden)) {
-        schedule(1200);
-        return;
+    controllers.push({
+      tick: function () {
+        if (paused || document.hidden || card.classList.contains("is-filtered-out") ||
+            (lightbox && !lightbox.hidden)) return;
+        show(idx + 1);
       }
-      show(idx + 1);
-      schedule(INTERVAL);
-    }
-    schedule(INTERVAL + ci * 900);
+    });
   });
+  restartTimer();
 })();
