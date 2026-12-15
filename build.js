@@ -219,7 +219,7 @@ function buildPersonEntity(content, siteUrl) {
   const name = content.hero_title || 'Abid Hasan';
   const { githubUrl, linkedinUrl, icpcUrl, icpcId } = resolveSocialProfiles(content);
   const profileImg = toAbsoluteUrl(sanitizeUrl(content.profile_image, './assets/images/profile-placeholder.jpg'), siteUrl);
-  const sameAs = [githubUrl, linkedinUrl, icpcUrl, 'https://learnwithabid.tech'].filter(u => u && u !== '#');
+  const sameAs = [githubUrl, linkedinUrl, icpcUrl].filter(u => u && u !== '#');
   const skillNames = (Array.isArray(content.skills) ? content.skills : [])
     .flatMap(s => String(s?.items || '').split(',').map(i => i.trim()).filter(Boolean));
   const knowsAbout = Array.from(new Set([
@@ -771,7 +771,7 @@ function updateHeroSection(content, resumeContent, html, siteUrl) {
   );
   result = result.replace(
     /href="\.\/css\/styles\.css\?v=\d+"/,
-    'href="./css/styles.css?v=27"'
+    'href="./css/styles.css?v=28"'
   );
 
   const theme = content.theme || {};
@@ -893,7 +893,7 @@ function updateHeroSection(content, resumeContent, html, siteUrl) {
         <a href="#hero" class="footer-link">Home</a>
         <a href="./pages/projects/index.html" class="footer-link">Projects</a>
         <a href="#open-source" class="footer-link">Open Source</a>
-        <a href="https://learnwithabid.tech/blogs.html" class="footer-link">LearnWithAbid Blog</a>
+        <a href="https://learnwithabid.tech/blogs.html" class="footer-link">Blog</a>
         <a href="${htmlEscape(resumeFile)}" target="_blank" rel="noopener noreferrer" class="footer-link">Resume</a>
         <a href="${htmlEscape(githubUrl)}" target="_blank" rel="noopener noreferrer" class="footer-link">GitHub</a>
         <a href="${htmlEscape(linkedinUrl)}" target="_blank" rel="noopener noreferrer" class="footer-link">LinkedIn</a>
@@ -922,8 +922,7 @@ function updateAboutSection(content, resumeContent, html) {
         <a class="about__link-pill" href="#open-source">Open Source Contributions</a>
         <a class="about__link-pill" href="${htmlEscape(resumeFile)}" target="_blank" rel="noopener noreferrer">View Resume PDF</a>
         <a class="about__link-pill" href="${htmlEscape(githubUrl)}" target="_blank" rel="noopener noreferrer">GitHub Profile</a>
-        <a class="about__link-pill" href="${htmlEscape(linkedinUrl)}" target="_blank" rel="noopener noreferrer">LinkedIn Profile</a>
-        <a class="about__link-pill" href="https://learnwithabid.tech" target="_blank" rel="noopener noreferrer">Read my blog — LearnWithAbid</a>${icpcUrl ? `\n        <a class="about__link-pill" href="${htmlEscape(icpcUrl)}" target="_blank" rel="noopener noreferrer">ICPC Global Profile</a>` : ''}
+        <a class="about__link-pill" href="${htmlEscape(linkedinUrl)}" target="_blank" rel="noopener noreferrer">LinkedIn Profile</a>${icpcUrl ? `\n        <a class="about__link-pill" href="${htmlEscape(icpcUrl)}" target="_blank" rel="noopener noreferrer">ICPC Global Profile</a>` : ''}
       </div>\n    `;
   return replaceDivContents(html, 'about__content', aboutContent);
 }
@@ -1418,7 +1417,7 @@ function buildPortfolio() {
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <noscript><link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet"></noscript>
-  <link rel="stylesheet" href="../../css/styles.css?v=27">
+  <link rel="stylesheet" href="../../css/styles.css?v=28">
   <link rel="stylesheet" href="../../css/gradients.css">
   <link rel="stylesheet" href="../../css/animations.css?v=2">
   <link rel="stylesheet" href="../../css/futuristic.css?v=10">${includeBlogCss ? '\n  <link rel="stylesheet" href="../../css/blog.css?v=4">' : ''}
@@ -1693,7 +1692,7 @@ function buildPortfolio() {
   blogIndexContent = blogIndexContent
     .replace(/<style id="theme-vars">[\s\S]*?<\/style>/, `<style id="theme-vars">${themeCss}</style>`)
     .replace(/<body[^>]*>/, `<body data-particles="${particlesFlag}" data-spotlight="${spotlightFlag}">`)
-    .replace(/href="\.\.\/\.\.\/css\/styles\.css\?v=\d+"/, 'href="../../css/styles.css?v=27"')
+    .replace(/href="\.\.\/\.\.\/css\/styles\.css\?v=\d+"/, 'href="../../css/styles.css?v=28"')
     .replace(/<a class="nav__logo" href="\.\.\/\.\.\/">[\s\S]*?<\/a>/, `<a class="nav__logo" href="../../">${htmlEscape(logoText)}</a>`)
     .replace(/<a class="nav__link nav__link--cta" href="[^"]*"/, `<a class="nav__link nav__link--cta" href="${htmlEscape(resumeRel)}"`)
     .replace(/<p>&copy; <span id="year"><\/span> .*?\. All rights reserved\.<\/p>/, `<p>&copy; <span id="year"></span> ${htmlEscape(footerName)}. All rights reserved.</p>`);

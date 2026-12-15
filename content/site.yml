@@ -165,6 +165,24 @@ achievements:
 university_life:
   layout: grid
   photos:
+    - title: ICPC Preliminary 2026 — SEU Dynamites
+      category: Contests
+      date: 30 October 2026
+      location: Southeast University, Bangladesh
+      caption: >-
+        Competing with my team SEU Dynamites at the ICPC Preliminary 2026 —
+        solving together in the contest lab. Click to see all photos.
+      image: ./assets/images/university/icpc-preliminary-2026-1.jpg
+      gallery:
+        - ./assets/images/university/icpc-preliminary-2026-1.jpg
+        - ./assets/images/university/icpc-preliminary-2026-2.jpg
+        - ./assets/images/university/icpc-preliminary-2026-5.jpg
+        - ./assets/images/university/icpc-preliminary-2026-3.jpg
+        - ./assets/images/university/icpc-preliminary-2026-4.jpg
+        - ./assets/images/university/icpc-preliminary-2026-6.jpg
+        - ./assets/images/university/icpc-preliminary-2026-7.jpg
+      position: 50% 50%
+      featured: true
     - title: Southeast University Job Fair 2026
       category: Events
       date: May 2026

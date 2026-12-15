@@ -235,3 +235,36 @@
 
   applyFilter(activeCategory);
 })();
+
+/* Slow crossfade: gallery cards gently cycle their photos (demo-style),
+   staggered per card; pauses on hover/focus, hidden tab, reduced motion. */
+(function crossfade() {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  document.querySelectorAll(".campus-card[data-gallery]").forEach(function (card, ci) {
+    var photos = card.dataset.gallery.split("|").filter(Boolean);
+    var media = card.querySelector(".campus-card__media");
+    var base = card.querySelector(".campus-card__img");
+    if (!media || !base || photos.length < 2) return;
+    var fade = document.createElement("img");
+    fade.className = "campus-card__img campus-card__img--fade";
+    fade.alt = ""; fade.setAttribute("aria-hidden", "true");
+    fade.loading = "lazy"; fade.decoding = "async";
+    media.appendChild(fade);
+    var idx = 0, paused = false;
+    card.addEventListener("mouseenter", function () { paused = true; });
+    card.addEventListener("mouseleave", function () { paused = false; });
+    card.addEventListener("focus", function () { paused = true; });
+    card.addEventListener("blur", function () { paused = false; });
+    setTimeout(function () {
+      setInterval(function () {
+        if (paused || document.hidden || card.classList.contains("is-filtered-out")) return;
+        idx = (idx + 1) % photos.length;
+        fade.src = photos[idx];
+        fade.onload = function () {
+          fade.classList.add("is-visible");
+          setTimeout(function () { base.src = photos[idx]; fade.classList.remove("is-visible"); }, 1700);
+        };
+      }, 4500);
+    }, ci * 1400);
+  });
+})();
