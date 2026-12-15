@@ -2,10 +2,11 @@ name: Sync GitHub open-source data
 
 # Keeps the Open Source section fresh automatically:
 # GitHub REST + GraphQL API -> content/github-data.json -> rebuild -> commit.
-# The commit then triggers the existing GitHub Pages deploy workflow.
+# The commit is pushed with GITHUB_TOKEN, which does not trigger push
+# workflows, so the Pages workflow redeploys via its workflow_run trigger.
 on:
   schedule:
-    - cron: "30 1,7,13,19 * * *" # daily 07:30 Asia/Dhaka (01:30 UTC)
+    - cron: "30 1,7,13,19 * * *" # every 6 hours (07:30/13:30/19:30/01:30 Asia/Dhaka)
   workflow_dispatch:
 
 permissions:
@@ -18,9 +19,10 @@ concurrency:
 jobs:
   sync:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
@@ -40,5 +42,13 @@ jobs:
             echo "No GitHub data changes."
           else
             git commit -m "chore: auto-sync GitHub open-source data"
+            # main may have moved while syncing; rebase and retry the push.
+            for attempt in 1 2 3; do
+              if git push; then
+                exit 0
+              fi
+              echo "Push rejected (attempt $attempt); rebasing onto latest main."
+              git pull --rebase origin main
+            done
             git push
           fi
