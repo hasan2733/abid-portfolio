@@ -32,8 +32,17 @@
 
 html {
   scroll-behavior: smooth;
+  /* Anchor targets clear the sticky header instead of sliding under it. */
+  scroll-padding-top: calc(var(--header-h) + 0.75rem);
   overflow-x: clip;
 }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+/* Lock page scroll while the mobile menu panel is open (js/main.js). */
+body.nav-open { overflow: hidden; }
 
 body {
   margin: 0;
@@ -117,6 +126,9 @@ ul {
   background: rgba(248, 249, 250, 0.92);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--color-border);
+  /* Smooth the .is-scrolled shadow/background step (futuristic.css). */
+  transition: background-color var(--transition), box-shadow var(--transition),
+    border-color var(--transition);
 }
 
 .nav {
@@ -127,6 +139,8 @@ ul {
 }
 
 .nav__logo {
+  flex: none;
+  white-space: nowrap;
   font-family: var(--font-heading);
   font-weight: 600;
   font-size: 1.15rem;
@@ -203,6 +217,13 @@ ul {
   transform: translateY(-7px) rotate(-45deg);
 }
 
+.nav__logo:focus-visible,
+.nav__link:focus-visible,
+.nav__toggle:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
 /* ===== Sections ===== */
 .section {
   padding: clamp(3.5rem, 8vw, 5.5rem) 0;
@@ -258,7 +279,7 @@ ul {
 .hero__grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
-  gap: 2rem;
+  gap: 2.25rem;
   align-items: center;
   text-align: left;
 }
@@ -270,6 +291,7 @@ ul {
 .hero__eyebrow {
   display: inline-flex;
   align-items: center;
+  line-height: 1.5;
   gap: 0.5rem;
   text-transform: uppercase;
   letter-spacing: 0.1em;
@@ -285,17 +307,21 @@ ul {
 
 .hero__title {
   font-size: clamp(2.25rem, 6vw, 3.5rem);
-  margin-bottom: 0.65rem;
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+  margin-bottom: 0.6rem;
 }
 
 .hero__title-sub {
   display: block;
-  margin-top: 0.45rem;
+  margin-top: 0.55rem;
   margin-bottom: 0;
   font-family: var(--font-body);
   font-size: clamp(1.05rem, 2.3vw, 1.3rem);
   font-weight: 500;
-  line-height: 1.45;
+  line-height: 1.4;
+  letter-spacing: normal;
+  text-wrap: balance;
   color: var(--color-primary);
   -webkit-text-fill-color: var(--color-primary);
   background: none;
@@ -312,14 +338,16 @@ ul {
   max-width: 32rem;
   color: var(--color-text-muted);
   font-size: 1.05rem;
-  margin-bottom: 1.75rem;
+  line-height: 1.6;
+  text-wrap: pretty;
+  margin-bottom: 1.5rem;
 }
 
 .hero__actions {
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem;
-  margin-bottom: 1.75rem;
+  margin-bottom: 1.4rem;
 }
 
 .hero__social {
@@ -1547,6 +1575,9 @@ ul {
 @media (max-width: 960px) {
   .nav__toggle {
     display: flex;
+    /* 44px touch target, matching the theme toggle. */
+    width: 2.75rem;
+    height: 2.75rem;
   }
 
   .nav__menu {
@@ -1558,6 +1589,7 @@ ul {
     align-items: stretch;
     max-height: calc(100dvh - var(--header-h));
     overflow-y: auto;
+    overscroll-behavior: contain;
     -webkit-overflow-scrolling: touch;
     padding: 0.85rem 1rem 1.25rem;
     background: rgba(255, 255, 255, 0.97);
@@ -2101,7 +2133,7 @@ body.has-custom-cursor, body.has-custom-cursor * { cursor: none !important; }
 .testi-viewport { mask-image: linear-gradient(90deg, transparent, #000 3%, #000 97%, transparent) !important; }
 .testi-track > .testimonial-card { flex-basis: min(320px, 80vw) !important; width: min(320px, 80vw) !important; }
 
-/* Testimonial card like Rabbi layout, our colors */
+/* Testimonial card: quote-mark, footer avatar/name, own colours */
 .testi-carousel { position: relative; }
 .testi-track > .testimonial-card {
   flex-basis: min(340px, 80vw) !important; width: min(340px, 80vw) !important;
@@ -2129,3 +2161,95 @@ body.has-custom-cursor, body.has-custom-cursor * { cursor: none !important; }
 }
 .testi-prev { left: -6px; } .testi-next { right: -6px; }
 .testi-nav:hover { background: #fff; }
+
+/* --- Typography / spacing rhythm polish (2026-12-15, staged) ---
+   Append to END of css/styles.css, bump styles.css?v=30 -> v=31 in index.html.
+   Day palette, fonts, layout untouched; sizes/spacing only. */
+:root{
+  --text-xs:.75rem; --text-sm:.875rem; --text-card:.9rem; --text-base:1rem;
+  --text-lead:1.0625rem; --text-card-title:1.125rem;
+  --leading-body:1.65; --leading-card:1.6; --leading-heading:1.2;
+  --space-section:clamp(3.25rem,7vw,5rem);
+  --space-header:clamp(2rem,5vw,2.75rem);
+}
+body{font-optical-sizing:auto;text-rendering:optimizeLegibility}
+h1,h2,h3{font-weight:600;letter-spacing:-.01em;line-height:var(--leading-heading);text-wrap:balance}
+p{text-wrap:pretty}
+::selection{background:rgba(44,82,130,.16)}
+
+/* Rhythm: one section beat, anchors clear the sticky header */
+.section{padding:var(--space-section) 0;scroll-margin-top:calc(var(--header-h) + .75rem)}
+.section__header{margin-bottom:var(--space-header)}
+/* Title underline was left-aligned under a centred title and sat 8px below
+   the title while the subtitle started 5.6px below it (overlap). Centre it,
+   give it its own lane. */
+.section__title{margin-bottom:.9rem}
+.section__title::after{left:50%;bottom:-.55rem;width:3rem;transform:translateX(-50%)}
+.section__subtitle{max-width:38rem;margin-inline:auto;font-size:var(--text-base);line-height:1.6;text-wrap:balance}
+
+/* Hero: large serif needs tighter leading/tracking than 1.25 */
+.hero__title{line-height:1.12;letter-spacing:-.02em;margin-bottom:.75rem}
+.hero__tagline{font-size:var(--text-lead);line-height:1.65}
+.hero__eyebrow,.education-card__badge,.cert-card__platform,
+.skills-group__title,.gh-activity-heading{font-size:var(--text-xs);letter-spacing:.08em}
+
+/* One card-title size / one card-body size (was 1.05/1.08/1.1/1.15 and .85/.9/.92) */
+.achievement-card__title,.cert-card__title,.project-card__title,
+.opensource-card__title,.gh-panel__title,.campus-card__title{
+  font-size:var(--text-card-title);line-height:1.35}
+.achievement-card__desc,.cert-card__desc,.project-card__desc,.opensource-card__desc{
+  font-size:var(--text-card);line-height:var(--leading-card)}
+.testimonial-card__name{font-size:.9375rem}
+.nav__link{font-size:.8125rem}
+.about__content p{line-height:1.75}
+
+/* Dates / counts / meta: align digits, stop jitter when JS updates them */
+.cert-card__date,.achievement-card__year,.gh-stat-card__value,
+.gh-contrib-meta,.gh-heatmap-footer,.campus-meta-row{font-variant-numeric:tabular-nums}
+
+@media (max-width:640px){
+  .section__subtitle{font-size:.9375rem}
+  .hero__title{letter-spacing:-.015em}
+}
+
+/* Mobile polish 2026-12-15: append to css/styles.css, bump styles.css cache-bust.
+   Rebased on portfolio-mobile-ux-stage; already-live items removed. */
+section[id]{scroll-margin-top:calc(var(--header-h,72px) + 12px)}
+@media (max-width:960px){
+  .nav__menu{padding-bottom:calc(1.25rem + env(safe-area-inset-bottom))}
+  .nav__toggle{width:44px;height:44px}
+}
+@media (max-width:768px){
+  .campus-control-btn{width:44px;height:44px}
+  .campus-filter-btn{min-height:44px;padding:.6rem 1rem}
+  .campus-card__dot{width:32px;height:44px}
+  .campus-lightbox__nav{width:44px;height:44px}
+  .campus-card{height:min(440px,78dvh)}
+  .about__link-pill{min-height:44px;display:inline-flex;align-items:center}
+  .project-link,.cert-card__link,.gh-panel__link{display:inline-flex;align-items:center;min-height:44px}
+  .footer-link{display:inline-flex;align-items:center;min-height:44px}
+}
+@media (hover:none){
+  .project-card:hover,.opensource-card:hover,.cert-card:hover{transform:none}
+}
+.hero__eyebrow-dot{flex-shrink:0}
+
+/* Testimonials flow polish — append to css/styles.css (own colours, unchanged).
+   Also rename the existing section comment above the card rules to:
+   "Testimonial card: quote-mark, footer avatar/name, own colours"
+   (no reference names in code). Bump styles.css ?v=30 -> ?v=31 on landing. */
+
+/* JS writes transform/opacity every frame: a CSS transition on the same
+   properties makes centre/side emphasis lag behind position. */
+.testi-track .testimonial-card {
+  transition: box-shadow .35s ease;
+  /* Neutral pre-JS state (was opacity .45 / scale .9 flash). */
+  opacity: 1;
+  transform: none;
+  /* Moving, scaled cards repaint backdrop blur every frame; the card
+     background is already near-opaque, so blur adds cost, not looks. */
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+html{scrollbar-gutter:stable}

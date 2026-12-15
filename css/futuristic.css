@@ -287,7 +287,7 @@
   position: absolute;
   inset: 3px;
   border-radius: 50%;
-  background: rgba(248, 249, 250, 0.96);
+  background: #eef3f8;
 }
 
 @keyframes ringRotate {
@@ -344,7 +344,7 @@
   height: 100%;
   padding: 0;
   border: 0;
-  background: transparent;
+  background: radial-gradient(circle at 50% 32%, #ffffff 0%, #eef3f8 78%);
   border-radius: 50%;
   overflow: hidden;
   cursor: pointer;
@@ -378,6 +378,8 @@
 .hero__photo-frame .hero__photo {
   position: absolute;
   inset: 0;
+  border: 0;
+  box-shadow: none;
   width: 100%;
   height: 100%;
   display: block;
@@ -402,6 +404,8 @@
 .hero__photo-wrap[data-portrait-view="real"] .hero__photo--real {
   opacity: 1;
   transform: scale(1);
+  padding: 3% 3% 0;
+  filter: drop-shadow(0 10px 18px rgba(26, 26, 46, 0.18));
   z-index: 2;
 }
 
@@ -756,12 +760,12 @@ body[data-portrait-motion="false"] .hero__avatar-eyes-canvas {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  padding: 0.32rem 0.72rem;
+  padding: 0.34rem 0.78rem;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.92);
   backdrop-filter: blur(10px);
-  border: 1px solid rgba(44, 82, 130, 0.18);
-  box-shadow: 0 8px 22px rgba(26, 26, 46, 0.1);
+  border: 1px solid rgba(44, 82, 130, 0.22);
+  box-shadow: 0 6px 18px rgba(26, 26, 46, 0.1);
   color: var(--color-primary);
   font-size: 0.72rem;
   font-weight: 700;
@@ -782,13 +786,13 @@ body[data-portrait-motion="false"] .hero__avatar-eyes-canvas {
 
 .hero__orbit-badge--1 {
   top: 5%;
-  left: -18px;
+  left: -14px;
   animation: badgeFloat 5.2s ease-in-out infinite;
 }
 
 .hero__orbit-badge--2 {
   top: 18%;
-  right: -18px;
+  right: -14px;
   animation: badgeFloat 6s ease-in-out -1.8s infinite;
 }
 
@@ -844,13 +848,13 @@ body[data-portrait-motion="false"] .hero__avatar-eyes-canvas {
 
   .hero__orbit-badge--1 {
     top: 4%;
-    left: -2px;
+    left: 0;
   }
 
   .hero__orbit-badge--2 {
     top: auto;
-    bottom: 10%;
-    right: -2px;
+    bottom: 16%;
+    right: 0;
   }
 
   .hero__orbit-badge--3 {
@@ -1236,7 +1240,10 @@ body[data-portrait-motion="false"] .hero__avatar-eyes-canvas {
   height: 3px;
   z-index: 150;
   transform-origin: left;
-  transform: scaleX(var(--scroll-progress, 0));
+  /* js/animations.js sets this transform directly per frame; a root
+     CSS variable here forced a document-wide style recalc on scroll. */
+  transform: scaleX(0);
+  will-change: transform;
   background: linear-gradient(90deg, var(--color-primary), #3b82f6, var(--color-primary));
   pointer-events: none;
 }
@@ -1294,7 +1301,8 @@ body[data-portrait-motion="false"] .hero__avatar-eyes-canvas {
   stroke: var(--color-primary);
   stroke-width: 2.5;
   stroke-linecap: round;
-  transition: stroke-dashoffset 0.1s linear;
+  /* No transition: rAF already updates once per frame; a .1s
+     transition only made the ring trail behind the scroll. */
 }
 
 .back-to-top__arrow {

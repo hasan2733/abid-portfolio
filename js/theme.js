@@ -12,19 +12,26 @@
     var btn = document.querySelector(".theme-toggle");
     if (btn) {
       var dark = theme === "dark";
-      btn.setAttribute("aria-pressed", String(dark));
       btn.setAttribute("aria-label", dark ? "Switch to day mode" : "Switch to night mode");
       btn.title = dark ? "Day mode" : "Night mode";
       var icon = btn.querySelector(".theme-toggle__icon");
       if (icon) icon.textContent = dark ? "☀️" : "🌙";
     }
     var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute("content", theme === "dark" ? "#0d1526" : "#f8f9fa");
+    if (!meta) {
+      meta = document.createElement("meta");
+      meta.setAttribute("name", "theme-color");
+      document.head.appendChild(meta);
+    }
+    meta.setAttribute("content", theme === "dark" ? "#0d1526" : "#f8f9fa");
   }
 
   function mount() {
     var existing=document.querySelector(".theme-toggle"); if (existing) { existing.addEventListener("click",function(){apply(current()==="dark"?"light":"dark",true);}); apply(current(), false); requestAnimationFrame(function(){root.classList.add("theme-ready");}); return; }
-    var nav = document.querySelector(".nav__menu") || document.querySelector(".site-header nav") || document.querySelector(".site-header");
+    /* Fallback only (pages should ship the static button): mount in the
+       header bar before the hamburger, never inside .nav__menu, where
+       it was hidden behind the mobile panel and shifted desktop layout. */
+    var nav = document.querySelector(".site-header nav") || document.querySelector(".site-header");
     if (!nav) return;
     var btn = document.createElement("button");
     btn.type = "button";
@@ -33,14 +40,9 @@
     btn.addEventListener("click", function () {
       apply(current() === "dark" ? "light" : "dark", true);
     });
-    if (nav.classList.contains("nav__menu")) {
-      var li = document.createElement("li");
-      li.className = "nav__item nav__item--theme";
-      li.appendChild(btn);
-      nav.appendChild(li);
-    } else {
-      nav.appendChild(btn);
-    }
+    var burger = nav.querySelector(".nav__toggle");
+    if (burger) nav.insertBefore(btn, burger);
+    else nav.appendChild(btn);
     apply(current(), false);
     requestAnimationFrame(function () { root.classList.add("theme-ready"); });
   }
@@ -52,7 +54,15 @@
   try {
     var mq = window.matchMedia("(prefers-color-scheme: dark)");
     mq.addEventListener("change", function (e) {
-      if (!localStorage.getItem(KEY)) apply(e.matches ? "dark" : "light", false);
+      var saved = null;
+      try { saved = localStorage.getItem(KEY); } catch (err) {}
+      if (!saved) apply(e.matches ? "dark" : "light", false);
+    });
+    /* Keep open tabs in sync when the toggle is used in another tab. */
+    window.addEventListener("storage", function (e) {
+      if (e.key === KEY && (e.newValue === "dark" || e.newValue === "light")) {
+        apply(e.newValue, false);
+      }
     });
   } catch (e) {}
 })();

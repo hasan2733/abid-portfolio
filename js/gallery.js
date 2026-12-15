@@ -191,7 +191,7 @@
         toggleBtn.setAttribute("aria-pressed", String(!playing));
       }
     }
-    if (toggleBtn) toggleBtn.addEventListener("click", function () { playing = !playing; renderToggle(); });
+    if (toggleBtn) toggleBtn.addEventListener("click", function () { playing = !playing; renderToggle(); ensureLoop(); });
     renderToggle();
 
     function cardPitch() {
@@ -235,26 +235,39 @@
     }, { passive: true });
 
     var sectionVisible = true;
+    var rafId = 0;
+    function ensureLoop() {
+      if (!rafId && sectionVisible && playing && !document.hidden) {
+        last = null;
+        rafId = requestAnimationFrame(step);
+      }
+    }
     if ("IntersectionObserver" in window) {
       new IntersectionObserver(function (entries) {
         sectionVisible = entries[0].isIntersecting;
         last = null;
+        ensureLoop();
       }, { rootMargin: "100px" }).observe(section);
     }
+    document.addEventListener("visibilitychange", ensureLoop);
     function step(now) {
-      requestAnimationFrame(step);
-      if (!sectionVisible) { last = null; return; }
+      rafId = 0;
+      // Stop entirely when offscreen / paused / hidden instead of waking
+      // the main thread 60x/s forever; IO, toggle and visibilitychange
+      // restart via ensureLoop(). Hold/lightbox are temporary: keep going.
+      if (!sectionVisible || !playing || document.hidden) { last = null; return; }
+      rafId = requestAnimationFrame(step);
       if (last === null) { last = now; return; }
       var dt = Math.min(now - last, 100) / 1000;
       last = now;
-      if (!playing || document.hidden || Date.now() < holdUntil) return;
+      if (Date.now() < holdUntil) return;
       if (lightbox && !lightbox.hidden) return;
       var loop = loopWidth();
       if (loop <= track.clientWidth + 4) return; // everything fits, no need to move
       track.scrollLeft += SPEED * dt;
       if (track.scrollLeft >= loop) track.scrollLeft -= loop; // seamless loop
     }
-    requestAnimationFrame(step);
+    ensureLoop();
   })();
 
   applyFilter(activeCategory);
@@ -272,6 +285,16 @@
   var lightbox = document.getElementById("campus-lightbox");
   var controllers = [];
   var globalTimer = null;
+  var sectionVisible = true;
+  var preloaded = {};
+  function preload(url) {
+    if (!url || preloaded[url]) return;
+    preloaded[url] = true;
+    var img = new Image();
+    img.decoding = "async";
+    img.src = url;
+    if (img.decode) img.decode().catch(function () {});
+  }
   function restartTimer() {
     if (reduced) return;
     if (globalTimer) clearInterval(globalTimer);
@@ -339,21 +362,37 @@
         setTimeout(function () {
           if (my !== token) return;
           base.src = photos[idx];
+          // The base img sits inside <picture><source srcset="...webp">,
+          // and a matching <source> wins over img.src — without updating
+          // it too, the card reverts to the first photo after the fade.
+          var source = base.parentElement && base.parentElement.querySelector("source");
+          if (source) source.srcset = photos[idx].replace(/\.jpe?g$/i, ".webp");
           fade.classList.remove("is-visible");
         }, reduced ? 0 : 1700);
       }
       fade.onload = reveal;
       fade.src = photos[idx];
       if (fade.complete && fade.naturalWidth) reveal();
+      // Decode the next photo during the 7.5s dwell so the tick itself
+      // never waits on image decode (the visible crossfade hitch).
+      preload(photos[(idx + 1) % photos.length]);
     }
 
     controllers.push({
       tick: function () {
-        if (paused || document.hidden || card.classList.contains("is-filtered-out") ||
+        if (paused || document.hidden || !sectionVisible || card.classList.contains("is-filtered-out") ||
             (lightbox && !lightbox.hidden)) return;
         show(idx + 1);
-      }
+      },
+      preloadNext: function () { preload(photos[(idx + 1) % photos.length]); }
     });
   });
+  var section = document.getElementById("university-life");
+  if (section && "IntersectionObserver" in window) {
+    new IntersectionObserver(function (entries) {
+      sectionVisible = entries[0].isIntersecting;
+      if (sectionVisible) controllers.forEach(function (c) { c.preloadNext(); });
+    }, { rootMargin: "600px" }).observe(section);
+  }
   restartTimer();
 })();

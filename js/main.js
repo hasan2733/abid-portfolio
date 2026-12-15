@@ -15,44 +15,51 @@
 
   // Mobile menu
   if (navToggle && navMenu) {
+    function setMenu(open) {
+      navToggle.setAttribute("aria-expanded", String(open));
+      navToggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+      navMenu.classList.toggle("is-open", open);
+      document.body.classList.toggle("nav-open", open);
+    }
+    function menuOpen() {
+      return navMenu.classList.contains("is-open");
+    }
+
     navToggle.addEventListener("click", function () {
-      const expanded = navToggle.getAttribute("aria-expanded") === "true";
-      navToggle.setAttribute("aria-expanded", String(!expanded));
-      navMenu.classList.toggle("is-open");
-      navToggle.setAttribute(
-        "aria-label",
-        expanded ? "Open menu" : "Close menu"
-      );
+      setMenu(!menuOpen());
     });
 
     allNavLinks.forEach(function (link) {
       link.addEventListener("click", function () {
-        navToggle.setAttribute("aria-expanded", "false");
-        navMenu.classList.remove("is-open");
-        navToggle.setAttribute("aria-label", "Open menu");
+        setMenu(false);
       });
     });
 
     document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" && navMenu.classList.contains("is-open")) {
-        navToggle.setAttribute("aria-expanded", "false");
-        navMenu.classList.remove("is-open");
-        navToggle.setAttribute("aria-label", "Open menu");
+      if (e.key === "Escape" && menuOpen()) {
+        setMenu(false);
         navToggle.focus();
       }
     });
 
     document.addEventListener("click", function (e) {
       if (
-        navMenu.classList.contains("is-open") &&
+        menuOpen() &&
         !navMenu.contains(e.target) &&
         !navToggle.contains(e.target)
       ) {
-        navToggle.setAttribute("aria-expanded", "false");
-        navMenu.classList.remove("is-open");
-        navToggle.setAttribute("aria-label", "Open menu");
+        setMenu(false);
       }
     });
+
+    // Rotating/resizing past the breakpoint must not leave a stale
+    // open state (and scroll lock) waiting on return to mobile width.
+    const desktopMq = window.matchMedia("(min-width: 961px)");
+    const onBreakpoint = function (e) {
+      if (e.matches) setMenu(false);
+    };
+    if (desktopMq.addEventListener) desktopMq.addEventListener("change", onBreakpoint);
+    else if (desktopMq.addListener) desktopMq.addListener(onBreakpoint);
   }
 
   // Active nav link on scroll
@@ -87,7 +94,16 @@
     }
   }
 
-  window.addEventListener("scroll", onScroll, { passive: true });
+  // Coalesce to one layout-reading pass per frame; raw scroll events
+  // fire faster than frames and setActiveNav reads section offsets.
+  let scrollRaf = 0;
+  window.addEventListener("scroll", function () {
+    if (scrollRaf) return;
+    scrollRaf = window.requestAnimationFrame(function () {
+      scrollRaf = 0;
+      onScroll();
+    });
+  }, { passive: true });
   onScroll();
 
   // Smooth scroll for anchor links (enhancement)
@@ -100,7 +116,13 @@
       if (!target) return;
 
       e.preventDefault();
-      target.scrollIntoView({ behavior: "smooth", block: "start" });
+      const reduced = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+      ).matches;
+      target.scrollIntoView({
+        behavior: reduced ? "auto" : "smooth",
+        block: "start",
+      });
       history.pushState(null, "", id);
     });
   });

@@ -20,7 +20,8 @@
   if (!ctx) return;
 
   const isMobile = window.matchMedia("(max-width: 768px)").matches;
-  const count = isMobile ? 24 : 44;
+  const saveData = !!(navigator.connection && navigator.connection.saveData);
+  const count = saveData ? 16 : isMobile ? 24 : 44;
   const linkDist = isMobile ? 115 : 150;
   const pointerLinkDist = isMobile ? 130 : 175;
   const maxSignals = isMobile ? 3 : 6;
@@ -73,6 +74,9 @@
     pointer.active = false;
     heroRect = null;
   });
+  // Cached rect is viewport-relative: scrolling under a stationary
+  // pointer would offset every pointer link until re-enter.
+  window.addEventListener("scroll", function () { heroRect = null; }, { passive: true });
 
   window.addEventListener("abid:photo-pulse", function (e) {
     const rect = canvas.getBoundingClientRect();
@@ -107,15 +111,20 @@
 
   let heroVisible = true;
   let rafId = 0;
-  function tick() {
+  let lastTick = 0;
+  function tick(now) {
     rafId = 0;
-    if (!heroVisible || document.hidden) return;
+    if (!heroVisible || document.hidden) { lastTick = 0; return; }
+    // Velocities below were tuned per-frame at 60Hz; scale by elapsed
+    // time so 120/144Hz displays do not run the field 2x+ faster.
+    const dt = lastTick ? Math.min(2.5, (now - lastTick) / 16.667) : 1;
+    lastTick = now;
     ctx.clearRect(0, 0, logicalW, logicalH);
 
     for (let k = ripples.length - 1; k >= 0; k--) {
       const rp = ripples[k];
-      rp.r += 5.5;
-      rp.alpha *= 0.965;
+      rp.r += 5.5 * dt;
+      rp.alpha *= Math.pow(0.965, dt);
       if (rp.r >= rp.maxR || rp.alpha < 0.02) {
         ripples.splice(k, 1);
         continue;
@@ -135,8 +144,8 @@
         const pdy = pointer.y - p.y;
         const pDist = Math.sqrt(pdx * pdx + pdy * pdy);
         if (pDist > 18 && pDist < pointerLinkDist) {
-          p.x += (pdx / pDist) * 0.14;
-          p.y += (pdy / pDist) * 0.14;
+          p.x += (pdx / pDist) * 0.14 * dt;
+          p.y += (pdy / pDist) * 0.14 * dt;
           p.energy = Math.max(p.energy, 1 - pDist / pointerLinkDist);
         }
       }
@@ -148,18 +157,18 @@
         const rDist = Math.sqrt(rdx * rdx + rdy * rdy);
         if (Math.abs(rDist - rp.r) < 18 && rDist > 1) {
           p.energy = 1;
-          p.x += (rdx / rDist) * 0.6;
-          p.y += (rdy / rDist) * 0.6;
+          p.x += (rdx / rDist) * 0.6 * dt;
+          p.y += (rdy / rDist) * 0.6 * dt;
         }
       }
 
-      p.x += p.vx;
-      p.y += p.vy;
+      p.x += p.vx * dt;
+      p.y += p.vy * dt;
       if (p.x < 0 || p.x > logicalW) p.vx *= -1;
       if (p.y < 0 || p.y > logicalH) p.vy *= -1;
       p.x = Math.max(0, Math.min(logicalW, p.x));
       p.y = Math.max(0, Math.min(logicalH, p.y));
-      p.energy *= 0.94;
+      p.energy *= Math.pow(0.94, dt);
 
       const nodeAlpha = 0.52 + p.energy * 0.42;
       ctx.beginPath();
@@ -215,7 +224,7 @@
         signals.splice(s, 1);
         continue;
       }
-      sig.t += sig.speed;
+      sig.t += sig.speed * dt;
       if (sig.t >= 1) {
         b.energy = Math.max(b.energy, 0.75);
         signals.splice(s, 1);
@@ -232,7 +241,7 @@
     rafId = requestAnimationFrame(tick);
   }
   function startParticles() {
-    if (!rafId && heroVisible && !document.hidden) rafId = requestAnimationFrame(tick);
+    if (!rafId && heroVisible && !document.hidden) { lastTick = 0; rafId = requestAnimationFrame(tick); }
   }
   if ("IntersectionObserver" in window) {
     new IntersectionObserver(function (entries) {

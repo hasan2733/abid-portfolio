@@ -528,19 +528,28 @@
       return;
     }
 
+    let portraitRaf = 0, portraitEvent = null;
     wrap.addEventListener("pointermove", function (e) {
-      if (wrap.classList.contains("is-animating") || wrap.dataset.portraitView === "cartoon") return;
-      const rect = frame.getBoundingClientRect();
-      if (!rect.width || !rect.height) return;
+      // Batch to one layout read + style write per frame; pointermove
+      // can fire several times per frame on high-rate mice/trackpads.
+      portraitEvent = e;
+      if (portraitRaf) return;
+      portraitRaf = requestAnimationFrame(function () {
+        portraitRaf = 0;
+        const e = portraitEvent;
+        if (!e || wrap.classList.contains("is-animating") || wrap.dataset.portraitView === "cartoon") return;
+        const rect = frame.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
 
-      const nx = Math.max(-1, Math.min(1, ((e.clientX - rect.left) / rect.width) * 2 - 1));
-      const ny = Math.max(-1, Math.min(1, ((e.clientY - rect.top) / rect.height) * 2 - 1));
+        const nx = Math.max(-1, Math.min(1, ((e.clientX - rect.left) / rect.width) * 2 - 1));
+        const ny = Math.max(-1, Math.min(1, ((e.clientY - rect.top) / rect.height) * 2 - 1));
 
-      frame.style.setProperty("--photo-rx", (-ny * 8).toFixed(2) + "deg");
-      frame.style.setProperty("--photo-ry", (nx * 8).toFixed(2) + "deg");
-      frame.style.setProperty("--photo-scale", "1.03");
-      frame.style.setProperty("--sheen-x", ((nx * 0.5 + 0.5) * 100).toFixed(1) + "%");
-      frame.style.setProperty("--sheen-y", ((ny * 0.5 + 0.5) * 100).toFixed(1) + "%");
+        frame.style.setProperty("--photo-rx", (-ny * 8).toFixed(2) + "deg");
+        frame.style.setProperty("--photo-ry", (nx * 8).toFixed(2) + "deg");
+        frame.style.setProperty("--photo-scale", "1.03");
+        frame.style.setProperty("--sheen-x", ((nx * 0.5 + 0.5) * 100).toFixed(1) + "%");
+        frame.style.setProperty("--sheen-y", ((ny * 0.5 + 0.5) * 100).toFixed(1) + "%");
+      });
     });
 
     wrap.addEventListener("pointerleave", function () {
@@ -548,8 +557,8 @@
         frame.style.setProperty("--photo-scale", "1");
         return;
       }
-      frame.style.setProperty("--photo-rx", "0deg");
-      frame.style.setProperty("--photo-ry", "0deg");
+        frame.style.setProperty("--photo-rx", "0deg");
+        frame.style.setProperty("--photo-ry", "0deg");
       frame.style.setProperty("--photo-scale", "1");
     });
   }
@@ -567,16 +576,20 @@
       ".hero__card, .project-card, .achievement-card, .cert-card, .skills-grid__item, .testimonial-card, .education-card--large, .blog-card, .campus-card, .opensource-card";
 
     document.querySelectorAll(selector).forEach(function (card) {
-      let rect = null, raf = 0, lastEvent = null;
-      card.addEventListener("pointerenter", function () { rect = card.getBoundingClientRect(); });
+      let rect = null, raf = 0, lastEvent = null, enterScrollY = 0;
+      card.addEventListener("pointerenter", function () {
+        rect = card.getBoundingClientRect();
+        enterScrollY = window.scrollY;
+      });
       card.addEventListener("pointermove", function (e) {
         lastEvent = e;
         if (raf) return;
         raf = requestAnimationFrame(function () {
           raf = 0;
-          if (!rect) rect = card.getBoundingClientRect();
+          if (!rect) { rect = card.getBoundingClientRect(); enterScrollY = window.scrollY; }
+          const top = rect.top + (enterScrollY - window.scrollY);
           card.style.setProperty("--spotlight-x", lastEvent.clientX - rect.left + "px");
-          card.style.setProperty("--spotlight-y", lastEvent.clientY - rect.top + "px");
+          card.style.setProperty("--spotlight-y", lastEvent.clientY - top + "px");
         });
       }, { passive: true });
       card.addEventListener("pointerleave", function () { rect = null; });
@@ -625,14 +638,20 @@
     }
     measureScrollable();
     window.addEventListener("load", measureScrollable, { once: true });
+    // Content height keeps changing after load (gallery, GitHub data,
+    // lazy images); remeasure then, not on every scroll frame, or the
+    // bar finishes early / never reaches full.
+    if ("ResizeObserver" in window) {
+      new ResizeObserver(function () {
+        measureScrollable();
+        updateScroll();
+      }).observe(document.body);
+    }
     function updateScroll() {
       const ratio =
         scrollable > 0 ? Math.min(1, Math.max(0, window.scrollY / scrollable)) : 0;
 
-      document.documentElement.style.setProperty(
-        "--scroll-progress",
-        ratio.toFixed(4)
-      );
+      progressBar.style.transform = "scaleX(" + ratio.toFixed(4) + ")";
 
       if (ringProgress) {
         ringProgress.style.strokeDashoffset = String(
@@ -687,7 +706,7 @@
     },
     {
       root: null,
-      rootMargin: "0px 0px -8px 0px",
+      rootMargin: "0px 0px 80px 0px",
       threshold: 0.01,
     }
   );

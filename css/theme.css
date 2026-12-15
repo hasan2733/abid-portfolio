@@ -13,8 +13,11 @@ html.theme-ready .hero__card,
 html.theme-ready .testimonial-card,
 html.theme-ready .project-card,
 html.theme-ready .campus-card,
-html.theme-ready .site-footer {
-  transition: background-color .35s ease, border-color .35s ease, color .35s ease;
+html.theme-ready .site-footer,
+html.theme-ready .contact-form,
+html.theme-ready .nav__menu {
+  transition: background-color .35s ease, border-color .35s ease, color .35s ease,
+    box-shadow .35s ease;
 }
 
 /* ---------- Toggle button ---------- */
@@ -26,7 +29,9 @@ html.theme-ready .site-footer {
   cursor: pointer; font-size: 1.05rem; line-height: 1;
   transition: transform .25s ease, background-color .25s ease, border-color .25s ease;
 }
-.theme-toggle:hover { transform: translateY(-1px) rotate(12deg); border-color: var(--color-primary); }
+@media (hover: hover) {
+  .theme-toggle:hover { transform: translateY(-1px) rotate(12deg); border-color: var(--color-primary); }
+}
 .theme-toggle:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
 .theme-toggle__icon { display: block; transition: transform .4s ease; }
 html[data-theme="dark"] .theme-toggle__icon { transform: rotate(360deg); }
@@ -51,7 +56,6 @@ html[data-theme="dark"] body { background: var(--color-bg); }
 html[data-theme="dark"] a { color: #8fb8ec; }
 html[data-theme="dark"] a:hover { color: #b9d4f7; }
 html[data-theme="dark"] .site-header { background: rgba(13,21,38,.92); }
-html[data-theme="dark"] .section--alt { background: rgba(20,31,54,.72); }
 html[data-theme="dark"] .card-surface,
 html[data-theme="dark"] .hero__card,
 html[data-theme="dark"] .testimonial-card,
@@ -71,7 +75,9 @@ html[data-theme="dark"] .testi-btn,
 html[data-theme="dark"] .testi-nav { background: rgba(20,31,54,.92); color: var(--color-text); }
 html[data-theme="dark"] .testi-nav:hover { background: #1c2c4d; }
 html[data-theme="dark"] .nav__menu { background: transparent; }
-@media (max-width: 768px) {
+/* Must match the 960px hamburger breakpoint in styles.css: at 769-960px
+   the panel was transparent over page content in night mode. */
+@media (max-width: 960px) {
   html[data-theme="dark"] .nav__menu { background: rgba(13,21,38,.98); }
 }
 html[data-theme="dark"] input,
@@ -90,9 +96,18 @@ html[data-theme="dark"] .campus-card:hover .campus-card__img { filter: brightnes
 
 @media (prefers-reduced-motion: reduce) {
   .theme-toggle, .theme-toggle__icon { transition: none; }
+  .theme-toggle:hover { transform: none; }
+}
+html[data-theme="dark"] .site-header.is-scrolled {
+  box-shadow: 0 4px 24px rgba(0, 0, 0, .35);
 }
 
-.nav{gap:.35rem}.nav__menu{min-width:0}@media(max-width:1200px){.nav__link{padding-inline:.45rem!important;font-size:.92rem}}
+.nav{gap:.35rem}.nav__menu{min-width:0}
+/* 961-1200px: 12-13 nowrap links + logo + toggle overflow the 92vw
+   container at the old .92rem size, so compact this tier only.
+   Desktop >1200px and the day design are unchanged. */
+@media(min-width:961px) and (max-width:1200px){.nav__link{padding-inline:.34rem;font-size:.76rem}}
+@media(max-width:960px){.nav__link{font-size:.92rem}}
 
 /* ---------- Smooth flow (visual design unchanged) ----------
    The old background animated background-position on two 200%-sized
@@ -129,18 +144,420 @@ html[data-theme="dark"] .bg-gradient__layer {
   background: linear-gradient(135deg, #0d1526 0%, #101c33 45%, #0c1424 100%);
 }
 html[data-theme="dark"] .bg-gradient__layer--secondary {
-  background: linear-gradient(225deg, rgba(59,130,246,.10) 0%, rgba(13,21,38,0) 45%, rgba(45,212,191,.05) 100%);
+  background: linear-gradient(225deg, rgba(47,91,150,.12) 0%, rgba(13,21,38,0) 55%);
   mix-blend-mode: normal;
 }
 html[data-theme="dark"] .bg-gradient::after {
   background-image:
-    linear-gradient(rgba(147, 197, 253, 0.13) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(147, 197, 253, 0.13) 1px, transparent 1px);
+    linear-gradient(rgba(143, 184, 236, 0.14) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(143, 184, 236, 0.14) 1px, transparent 1px);
   background-size: 40px 40px;
-  mask-image: radial-gradient(ellipse 95% 85% at 50% 30%, black 25%, transparent 92%);
+  -webkit-mask-image: radial-gradient(ellipse 120% 105% at 50% 0%, black 0%, rgba(0,0,0,.6) 65%, rgba(0,0,0,.35) 100%);
+  mask-image: radial-gradient(ellipse 120% 105% at 50% 0%, black 0%, rgba(0,0,0,.6) 65%, rgba(0,0,0,.35) 100%);
 }
-html[data-theme="dark"] .gradient-orb { opacity: .28; }
+html[data-theme="dark"] .gradient-orb { opacity: .22; }
 html[data-theme="dark"] .hero.section::before {
   background: linear-gradient(180deg, rgba(13,21,38,.25) 0%, rgba(13,21,38,0) 100%);
 }
-html[data-theme="dark"] .section--alt { background: rgba(16, 28, 51, .55); }
+html[data-theme="dark"] .section--alt {
+  background: rgba(16, 28, 51, .42);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  border-block-color: rgba(39, 57, 92, .65);
+}
+html[data-theme="dark"] .site-footer { background: rgba(16, 28, 51, .55); }
+
+/* ---------- Motion smoothness (visual design unchanged) ----------
+   Testimonial emphasis is interpolated per frame in js/testimonials.js;
+   the old .65s transform/opacity transition on the cards restarted on
+   every frame write, so scale/opacity lagged the track and nine
+   transitions ran continuously. JS is the interpolator now. */
+.testi-track .testimonial-card {
+  transition: box-shadow .65s cubic-bezier(.22,.61,.36,1), border-color .65s ease;
+}
+/* Gallery drift writes scrollLeft; keep wheel/swipe chaining from
+   hijacking page scroll at the ends, and never smooth-scroll the drift. */
+.campus-grid { overscroll-behavior-x: contain; scroll-behavior: auto; }
+@media (prefers-reduced-motion: reduce) {
+  /* futuristic.css's reveal override uses !important and loads after
+     animations.css, which silently re-enabled the reveal transition
+     for reduced-motion users. Restore the opt-out. */
+  .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+  .testi-track .testimonial-card { transition: none; }
+  .cursor-dot, .cursor-ring { display: none; }
+}
+
+/* ---------- Night hero polish ----------
+   --color-primary (#2f5b96) is only 2.39:1 on the night card, so hero
+   text that uses it gets a light blue; the cutout disc, orbit and
+   badges get night surfaces instead of their day ones. Day untouched. */
+html[data-theme="dark"] .hero__title-text {
+  background: linear-gradient(120deg, #f2f6fc 0%, #a9c8f2 40%, #f2f6fc 80%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+html[data-theme="dark"] .hero__eyebrow {
+  color: #a9c8f2;
+  background: rgba(147, 197, 253, .10);
+  border-color: rgba(147, 197, 253, .28);
+}
+html[data-theme="dark"] .hero__title-sub,
+html[data-theme="dark"] .hero__role {
+  color: #a9c8f2;
+  -webkit-text-fill-color: #a9c8f2;
+}
+html[data-theme="dark"] .hero__photo-frame {
+  background: radial-gradient(circle at 50% 32%, #22365c 0%, #16233d 78%);
+}
+html[data-theme="dark"] .hero__photo-ring::after { background: #16233d; }
+html[data-theme="dark"] .hero__photo { filter: none; }
+html[data-theme="dark"] .hero__orbit-track { stroke: rgba(147, 197, 253, .28); }
+html[data-theme="dark"] .hero__orbit-arc { stroke: rgba(147, 197, 253, .65); }
+html[data-theme="dark"] .hero__orbit-node { fill: #93c5fd; }
+html[data-theme="dark"] .hero__orbit-badge {
+  border-color: rgba(147, 197, 253, .30);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .35);
+}
+html[data-theme="dark"] .hero__mood-btn {
+  background: rgba(20, 31, 54, .9);
+  border-color: var(--color-border);
+  color: var(--color-text-muted);
+}
+html[data-theme="dark"] .hero__mood-btn:hover { color: #a9c8f2; border-color: #a9c8f2; }
+html[data-theme="dark"] .hero__social .social-link:hover {
+  color: #a9c8f2;
+  border-color: #a9c8f2;
+}
+
+
+/* ---------- Night polish: Awards / Certifications / Skills ----------
+   Dark-scoped only; day design untouched.
+   Fixes: skills cards kept a hard-coded white surface in night mode
+   (near-white category text on white, ~1.3:1); award year/icon and
+   cert date used --color-primary #2f5b96 on the dark card (~2.4:1);
+   hover borders/shadows/spotlight were day-blue and invisible at night. */
+html[data-theme="dark"] .achievement-card,
+html[data-theme="dark"] .cert-card,
+html[data-theme="dark"] .skills-grid__item {
+  background: rgba(24, 38, 64, .92);
+  border-color: #2e4468;
+}
+html.theme-ready[data-theme="dark"] .achievement-card,
+html.theme-ready[data-theme="dark"] .cert-card,
+html.theme-ready[data-theme="dark"] .skills-grid__item {
+  transition: background-color .35s ease, border-color .35s ease, color .35s ease,
+    transform .35s cubic-bezier(.22,.61,.36,1), box-shadow .35s ease;
+}
+html[data-theme="dark"] .achievement-card:hover,
+html[data-theme="dark"] .cert-card:hover,
+html[data-theme="dark"] .skills-grid__item:hover {
+  border-color: rgba(143, 184, 236, .45);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, .45);
+}
+html[data-theme="dark"] .achievement-card::after,
+html[data-theme="dark"] .cert-card::after,
+html[data-theme="dark"] .skills-grid__item::after {
+  background: radial-gradient(360px circle at var(--spotlight-x, 50%) var(--spotlight-y, 50%),
+    rgba(143, 184, 236, .10), transparent 65%);
+}
+/* Awards */
+html[data-theme="dark"] .achievement-card__icon { color: #9fc2f0; }
+html[data-theme="dark"] .achievement-card__year {
+  color: #c9dcf5;
+  background: rgba(143, 184, 236, .14);
+  border: 1px solid rgba(143, 184, 236, .28);
+}
+/* Certifications */
+html[data-theme="dark"] .cert-card__date { color: #9fc2f0; }
+html[data-theme="dark"] #certifications .btn--outline:hover {
+  color: #c9dcf5;
+  border-color: rgba(143, 184, 236, .55);
+  background: rgba(143, 184, 236, .10);
+}
+/* Skills */
+html[data-theme="dark"] .skill-chip {
+  color: #c9dcf5;
+  background: rgba(47, 91, 150, .22);
+  border-color: rgba(143, 184, 236, .28);
+}
+html[data-theme="dark"] .skill-chip:hover {
+  color: #ffffff;
+  background: #3a6cab;
+  border-color: rgba(143, 184, 236, .55);
+}
+/* Keyboard focus stays visible at night */
+html[data-theme="dark"] .achievement-card__link:focus-visible,
+html[data-theme="dark"] .cert-card__link:focus-visible,
+html[data-theme="dark"] #certifications .btn--outline:focus-visible {
+  outline: 2px solid #9fc2f0;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ---------- Night: contact / footer / forms polish ----------
+   Every rule is scoped to html[data-theme="dark"] so the day design
+   is byte-for-byte unaffected. Append to css/theme.css and bump
+   theme.css?v=4 -> v=5 in build.js (3 places) + regenerated pages. */
+
+
+/* Footer: generic dark `a` rule (0,1,2) beats .footer-link (0,1,0),
+   so footer links render bright #8fb8ec while copyright is muted.
+   Restore the day hierarchy: muted links, bright on hover/focus. */
+html[data-theme="dark"] .site-footer { border-top-color: var(--color-border); }
+html[data-theme="dark"] .site-footer .footer-link { color: var(--color-text-muted); }
+html[data-theme="dark"] .site-footer .footer-link:hover,
+html[data-theme="dark"] .site-footer .footer-link:focus-visible { color: #b9d4f7; }
+
+/* Visible keyboard focus (none exists for footer/contact links or
+   the submit button; input focus ring is day-blue at 15% alpha). */
+html[data-theme="dark"] .footer-link:focus-visible,
+html[data-theme="dark"] .contact-info a:focus-visible,
+html[data-theme="dark"] .contact-form .btn:focus-visible {
+  outline: 2px solid #8fb8ec;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Fields: border #27395c is 1.51:1 against the field bg — the field
+   boundary nearly vanishes at night. Lift border, add hover. */
+html[data-theme="dark"] .form-group input,
+html[data-theme="dark"] .form-group textarea {
+  border-color: #3d5785;
+  caret-color: #8fb8ec;
+}
+html[data-theme="dark"] .form-group input:hover,
+html[data-theme="dark"] .form-group textarea:hover { border-color: #4d6da3; }
+html[data-theme="dark"] .form-group input:focus,
+html[data-theme="dark"] .form-group textarea:focus {
+  border-color: #8fb8ec;
+  box-shadow: 0 0 0 3px rgba(143, 184, 236, .28);
+  background: #101d36;
+}
+html[data-theme="dark"] .form-group input.is-invalid,
+html[data-theme="dark"] .form-group textarea.is-invalid {
+  border-color: var(--color-error);
+  box-shadow: 0 0 0 3px rgba(248, 113, 113, .18);
+}
+html[data-theme="dark"] .form-group input::placeholder,
+html[data-theme="dark"] .form-group textarea::placeholder {
+  color: #7e93b5; /* 5.56:1 on #0f1a30 */
+  opacity: 1;
+}
+
+/* Chrome autofill paints a light background unless overridden. */
+html[data-theme="dark"] .form-group input:-webkit-autofill,
+html[data-theme="dark"] .form-group textarea:-webkit-autofill {
+  -webkit-text-fill-color: var(--color-text);
+  -webkit-box-shadow: 0 0 0 1000px #0f1a30 inset;
+  caret-color: #8fb8ec;
+  transition: background-color 9999s ease-in-out 0s;
+}
+
+/* Submit: keep white-on-primary (6.87:1, fine); disabled state only
+   drops opacity today — make the sending state read as inactive. */
+html[data-theme="dark"] .contact-form .btn--primary:disabled {
+  background: #24466e;
+  color: #c7d6ee;
+  box-shadow: none;
+}
+
+
+/* Project + open-source card polish (2026-12-15).
+   INTEGRATION: append to the END of css/theme.css (loaded last) and bump
+   theme.css?v= on index.html, pages/projects/, pages/open-source/ and any
+   other page linking it. Do not add a new stylesheet.
+   Day design is preserved: same colours, same desktop media height
+   (351px card / (12/7) = 205px), same padding. Changes are alignment,
+   framing consistency, hover/focus parity, and night-only contrast. */
+
+/* --- Alignment: pin links to the card bottom, like .opensource-card --- */
+.project-card {
+  position: relative; /* spotlight ::after was anchored only by the reveal
+                         transform; under reduced-motion it escaped the card */
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.project-card__body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+.project-card__links {
+  margin-top: auto;
+  padding-top: 1rem; /* replaces the old margin-top: 1rem spacing */
+}
+
+/* --- Image framing: one ratio at every width instead of fixed 205px --- */
+.project-card__media {
+  height: auto;
+  aspect-ratio: 12 / 7; /* = today's 205px on a 351px desktop card */
+  border-radius: calc(var(--radius) - 1px) calc(var(--radius) - 1px) 0 0;
+  /* was 14px against the card's 8px radius; overflow:hidden clipped it,
+     so this renders identically in day mode */
+  flex: none;
+}
+.project-card__img { object-position: 50% 50%; }
+/* Movie Ticket screenshot: title sits at the top edge and gets clipped
+   by the centre crop; bias the crop upward. */
+.project-card__img[src*="project-2"] { object-position: 50% 30%; }
+/* BMI image is a square logo (512x512), not a screenshot: cover-cropping
+   cuts the head and base off. Show it whole on its own white ground. */
+.project-card__img[src*="project-3"] {
+  object-fit: contain;
+  background: #fff;
+  padding: 0.75rem;
+  box-sizing: border-box;
+}
+.project-card:hover .project-card__img[src*="project-3"] { transform: none; }
+
+/* --- Hover: one restrained lift for both card types ---
+   Was: project -8px + 40px glow (futuristic.css), open-source -6px
+   (styles.css tail), image zoom 1.045 over 1.2s (theme.css) lagging
+   behind the 0.35-0.4s lift. Own navy, no extra colour. */
+@media (hover: hover) and (pointer: fine) {
+  .project-card:hover,
+  .opensource-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(44, 82, 130, 0.3);
+    box-shadow: 0 18px 40px rgba(26, 26, 46, 0.16);
+  }
+  .project-card__img {
+    transition: transform 0.6s cubic-bezier(0.22, 0.61, 0.36, 1), filter 0.6s ease;
+  }
+  .project-card:hover .project-card__img { transform: scale(1.04); }
+}
+/* Touch: no sticky lifted state after a tap. */
+@media (hover: none) {
+  .project-card:hover,
+  .opensource-card:hover { transform: none; }
+}
+/* Keyboard: same affordance as hover when tabbing through card links. */
+.project-card:focus-within,
+.opensource-card:focus-within {
+  border-color: rgba(44, 82, 130, 0.45);
+  box-shadow: 0 14px 34px rgba(26, 26, 46, 0.15);
+}
+.project-card a:focus-visible,
+.opensource-card a:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* --- Mobile framing bug fix (<=600px) ---
+   styles.css gives .project-card padding: 1.15rem at <=600px, which
+   insets the media inside a white frame and doubles with the body's
+   own 1.5rem padding. Desktop is full-bleed; make mobile match. */
+@media (max-width: 600px) {
+  .project-card { padding: 0; }
+  .project-card__body { padding: 1.15rem 1.25rem 1.25rem; }
+}
+
+/* --- Night only: contrast + shadow visibility ---
+   Chips/badge/pills kept their day colours on the dark card:
+   #2f5b96, #166534 and #92400e on #141f36 are all ~2.3:1. */
+html[data-theme="dark"] .project-card .chip,
+html[data-theme="dark"] .opensource-card__badge {
+  color: #a9c6ea;
+  background: rgba(143, 184, 236, 0.13);
+}
+html[data-theme="dark"] .opensource-card__merged-pill {
+  color: #7fd6a4;
+  background: rgba(34, 197, 94, 0.15);
+}
+html[data-theme="dark"] .opensource-card__stars-pill {
+  color: #f5c86b;
+  background: rgba(245, 158, 11, 0.16);
+}
+html[data-theme="dark"] .project-card__media {
+  background: linear-gradient(135deg, rgba(44, 82, 130, 0.35), rgba(20, 31, 54, 0.6));
+}
+html[data-theme="dark"] .project-card__img { filter: brightness(0.94); }
+html[data-theme="dark"] .project-card:hover .project-card__img { filter: brightness(1); }
+@media (hover: hover) and (pointer: fine) {
+  html[data-theme="dark"] .project-card:hover,
+  html[data-theme="dark"] .opensource-card:hover {
+    border-color: #35507e;
+    box-shadow: 0 18px 42px rgba(0, 0, 0, 0.55);
+  }
+}
+html[data-theme="dark"] .project-card:focus-within,
+html[data-theme="dark"] .opensource-card:focus-within {
+  border-color: #4a6ea6;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.5);
+}
+html[data-theme="dark"] .project-card a:focus-visible,
+html[data-theme="dark"] .opensource-card a:focus-visible {
+  outline-color: #8fb8ec;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-card:hover,
+  .opensource-card:hover,
+  .project-card:hover .project-card__img { transform: none; }
+}
+
+.project-detail__media img[src*="project-3"] { object-fit: contain; background: #fff; }
+
+/* A11Y patch — APPEND to css/theme.css (loaded last). No day redesign:
+   only focus visibility + dark-token text/focus + dot contrast/target.
+   Bump theme.css?v= in build.js + index.html when integrating. */
+
+/* 1. Global visible focus (none existed; links/buttons relied on UA default) */
+:focus-visible { outline: 3px solid var(--color-primary); outline-offset: 2px; }
+html[data-theme="dark"] :focus-visible { outline-color: #8fb8ec; } /* 8.88:1 on bg, 8.00 on alt */
+/* Campus card removed outline; teal ring was 2.36-2.49:1 in day (fail 3:1) */
+.campus-card:focus-visible { outline: 3px solid #0f766e; outline-offset: 2px; } /* 5.47 on white */
+html[data-theme="dark"] .campus-card:focus-visible { outline-color: #2dd4bf; }
+/* Form: outline:none + faint ring (~1.3:1); keep border change, add real outline */
+.form-group input:focus-visible, .form-group textarea:focus-visible {
+  outline: 3px solid var(--color-primary); outline-offset: 1px;
+}
+html[data-theme="dark"] .form-group input:focus-visible,
+html[data-theme="dark"] .form-group textarea:focus-visible { outline-color: #8fb8ec; }
+
+/* 2. Dark primary token is a BUTTON bg (white on #2f5b96 = 6.87:1 OK) but is
+      reused as text/focus everywhere (2.39-2.65:1 FAIL). Lighten token for
+      text/focus/borders, pin the white-text backgrounds to the dark blue. */
+html[data-theme="dark"] {
+  --color-primary: #8fb8ec;        /* text/focus: 8.88 bg / 8.00 alt */
+  --color-primary-hover: #b9d4f7;  /* 12.00 bg */
+  --color-error: #fca5a5;          /* was 3.00 on alt -> 8.65 */
+  --color-success: #6ee7b7;        /* was 2.44 on alt -> 10.77 */
+}
+html[data-theme="dark"] .btn--primary,
+html[data-theme="dark"] .campus-filter-btn.is-active { background: #2f5b96; border-color: #2f5b96; color: #fff; }
+html[data-theme="dark"] .btn--primary:hover { background: #3a6cab; color: #fff; } /* white 5.4:1 */
+/* NOTE for integrator: check futuristic.css:92,718,927 background:var(--color-primary)
+   decorative fills — they become lighter blue in dark; pin to #2f5b96 if too bright. */
+
+/* 3. Day teal text #0d9488 = 3.55-3.74:1 (fail normal text) -> #0f766e 5.19-5.47 */
+.testimonial-card__email, .testimonial-card__profile,
+.testimonial-card__name--link:hover { color: #0f766e; }
+html[data-theme="dark"] .testimonial-card__email,
+html[data-theme="dark"] .testimonial-card__profile { color: #2dd4bf; } /* night teal was 4.39, now ~9 */
+
+/* 4. Dots: testi inactive #cbd5e1 = 1.41-1.48:1 day (fail 3:1) + 9px target.
+      Keep visual size, grow hit area to 24px (WCAG 2.5.8 AA). */
+.testi-dot { background: #64748b; width: 24px; height: 24px; background-clip: content-box; padding: 7px 0; }
+.testi-dot.is-active { width: 40px; background: #0f766e; background-clip: content-box; }
+html[data-theme="dark"] .testi-dot { background: #94a3b8; background-clip: content-box; }
+html[data-theme="dark"] .testi-dot.is-active { background: #2dd4bf; background-clip: content-box; }
+/* Campus dash dots already 24x24 hit area, active #2dd4bf on dark pill 9.73:1 — no change. */
+
+/* 5. Toggle target 40px -> 44px (AAA 2.5.5; AA 2.5.8 already met) */
+.theme-toggle { width: 2.75rem; height: 2.75rem; }
+
+/* White-text fills stay on the deep blue after the dark primary token
+   was lightened for text/focus contrast. */
+html[data-theme="dark"] .hero__mood-btn.is-active,
+html[data-theme="dark"] .filter-pill.is-active {
+  background: #2f5b96; border-color: #2f5b96; color: #fff;
+}
+html[data-theme="dark"] .campus-filter-btn {
+  background: rgba(20, 31, 54, .88); color: var(--color-text-muted);
+}
+html[data-theme="dark"] .campus-filter-btn:hover { color: #c9dcf5; border-color: rgba(143, 184, 236, .55); }
+html[data-theme="dark"] .campus-filter-btn.is-active { background: #2f5b96; border-color: #2f5b96; color: #fff; }

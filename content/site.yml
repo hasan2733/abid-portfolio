@@ -217,6 +217,24 @@ university_life:
       image: ./assets/images/profile-placeholder.jpg
       position: 50% 42%
       featured: true
+    - title: SEU Computer Club Monthly Contest 1
+      category: Contests
+      date: 7 March 2025
+      location: Southeast University, Bangladesh
+      caption: >-
+        Competing with my team at the SEU Computer Club Monthly Contest 1 —
+        balloons, laptops, and problem solving together. Click to see all photos.
+      image: ./assets/images/university/seu-computer-club-monthly-contest-1-1.jpg
+      gallery:
+        - ./assets/images/university/seu-computer-club-monthly-contest-1-1.jpg
+        - ./assets/images/university/seu-computer-club-monthly-contest-1-2.jpg
+        - ./assets/images/university/seu-computer-club-monthly-contest-1-3.jpg
+      gallery_captions:
+        - Our team outside with our contest balloons after the SEU Computer Club Monthly Contest 1.
+        - At our desk in the contest room — balloons up, laptops open, ready to solve.
+        - Team selfie during the contest, with the other teams solving behind us.
+      position: 50% 50%
+      featured: true
     - title: ICPC Preliminary 2024 — Honorable Mention
       category: Contests
       date: 9 November 2024
@@ -233,6 +251,13 @@ university_life:
         - ./assets/images/university/icpc-preliminary-2024-3.jpg
         - ./assets/images/university/icpc-preliminary-2024-2.jpg
         - ./assets/images/university/icpc-preliminary-2024-1.jpg
+      gallery_captions:
+        - Solving together at our workstation during the ICPC Online Preliminary Contest 2024.
+        - Certificate of Achievement — Honorable Mention, ICPC Online Preliminary Contest 2024.
+        - Inside the contest lab at Southeast University during the preliminary round.
+        - Our team together at the ICPC Preliminary 2024, representing Southeast University.
+        - With our coach after the contest — Honorable Mention for Southeast University.
+        - The Southeast University contingent at the ICPC Online Preliminary Contest 2024.
       position: 50% 50%
       featured: false
 certifications:
