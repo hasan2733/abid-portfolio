@@ -2,25 +2,34 @@
 const KEY="abid-portfolio:resume-builder:v1";
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]));
 const arr=v=>Array.isArray(v)?v:[];
+const RICH_SUMMARY="Computer Science and Engineering undergraduate at Southeast University with a strong foundation in Data Structures & Algorithms, OOP, databases, and core CS fundamentals. Hands-on experience building AI/ML models (ANN, CNN, RNN/LSTM), full-stack web applications, and open-source software, including merged contributions to large public projects. Currently deepening expertise in deep learning, computer vision, and cloud computing, with a long-term goal of contributing to applied AI research and research-driven, real-world software.";
+function bullets(detail,meta,kind){
+ const d=String(detail||"").trim(); if(!d) return [];
+ const out=[d.endsWith(".")?d:d+"."];
+ if(kind==="Projects"&&meta) out.push(`Built with ${meta}; designed with a focus on clean structure, usability, and maintainable code.`);
+ if(kind==="Open Source") out.push("Contributed through reviewed pull requests, following the project's contribution guidelines, tests, and maintainer feedback.");
+ if(kind==="Achievements") out.push("Recognised for consistent academic performance and active participation in university and technical activities.");
+ return out;
+}
 function suggestions(state){
  const s=state.site||{}, out=[];
- arr(state.projects).slice(0,12).forEach((p,i)=>out.push({id:"proj:"+ (p.slug||p.title||i),group:"Projects",title:p.title||p.slug,detail:p.description||p.summary||"",meta:(p.tech||p.tags||[]).join?.(", ")||p.tech||"",score:100-i*4,reason:i<5?"Featured / recent portfolio project":"Portfolio project"}));
- arr(s.open_source).slice(0,15).forEach((o,i)=>out.push({id:"oss:"+(o.project||i),group:"Open Source",title:o.project,detail:o.summary||o.description||"",meta:`${o.merged_count||""} merged PRs`,score:96-i*3,reason:"Merged open-source work"}));
+ arr(state.projects).slice(0,12).forEach((p,i)=>out.push({id:"proj:"+ (p.slug||p.title||i),group:"Projects",title:p.title||p.slug,detail:p.description||p.summary||"",meta:(p.tech||p.tags||[]).join?.(", ")||p.tech||"",bullets:bullets(p.description||p.summary,(p.tech||p.tags||[]).join?.(", ")||p.tech,"Projects"),score:100-i*4,reason:i<5?"Featured / recent portfolio project":"Portfolio project"}));
+ arr(s.open_source).slice(0,15).forEach((o,i)=>out.push({id:"oss:"+(o.project||i),group:"Open Source",title:o.project,detail:o.summary||o.description||"",meta:`${o.merged_count||""} merged PRs`,bullets:bullets(o.summary||o.description,"","Open Source"),score:96-i*3,reason:"Merged open-source work"}));
  arr(s.certifications).slice(0,18).forEach((c,i)=>out.push({id:"cert:"+(c.title||i),group:"Certifications",title:c.title,detail:c.platform||"",meta:c.date||"",score:80-i*2,reason:"Recent certification"}));
- arr(s.achievements).forEach((a,i)=>out.push({id:"ach:"+(a.title||i),group:"Achievements",title:a.title,detail:a.description||"",meta:a.year||"",score:90-i*3,reason:"Portfolio achievement"}));
+ arr(s.achievements).forEach((a,i)=>out.push({id:"ach:"+(a.title||i),group:"Achievements",title:a.title,detail:a.description||"",meta:a.year||"",bullets:bullets(a.description,"","Achievements"),score:90-i*3,reason:"Portfolio achievement"}));
  arr(s.skills).forEach((k,i)=>out.push({id:"skill:"+(k.category||i),group:"Skills",title:k.category,detail:k.items||"",meta:"",score:88-i,reason:"Skill category"}));
  return out;
 }
 function defaults(state){
  const s=state.site||{}, sug=suggestions(state);
  const picked={}; sug.forEach(x=>{ if((x.group==="Projects"&&x.score>=84)||(x.group==="Open Source"&&x.score>=78)||x.group==="Skills"||(x.group==="Achievements"&&x.score>=84)||(x.group==="Certifications"&&x.score>=70)) picked[x.id]=true; });
- return {template:"classic",density:100,autoMode:"suggest",name:s.hero_title||"Abid Hasan",role:s.hero_role||"",email:s.social?.email||s.contact?.email||"",summary:s.hero_tagline||"",picked,updatedAt:null};
+ return {template:"classic",density:100,autoMode:"suggest",name:s.hero_title||"Abid Hasan",role:s.hero_role||"",email:s.social?.email||s.contact?.email||"",summary:RICH_SUMMARY,picked,updatedAt:null};
 }
 function load(state){ try{const d=JSON.parse(localStorage.getItem(KEY)); if(d&&d.picked) return {...defaults(state),...d};}catch{} return defaults(state); }
 function sheet(state,d){
  const s=state.site||{}, sug=suggestions(state).filter(x=>d.picked[x.id]);
  const by=g=>sug.filter(x=>x.group===g);
- const sec=(t,items)=>items.length?`<section><h2>${t}</h2>${items.map(x=>`<div class="rb-item"><div class="rb-row"><strong>${esc(x.title)}</strong><span>${esc(x.meta)}</span></div>${x.detail?`<p>${esc(x.detail)}</p>`:""}</div>`).join("")}</section>`:"";
+ const sec=(t,items)=>items.length?`<section><h2>${t}</h2>${items.map(x=>`<div class="rb-item"><div class="rb-row"><strong>${esc(x.title)}</strong><span>${esc(x.meta)}</span></div>${x.bullets?.length?`<ul>${x.bullets.map(b=>`<li>${esc(b)}</li>`).join("")}</ul>`:(x.detail?`<p>${esc(x.detail)}</p>`:"")}</div>`).join("")}</section>`:"";
  const edu=arr(s.education).slice(0,1).map(e=>`<div class="rb-item"><div class="rb-row"><strong>${esc(e.degree)}</strong><span>${esc(e.dates)}</span></div><p>${esc(e.school)}${arr(e.details).length?" — "+esc(e.details.join(" · ")):""}</p></div>`).join("");
  return `<article class="rb-sheet rb-${esc(d.template)}" style="font-size:${10.5*d.density/100}pt">
  <header><h1>${esc(d.name)}</h1><p class="rb-role">${esc(d.role)}</p><p class="rb-contact">${esc(d.email)} · abidhasan27.me · github.com/hasan2733 · linkedin.com/in/abidhasan720</p></header>
