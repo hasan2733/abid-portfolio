@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>(function(){try{var t=localStorage.getItem("abid-theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
   <title>Projects — Abid Hasan | AI/ML &amp; Software Development, Bangladesh</title>
   <meta name="description" content="Software, AI/ML, web, mobile, and embedded engineering projects built by Abid Hasan, Computer Science student at Southeast University, Bangladesh.">
   <meta name="author" content="Abid Hasan">
@@ -15,6 +16,9 @@
   <meta property="og:url" content="https://abidhasan27.me/pages/projects/index.html">
   <meta property="og:image" content="https://abidhasan27.me/assets/images/profile-placeholder.jpg">
   <meta property="og:image:alt" content="Abid Hasan software projects">
+  <meta property="og:locale" content="en_US">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0d1526">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Projects — Abid Hasan | AI/ML &amp; Software Development, Bangladesh">
   <meta name="twitter:description" content="Software, AI/ML, web, mobile, and embedded engineering projects built by Abid Hasan, Computer Science student at Southeast University, Bangladesh.">
@@ -24,10 +28,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <noscript><link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet"></noscript>
-  <link rel="stylesheet" href="../../css/styles.css?v=28">
+  <link rel="stylesheet" href="../../css/styles.css?v=31">
   <link rel="stylesheet" href="../../css/gradients.css">
   <link rel="stylesheet" href="../../css/animations.css?v=2">
-  <link rel="stylesheet" href="../../css/futuristic.css?v=10">
+  <link rel="stylesheet" href="../../css/futuristic.css?v=11">
+  <link rel="stylesheet" href="../../css/theme.css?v=7">
   <style id="theme-vars">:root { --color-primary: #2c5282; --color-primary-hover: #213e62; --color-accent-bright: #2563eb; }</style>
   <script type="application/ld+json" id="structured-data">
 {
@@ -40,7 +45,7 @@
       "url": "https://abidhasan27.me/",
       "image": "https://abidhasan27.me/assets/images/profile-placeholder.jpg",
       "jobTitle": "Computer Science Student at Southeast University · AI/ML & Open-Source Contributor",
-      "description": "Portfolio of Abid Hasan, a Computer Science and Engineering (CSE) student at Southeast University in Bangladesh specializing in AI/ML, Deep Learning, software development, and open-source contribution.",
+      "description": "Abid Hasan, CSE student at Southeast University, Bangladesh — AI/ML, deep learning, software development and open-source contributor.",
       "identifier": {
         "@type": "PropertyValue",
         "propertyID": "ICPCID",
@@ -56,10 +61,6 @@
           "addressLocality": "Dhaka",
           "addressCountry": "BD"
         }
-      },
-      "alumniOf": {
-        "@type": "CollegeOrUniversity",
-        "name": "Southeast University"
       },
       "homeLocation": {
         "@type": "Country",
@@ -92,7 +93,8 @@
       "sameAs": [
         "https://github.com/hasan2733",
         "https://www.linkedin.com/in/abidhasan720",
-        "https://icpc.global/ICPCID/FPYY32E6NOGV"
+        "https://icpc.global/ICPCID/FPYY32E6NOGV",
+        "https://learnwithabid.tech/"
       ]
     },
     {
@@ -119,6 +121,7 @@
   <header class="site-header" id="top">
     <nav class="nav container" aria-label="Main navigation">
       <a class="nav__logo" href="../../">Abid Hasan</a>
+      <button class="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to night mode" title="Night mode"><span class="theme-toggle__icon" aria-hidden="true">🌙</span></button>
       <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu">
         <span class="nav__toggle-bar"></span>
         <span class="nav__toggle-bar"></span>
@@ -152,7 +155,7 @@
         <div class="projects-grid">
       <article class="project-card project-card--has-bg reveal reveal-delay-1">
         <div class="project-card__media">
-          <img class="project-card__img" src="../../assets/images/projects/panic-support.svg" alt="Panic Support Website software project screenshot" width="640" height="380" loading="lazy" decoding="async">
+          <img class="project-card__img" src="../../assets/images/projects/panic-support.svg" alt="Panic Support Website project illustration" width="640" height="380" loading="lazy" decoding="async">
         </div>
         <div class="project-card__body">
           <h2 class="project-card__title"><a href="./2026-04-01-panic-support-website.html">Panic Support Website</a></h2>
@@ -167,7 +170,7 @@
       </article>
       <article class="project-card project-card--has-bg reveal reveal-delay-2">
         <div class="project-card__media">
-          <img class="project-card__img" src="/assets/images/uploads/screenshot-from-2026-11-06-23-44-57.png" alt="SafeTrail software project screenshot" width="640" height="380" loading="lazy" decoding="async">
+          <picture class="responsive-picture"><source srcset="/assets/images/uploads/screenshot-from-2026-11-06-23-44-57.webp" type="image/webp"><img class="project-card__img" src="/assets/images/uploads/screenshot-from-2026-11-06-23-44-57.png" alt="SafeTrail software project screenshot" width="640" height="380" loading="lazy" decoding="async"></picture>
         </div>
         <div class="project-card__body">
           <h2 class="project-card__title"><a href="./2026-11-06-safetrail.html">SafeTrail</a></h2>
@@ -182,7 +185,7 @@
       </article>
       <article class="project-card project-card--has-bg reveal reveal-delay-3">
         <div class="project-card__media">
-          <img class="project-card__img" src="../../assets/images/projects/ai-ml.svg" alt="Artificial Intelligence &amp; ML software project screenshot" width="640" height="380" loading="lazy" decoding="async">
+          <img class="project-card__img" src="../../assets/images/projects/ai-ml.svg" alt="Artificial Intelligence &amp; ML project illustration" width="640" height="380" loading="lazy" decoding="async">
         </div>
         <div class="project-card__body">
           <h2 class="project-card__title"><a href="./2026-12-10-artificial-intelligence.html">Artificial Intelligence &amp; ML</a></h2>
@@ -197,7 +200,7 @@
       </article>
       <article class="project-card project-card--has-bg reveal reveal-delay-4">
         <div class="project-card__media">
-          <img class="project-card__img" src="../../assets/images/projects/project-3.png" alt="BMI &amp; BMR Calculator and Tracker software project screenshot" width="640" height="380" loading="lazy" decoding="async">
+          <picture class="responsive-picture"><source srcset="../../assets/images/projects/project-3.webp" type="image/webp"><img class="project-card__img" src="../../assets/images/projects/project-3.png" alt="BMI &amp; BMR Calculator and Tracker software project screenshot" width="640" height="380" loading="lazy" decoding="async"></picture>
         </div>
         <div class="project-card__body">
           <h2 class="project-card__title"><a href="./2024-06-10-bmi-bmr.html">BMI &amp; BMR Calculator and Tracker</a></h2>
@@ -212,7 +215,7 @@
       </article>
       <article class="project-card project-card--has-bg reveal reveal-delay-4">
         <div class="project-card__media">
-          <img class="project-card__img" src="../../assets/images/projects/project-2.png" alt="Movie Ticket Booking System software project screenshot" width="640" height="380" loading="lazy" decoding="async">
+          <picture class="responsive-picture"><source srcset="../../assets/images/projects/project-2.webp" type="image/webp"><img class="project-card__img" src="../../assets/images/projects/project-2.png" alt="Movie Ticket Booking System software project screenshot" width="640" height="380" loading="lazy" decoding="async"></picture>
         </div>
         <div class="project-card__body">
           <h2 class="project-card__title"><a href="./2023-08-20-movie-ticket.html">Movie Ticket Booking System</a></h2>
@@ -227,7 +230,7 @@
       </article>
       <article class="project-card project-card--has-bg reveal reveal-delay-4">
         <div class="project-card__media">
-          <img class="project-card__img" src="../../assets/images/projects/findit.svg" alt="FindIt — Lost &amp; Found Web App software project screenshot" width="640" height="380" loading="lazy" decoding="async">
+          <img class="project-card__img" src="../../assets/images/projects/findit.svg" alt="FindIt — Lost &amp; Found Web App project illustration" width="640" height="380" loading="lazy" decoding="async">
         </div>
         <div class="project-card__body">
           <h2 class="project-card__title"><a href="./2026-12-10-findit.html">FindIt — Lost &amp; Found Web App</a></h2>
@@ -242,7 +245,7 @@
       </article>
       <article class="project-card project-card--has-bg reveal reveal-delay-4">
         <div class="project-card__media">
-          <img class="project-card__img" src="../../assets/images/projects/project-1.png" alt="Portfolio Website software project screenshot" width="640" height="380" loading="lazy" decoding="async">
+          <picture class="responsive-picture"><source srcset="../../assets/images/projects/project-1.webp" type="image/webp"><img class="project-card__img" src="../../assets/images/projects/project-1.png" alt="Portfolio Website software project screenshot" width="640" height="380" loading="lazy" decoding="async"></picture>
         </div>
         <div class="project-card__body">
           <h2 class="project-card__title"><a href="./2024-01-15-portfolio-website.html">Portfolio Website</a></h2>
@@ -257,7 +260,7 @@
       </article>
       <article class="project-card project-card--has-bg reveal reveal-delay-4">
         <div class="project-card__media">
-          <img class="project-card__img" src="../../assets/images/projects/cse-resources.svg" alt="CSE Course Resources Hub software project screenshot" width="640" height="380" loading="lazy" decoding="async">
+          <img class="project-card__img" src="../../assets/images/projects/cse-resources.svg" alt="CSE Course Resources Hub project illustration" width="640" height="380" loading="lazy" decoding="async">
         </div>
         <div class="project-card__body">
           <h2 class="project-card__title"><a href="./2025-07-11-cse-course-resources.html">CSE Course Resources Hub</a></h2>
@@ -272,7 +275,7 @@
       </article>
       <article class="project-card project-card--has-bg reveal reveal-delay-4">
         <div class="project-card__media">
-          <img class="project-card__img" src="../../assets/images/projects/networking-lab.svg" alt="Java TCP Networking Protocol software project screenshot" width="640" height="380" loading="lazy" decoding="async">
+          <img class="project-card__img" src="../../assets/images/projects/networking-lab.svg" alt="Java TCP Networking Protocol project illustration" width="640" height="380" loading="lazy" decoding="async">
         </div>
         <div class="project-card__body">
           <h2 class="project-card__title"><a href="./2026-12-10-networking-lab.html">Java TCP Networking Protocol</a></h2>
@@ -287,7 +290,7 @@
       </article>
       <article class="project-card project-card--has-bg reveal reveal-delay-4">
         <div class="project-card__media">
-          <img class="project-card__img" src="../../assets/images/projects/snake-game.svg" alt="Snake Game (C &amp; Web Edition) software project screenshot" width="640" height="380" loading="lazy" decoding="async">
+          <img class="project-card__img" src="../../assets/images/projects/snake-game.svg" alt="Snake Game (C &amp; Web Edition) project illustration" width="640" height="380" loading="lazy" decoding="async">
         </div>
         <div class="project-card__body">
           <h2 class="project-card__title"><a href="./2026-12-10-snake-game.html">Snake Game (C &amp; Web Edition)</a></h2>
@@ -302,7 +305,7 @@
       </article>
       <article class="project-card project-card--has-bg reveal reveal-delay-4">
         <div class="project-card__media">
-          <img class="project-card__img" src="../../assets/images/projects/graphics-lab.svg" alt="Computer Graphics &amp; Animation software project screenshot" width="640" height="380" loading="lazy" decoding="async">
+          <img class="project-card__img" src="../../assets/images/projects/graphics-lab.svg" alt="Computer Graphics &amp; Animation project illustration" width="640" height="380" loading="lazy" decoding="async">
         </div>
         <div class="project-card__body">
           <h2 class="project-card__title"><a href="./2026-12-01-computer-graphics.html">Computer Graphics &amp; Animation</a></h2>
@@ -317,7 +320,7 @@
       </article>
       <article class="project-card project-card--has-bg reveal reveal-delay-4">
         <div class="project-card__media">
-          <img class="project-card__img" src="../../assets/images/projects/microprocessor.svg" alt="8086 Smart Super Shop Billing System software project screenshot" width="640" height="380" loading="lazy" decoding="async">
+          <img class="project-card__img" src="../../assets/images/projects/microprocessor.svg" alt="8086 Smart Super Shop Billing System project illustration" width="640" height="380" loading="lazy" decoding="async">
         </div>
         <div class="project-card__body">
           <h2 class="project-card__title"><a href="./2026-12-10-microprocessor-shop.html">8086 Smart Super Shop Billing System</a></h2>
@@ -335,7 +338,7 @@
   </main>
   <footer class="site-footer">
     <div class="container site-footer__inner">
-      <p>&copy; <span id="year"></span> Abid Hasan. All rights reserved.</p>
+      <p>&copy; <span id="year">2026</span> Abid Hasan. All rights reserved.</p>
       <div class="site-footer__links">
         <a href="../../" class="footer-link">Portfolio Home</a>
         <a href="../projects/index.html" class="footer-link">Projects</a>
@@ -348,8 +351,9 @@
       </div>
     </div>
   </footer>
-  <script defer src="../../js/main.js"></script>
-  <script defer src="../../js/animations.js?v=9"></script>
-  <script defer src="../../js/particles.js?v=6"></script>
+  <script defer src="../../js/theme.js?v=4"></script>
+  <script defer src="../../js/main.js?v=1"></script>
+  <script defer src="../../js/animations.js?v=11"></script>
+  <script defer src="../../js/particles.js?v=8"></script>
 </body>
 </html>

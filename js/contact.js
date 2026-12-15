@@ -26,7 +26,7 @@
 
   function clearErrors() {
     Object.values(fields).forEach(function (field) {
-      if (field.input) field.input.classList.remove("is-invalid");
+      if (field.input) { field.input.classList.remove("is-invalid"); field.input.setAttribute("aria-invalid", "false"); }
       if (field.error) field.error.textContent = "";
     });
     if (formStatus) {
@@ -37,7 +37,7 @@
 
   function setFieldError(key, message) {
     const field = fields[key];
-    if (field?.input) field.input.classList.add("is-invalid");
+    if (field?.input) { field.input.classList.add("is-invalid"); field.input.setAttribute("aria-invalid", "true"); }
     if (field?.error) field.error.textContent = message;
   }
 
@@ -100,7 +100,10 @@
   form.addEventListener("submit", function (e) {
     e.preventDefault();
   
-    if (!validateClient()) return;
+    if (!validateClient()) {
+      form.querySelector('[aria-invalid="true"]')?.focus();
+      return;
+    }
   
     setLoading(true);
   
@@ -111,6 +114,7 @@
   Object.values(fields).forEach(function (field) {
     field.input?.addEventListener("input", function () {
       field.input.classList.remove("is-invalid");
+      field.input.setAttribute("aria-invalid", "false");
       if (field.error) field.error.textContent = "";
     });
   });

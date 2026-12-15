@@ -643,3 +643,38 @@ html[data-theme="dark"] .back-to-top {
   .gradient-orb { animation: none; will-change: auto; }
   .hero-particles { will-change: auto; }
 }
+
+/* Projects visual alignment — append to css/theme.css, bump theme.css?v= */
+@media (min-width: 641px) {
+  .project-card__title { min-height: 2.5em; }
+  .project-card__desc { min-height: 4.2em; }
+  .project-card .chip-list { min-height: 3.4rem; align-content: flex-start; }
+}
+.project-card__links {
+  border-top: 1px solid var(--color-border);
+  gap: 0.35rem 1.1rem;
+}
+html[data-theme="dark"] .project-card__links { border-top-color: rgba(143,184,236,.18); }
+.project-card__img[src$=".svg"] { object-fit: cover; }
+
+
+/* Testimonials residual fixes — append to css/theme.css, cache-bust bump.
+   Day design/colours unchanged. */
+.testi-viewport { touch-action: pan-y; }
+.testi-nav:focus-visible { outline: 3px solid #0d9488; outline-offset: 2px; }
+html[data-theme="dark"] .testi-nav:focus-visible { outline-color: #2dd4bf; }
+@media (max-width: 1099px) {
+  .testi-prev { left: 4px; } .testi-next { right: 4px; }
+}
+@media (max-width: 640px) {
+  .testi-track > .testimonial-card { min-height: 300px; padding: 1.25rem; }
+  .testi-nav { width: 44px; height: 44px; }
+}
+
+
+/* append css/styles.css, bump cache-bust */
+.contact-info__links a,.contact-info__email a{display:inline-flex;align-items:center;min-height:44px;overflow-wrap:anywhere}
+.site-footer{padding-bottom:calc(2rem + env(safe-area-inset-bottom))}
+@media(max-width:640px){.site-footer__inner{justify-content:center;text-align:center}.site-footer__links{justify-content:center}}
+.form-group input::placeholder,.form-group textarea::placeholder{color:#5b6b82;opacity:1}
+

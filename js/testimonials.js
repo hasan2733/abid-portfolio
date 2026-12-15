@@ -99,4 +99,23 @@
   root.addEventListener("focusout", function () { paused = false; start(); });
   root.addEventListener("touchstart", function () { paused = true; }, { passive: true });
   root.addEventListener("touchend", function () { paused = false; start(); }, { passive: true });
+  root.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowLeft") { nudge(-1); }
+    else if (e.key === "ArrowRight") { nudge(1); }
+  });
+  // Touch swipe: drag horizontally to move the marquee, vertical scroll
+  // still works via touch-action: pan-y in theme.css.
+  var dragX = null, dragOffset = 0;
+  viewport.addEventListener("pointerdown", function (e) {
+    if (e.pointerType !== "touch") return;
+    dragX = e.clientX; dragOffset = offset; paused = true;
+  }, { passive: true });
+  viewport.addEventListener("pointermove", function (e) {
+    if (dragX === null || setWidth <= 0) return;
+    offset = ((dragOffset - (e.clientX - dragX)) % setWidth + setWidth) % setWidth;
+    start();
+  }, { passive: true });
+  function endDrag() { if (dragX !== null) { dragX = null; paused = false; start(); } }
+  viewport.addEventListener("pointerup", endDrag, { passive: true });
+  viewport.addEventListener("pointercancel", endDrag, { passive: true });
 })();
