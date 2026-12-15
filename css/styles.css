@@ -1735,6 +1735,29 @@ ul {
 .campus-card__img--fade { position: absolute; inset: 0; opacity: 0; transition: opacity 1.6s ease; pointer-events: none; }
 .campus-card__img--fade.is-visible { opacity: 1; }
 
+/* Clickable dash indicators (---) under the gallery photo: jump to a photo */
+.campus-card__dots {
+  position: absolute; z-index: 3; left: 50%; bottom: 0.55rem;
+  transform: translateX(-50%);
+  display: flex; align-items: center; gap: 2px;
+  padding: 1px 7px; border-radius: 999px;
+  background: rgba(6,24,32,0.55);
+}
+.campus-card__dot {
+  display: grid; place-items: center;
+  width: 24px; height: 24px; cursor: pointer;
+}
+.campus-card__dot::before {
+  content: ""; width: 15px; height: 3px; border-radius: 999px;
+  background: rgba(255,255,255,0.55);
+  transition: background 0.3s ease, width 0.3s ease;
+}
+.campus-card__dot:hover::before { background: rgba(255,255,255,0.9); }
+.campus-card__dot.is-active::before { width: 22px; background: #2dd4bf; }
+@media (prefers-reduced-motion: reduce) {
+  .campus-card__img--fade, .campus-card__caption, .campus-card__dot::before { transition: none; }
+}
+
 .campus-card__badge {
   position: absolute; z-index: 2; top: 0.8rem; left: 0.8rem;
   padding: 0.28rem 0.65rem; border-radius: 999px;

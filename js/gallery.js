@@ -240,10 +240,15 @@
   applyFilter(activeCategory);
 })();
 
-/* Slow crossfade: gallery cards gently cycle their photos (demo-style),
-   staggered per card; pauses on hover/focus, hidden tab, reduced motion. */
+/* Slow crossfade: gallery cards gently cycle their photos every 7.5s
+   (demo-style), staggered per card; pauses on hover/focus, hidden tab,
+   open lightbox and filtered-out cards. Clickable dash indicators under
+   the photo jump straight to that photo (caption stays in sync) and
+   restart the timer. Reduced motion: no auto-cycle, dashes still work. */
 (function crossfade() {
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var INTERVAL = 7500;
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var lightbox = document.getElementById("campus-lightbox");
   document.querySelectorAll(".campus-card[data-gallery]").forEach(function (card, ci) {
     var photos = card.dataset.gallery.split("|").filter(Boolean);
     var media = card.querySelector(".campus-card__media");
@@ -256,28 +261,76 @@
     media.appendChild(fade);
     var captions = card.dataset.galleryCaptions ? card.dataset.galleryCaptions.split("|") : [];
     var captionEl = card.querySelector(".campus-card__caption");
-    var idx = 0, paused = false;
+
+    /* Dash indicators (---) under the photo. Spans, not buttons: the card
+       itself is a <button>, so nested buttons would be invalid HTML.
+       Keyboard users get the same photos via the lightbox arrows. */
+    var dotsWrap = document.createElement("span");
+    dotsWrap.className = "campus-card__dots";
+    dotsWrap.setAttribute("aria-hidden", "true");
+    var dots = photos.map(function (_, i) {
+      var dot = document.createElement("span");
+      dot.className = "campus-card__dot" + (i === 0 ? " is-active" : "");
+      dot.title = "Photo " + (i + 1) + " of " + photos.length;
+      dot.addEventListener("click", function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        show(i);
+        schedule(INTERVAL);
+      });
+      dotsWrap.appendChild(dot);
+      return dot;
+    });
+    media.appendChild(dotsWrap);
+
+    var idx = 0, paused = false, timer = null, token = 0;
     card.addEventListener("mouseenter", function () { paused = true; });
     card.addEventListener("mouseleave", function () { paused = false; });
     card.addEventListener("focus", function () { paused = true; });
     card.addEventListener("blur", function () { paused = false; });
-    setTimeout(function () {
-      setInterval(function () {
-        if (paused || document.hidden || card.classList.contains("is-filtered-out")) return;
-        idx = (idx + 1) % photos.length;
-        fade.src = photos[idx];
-        fade.onload = function () {
-          fade.classList.add("is-visible");
-          if (captionEl && captions[idx]) {
-            captionEl.classList.add("is-fading");
-            setTimeout(function () {
-              captionEl.textContent = captions[idx];
-              captionEl.classList.remove("is-fading");
-            }, 380);
-          }
-          setTimeout(function () { base.src = photos[idx]; fade.classList.remove("is-visible"); }, 1700);
-        };
-      }, 4500);
-    }, ci * 1400);
+
+    function show(next) {
+      idx = ((next % photos.length) + photos.length) % photos.length;
+      var my = ++token;
+      dots.forEach(function (dot, i) {
+        dot.classList.toggle("is-active", i === idx);
+      });
+      function reveal() {
+        if (my !== token) return;
+        fade.classList.add("is-visible");
+        if (captionEl && captions[idx]) {
+          captionEl.classList.add("is-fading");
+          setTimeout(function () {
+            if (my !== token) return;
+            captionEl.textContent = captions[idx];
+            captionEl.classList.remove("is-fading");
+          }, reduced ? 0 : 380);
+        }
+        setTimeout(function () {
+          if (my !== token) return;
+          base.src = photos[idx];
+          fade.classList.remove("is-visible");
+        }, reduced ? 0 : 1700);
+      }
+      fade.onload = reveal;
+      fade.src = photos[idx];
+      if (fade.complete && fade.naturalWidth) reveal();
+    }
+
+    function schedule(delay) {
+      if (reduced) return;
+      if (timer) clearTimeout(timer);
+      timer = setTimeout(tick, delay);
+    }
+    function tick() {
+      if (paused || document.hidden || card.classList.contains("is-filtered-out") ||
+          (lightbox && !lightbox.hidden)) {
+        schedule(1200);
+        return;
+      }
+      show(idx + 1);
+      schedule(INTERVAL);
+    }
+    schedule(INTERVAL + ci * 900);
   });
 })();
