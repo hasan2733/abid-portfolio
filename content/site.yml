@@ -171,7 +171,7 @@ university_life:
       location: Southeast University, Bangladesh
       caption: >-
         Competing with my team SEU Dynamites at the ICPC Preliminary 2026 —
-        solving together in the contest lab. Click to see all photos.
+        solving together in the contest lab.
       image: ./assets/images/university/icpc-preliminary-2026-1.jpg
       gallery:
         - ./assets/images/university/icpc-preliminary-2026-1.jpg
@@ -197,14 +197,14 @@ university_life:
       location: Southeast University, Bangladesh
       caption: >-
         Competing with my team SEU Hotasha at the ICPC Preliminary 2025 —
-        solving together in the contest lab. Click to see all photos.
+        solving together in the contest lab.
       image: ./assets/images/university/icpc-preliminary-2025-2.jpg
       gallery:
         - ./assets/images/university/icpc-preliminary-2025-2.jpg
         - ./assets/images/university/icpc-preliminary-2025-3.jpg
         - ./assets/images/university/icpc-preliminary-2025-1.jpg
       gallery_captions:
-        - Deep concentration, problem sheet analysis, and collaborative debugging — SEU Hotasha locked in during the ICPC Preliminary 2025.
+        - SEU Hotasha heads-down at our workstation, debugging together during the ICPC Preliminary 2025.
         - Stuck on a tricky problem — thinking through the logic and edge cases together before the next submission.
         - Team SEU Hotasha together at the ICPC Preliminary 2025, representing Southeast University.
       position: 50% 50%
@@ -223,7 +223,7 @@ university_life:
       location: Southeast University, Bangladesh
       caption: >-
         Competing with my team at the SEU Computer Club Monthly Contest 1 —
-        balloons, laptops, and problem solving together. Click to see all photos.
+        balloons, laptops, and problem solving together.
       image: ./assets/images/university/seu-computer-club-monthly-contest-1-1.jpg
       gallery:
         - ./assets/images/university/seu-computer-club-monthly-contest-1-1.jpg
@@ -242,7 +242,7 @@ university_life:
       caption: >-
         Certificate of Achievement: Honorable Mention in the ICPC Online Preliminary Contest
         (3 October – 9 November 2024), representing Southeast University, Bangladesh — with my
-        team and coach. Click to see the certificate and all photos.
+        team and coach.
       image: ./assets/images/university/icpc-preliminary-2024-solving.jpg
       gallery:
         - ./assets/images/university/icpc-preliminary-2024-solving.jpg

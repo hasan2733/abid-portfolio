@@ -561,3 +561,85 @@ html[data-theme="dark"] .campus-filter-btn {
 }
 html[data-theme="dark"] .campus-filter-btn:hover { color: #c9dcf5; border-color: rgba(143, 184, 236, .55); }
 html[data-theme="dark"] .campus-filter-btn.is-active { background: #2f5b96; border-color: #2f5b96; color: #fff; }
+
+/* Day/night + mobile QA residuals: blog night surface, 44px lightbox
+   close, campus/testimonial mobile fit, safe-area back-to-top. */
+/* P1 Blog post night: .blog-post keeps rgba(255,255,255,.82) surface
+   (blog.css has no dark rules) — bright slab, light text unreadable. */
+html[data-theme="dark"] .blog-post {
+  background: rgba(20, 31, 54, .92);
+  border-color: var(--color-border);
+}
+html[data-theme="dark"] .blog-post__cover { background: rgba(143, 184, 236, .06); }
+html[data-theme="dark"] .blog-post__content code {
+  background: rgba(143, 184, 236, .12);
+  border-color: rgba(143, 184, 236, .25);
+}
+html[data-theme="dark"] .blog-post__content pre code { background: transparent; border: 0; }
+html[data-theme="dark"] .blog-post__content blockquote { background: rgba(143, 184, 236, .07); }
+html[data-theme="dark"] .blog-post__content th { background: rgba(143, 184, 236, .10); }
+html[data-theme="dark"] .blog-card__badge,
+html[data-theme="dark"] .blog-post__badge { background: rgba(143, 184, 236, .14); }
+
+/* P1 Lightbox close is 2.35rem (37.6px); nav was raised to 44px, close wasn't. */
+@media (max-width: 768px) {
+  .campus-lightbox__close { width: 44px; height: 44px; }
+  /* Campus head: title + prev/next squeeze at 320-390px, no wrap. */
+  .campus-head { flex-wrap: wrap; align-items: center; }
+  .campus-controls { padding-bottom: 0; }
+  /* Testimonial side nav sits -6px outside; on narrow screens it clips
+     against the viewport edge and covers card text. Pull inside. */
+  .testi-prev { left: 2px; }
+  .testi-next { right: 2px; }
+  .testi-nav { width: 44px; height: 44px; }
+  /* Back-to-top: clear the home-indicator / gesture bar. */
+  .back-to-top {
+    right: max(1rem, env(safe-area-inset-right));
+    bottom: max(1rem, env(safe-area-inset-bottom));
+  }
+  /* Heatmap scrolls with no cue; fade the right edge like a swipe rail. */
+  .gh-heatmap-scroll {
+    -webkit-mask-image: linear-gradient(90deg, #000 92%, transparent);
+    mask-image: linear-gradient(90deg, #000 92%, transparent);
+  }
+}
+
+/* P2 Night back-to-top keeps day white surface. */
+html[data-theme="dark"] .back-to-top {
+  background: rgba(20, 31, 54, .92);
+  border-color: var(--color-border);
+  color: #8fb8ec;
+}
+
+/* P2 Landscape phones: campus card 78dvh leaves caption cramped when
+   dvh is short; cap by width-driven height instead. */
+@media (max-height: 500px) and (orientation: landscape) {
+  .campus-card { height: min(440px, 92dvh); }
+  .campus-lightbox__media-wrap, .campus-lightbox__img { max-height: 58dvh; }
+}
+
+/* Perf/smooth: cheaper orbs; no backdrop sampling on touch scroll. */
+/* Cheaper orbs everywhere: 80px blur on 300-480px fixed layers is the
+   single most expensive paint on the page. */
+.gradient-orb { filter: blur(48px); }
+
+@media (pointer: coarse), (max-width: 768px) {
+  /* No backdrop sampling while scrolling on touch devices.
+     These are the classes that actually carry backdrop-filter. */
+  .site-header,
+  .hero__card,
+  .card-surface,
+  .contact-form,
+  .gh-panel,
+  .gh-stat-card,
+  .opensource-card,
+  .section--alt,
+  .testimonial-card,
+  .nav__menu {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  /* Static orbs on touch: grid drift + particles already give motion. */
+  .gradient-orb { animation: none; will-change: auto; }
+  .hero-particles { will-change: auto; }
+}
