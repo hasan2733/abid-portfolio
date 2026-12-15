@@ -677,3 +677,46 @@ html[data-theme="dark"] .testi-nav:focus-visible { outline-color: #2dd4bf; }
 @media(max-width:640px){.site-footer__inner{justify-content:center;text-align:center}.site-footer__links{justify-content:center}}
 .form-group input::placeholder,.form-group textarea::placeholder{color:#5b6b82;opacity:1}
 
+
+/* ---------- Uniform immediate reveal ----------
+   Scroll reveal used to hide every .reveal element (opacity 0,
+   translateY) and un-hide each one when an IntersectionObserver
+   fired, so while scrolling some blocks appeared early and others
+   late depending on their size/position, with reveal-delay classes
+   and nested parent/child reveals adding more unevenness.
+   Content is now in its final, original-design state from first
+   paint: no hidden state, no stagger, no delay, nothing to trigger
+   while scrolling. Only hover/theme transitions remain. */
+.reveal,
+.reveal.is-visible {
+  opacity: 1 !important;
+  transform: translateY(0) !important;
+  filter: none !important;
+  transition: background-color .35s ease, border-color .35s ease,
+    color .35s ease, box-shadow .35s ease, transform .25s ease !important;
+  transition-delay: 0s !important;
+  animation-delay: 0s !important;
+}
+.reveal-delay-1, .reveal-delay-2, .reveal-delay-3, .reveal-delay-4 {
+  transition-delay: 0s !important;
+  animation-delay: 0s !important;
+}
+.achievement-card .achievement-card__icon { animation-delay: 0s !important; }
+/* Keep the original card hover lift (the old .reveal.is-visible
+   !important transform silently cancelled it). */
+.project-card.reveal:hover, .opensource-card.reveal:hover,
+.cert-card.reveal:hover { transform: translateY(-6px) !important; }
+.achievement-card.reveal:hover { transform: translateY(-5px) !important; }
+@media (hover: none) {
+  .project-card.reveal:hover, .opensource-card.reveal:hover,
+  .cert-card.reveal:hover, .achievement-card.reveal:hover {
+    transform: translateY(0) !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal, .reveal.is-visible { transition: none !important; }
+  .project-card.reveal:hover, .opensource-card.reveal:hover,
+  .cert-card.reveal:hover, .achievement-card.reveal:hover {
+    transform: translateY(0) !important;
+  }
+}

@@ -695,6 +695,11 @@
     return;
   }
 
+  // Uniform immediate reveal: everything is visible from the start,
+  // so scrolling never triggers early/late pop-ins. The observer
+  // below is kept only as a no-op safety net for late-added nodes.
+  reveals.forEach(function (el) { el.classList.add("is-visible"); });
+
   const observer = new IntersectionObserver(
     function (entries) {
       entries.forEach(function (entry) {
@@ -737,10 +742,8 @@
       function (entries) {
         entries.forEach(function (entry) {
           if (!entry.isIntersecting) return;
-          entry.target.querySelectorAll(".skill-chip").forEach(function (chip, idx) {
-            setTimeout(function () {
-              chip.classList.add("is-pulsed");
-            }, idx * 60);
+          entry.target.querySelectorAll(".skill-chip").forEach(function (chip) {
+            chip.classList.add("is-pulsed");
           });
           chipObserver.unobserve(entry.target);
         });
