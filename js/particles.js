@@ -20,7 +20,7 @@
   if (!ctx) return;
 
   const isMobile = window.matchMedia("(max-width: 768px)").matches;
-  const count = isMobile ? 28 : 54;
+  const count = isMobile ? 24 : 44;
   const linkDist = isMobile ? 115 : 150;
   const pointerLinkDist = isMobile ? 130 : 175;
   const maxSignals = isMobile ? 3 : 6;
@@ -35,7 +35,7 @@
   function resize() {
     const container = canvas.parentElement || hero;
     const rect = container.getBoundingClientRect();
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
     logicalW = rect.width;
     logicalH = rect.height;
     canvas.width = logicalW * dpr;
@@ -60,15 +60,18 @@
     }
   }
 
+  let heroRect = null;
+  hero.addEventListener("pointerenter", function () { heroRect = canvas.getBoundingClientRect(); });
   hero.addEventListener("pointermove", function (e) {
-    const rect = canvas.getBoundingClientRect();
-    pointer.x = e.clientX - rect.left;
-    pointer.y = e.clientY - rect.top;
+    if (!heroRect) heroRect = canvas.getBoundingClientRect();
+    pointer.x = e.clientX - heroRect.left;
+    pointer.y = e.clientY - heroRect.top;
     pointer.active = true;
-  });
+  }, { passive: true });
 
   hero.addEventListener("pointerleave", function () {
     pointer.active = false;
+    heroRect = null;
   });
 
   window.addEventListener("abid:photo-pulse", function (e) {
@@ -102,7 +105,11 @@
     signals.push({ a: i, b: j, t: 0, speed: 0.025 + Math.random() * 0.02 });
   }
 
+  let heroVisible = true;
+  let rafId = 0;
   function tick() {
+    rafId = 0;
+    if (!heroVisible || document.hidden) return;
     ctx.clearRect(0, 0, logicalW, logicalH);
 
     for (let k = ripples.length - 1; k >= 0; k--) {
@@ -182,8 +189,9 @@
         const q = particles[j];
         const dx = p.x - q.x;
         const dy = p.y - q.y;
-        const dist = Math.sqrt(dx * dx + dy * dy);
-        if (dist < linkDist) {
+        const distSq = dx * dx + dy * dy;
+        if (distSq < linkDist * linkDist) {
+          const dist = Math.sqrt(distSq);
           ctx.beginPath();
           ctx.moveTo(p.x, p.y);
           ctx.lineTo(q.x, q.y);
@@ -221,12 +229,22 @@
       ctx.fill();
     }
 
-    requestAnimationFrame(tick);
+    rafId = requestAnimationFrame(tick);
   }
+  function startParticles() {
+    if (!rafId && heroVisible && !document.hidden) rafId = requestAnimationFrame(tick);
+  }
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (entries) {
+      heroVisible = entries[0].isIntersecting;
+      startParticles();
+    }, { rootMargin: "80px" }).observe(hero);
+  }
+  document.addEventListener("visibilitychange", startParticles);
 
   resize();
   initParticles();
-  requestAnimationFrame(tick);
+  startParticles();
 
   let resizeTimer;
   window.addEventListener(

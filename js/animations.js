@@ -346,6 +346,9 @@
         }
       } else {
         ctx.clearRect(0, 0, width, height);
+        // Real-photo view: nothing to animate. A click switches to cartoon
+        // and the pointer/observer paths restart the loop via startLoop.
+        return;
       }
 
       rafId = requestAnimationFrame(loop);
@@ -353,6 +356,9 @@
 
     resizeCanvas();
     window.addEventListener("resize", resizeCanvas, { passive: true });
+    wrap.addEventListener("click", function () {
+      if (!rafId && heroVisible) rafId = requestAnimationFrame(loop);
+    });
     rafId = requestAnimationFrame(loop);
   }
 
@@ -561,11 +567,19 @@
       ".hero__card, .project-card, .achievement-card, .cert-card, .skills-grid__item, .testimonial-card, .education-card--large, .blog-card, .campus-card, .opensource-card";
 
     document.querySelectorAll(selector).forEach(function (card) {
+      let rect = null, raf = 0, lastEvent = null;
+      card.addEventListener("pointerenter", function () { rect = card.getBoundingClientRect(); });
       card.addEventListener("pointermove", function (e) {
-        const rect = card.getBoundingClientRect();
-        card.style.setProperty("--spotlight-x", e.clientX - rect.left + "px");
-        card.style.setProperty("--spotlight-y", e.clientY - rect.top + "px");
-      });
+        lastEvent = e;
+        if (raf) return;
+        raf = requestAnimationFrame(function () {
+          raf = 0;
+          if (!rect) rect = card.getBoundingClientRect();
+          card.style.setProperty("--spotlight-x", lastEvent.clientX - rect.left + "px");
+          card.style.setProperty("--spotlight-y", lastEvent.clientY - rect.top + "px");
+        });
+      }, { passive: true });
+      card.addEventListener("pointerleave", function () { rect = null; });
     });
   }
 
@@ -605,9 +619,13 @@
 
     document.body.appendChild(backToTop);
 
+    let scrollable = 0;
+    function measureScrollable() {
+      scrollable = document.documentElement.scrollHeight - window.innerHeight;
+    }
+    measureScrollable();
+    window.addEventListener("load", measureScrollable, { once: true });
     function updateScroll() {
-      const scrollable =
-        document.documentElement.scrollHeight - window.innerHeight;
       const ratio =
         scrollable > 0 ? Math.min(1, Math.max(0, window.scrollY / scrollable)) : 0;
 
@@ -625,8 +643,12 @@
       backToTop.classList.toggle("is-visible", window.scrollY > 360);
     }
 
-    window.addEventListener("scroll", updateScroll, { passive: true });
-    window.addEventListener("resize", updateScroll, { passive: true });
+    let scrollRaf = 0;
+    window.addEventListener("scroll", function () {
+      if (scrollRaf) return;
+      scrollRaf = requestAnimationFrame(function () { scrollRaf = 0; updateScroll(); });
+    }, { passive: true });
+    window.addEventListener("resize", function () { measureScrollable(); updateScroll(); }, { passive: true });
     updateScroll();
   }
 
@@ -687,15 +709,6 @@
   });
 
   revealVisibleFallback();
-  let revealScrollPending = false;
-  window.addEventListener("scroll", function () {
-    if (revealScrollPending) return;
-    revealScrollPending = true;
-    window.requestAnimationFrame(function () {
-      revealScrollPending = false;
-      revealVisibleFallback();
-    });
-  }, { passive: true });
   window.addEventListener("resize", revealVisibleFallback, { passive: true });
   window.addEventListener("load", revealVisibleFallback, { once: true });
 

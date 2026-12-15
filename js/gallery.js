@@ -215,15 +215,35 @@
     track.addEventListener("focusin", function () { hold(60000); });
     track.addEventListener("focusout", function () { hold(1000); });
 
+    // Cached: measuring every card on every frame forced layout each tick.
+    var cachedLoop = null;
     function loopWidth() {
-      // Width of one full set of visible original cards (incl. gaps).
-      return visibleCards().reduce(function (sum, card) {
-        return sum + card.getBoundingClientRect().width + 18;
-      }, 0);
+      if (cachedLoop === null) {
+        cachedLoop = visibleCards().reduce(function (sum, card) {
+          return sum + card.getBoundingClientRect().width + 18;
+        }, 0);
+      }
+      return cachedLoop;
     }
+    section.querySelectorAll("[data-filter]").forEach(function (btn) {
+      btn.addEventListener("click", function () { cachedLoop = null; });
+    });
+    var loopResizeTimer;
+    window.addEventListener("resize", function () {
+      clearTimeout(loopResizeTimer);
+      loopResizeTimer = setTimeout(function () { cachedLoop = null; }, 150);
+    }, { passive: true });
 
+    var sectionVisible = true;
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (entries) {
+        sectionVisible = entries[0].isIntersecting;
+        last = null;
+      }, { rootMargin: "100px" }).observe(section);
+    }
     function step(now) {
       requestAnimationFrame(step);
+      if (!sectionVisible) { last = null; return; }
       if (last === null) { last = now; return; }
       var dt = Math.min(now - last, 100) / 1000;
       last = now;

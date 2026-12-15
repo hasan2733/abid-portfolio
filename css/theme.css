@@ -84,7 +84,6 @@ html[data-theme="dark"] .hero__photo-frame {
   box-shadow: 0 24px 60px rgba(0,0,0,.55), 0 0 0 6px rgba(20,31,54,.8), 0 0 0 7px var(--color-border);
 }
 html[data-theme="dark"] .hero__orbit-badge { background: rgba(20,31,54,.9); color: var(--color-text); }
-html[data-theme="dark"] .bg-gradient { opacity: .5; }
 html[data-theme="dark"] img { filter: brightness(.96); }
 html[data-theme="dark"] .project-card:hover .project-card__img,
 html[data-theme="dark"] .campus-card:hover .campus-card__img { filter: brightness(1.02); }
@@ -94,3 +93,54 @@ html[data-theme="dark"] .campus-card:hover .campus-card__img { filter: brightnes
 }
 
 .nav{gap:.35rem}.nav__menu{min-width:0}@media(max-width:1200px){.nav__link{padding-inline:.45rem!important;font-size:.92rem}}
+
+/* ---------- Smooth flow (visual design unchanged) ----------
+   The old background animated background-position on two 200%-sized
+   layers plus a background-position grid drift: a full-screen repaint
+   every frame, which reads as stutter while scrolling. Same look,
+   compositor-only motion: static gradient, grid drifts by transform. */
+.bg-gradient__layer,
+.bg-gradient__layer--secondary { animation: none; }
+.bg-gradient::after {
+  inset: -40px;
+  animation: gridDriftSmooth 28s linear infinite;
+  will-change: transform;
+}
+@keyframes gridDriftSmooth {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(40px, 40px, 0); }
+}
+.gradient-orb { will-change: transform; }
+.hero-particles { will-change: transform; }
+.cursor-dot, .cursor-ring { will-change: transform; }
+.testi-track { will-change: transform; }
+.campus-track { scroll-behavior: auto; }
+@media (prefers-reduced-motion: reduce) {
+  .bg-gradient::after { animation: none; will-change: auto; }
+  .gradient-orb, .hero-particles, .testi-track { will-change: auto; }
+}
+
+/* ---------- Night background: visible subtle grid ----------
+   Day grid lines are dark blue at 8% — invisible on navy, and the light
+   gradient layers washed the night background grey. Night gets its own
+   deep-navy layers and light-blue grid lines, still subtle. */
+html[data-theme="dark"] .bg-gradient { opacity: 1; background: #0d1526; }
+html[data-theme="dark"] .bg-gradient__layer {
+  background: linear-gradient(135deg, #0d1526 0%, #101c33 45%, #0c1424 100%);
+}
+html[data-theme="dark"] .bg-gradient__layer--secondary {
+  background: linear-gradient(225deg, rgba(59,130,246,.10) 0%, rgba(13,21,38,0) 45%, rgba(45,212,191,.05) 100%);
+  mix-blend-mode: normal;
+}
+html[data-theme="dark"] .bg-gradient::after {
+  background-image:
+    linear-gradient(rgba(147, 197, 253, 0.13) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(147, 197, 253, 0.13) 1px, transparent 1px);
+  background-size: 40px 40px;
+  mask-image: radial-gradient(ellipse 95% 85% at 50% 30%, black 25%, transparent 92%);
+}
+html[data-theme="dark"] .gradient-orb { opacity: .28; }
+html[data-theme="dark"] .hero.section::before {
+  background: linear-gradient(180deg, rgba(13,21,38,.25) 0%, rgba(13,21,38,0) 100%);
+}
+html[data-theme="dark"] .section--alt { background: rgba(16, 28, 51, .55); }
