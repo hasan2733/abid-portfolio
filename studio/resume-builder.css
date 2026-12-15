@@ -1,3 +1,56 @@
-.rb-wrap{max-width:1280px;margin:auto}.rb-head{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}.rb-actions{display:flex;gap:.5rem;flex-wrap:wrap;align-items:start}.rb-grid{display:grid;grid-template-columns:minmax(320px,460px) 1fr;gap:1rem;align-items:start}.rb-editor{display:grid;gap:1rem}.rb-editor label{display:grid;gap:.35rem;margin:.6rem 0;font-weight:600}.rb-editor input,.rb-editor textarea,.rb-editor select{width:100%;padding:.6rem;border:1px solid #cbd5e1;border-radius:8px;font:inherit}.rb-templates{display:flex;gap:.45rem;flex-wrap:wrap}.rb-tpl{padding:.55rem .8rem;border:1px solid #cbd5e1;background:#fff;border-radius:999px;text-transform:capitalize;cursor:pointer;min-height:44px}.rb-tpl.is-active{background:#2c5282;color:#fff}.rb-sug{display:flex!important;grid-template-columns:none;gap:.6rem;align-items:start;padding:.55rem;border:1px solid #e2e8f0;border-radius:10px}.rb-sug input{width:auto;margin-top:.25rem}.rb-sug em{color:#64748b;font-style:normal;font-size:.78rem}.rb-sug small{display:block;color:#475569;font-weight:400;margin-top:.2rem}.rb-preview{position:sticky;top:1rem}.rb-fitbar{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:.6rem;font-weight:700}.rb-sheet{background:#fff;color:#111;width:794px;max-width:100%;min-height:1123px;margin:auto;padding:48px 54px;box-shadow:0 10px 35px rgba(15,23,42,.18);font-family:"Latin Modern Roman",Georgia,"Times New Roman",serif;line-height:1.35}.rb-sheet header{text-align:center;border-bottom:1.5px solid #111;padding-bottom:.6rem}.rb-sheet h1{margin:0;font-size:2em;letter-spacing:.02em}.rb-role{margin:.25rem 0;font-style:italic}.rb-contact{margin:0;font-size:.86em}.rb-sheet h2{font-size:1.05em;text-transform:uppercase;letter-spacing:.06em;border-bottom:.7px solid #94a3b8;margin:1em 0 .45em;padding-bottom:.15em}.rb-sheet p{margin:.2em 0}.rb-row{display:flex;justify-content:space-between;gap:1rem}.rb-item{margin:.45em 0}.rb-modern{font-family:Inter,system-ui,sans-serif}.rb-modern header{text-align:left;border-bottom:4px solid #2c5282}.rb-modern h2{color:#2c5282;border-color:#2c5282}.rb-academic h1{font-variant:small-caps}.rb-compact{line-height:1.22;padding:36px 42px}.rb-minimal{font-family:Inter,system-ui,sans-serif;padding:64px}.rb-minimal header{text-align:left;border:0}.rb-minimal h2{border:0;color:#475569}
-@media(max-width:960px){.rb-grid{grid-template-columns:1fr}.rb-preview{position:static;order:-1}.rb-sheet{padding:28px 24px;min-height:auto}.rb-editor input,.rb-editor textarea,.rb-editor select{font-size:16px}}
-@media print{@page{size:A4;margin:0}body *{visibility:hidden}.rb-sheet,.rb-sheet *{visibility:visible}.rb-sheet{position:absolute;inset:0;width:210mm;min-height:297mm;max-width:none;box-shadow:none;margin:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+/* Resume Builder — two-column editor/preview, no overlap at any width.
+   The Studio shell caps .studio-main at 1040px; a 440px editor + A4 sheet
+   cannot fit in that, so widen the shell only while this tab is mounted. */
+.studio-main:has(.rb-wrap){max-width:1560px}
+.rb-wrap{width:100%;max-width:1500px;margin:0 auto;min-width:0}
+.rb-wrap *{box-sizing:border-box}
+.rb-head{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.rb-head>div{min-width:0}
+.rb-actions{display:flex;gap:.5rem;flex-wrap:wrap;align-items:flex-start}
+.rb-grid{display:grid;grid-template-columns:minmax(320px,440px) minmax(0,1fr);gap:1rem;align-items:start}
+.rb-editor{display:grid;gap:1rem;min-width:0}
+.rb-editor .panel{min-width:0;margin-bottom:0}
+.rb-editor label{display:grid;gap:.35rem;margin:.6rem 0;font-weight:600;min-width:0}
+.rb-editor input,.rb-editor textarea,.rb-editor select{width:100%;max-width:100%;min-width:0;padding:.6rem;border:1px solid #cbd5e1;border-radius:8px;font:inherit}
+.rb-templates{display:flex;gap:.45rem;flex-wrap:wrap}
+.rb-tpl{padding:.55rem .8rem;border:1px solid #cbd5e1;background:#fff;border-radius:999px;text-transform:capitalize;cursor:pointer;min-height:44px}
+.rb-tpl.is-active{background:#2c5282;color:#fff}
+.rb-sug{display:flex!important;gap:.6rem;align-items:flex-start;padding:.55rem;border:1px solid #e2e8f0;border-radius:10px;min-width:0}
+.rb-sug input{width:auto;flex:0 0 auto;margin-top:.25rem}
+.rb-sug>span{min-width:0;overflow-wrap:anywhere}
+.rb-sug em{color:#64748b;font-style:normal;font-size:.78rem}
+.rb-sug small{display:block;color:#475569;font-weight:400;margin-top:.2rem}
+.rb-preview{position:sticky;top:1rem;min-width:0}
+.rb-preview .panel{margin-top:1rem}
+.rb-fitbar{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:.6rem;font-weight:700}
+#rb-sheet{min-width:0}
+.rb-sheet{background:#fff;color:#111;width:min(794px,100%);min-height:min(1123px,141.4vw);margin:0 auto;padding:clamp(24px,4vw,48px) clamp(20px,4.5vw,54px);box-shadow:0 10px 35px rgba(15,23,42,.18);font-family:"Latin Modern Roman",Georgia,"Times New Roman",serif;line-height:1.35;overflow-wrap:break-word}
+.rb-sheet header{text-align:center;border-bottom:1.5px solid #111;padding-bottom:.6rem}
+.rb-sheet h1{margin:0;font-size:2em;letter-spacing:.02em}
+.rb-role{margin:.25rem 0;font-style:italic}
+.rb-contact{margin:0;font-size:.86em;overflow-wrap:anywhere}
+.rb-sheet h2{font-size:1.05em;text-transform:uppercase;letter-spacing:.06em;border-bottom:.7px solid #94a3b8;margin:1em 0 .45em;padding-bottom:.15em}
+.rb-sheet p{margin:.2em 0}
+.rb-row{display:flex;justify-content:space-between;gap:.5rem 1rem;flex-wrap:wrap}
+.rb-item{margin:.45em 0}
+.rb-modern{font-family:Inter,system-ui,sans-serif}
+.rb-modern header{text-align:left;border-bottom:4px solid #2c5282}
+.rb-modern h2{color:#2c5282;border-color:#2c5282}
+.rb-academic h1{font-variant:small-caps}
+.rb-compact{line-height:1.22;padding:36px 42px}
+.rb-minimal{font-family:Inter,system-ui,sans-serif;padding:clamp(28px,5vw,64px)}
+.rb-minimal header{text-align:left;border:0}
+.rb-minimal h2{border:0;color:#475569}
+/* Stack before the two columns get cramped: editor first, preview below. */
+@media(max-width:1360px){
+  .rb-grid{grid-template-columns:minmax(0,1fr)}
+  .rb-preview{position:static}
+  .rb-sheet{min-height:0}
+}
+@media(max-width:640px){
+  .rb-sheet{padding:24px 18px}
+  .rb-compact{padding:22px 18px}
+  .rb-editor input,.rb-editor textarea,.rb-editor select{font-size:16px}
+  .rb-actions .btn{flex:1 1 auto}
+}
+@media print{@page{size:A4;margin:0}body *{visibility:hidden}.rb-sheet,.rb-sheet *{visibility:visible}.rb-sheet{position:absolute;inset:0;width:210mm;min-height:297mm;max-width:none;box-shadow:none;margin:0;padding:48px 54px;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
