@@ -773,6 +773,21 @@ function updateHeroSection(content, resumeContent, html, siteUrl) {
     /href="\.\/css\/styles\.css\?v=\d+"/,
     'href="./css/styles.css?v=30"'
   );
+  if (!result.includes('css/theme.css')) {
+    result = result.replace(
+      /(<link rel="stylesheet" href="\.\/css\/futuristic\.css[^>]*>)/,
+      '$1\n  <link rel="stylesheet" href="./css/theme.css?v=1">'
+    );
+  }
+  if (!result.includes("abid-theme")) {
+    result = result.replace(/<head>/, '<head>\n  <script>(function(){try{var t=localStorage.getItem("abid-theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>');
+  }
+  if (!result.includes('js/theme.js')) {
+    result = result.replace(
+      /(<script defer src="\.\/js\/main\.js"><\/script>)/,
+      '<script defer src="./js/theme.js?v=1"></script>\n  $1'
+    );
+  }
 
   const theme = content.theme || {};
   const defaultView = theme.portrait_default_view === 'cartoon' ? 'cartoon' : 'real';
@@ -1413,6 +1428,7 @@ function buildPortfolio() {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>(function(){try{var t=localStorage.getItem("abid-theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
   ${seoMetaHtml}
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1422,7 +1438,8 @@ function buildPortfolio() {
   <link rel="stylesheet" href="../../css/styles.css?v=30">
   <link rel="stylesheet" href="../../css/gradients.css">
   <link rel="stylesheet" href="../../css/animations.css?v=2">
-  <link rel="stylesheet" href="../../css/futuristic.css?v=10">${includeBlogCss ? '\n  <link rel="stylesheet" href="../../css/blog.css?v=4">' : ''}
+  <link rel="stylesheet" href="../../css/futuristic.css?v=10">
+  <link rel="stylesheet" href="../../css/theme.css?v=1">${includeBlogCss ? '\n  <link rel="stylesheet" href="../../css/blog.css?v=4">' : ''}
   <style id="theme-vars">${themeCss}</style>
   <script type="application/ld+json" id="structured-data">\n${jsonLd}\n  </script>
 </head>
@@ -1440,6 +1457,7 @@ function buildPortfolio() {
     ${mainHtml}
   </main>
   ${renderSubpageFooter()}
+  <script defer src="../../js/theme.js?v=1"></script>
   <script defer src="../../js/main.js"></script>
   <script defer src="../../js/animations.js?v=9"></script>
   <script defer src="../../js/particles.js?v=6"></script>

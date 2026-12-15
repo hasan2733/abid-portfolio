@@ -1,0 +1,131 @@
+/* Day / night theme + image presentation polish.
+   Loaded last so it can restyle surfaces without touching layout CSS. */
+
+:root { color-scheme: light; }
+html[data-theme="dark"] { color-scheme: dark; }
+
+/* Smooth theme change, but never animate on first paint. */
+html.theme-ready body,
+html.theme-ready .site-header,
+html.theme-ready .card-surface,
+html.theme-ready .section--alt,
+html.theme-ready .hero__card,
+html.theme-ready .testimonial-card,
+html.theme-ready .project-card,
+html.theme-ready .campus-card,
+html.theme-ready .site-footer {
+  transition: background-color .35s ease, border-color .35s ease, color .35s ease;
+}
+
+/* ---------- Toggle button ---------- */
+.theme-toggle {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 2.5rem; height: 2.5rem; margin-left: .35rem; flex: none;
+  border-radius: 999px; border: 1px solid var(--color-border);
+  background: var(--color-bg-alt); color: var(--color-text);
+  cursor: pointer; font-size: 1.05rem; line-height: 1;
+  transition: transform .25s ease, background-color .25s ease, border-color .25s ease;
+}
+.theme-toggle:hover { transform: translateY(-1px) rotate(12deg); border-color: var(--color-primary); }
+.theme-toggle:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+.theme-toggle__icon { display: block; transition: transform .4s ease; }
+html[data-theme="dark"] .theme-toggle__icon { transform: rotate(360deg); }
+
+/* ---------- Image presentation ---------- */
+.project-card__media, .campus-card__media, .blog-card__media {
+  position: relative; overflow: hidden; border-radius: 14px 14px 0 0;
+  background: linear-gradient(135deg, rgba(44,82,130,.14), rgba(37,99,235,.06));
+}
+.project-card__img, .campus-card__img, .blog-card__img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform 1.2s cubic-bezier(.22,.61,.36,1), filter .6s ease;
+}
+.project-card:hover .project-card__img,
+.campus-card:hover .campus-card__img,
+.blog-card:hover .blog-card__img { transform: scale(1.045); }
+.project-card__media::after, .campus-card__media::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(180deg, transparent 62%, rgba(13,21,38,.28));
+  opacity: .55; transition: opacity .4s ease;
+}
+.project-card:hover .project-card__media::after,
+.campus-card:hover .campus-card__media::after { opacity: .25; }
+
+/* Photo counter pill on gallery cards (e.g. 2 / 7). */
+.campus-card__counter {
+  position: absolute; top: .65rem; right: .65rem; z-index: 3;
+  padding: .18rem .6rem; border-radius: 999px;
+  background: rgba(13,21,38,.62); color: #fff;
+  font-size: .72rem; font-weight: 600; letter-spacing: .06em;
+  backdrop-filter: blur(6px); pointer-events: none;
+}
+
+/* Hero portrait: stronger framed presentation, floating badges stay. */
+.hero__photo-frame {
+  box-shadow: 0 24px 60px rgba(44,82,130,.28), 0 0 0 6px rgba(255,255,255,.65), 0 0 0 7px var(--color-border);
+}
+.hero__orbit-badge { backdrop-filter: blur(8px); box-shadow: var(--shadow-md); }
+.testimonial-card__photo { box-shadow: 0 0 0 3px var(--color-bg-alt), 0 0 0 5px var(--color-border); }
+
+/* ---------- Night ---------- */
+html[data-theme="dark"] {
+  --color-bg: #0d1526;
+  --color-bg-alt: #141f36;
+  --color-text: #e9eff8;
+  --color-text-muted: #a9b8cf;
+  --color-accent: #c7d6ee;
+  --color-accent-hover: #ffffff;
+  --color-border: #27395c;
+  --color-primary: #2f5b96;
+  --color-primary-hover: #3a6cab;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,.4);
+  --shadow-md: 0 4px 20px rgba(0,0,0,.45);
+  --shadow-lg: 0 12px 40px rgba(0,0,0,.5);
+  --shadow-xl: 0 20px 50px rgba(0,0,0,.55);
+}
+html[data-theme="dark"] body { background: var(--color-bg); }
+html[data-theme="dark"] a { color: #8fb8ec; }
+html[data-theme="dark"] a:hover { color: #b9d4f7; }
+html[data-theme="dark"] .site-header { background: rgba(13,21,38,.92); }
+html[data-theme="dark"] .section--alt { background: rgba(20,31,54,.72); }
+html[data-theme="dark"] .card-surface,
+html[data-theme="dark"] .hero__card,
+html[data-theme="dark"] .testimonial-card,
+html[data-theme="dark"] .gh-stat-card,
+html[data-theme="dark"] .gh-panel,
+html[data-theme="dark"] .opensource-card,
+html[data-theme="dark"] .contact-form,
+html[data-theme="dark"] .project-card,
+html[data-theme="dark"] .campus-card,
+html[data-theme="dark"] .blog-card,
+html[data-theme="dark"] .education-card,
+html[data-theme="dark"] .cert-card {
+  background: rgba(20,31,54,.88);
+}
+html[data-theme="dark"] .campus-control-btn,
+html[data-theme="dark"] .testi-btn,
+html[data-theme="dark"] .testi-nav { background: rgba(20,31,54,.92); color: var(--color-text); }
+html[data-theme="dark"] .testi-nav:hover { background: #1c2c4d; }
+html[data-theme="dark"] .nav__menu { background: transparent; }
+@media (max-width: 768px) {
+  html[data-theme="dark"] .nav__menu { background: rgba(13,21,38,.98); }
+}
+html[data-theme="dark"] input,
+html[data-theme="dark"] textarea,
+html[data-theme="dark"] select {
+  background: #0f1a30; color: var(--color-text); border-color: var(--color-border);
+}
+html[data-theme="dark"] .btn--secondary { background: #1c2c4d; color: #e9eff8; }
+html[data-theme="dark"] .hero__photo-frame {
+  box-shadow: 0 24px 60px rgba(0,0,0,.55), 0 0 0 6px rgba(20,31,54,.8), 0 0 0 7px var(--color-border);
+}
+html[data-theme="dark"] .hero__orbit-badge { background: rgba(20,31,54,.9); color: var(--color-text); }
+html[data-theme="dark"] .bg-gradient { opacity: .5; }
+html[data-theme="dark"] img { filter: brightness(.96); }
+html[data-theme="dark"] .project-card:hover .project-card__img,
+html[data-theme="dark"] .campus-card:hover .campus-card__img { filter: brightness(1.02); }
+
+@media (prefers-reduced-motion: reduce) {
+  .project-card__img, .campus-card__img, .theme-toggle, .theme-toggle__icon { transition: none; }
+  .project-card:hover .project-card__img, .campus-card:hover .campus-card__img { transform: none; }
+}
