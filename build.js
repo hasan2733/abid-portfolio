@@ -450,7 +450,7 @@ function generateProjectsHTML(projects) {
     const demoLabel = /\.apk($|\?)/i.test(demoUrl) ? 'Download APK' : (/\/releases\//.test(demoUrl) ? 'Release' : 'Live site');
     const imgHtml = renderPicture(
       imageSrc,
-      `<img class="project-card__img" src="${htmlEscape(imageSrc)}" alt="${htmlEscape(imgAlt)}" width="640" height="380" loading="lazy" decoding="async">`
+      `<img class="project-card__img" src="${htmlEscape(imageSrc)}" alt="${htmlEscape(imgAlt)}" width="640" height="380" loading="eager" fetchpriority="low" decoding="async">`
     );
     return `
     <article class="project-card project-card--has-bg reveal reveal-delay-${Math.min((index % 4) + 1, 4)}" data-category="${htmlEscape(category)}">
@@ -776,10 +776,11 @@ function updateHeroSection(content, resumeContent, html, siteUrl) {
     /href="\.\/css\/styles\.css\?v=\d+"/,
     'href="./css/styles.css?v=31"'
   );
-  result = result.replace(/css\/theme\.css\?v=\d+/, 'css/theme.css?v=10');
+  result = result.replace(/css\/theme\.css\?v=\d+/, 'css/theme.css?v=11');
+  result = result.replace(/css\/animations\.css\?v=\d+/, 'css/animations.css?v=3');
   result = result.replace(/css\/futuristic\.css\?v=\d+/, 'css/futuristic.css?v=11');
   result = result.replace(/js\/theme\.js\?v=\d+/, 'js/theme.js?v=5');
-  result = result.replace(/js\/animations\.js\?v=\d+/, 'js/animations.js?v=12');
+  result = result.replace(/js\/animations\.js\?v=\d+/, 'js/animations.js?v=13');
   result = result.replace(/js\/main\.js(\?v=\d+)?/, 'js/main.js?v=1');
   result = result.replace(/js\/particles\.js\?v=\d+/, 'js/particles.js?v=8');
   result = result.replace(/js\/gallery\.js\?v=\d+/, 'js/gallery.js?v=12');
@@ -789,7 +790,7 @@ function updateHeroSection(content, resumeContent, html, siteUrl) {
   if (!result.includes('css/theme.css')) {
     result = result.replace(
       /(<link rel="stylesheet" href="\.\/css\/futuristic\.css[^>]*>)/,
-      '$1\n  <link rel="stylesheet" href="./css/theme.css?v=10">'
+      '$1\n  <link rel="stylesheet" href="./css/theme.css?v=11">'
     );
   }
   if (!result.includes("abid-theme")) {
@@ -1065,7 +1066,7 @@ function updateTestimonialsSection(content, html) {
   const testimonialItems = testimonialList.map((test) => {
     const imgSrc = test.image ? sanitizeUrl(test.image) : '';
     const imgHtml = imgSrc
-      ? renderPicture(imgSrc, `<img class="testimonial-card__photo" src="${htmlEscape(imgSrc)}" alt="${htmlEscape(test.name || 'Testimonial author')}" width="72" height="72" loading="lazy" decoding="async">`)
+      ? renderPicture(imgSrc, `<img class="testimonial-card__photo" src="${htmlEscape(imgSrc)}" alt="${htmlEscape(test.name || 'Testimonial author')}" width="72" height="72" loading="eager" fetchpriority="low" decoding="async">`)
       : '';
     const profileUrl = test.profile_url ? sanitizeUrl(test.profile_url) : '';
     const email = String(test.email || '').trim();
@@ -1137,7 +1138,7 @@ function updateUniversityLifeSection(content, html) {
     const galleryCaptions = Array.isArray(photo.gallery_captions) ? photo.gallery_captions.map(c => String(c || '').replace(/\|/g, '/').trim()) : [];
     const campusImgHtml = renderPicture(
       imgSrc,
-      `<img class="campus-card__img" src="${htmlEscape(imgSrc)}" alt="${htmlEscape(photo.title || 'University life photo')}" width="680" height="650" loading="lazy" decoding="async" style="object-position: ${htmlEscape(pos)};">`
+      `<img class="campus-card__img" src="${htmlEscape(imgSrc)}" alt="${htmlEscape(photo.title || 'University life photo')}" width="680" height="650" loading="eager" fetchpriority="low" decoding="async" style="object-position: ${htmlEscape(pos)};">`
     );
     return `
           <button class="campus-card${featuredClass}"
@@ -1464,9 +1465,9 @@ function buildPortfolio() {
   <noscript><link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet"></noscript>
   <link rel="stylesheet" href="../../css/styles.css?v=31">
   <link rel="stylesheet" href="../../css/gradients.css">
-  <link rel="stylesheet" href="../../css/animations.css?v=2">
+  <link rel="stylesheet" href="../../css/animations.css?v=3">
   <link rel="stylesheet" href="../../css/futuristic.css?v=11">
-  <link rel="stylesheet" href="../../css/theme.css?v=10">${includeBlogCss ? '\n  <link rel="stylesheet" href="../../css/blog.css?v=5">' : ''}
+  <link rel="stylesheet" href="../../css/theme.css?v=11">${includeBlogCss ? '\n  <link rel="stylesheet" href="../../css/blog.css?v=5">' : ''}
   <style id="theme-vars">${themeCss}</style>
   <script type="application/ld+json" id="structured-data">\n${jsonLd}\n  </script>
 </head>
@@ -1486,7 +1487,7 @@ function buildPortfolio() {
   ${renderSubpageFooter()}
   <script defer src="../../js/theme.js?v=5"></script>
   <script defer src="../../js/main.js?v=1"></script>
-  <script defer src="../../js/animations.js?v=12"></script>
+  <script defer src="../../js/animations.js?v=13"></script>
   <script defer src="../../js/particles.js?v=8"></script>
 </body>
 </html>`;
@@ -1499,7 +1500,7 @@ function buildPortfolio() {
     return `
       <article class="project-card project-card--has-bg reveal reveal-delay-${Math.min(index + 1, 4)}">
         <div class="project-card__media">
-          ${renderPicture(relImg, `<img class="project-card__img" src="${htmlEscape(relImg)}" alt="${htmlEscape(String(relImg).endsWith('.svg') ? project.title + ' project illustration' : project.title + ' software project screenshot')}" width="640" height="380" loading="lazy" decoding="async">`)}
+          ${renderPicture(relImg, `<img class="project-card__img" src="${htmlEscape(relImg)}" alt="${htmlEscape(String(relImg).endsWith('.svg') ? project.title + ' project illustration' : project.title + ' software project screenshot')}" width="640" height="380" loading="eager" fetchpriority="low" decoding="async">`)}
         </div>
         <div class="project-card__body">
           <h2 class="project-card__title"><a href="./${htmlEscape(project.filename)}.html">${htmlEscape(project.title)}</a></h2>
@@ -1741,9 +1742,9 @@ function buildPortfolio() {
     .replace(/<body[^>]*>/, `<body data-particles="${particlesFlag}" data-spotlight="${spotlightFlag}">`)
     .replace(/href="\.\.\/\.\.\/css\/styles\.css\?v=\d+"/, 'href="../../css/styles.css?v=31"')
     .replace(/css\/futuristic\.css\?v=\d+/, 'css/futuristic.css?v=11')
-    .replace(/js\/animations\.js\?v=\d+/, 'js/animations.js?v=12')
+    .replace(/js\/animations\.js\?v=\d+/, 'js/animations.js?v=13')
     .replace(/js\/main\.js(\?v=\d+)?/, 'js/main.js?v=1')
-    .replace(/css\/theme\.css\?v=\d+/, 'css/theme.css?v=10')
+    .replace(/css\/theme\.css\?v=\d+/, 'css/theme.css?v=11')
     .replace(/js\/theme\.js\?v=\d+/, 'js/theme.js?v=5')
     .replace(/<a class="nav__logo" href="\.\.\/\.\.\/">[\s\S]*?<\/a>/, `<a class="nav__logo" href="../../">${htmlEscape(logoText)}</a>`)
     .replace(/<a class="nav__link nav__link--cta" href="[^"]*"/, `<a class="nav__link nav__link--cta" href="${htmlEscape(resumeRel)}"`)
@@ -1752,7 +1753,7 @@ function buildPortfolio() {
   if (!blogIndexContent.includes('css/theme.css')) {
     blogIndexContent = blogIndexContent.replace(
       /(<link rel="stylesheet" href="\.\.\/\.\.\/css\/futuristic\.css[^>]*>)/,
-      '$1\n  <link rel="stylesheet" href="../../css/theme.css?v=10">'
+      '$1\n  <link rel="stylesheet" href="../../css/theme.css?v=11">'
     );
   }
   if (!blogIndexContent.includes('abid-theme')) {

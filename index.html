@@ -38,9 +38,9 @@
   <noscript><link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet"></noscript>
   <link rel="stylesheet" href="./css/styles.css?v=31">
   <link rel="stylesheet" href="./css/gradients.css">
-  <link rel="stylesheet" href="./css/animations.css?v=2">
+  <link rel="stylesheet" href="./css/animations.css?v=3">
   <link rel="stylesheet" href="./css/futuristic.css?v=11">
-  <link rel="stylesheet" href="./css/theme.css?v=10">
+  <link rel="stylesheet" href="./css/theme.css?v=11">
   <style id="theme-vars">:root { --color-primary: #2c5282; --color-primary-hover: #213e62; --color-accent-bright: #2563eb; }</style>
   <script type="application/ld+json" id="structured-data">
 {
@@ -214,10 +214,10 @@
               </div>
             </div>
             <div class="hero__photo-wrap" data-photo-interactive data-portrait-view="real" data-mood-unlocked="false" data-avatar-mood="happy" data-click-motion="cartoon-pop"
-              data-mood-happy="./assets/images/profile-cartoon.webp"
-              data-mood-focused="./assets/images/avatar-focused.webp"
-              data-mood-curious="./assets/images/avatar-curious.webp"
-              data-mood-cool="./assets/images/avatar-cool.webp">
+              data-mood-happy="./assets/images/profile-cartoon.jpg"
+              data-mood-focused="./assets/images/avatar-focused.jpg"
+              data-mood-curious="./assets/images/avatar-curious.jpg"
+              data-mood-cool="./assets/images/avatar-cool.jpg">
               <div class="hero__photo-stage">
                 <div class="hero__photo-glow" aria-hidden="true"></div>
                 <svg class="hero__photo-orbit" viewBox="0 0 320 320" aria-hidden="true">
@@ -229,8 +229,8 @@
                 <div class="hero__photo-ring" aria-hidden="true"></div>
                 <div class="hero__photo-pulse" aria-hidden="true"></div>
                 <button class="hero__photo-frame" type="button" title="Click to switch between Real Photo &amp; Living Avatar" aria-label="Switch between real portrait and animated cartoon avatar">
-                  <picture class="responsive-picture"><source srcset="./assets/images/profile-cutout.webp" type="image/webp"><img class="hero__photo hero__photo--real" src="./assets/images/profile-cutout.png" alt="Abid Hasan — portrait" style="--photo-pos: 50% 50%;" width="320" height="320" fetchpriority="high" decoding="sync"></picture>
-                  <picture class="responsive-picture"><source srcset="./assets/images/profile-cartoon.webp" type="image/webp"><img class="hero__photo hero__photo--cartoon" src="./assets/images/profile-cartoon.jpg" alt="Abid Hasan — computer-generated 3D cartoon avatar" style="--photo-pos: 50% 42%;" width="320" height="320" fetchpriority="low" decoding="async"></picture>
+                  <img class="hero__photo hero__photo--real" src="./assets/images/profile-cutout.png" alt="Abid Hasan — portrait" style="--photo-pos: 50% 50%;" width="320" height="320" fetchpriority="high" decoding="sync">
+                  <img class="hero__photo hero__photo--cartoon" src="./assets/images/profile-cartoon.jpg" alt="Abid Hasan — computer-generated 3D cartoon avatar" style="--photo-pos: 50% 42%;" width="320" height="320" fetchpriority="low" decoding="async">
                   <canvas class="hero__avatar-eyes-canvas" aria-hidden="true"></canvas>
                   <span class="hero__photo-sheen" aria-hidden="true"></span>
                 </button>
@@ -494,7 +494,7 @@
     <article class="project-card project-card--has-bg reveal reveal-delay-1" data-category="AI / ML">
       <div class="project-card__media">
         <span class="project-card__star-badge" aria-label="1 GitHub star">&#9733; 1</span>
-        <picture class="responsive-picture"><source srcset="/assets/images/uploads/screenshot-from-2026-11-06-23-44-57.webp" type="image/webp"><img class="project-card__img" src="/assets/images/uploads/screenshot-from-2026-11-06-23-44-57.png" alt="SafeTrail software project screenshot" width="640" height="380" loading="lazy" decoding="async"></picture>
+        <img class="project-card__img" src="/assets/images/uploads/screenshot-from-2026-11-06-23-44-57.png" alt="SafeTrail software project screenshot" width="640" height="380" loading="eager" fetchpriority="low" decoding="async">
       </div>
       <div class="project-card__body">
         <h3 class="project-card__title"><a href="./pages/projects/2026-11-06-safetrail.html">SafeTrail</a></h3>
@@ -513,7 +513,7 @@
     <article class="project-card project-card--has-bg reveal reveal-delay-2" data-category="AI / ML">
       <div class="project-card__media">
         <span class="project-card__star-badge" aria-label="1 GitHub star">&#9733; 1</span>
-        <img class="project-card__img" src="./assets/images/projects/ai-ml.svg" alt="Artificial Intelligence &amp; ML project illustration" width="640" height="380" loading="lazy" decoding="async">
+        <img class="project-card__img" src="./assets/images/projects/ai-ml.svg" alt="Artificial Intelligence &amp; ML project illustration" width="640" height="380" loading="eager" fetchpriority="low" decoding="async">
       </div>
       <div class="project-card__body">
         <h3 class="project-card__title"><a href="./pages/projects/2026-12-10-artificial-intelligence.html">Artificial Intelligence &amp; ML</a></h3>
@@ -532,7 +532,7 @@
     <article class="project-card project-card--has-bg reveal reveal-delay-3" data-category="Mobile &amp; Java">
       <div class="project-card__media">
         <span class="project-card__star-badge" aria-label="4 GitHub stars">&#9733; 4</span>
-        <picture class="responsive-picture"><source srcset="./assets/images/projects/project-3.webp" type="image/webp"><img class="project-card__img" src="./assets/images/projects/project-3.png" alt="BMI &amp; BMR Calculator and Tracker software project screenshot" width="640" height="380" loading="lazy" decoding="async"></picture>
+        <img class="project-card__img" src="./assets/images/projects/project-3.png" alt="BMI &amp; BMR Calculator and Tracker software project screenshot" width="640" height="380" loading="eager" fetchpriority="low" decoding="async">
       </div>
       <div class="project-card__body">
         <h3 class="project-card__title"><a href="./pages/projects/2024-06-10-bmi-bmr.html">BMI &amp; BMR Calculator and Tracker</a></h3>
@@ -551,7 +551,7 @@
     <article class="project-card project-card--has-bg reveal reveal-delay-4" data-category="Mobile &amp; Java">
       <div class="project-card__media">
         <span class="project-card__star-badge" aria-label="2 GitHub stars">&#9733; 2</span>
-        <picture class="responsive-picture"><source srcset="./assets/images/projects/project-2.webp" type="image/webp"><img class="project-card__img" src="./assets/images/projects/project-2.png" alt="Movie Ticket Booking System software project screenshot" width="640" height="380" loading="lazy" decoding="async"></picture>
+        <img class="project-card__img" src="./assets/images/projects/project-2.png" alt="Movie Ticket Booking System software project screenshot" width="640" height="380" loading="eager" fetchpriority="low" decoding="async">
       </div>
       <div class="project-card__body">
         <h3 class="project-card__title"><a href="./pages/projects/2023-08-20-movie-ticket.html">Movie Ticket Booking System</a></h3>
@@ -570,7 +570,7 @@
     <article class="project-card project-card--has-bg reveal reveal-delay-1" data-category="Web Apps">
       <div class="project-card__media">
         
-        <img class="project-card__img" src="./assets/images/projects/findit.svg" alt="FindIt — Lost &amp; Found Web App project illustration" width="640" height="380" loading="lazy" decoding="async">
+        <img class="project-card__img" src="./assets/images/projects/findit.svg" alt="FindIt — Lost &amp; Found Web App project illustration" width="640" height="380" loading="eager" fetchpriority="low" decoding="async">
       </div>
       <div class="project-card__body">
         <h3 class="project-card__title"><a href="./pages/projects/2026-12-10-findit.html">FindIt — Lost &amp; Found Web App</a></h3>
@@ -589,7 +589,7 @@
     <article class="project-card project-card--has-bg reveal reveal-delay-2" data-category="Web Apps">
       <div class="project-card__media">
         <span class="project-card__star-badge" aria-label="2 GitHub stars">&#9733; 2</span>
-        <picture class="responsive-picture"><source srcset="./assets/images/projects/project-1.webp" type="image/webp"><img class="project-card__img" src="./assets/images/projects/project-1.png" alt="Portfolio Website software project screenshot" width="640" height="380" loading="lazy" decoding="async"></picture>
+        <img class="project-card__img" src="./assets/images/projects/project-1.png" alt="Portfolio Website software project screenshot" width="640" height="380" loading="eager" fetchpriority="low" decoding="async">
       </div>
       <div class="project-card__body">
         <h3 class="project-card__title"><a href="./pages/projects/2024-01-15-portfolio-website.html">Portfolio Website</a></h3>
@@ -1009,15 +1009,15 @@
           <button class="campus-card campus-card--featured"
             type="button"
             data-category="Contests"
-            data-image="./assets/images/university/icpc-preliminary-2026-1.webp"
+            data-image="./assets/images/university/icpc-preliminary-2026-1.jpg"
             data-title="ICPC Preliminary 2026 — SEU Dynamites"
             data-date="30 October 2026"
             data-location="Southeast University, Bangladesh"
             data-caption="Competing with my team SEU Dynamites at the ICPC Preliminary 2026 — solving together in the contest lab."
-            data-gallery="./assets/images/university/icpc-preliminary-2026-1.webp|./assets/images/university/icpc-preliminary-2026-2.webp|./assets/images/university/icpc-preliminary-2026-5.webp|./assets/images/university/icpc-preliminary-2026-3.webp|./assets/images/university/icpc-preliminary-2026-4.webp|./assets/images/university/icpc-preliminary-2026-6.webp|./assets/images/university/icpc-preliminary-2026-7.webp"
+            data-gallery="./assets/images/university/icpc-preliminary-2026-1.jpg|./assets/images/university/icpc-preliminary-2026-2.jpg|./assets/images/university/icpc-preliminary-2026-5.jpg|./assets/images/university/icpc-preliminary-2026-3.jpg|./assets/images/university/icpc-preliminary-2026-4.jpg|./assets/images/university/icpc-preliminary-2026-6.jpg|./assets/images/university/icpc-preliminary-2026-7.jpg"
             data-gallery-captions="Team SEU Dynamites at our workstation — ready to take on the ICPC Preliminary 2026 problem set together.|Deep concentration, problem sheet analysis, and collaborative debugging during the heat of competition.|Post-contest smiles with my teammates — SEU Dynamites after giving it our all.|Contest officials and faculty briefing the teams before the preliminary round began.|Organizers walking through the contest rules and clarifications with the participating teams.|Inside the contest lab — teams locked in while officials oversee the preliminary round.|Faculty and organizers visiting the lab during the ICPC Preliminary 2026 at Southeast University.">
             <span class="campus-card__media">
-              <picture class="responsive-picture"><source srcset="./assets/images/university/icpc-preliminary-2026-1.webp" type="image/webp"><img class="campus-card__img" src="./assets/images/university/icpc-preliminary-2026-1.jpg" alt="ICPC Preliminary 2026 — SEU Dynamites" width="680" height="650" loading="lazy" decoding="async" style="object-position: 50% 50%;"></picture>
+              <img class="campus-card__img" src="./assets/images/university/icpc-preliminary-2026-1.jpg" alt="ICPC Preliminary 2026 — SEU Dynamites" width="680" height="650" loading="eager" fetchpriority="low" decoding="async" style="object-position: 50% 50%;">
             </span>
             <span class="campus-card__badge">Contests</span>
             <span class="campus-card__expand" aria-hidden="true">&#8599;</span>
@@ -1033,15 +1033,15 @@
           <button class="campus-card campus-card--featured"
             type="button"
             data-category="Events"
-            data-image="./assets/images/university/duet-cse-carnival-2026-1.webp"
+            data-image="./assets/images/university/duet-cse-carnival-2026-1.jpg"
             data-title="DUET CSE Carnival 2026 — ICT Olympiad"
             data-date="26 June 2026"
             data-location="DUET CSE Carnival 2026"
             data-caption="Participating in the ICT Olympiad at the DUET CSE Carnival 2026 — a day of competition, group photos, and carnival moments."
-            data-gallery="./assets/images/university/duet-cse-carnival-2026-1.webp|./assets/images/university/duet-cse-carnival-2026-2.webp|./assets/images/university/duet-cse-carnival-2026-3.webp|./assets/images/university/duet-cse-carnival-2026-4.webp|./assets/images/university/duet-cse-carnival-2026-5.webp"
+            data-gallery="./assets/images/university/duet-cse-carnival-2026-1.jpg|./assets/images/university/duet-cse-carnival-2026-2.jpg|./assets/images/university/duet-cse-carnival-2026-3.jpg|./assets/images/university/duet-cse-carnival-2026-4.jpg|./assets/images/university/duet-cse-carnival-2026-5.jpg"
             data-gallery-captions="At the DUET CSE Carnival 2026 backdrop during the ICT Olympiad day.|Group photo with fellow participants in front of the DUET CSE Carnival 2026 backdrop.|Another group moment at the carnival backdrop with participants and guests.|The full group together outdoors at the DUET CSE Carnival 2026.|Carnival fun with 3D glasses during a break from the ICT Olympiad.">
             <span class="campus-card__media">
-              <picture class="responsive-picture"><source srcset="./assets/images/university/duet-cse-carnival-2026-1.webp" type="image/webp"><img class="campus-card__img" src="./assets/images/university/duet-cse-carnival-2026-1.jpg" alt="DUET CSE Carnival 2026 — ICT Olympiad" width="680" height="650" loading="lazy" decoding="async" style="object-position: 50% 50%;"></picture>
+              <img class="campus-card__img" src="./assets/images/university/duet-cse-carnival-2026-1.jpg" alt="DUET CSE Carnival 2026 — ICT Olympiad" width="680" height="650" loading="eager" fetchpriority="low" decoding="async" style="object-position: 50% 50%;">
             </span>
             <span class="campus-card__badge">Events</span>
             <span class="campus-card__expand" aria-hidden="true">&#8599;</span>
@@ -1057,15 +1057,15 @@
           <button class="campus-card campus-card--featured"
             type="button"
             data-category="Contests"
-            data-image="./assets/images/university/icpc-preliminary-2025-2.webp"
+            data-image="./assets/images/university/icpc-preliminary-2025-2.jpg"
             data-title="ICPC Preliminary 2025 — SEU Hotasha"
             data-date="2025"
             data-location="Southeast University, Bangladesh"
             data-caption="Competing with my team SEU Hotasha at the ICPC Preliminary 2025 — solving together in the contest lab."
-            data-gallery="./assets/images/university/icpc-preliminary-2025-2.webp|./assets/images/university/icpc-preliminary-2025-3.webp|./assets/images/university/icpc-preliminary-2025-1.webp"
+            data-gallery="./assets/images/university/icpc-preliminary-2025-2.jpg|./assets/images/university/icpc-preliminary-2025-3.jpg|./assets/images/university/icpc-preliminary-2025-1.jpg"
             data-gallery-captions="SEU Hotasha heads-down at our workstation, debugging together during the ICPC Preliminary 2025.|Stuck on a tricky problem — thinking through the logic and edge cases together before the next submission.|Team SEU Hotasha together at the ICPC Preliminary 2025, representing Southeast University.">
             <span class="campus-card__media">
-              <picture class="responsive-picture"><source srcset="./assets/images/university/icpc-preliminary-2025-2.webp" type="image/webp"><img class="campus-card__img" src="./assets/images/university/icpc-preliminary-2025-2.jpg" alt="ICPC Preliminary 2025 — SEU Hotasha" width="680" height="650" loading="lazy" decoding="async" style="object-position: 50% 50%;"></picture>
+              <img class="campus-card__img" src="./assets/images/university/icpc-preliminary-2025-2.jpg" alt="ICPC Preliminary 2025 — SEU Hotasha" width="680" height="650" loading="eager" fetchpriority="low" decoding="async" style="object-position: 50% 50%;">
             </span>
             <span class="campus-card__badge">Contests</span>
             <span class="campus-card__expand" aria-hidden="true">&#8599;</span>
@@ -1081,13 +1081,13 @@
           <button class="campus-card campus-card--featured"
             type="button"
             data-category="Events"
-            data-image="./assets/images/profile-placeholder.webp"
+            data-image="./assets/images/profile-placeholder.jpg"
             data-title="Southeast University Job Fair 2026"
             data-date="May 2026"
             data-location="Southeast University Campus, Tejgaon"
             data-caption="Exploring industry opportunities and networking at the Southeast University Job Fair 2026.">
             <span class="campus-card__media">
-              <picture class="responsive-picture"><source srcset="./assets/images/profile-placeholder.webp" type="image/webp"><img class="campus-card__img" src="./assets/images/profile-placeholder.jpg" alt="Southeast University Job Fair 2026" width="680" height="650" loading="lazy" decoding="async" style="object-position: 50% 42%;"></picture>
+              <img class="campus-card__img" src="./assets/images/profile-placeholder.jpg" alt="Southeast University Job Fair 2026" width="680" height="650" loading="eager" fetchpriority="low" decoding="async" style="object-position: 50% 42%;">
             </span>
             <span class="campus-card__badge">Events</span>
             <span class="campus-card__expand" aria-hidden="true">&#8599;</span>
@@ -1103,15 +1103,15 @@
           <button class="campus-card campus-card--featured"
             type="button"
             data-category="Contests"
-            data-image="./assets/images/university/seucc-monthly-contest-4-1.webp"
+            data-image="./assets/images/university/seucc-monthly-contest-4-1.jpg"
             data-title="SEUCC Monthly Contest 04 — SEU Hotasha"
             data-date="8 August 2025"
             data-location="Southeast University, Bangladesh"
             data-caption="Competing as SEU Hotasha at the SEUCC Monthly Programming Contest 004 — team photos from the contest lab and campus."
-            data-gallery="./assets/images/university/seucc-monthly-contest-4-1.webp|./assets/images/university/seucc-monthly-contest-4-2.webp|./assets/images/university/seucc-monthly-contest-4-3.webp|./assets/images/university/seucc-monthly-contest-4-4.webp"
+            data-gallery="./assets/images/university/seucc-monthly-contest-4-1.jpg|./assets/images/university/seucc-monthly-contest-4-2.jpg|./assets/images/university/seucc-monthly-contest-4-3.jpg|./assets/images/university/seucc-monthly-contest-4-4.jpg"
             data-gallery-captions="Team SEU Hotasha together in the contest lab at the SEUCC Monthly Contest 04.|Holding our SEU Hotasha team card for the SEUCC Monthly Programming Contest 004.|Team selfie on campus after the SEUCC Monthly Contest 04.|Together with my teammates on campus during the Monthly Contest 04 day.">
             <span class="campus-card__media">
-              <picture class="responsive-picture"><source srcset="./assets/images/university/seucc-monthly-contest-4-1.webp" type="image/webp"><img class="campus-card__img" src="./assets/images/university/seucc-monthly-contest-4-1.jpg" alt="SEUCC Monthly Contest 04 — SEU Hotasha" width="680" height="650" loading="lazy" decoding="async" style="object-position: 50% 50%;"></picture>
+              <img class="campus-card__img" src="./assets/images/university/seucc-monthly-contest-4-1.jpg" alt="SEUCC Monthly Contest 04 — SEU Hotasha" width="680" height="650" loading="eager" fetchpriority="low" decoding="async" style="object-position: 50% 50%;">
             </span>
             <span class="campus-card__badge">Contests</span>
             <span class="campus-card__expand" aria-hidden="true">&#8599;</span>
@@ -1127,15 +1127,15 @@
           <button class="campus-card campus-card--featured"
             type="button"
             data-category="Contests"
-            data-image="./assets/images/university/seucc-monthly-programming-contest-3-1.webp"
+            data-image="./assets/images/university/seucc-monthly-programming-contest-3-1.jpg"
             data-title="SEUCC Monthly Programming Contest 3"
             data-date=""
             data-location="Southeast University, Bangladesh"
             data-caption="Solving together in the lab at the SEUCC Monthly Programming Contest 3 — focused teamwork at our workstation."
-            data-gallery="./assets/images/university/seucc-monthly-programming-contest-3-1.webp|./assets/images/university/seucc-monthly-programming-contest-3-2.webp|./assets/images/university/seucc-monthly-programming-contest-3-3.webp"
+            data-gallery="./assets/images/university/seucc-monthly-programming-contest-3-1.jpg|./assets/images/university/seucc-monthly-programming-contest-3-2.jpg|./assets/images/university/seucc-monthly-programming-contest-3-3.jpg"
             data-gallery-captions="At our workstation during the SEUCC Monthly Programming Contest 3, working through the problems together.|Discussing the problem set at our desk while other teams solve around us.|Inside the contest lab — rows of teams competing at the Monthly Programming Contest 3.">
             <span class="campus-card__media">
-              <picture class="responsive-picture"><source srcset="./assets/images/university/seucc-monthly-programming-contest-3-1.webp" type="image/webp"><img class="campus-card__img" src="./assets/images/university/seucc-monthly-programming-contest-3-1.jpg" alt="SEUCC Monthly Programming Contest 3" width="680" height="650" loading="lazy" decoding="async" style="object-position: 50% 50%;"></picture>
+              <img class="campus-card__img" src="./assets/images/university/seucc-monthly-programming-contest-3-1.jpg" alt="SEUCC Monthly Programming Contest 3" width="680" height="650" loading="eager" fetchpriority="low" decoding="async" style="object-position: 50% 50%;">
             </span>
             <span class="campus-card__badge">Contests</span>
             <span class="campus-card__expand" aria-hidden="true">&#8599;</span>
@@ -1151,15 +1151,15 @@
           <button class="campus-card campus-card--featured"
             type="button"
             data-category="Contests"
-            data-image="./assets/images/university/seu-computer-club-monthly-contest-1-1.webp"
+            data-image="./assets/images/university/seu-computer-club-monthly-contest-1-1.jpg"
             data-title="SEU Computer Club Monthly Contest 1"
             data-date="7 March 2025"
             data-location="Southeast University, Bangladesh"
             data-caption="Competing with my team at the SEU Computer Club Monthly Contest 1 — balloons, laptops, and problem solving together."
-            data-gallery="./assets/images/university/seu-computer-club-monthly-contest-1-1.webp|./assets/images/university/seu-computer-club-monthly-contest-1-2.webp|./assets/images/university/seu-computer-club-monthly-contest-1-3.webp"
+            data-gallery="./assets/images/university/seu-computer-club-monthly-contest-1-1.jpg|./assets/images/university/seu-computer-club-monthly-contest-1-2.jpg|./assets/images/university/seu-computer-club-monthly-contest-1-3.jpg"
             data-gallery-captions="Our team outside with our contest balloons after the SEU Computer Club Monthly Contest 1.|At our desk in the contest room — balloons up, laptops open, ready to solve.|Team selfie during the contest, with the other teams solving behind us.">
             <span class="campus-card__media">
-              <picture class="responsive-picture"><source srcset="./assets/images/university/seu-computer-club-monthly-contest-1-1.webp" type="image/webp"><img class="campus-card__img" src="./assets/images/university/seu-computer-club-monthly-contest-1-1.jpg" alt="SEU Computer Club Monthly Contest 1" width="680" height="650" loading="lazy" decoding="async" style="object-position: 50% 50%;"></picture>
+              <img class="campus-card__img" src="./assets/images/university/seu-computer-club-monthly-contest-1-1.jpg" alt="SEU Computer Club Monthly Contest 1" width="680" height="650" loading="eager" fetchpriority="low" decoding="async" style="object-position: 50% 50%;">
             </span>
             <span class="campus-card__badge">Contests</span>
             <span class="campus-card__expand" aria-hidden="true">&#8599;</span>
@@ -1175,15 +1175,15 @@
           <button class="campus-card"
             type="button"
             data-category="Contests"
-            data-image="./assets/images/university/icpc-preliminary-2024-solving.webp"
+            data-image="./assets/images/university/icpc-preliminary-2024-solving.jpg"
             data-title="ICPC Preliminary 2024 — Honorable Mention"
             data-date="9 November 2024"
             data-location="Southeast University, Bangladesh"
             data-caption="Certificate of Achievement: Honorable Mention in the ICPC Online Preliminary Contest (3 October – 9 November 2024), representing Southeast University, Bangladesh — with my team and coach."
-            data-gallery="./assets/images/university/icpc-preliminary-2024-solving.webp|./assets/images/university/icpc-preliminary-2024-certificate.webp|./assets/images/university/icpc-preliminary-2024-contest-lab.webp|./assets/images/university/icpc-preliminary-2024-3.webp|./assets/images/university/icpc-preliminary-2024-2.webp|./assets/images/university/icpc-preliminary-2024-1.webp"
+            data-gallery="./assets/images/university/icpc-preliminary-2024-solving.jpg|./assets/images/university/icpc-preliminary-2024-certificate.jpg|./assets/images/university/icpc-preliminary-2024-contest-lab.jpg|./assets/images/university/icpc-preliminary-2024-3.jpg|./assets/images/university/icpc-preliminary-2024-2.jpg|./assets/images/university/icpc-preliminary-2024-1.jpg"
             data-gallery-captions="Solving together at our workstation during the ICPC Online Preliminary Contest 2024.|Certificate of Achievement — Honorable Mention, ICPC Online Preliminary Contest 2024.|Inside the contest lab at Southeast University during the preliminary round.|Our team together at the ICPC Preliminary 2024, representing Southeast University.|With our coach after the contest — Honorable Mention for Southeast University.|The Southeast University contingent at the ICPC Online Preliminary Contest 2024.">
             <span class="campus-card__media">
-              <picture class="responsive-picture"><source srcset="./assets/images/university/icpc-preliminary-2024-solving.webp" type="image/webp"><img class="campus-card__img" src="./assets/images/university/icpc-preliminary-2024-solving.jpg" alt="ICPC Preliminary 2024 — Honorable Mention" width="680" height="650" loading="lazy" decoding="async" style="object-position: 50% 50%;"></picture>
+              <img class="campus-card__img" src="./assets/images/university/icpc-preliminary-2024-solving.jpg" alt="ICPC Preliminary 2024 — Honorable Mention" width="680" height="650" loading="eager" fetchpriority="low" decoding="async" style="object-position: 50% 50%;">
             </span>
             <span class="campus-card__badge">Contests</span>
             <span class="campus-card__expand" aria-hidden="true">&#8599;</span>
@@ -1218,7 +1218,7 @@
         <p>Abid is a great team player and always contributes positively to our group discussions.</p>
       </blockquote>
       <div class="testimonial-card__footer">
-        <picture class="responsive-picture"><source srcset="./assets/images/testimonials/fazely_rabbi.webp" type="image/webp"><img class="testimonial-card__photo" src="./assets/images/testimonials/fazely_rabbi.jpg" alt="Md Fazly Rabbi" width="72" height="72" loading="lazy" decoding="async"></picture>
+        <img class="testimonial-card__photo" src="./assets/images/testimonials/fazely_rabbi.jpg" alt="Md Fazly Rabbi" width="72" height="72" loading="eager" fetchpriority="low" decoding="async">
         <cite class="testimonial-card__cite">
           <span class="testimonial-card__name">Md Fazly Rabbi</span>
           <span class="testimonial-card__role">Group Member, ICPC preliminaries 2025 &amp; 2026</span>
@@ -1233,7 +1233,7 @@
         <p>Abid always brings a positive attitude and valuable insights to our team meetings.</p>
       </blockquote>
       <div class="testimonial-card__footer">
-        <picture class="responsive-picture"><source srcset="./assets/images/testimonials/shanto.webp" type="image/webp"><img class="testimonial-card__photo" src="./assets/images/testimonials/shanto.jpeg" alt="Ashraful Islam Shanto" width="72" height="72" loading="lazy" decoding="async"></picture>
+        <img class="testimonial-card__photo" src="./assets/images/testimonials/shanto.jpeg" alt="Ashraful Islam Shanto" width="72" height="72" loading="eager" fetchpriority="low" decoding="async">
         <cite class="testimonial-card__cite">
           <span class="testimonial-card__name">Ashraful Islam Shanto</span>
           <span class="testimonial-card__role">Group Member, ICPC preliminaries 2025</span>
@@ -1248,7 +1248,7 @@
         <p>Abid was a valuable member of our team, always contributing ideas and supporting his teammates.</p>
       </blockquote>
       <div class="testimonial-card__footer">
-        <picture class="responsive-picture"><source srcset="./assets/images/testimonials/atikur_rahman.webp" type="image/webp"><img class="testimonial-card__photo" src="./assets/images/testimonials/atikur_rahman.jpg" alt="Md Atikur Rahman" width="72" height="72" loading="lazy" decoding="async"></picture>
+        <img class="testimonial-card__photo" src="./assets/images/testimonials/atikur_rahman.jpg" alt="Md Atikur Rahman" width="72" height="72" loading="eager" fetchpriority="low" decoding="async">
         <cite class="testimonial-card__cite">
           <span class="testimonial-card__name">Md Atikur Rahman</span>
           <span class="testimonial-card__role">Team Member, University group project</span>
@@ -1354,7 +1354,7 @@
 
   <script defer src="./js/theme.js?v=5"></script>
   <script defer src="./js/main.js?v=1"></script>
-  <script defer src="./js/animations.js?v=12"></script>
+  <script defer src="./js/animations.js?v=13"></script>
   <script defer src="./js/particles.js?v=8"></script>
   <script defer src="./js/gallery.js?v=12"></script>
   <script defer src="./js/github-live.js?v=2"></script>

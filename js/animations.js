@@ -686,55 +686,11 @@
     return;
   }
 
-  const reveals = document.querySelectorAll(".reveal");
-
-  if (!reveals.length || !("IntersectionObserver" in window)) {
-    reveals.forEach(function (el) {
-      el.classList.add("is-visible");
-    });
-    return;
-  }
-
-  // Uniform immediate reveal: everything is visible from the start,
-  // so scrolling never triggers early/late pop-ins. The observer
-  // below is kept only as a no-op safety net for late-added nodes.
-  reveals.forEach(function (el) { el.classList.add("is-visible"); });
-
-  const observer = new IntersectionObserver(
-    function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("is-visible");
-          observer.unobserve(entry.target);
-        }
-      });
-    },
-    {
-      root: null,
-      rootMargin: "0px 0px 80px 0px",
-      threshold: 0.01,
-    }
-  );
-
-  function revealVisibleFallback() {
-    const viewH = window.innerHeight || document.documentElement.clientHeight || 800;
-    reveals.forEach(function (el) {
-      if (el.classList.contains("is-visible")) return;
-      const rect = el.getBoundingClientRect();
-      if (rect.top <= viewH * 0.96 && rect.bottom >= 0) {
-        el.classList.add("is-visible");
-        observer.unobserve(el);
-      }
-    });
-  }
-
-  reveals.forEach(function (el) {
-    observer.observe(el);
+  // Content is visible from first paint: mark everything visible
+  // immediately, no IntersectionObserver gating while scrolling.
+  document.querySelectorAll(".reveal").forEach(function (el) {
+    el.classList.add("is-visible");
   });
-
-  revealVisibleFallback();
-  window.addEventListener("resize", revealVisibleFallback, { passive: true });
-  window.addEventListener("load", revealVisibleFallback, { once: true });
 
   const skillsSection = document.getElementById("skills");
   if (skillsSection && "IntersectionObserver" in window) {

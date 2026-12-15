@@ -975,3 +975,27 @@ html[data-theme="dark"] .hero__photo-wrap[data-portrait-view="real"] .hero__phot
 html[data-theme="dark"] .hero__photo-wrap[data-portrait-view="real"]:hover .hero__photo--real {
   filter: contrast(1.03) saturate(1.04) drop-shadow(0 12px 20px rgba(0, 0, 0, .5));
 }
+
+
+/* ---------- Scroll paint: content visible during scroll ----------
+   Video QA: while scrolling fast, whole blocks stayed blank and only
+   painted after the scroll stopped. Cause was paint cost, not reveal
+   logic: full-width alt sections re-blurred the moving fixed grid
+   (backdrop-filter over a huge area) and every card surface did the
+   same, so the browser deferred painting new content mid-scroll.
+   Same look, cheaper paint: alt sections use a slightly more opaque
+   surface with no backdrop blur (grid still faintly shows through),
+   card surfaces keep their colour without re-blurring, and the
+   fixed background layers no longer reserve will-change layers. */
+.section--alt {
+  background: rgba(255, 255, 255, 0.86);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+html[data-theme="dark"] .section--alt { background: transparent; }
+.card-surface, .hero__card {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.bg-gradient::after, .gradient-orb, .hero-particles { will-change: auto; }
+.reveal { will-change: auto !important; }
