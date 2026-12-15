@@ -784,10 +784,13 @@ function updateHeroSection(content, resumeContent, html, siteUrl) {
   if (!result.includes("abid-theme")) {
     result = result.replace(/<head>/, '<head>\n  <script>(function(){try{var t=localStorage.getItem("abid-theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>');
   }
+  if (!result.includes('class="theme-toggle"')) {
+    result = result.replace('<button class="nav__toggle"', '<button class="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to night mode" title="Night mode"><span class="theme-toggle__icon" aria-hidden="true">🌙</span></button>\n      <button class="nav__toggle"');
+  }
   if (!result.includes('js/theme.js')) {
     result = result.replace(
       /(<script defer src="\.\/js\/main\.js"><\/script>)/,
-      '<script defer src="./js/theme.js?v=1"></script>\n  $1'
+      '<script defer src="./js/theme.js?v=2"></script>\n  $1'
     );
   }
 
@@ -1460,7 +1463,7 @@ function buildPortfolio() {
     ${mainHtml}
   </main>
   ${renderSubpageFooter()}
-  <script defer src="../../js/theme.js?v=1"></script>
+  <script defer src="../../js/theme.js?v=2"></script>
   <script defer src="../../js/main.js"></script>
   <script defer src="../../js/animations.js?v=9"></script>
   <script defer src="../../js/particles.js?v=6"></script>

@@ -23,7 +23,7 @@
   }
 
   function mount() {
-    if (document.querySelector(".theme-toggle")) { apply(current(), false); return; }
+    var existing=document.querySelector(".theme-toggle"); if (existing) { existing.addEventListener("click",function(){apply(current()==="dark"?"light":"dark",true);}); apply(current(), false); requestAnimationFrame(function(){root.classList.add("theme-ready");}); return; }
     var nav = document.querySelector(".nav__menu") || document.querySelector(".site-header nav") || document.querySelector(".site-header");
     if (!nav) return;
     var btn = document.createElement("button");
