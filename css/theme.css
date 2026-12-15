@@ -135,37 +135,36 @@ html[data-theme="dark"] .site-header.is-scrolled {
   .gradient-orb, .hero-particles, .testi-track { will-change: auto; }
 }
 
-/* ---------- Night background: visible subtle grid ----------
-   Day grid lines are dark blue at 8% — invisible on navy, and the light
-   gradient layers washed the night background grey. Night gets its own
-   deep-navy layers and light-blue grid lines, still subtle. */
+/* ---------- Night background: one faint grid layer ----------
+   A single fixed grid behind everything, much fainter than before and
+   fading out toward the bottom of the viewport. Sections and footer
+   stay transparent in night mode so the grid never reads as a second
+   boxed layer inside alt sections. Day design untouched. */
 html[data-theme="dark"] .bg-gradient { opacity: 1; background: #0d1526; }
 html[data-theme="dark"] .bg-gradient__layer {
-  background: linear-gradient(135deg, #0d1526 0%, #101c33 45%, #0c1424 100%);
+  background: linear-gradient(135deg, #0d1526 0%, #0f1a30 45%, #0c1424 100%);
 }
 html[data-theme="dark"] .bg-gradient__layer--secondary {
-  background: linear-gradient(225deg, rgba(47,91,150,.12) 0%, rgba(13,21,38,0) 55%);
+  background: linear-gradient(225deg, rgba(47,91,150,.07) 0%, rgba(13,21,38,0) 55%);
   mix-blend-mode: normal;
 }
 html[data-theme="dark"] .bg-gradient::after {
   background-image:
-    linear-gradient(rgba(143, 184, 236, 0.14) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(143, 184, 236, 0.14) 1px, transparent 1px);
-  background-size: 40px 40px;
-  -webkit-mask-image: radial-gradient(ellipse 120% 105% at 50% 0%, black 0%, rgba(0,0,0,.6) 65%, rgba(0,0,0,.35) 100%);
-  mask-image: radial-gradient(ellipse 120% 105% at 50% 0%, black 0%, rgba(0,0,0,.6) 65%, rgba(0,0,0,.35) 100%);
+    linear-gradient(rgba(143, 184, 236, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(143, 184, 236, 0.05) 1px, transparent 1px);
+  background-size: 48px 48px;
+  -webkit-mask-image: radial-gradient(ellipse 95% 72% at 50% 12%, black 0%, rgba(0,0,0,.45) 55%, transparent 88%);
+  mask-image: radial-gradient(ellipse 95% 72% at 50% 12%, black 0%, rgba(0,0,0,.45) 55%, transparent 88%);
 }
-html[data-theme="dark"] .gradient-orb { opacity: .22; }
-html[data-theme="dark"] .hero.section::before {
-  background: linear-gradient(180deg, rgba(13,21,38,.25) 0%, rgba(13,21,38,0) 100%);
-}
+html[data-theme="dark"] .gradient-orb { opacity: .12; }
+html[data-theme="dark"] .hero.section::before { background: none; }
 html[data-theme="dark"] .section--alt {
-  background: rgba(16, 28, 51, .42);
+  background: transparent;
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
-  border-block-color: rgba(39, 57, 92, .65);
+  border-block-color: rgba(39, 57, 92, .35);
 }
-html[data-theme="dark"] .site-footer { background: rgba(16, 28, 51, .55); }
+html[data-theme="dark"] .site-footer { background: transparent; }
 
 /* ---------- Motion smoothness (visual design unchanged) ----------
    Testimonial emphasis is interpolated per frame in js/testimonials.js;
