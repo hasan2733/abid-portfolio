@@ -22,38 +22,33 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deployment.outputs.page_url || steps.deployment-retry.outputs.page_url }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
-
       - name: Install dependencies
         run: npm ci
-
       - name: Build portfolio
         run: npm run build
-
       - name: Setup Pages
         uses: actions/configure-pages@v5
-
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
           path: '.'
-
       - name: Deploy to GitHub Pages
         id: deployment
+        continue-on-error: true
         uses: actions/deploy-pages@v5
-      - name: Deploy to GitHub Pages (retry)
-        if: failure()
+      - name: Wait before retry
+        if: steps.deployment.outcome == 'failure'
         run: sleep 20
       - name: Deploy to GitHub Pages (retry attempt)
-        if: failure()
+        if: steps.deployment.outcome == 'failure'
         id: deployment-retry
         uses: actions/deploy-pages@v5
