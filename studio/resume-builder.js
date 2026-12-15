@@ -25,7 +25,7 @@ function defaults(state){
  const picked={}; sug.forEach(x=>{ if((x.group==="Projects"&&x.score>=84)||(x.group==="Open Source"&&x.score>=78)||x.group==="Skills"||(x.group==="Achievements"&&x.score>=84)||(x.group==="Certifications"&&x.score>=70)) picked[x.id]=true; });
  return {template:"classic",density:100,autoMode:"suggest",name:s.hero_title||"Abid Hasan",role:s.hero_role||"",email:s.social?.email||s.contact?.email||"",summary:RICH_SUMMARY,picked,updatedAt:null};
 }
-function load(state){ try{const d=JSON.parse(localStorage.getItem(KEY)); if(d&&d.picked) return {...defaults(state),...d};}catch{} return defaults(state); }
+function load(state){ try{const d=JSON.parse(localStorage.getItem(KEY)); if(d&&d.picked){const m={...defaults(state),...d}; if(!m.summary||m.summary.length<200)m.summary=RICH_SUMMARY; return m;}}catch{} return defaults(state); }
 function sheet(state,d){
  const s=state.site||{}, sug=suggestions(state).filter(x=>d.picked[x.id]);
  const by=g=>sug.filter(x=>x.group===g);
