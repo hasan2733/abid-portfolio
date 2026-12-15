@@ -218,7 +218,8 @@ function buildSeoMetaHtml({
 function buildPersonEntity(content, siteUrl) {
   const name = content.hero_title || 'Abid Hasan';
   const { githubUrl, linkedinUrl, icpcUrl, icpcId } = resolveSocialProfiles(content);
-  const profileImg = toAbsoluteUrl(sanitizeUrl(content.profile_image, './assets/images/profile-placeholder.jpg'), siteUrl);
+  const profileImgRaw = sanitizeUrl(content.profile_image, './assets/images/profile-placeholder.jpg');
+  const profileImg = toAbsoluteUrl(profileImgRaw.includes('cutout') ? './assets/images/profile-placeholder.jpg' : profileImgRaw, siteUrl);
   const sameAs = [githubUrl, linkedinUrl, icpcUrl].filter(u => u && u !== '#');
   const skillNames = (Array.isArray(content.skills) ? content.skills : [])
     .flatMap(s => String(s?.items || '').split(',').map(i => i.trim()).filter(Boolean));
@@ -758,7 +759,7 @@ function updateHeroSection(content, resumeContent, html, siteUrl) {
       description: siteDesc,
       canonicalUrl: `${siteUrl}/`,
       ogType: 'profile',
-      imageUrl: toAbsoluteUrl(profileImage, siteUrl),
+      imageUrl: toAbsoluteUrl(profileImage.includes('cutout') ? './assets/images/profile-placeholder.jpg' : profileImage, siteUrl),
       imageAlt: profileAlt,
       authorName: logoText,
       siteName: `${logoText} Portfolio`
@@ -773,10 +774,11 @@ function updateHeroSection(content, resumeContent, html, siteUrl) {
     /href="\.\/css\/styles\.css\?v=\d+"/,
     'href="./css/styles.css?v=30"'
   );
+  result = result.replace(/css\/theme\.css\?v=\d+/, 'css/theme.css?v=2');
   if (!result.includes('css/theme.css')) {
     result = result.replace(
       /(<link rel="stylesheet" href="\.\/css\/futuristic\.css[^>]*>)/,
-      '$1\n  <link rel="stylesheet" href="./css/theme.css?v=1">'
+      '$1\n  <link rel="stylesheet" href="./css/theme.css?v=2">'
     );
   }
   if (!result.includes("abid-theme")) {
@@ -1347,7 +1349,8 @@ function buildPortfolio() {
   const themeCss = buildThemeCss(siteContent.theme);
   const particlesFlag = siteContent.theme?.enable_particles === false ? 'false' : 'true';
   const spotlightFlag = siteContent.theme?.enable_spotlight === false ? 'false' : 'true';
-  const defaultProfileAbs = toAbsoluteUrl(sanitizeUrl(siteContent.profile_image, './assets/images/profile-placeholder.jpg'), siteUrl);
+  const defaultProfileRaw = sanitizeUrl(siteContent.profile_image, './assets/images/profile-placeholder.jpg');
+  const defaultProfileAbs = toAbsoluteUrl(defaultProfileRaw.includes('cutout') ? './assets/images/profile-placeholder.jpg' : defaultProfileRaw, siteUrl);
   const personEntity = buildPersonEntity(siteContent, siteUrl);
 
   const indexPath = path.join(BASE_DIR, 'index.html');
@@ -1439,7 +1442,7 @@ function buildPortfolio() {
   <link rel="stylesheet" href="../../css/gradients.css">
   <link rel="stylesheet" href="../../css/animations.css?v=2">
   <link rel="stylesheet" href="../../css/futuristic.css?v=10">
-  <link rel="stylesheet" href="../../css/theme.css?v=1">${includeBlogCss ? '\n  <link rel="stylesheet" href="../../css/blog.css?v=4">' : ''}
+  <link rel="stylesheet" href="../../css/theme.css?v=2">${includeBlogCss ? '\n  <link rel="stylesheet" href="../../css/blog.css?v=4">' : ''}
   <style id="theme-vars">${themeCss}</style>
   <script type="application/ld+json" id="structured-data">\n${jsonLd}\n  </script>
 </head>

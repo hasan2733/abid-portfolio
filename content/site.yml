@@ -68,9 +68,9 @@ hero_role: Computer Science Student at Southeast University · AI/ML & Open-Sour
 hero_tagline: >-
   Computer Science and Engineering (CSE) student in Bangladesh focusing on AI/ML, Deep Learning,
   full-stack software development, and open-source contribution.
-profile_image: ./assets/images/profile-placeholder.jpg
-profile_image_alt: Abid Hasan — portrait at Southeast University Job Fair 2026
-profile_image_position: 50% 34%
+profile_image: ./assets/images/profile-cutout.png
+profile_image_alt: Abid Hasan — portrait
+profile_image_position: 50% 50%
 profile_cartoon_image: ./assets/images/profile-cartoon.jpg
 profile_cartoon_alt: Abid Hasan — computer-generated 3D cartoon avatar
 profile_cartoon_position: 50% 42%

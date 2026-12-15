@@ -129,3 +129,25 @@ html[data-theme="dark"] .campus-card:hover .campus-card__img { filter: brightnes
   .project-card__img, .campus-card__img, .theme-toggle, .theme-toggle__icon { transition: none; }
   .project-card:hover .project-card__img, .campus-card:hover .campus-card__img { transform: none; }
 }
+
+/* Hero cutout portrait: gradient backdrop shows through transparency. */
+.hero__photo-frame {
+  background:
+    radial-gradient(circle at 50% 30%, rgba(255,255,255,.85), rgba(255,255,255,0) 55%),
+    linear-gradient(180deg, #dbeafe 0%, #93c5fd 100%);
+}
+.hero__photo-wrap[data-portrait-view="real"] .hero__photo--real {
+  transform: scale(1.14) translateY(2%);
+}
+.hero__photo-wrap[data-portrait-view="real"]:hover .hero__photo--real {
+  transform: scale(1.17) translateY(2%);
+}
+.hero__photo-wrap[data-portrait-view="cartoon"] .hero__photo--real {
+  transform: scale(1.02) translateY(2%);
+}
+html[data-theme="dark"] .hero__photo-frame {
+  background:
+    radial-gradient(circle at 50% 30%, rgba(147,197,253,.35), rgba(147,197,253,0) 55%),
+    linear-gradient(180deg, #1e3a5f 0%, #0d1526 100%);
+}
+html[data-theme="dark"] .hero__photo-ring::after { background: rgba(13,21,38,.96); }
