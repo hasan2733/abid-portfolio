@@ -189,6 +189,28 @@ university_life:
         - Faculty and organizers visiting the lab during the ICPC Preliminary 2026 at Southeast University.
       position: 50% 50%
       featured: true
+    - title: DUET CSE Carnival 2026 — ICT Olympiad
+      category: Events
+      date: 26 June 2026
+      location: DUET CSE Carnival 2026
+      caption: >-
+        Participating in the ICT Olympiad at the DUET CSE Carnival 2026 —
+        a day of competition, group photos, and carnival moments.
+      image: ./assets/images/university/duet-cse-carnival-2026-1.jpg
+      gallery:
+        - ./assets/images/university/duet-cse-carnival-2026-1.jpg
+        - ./assets/images/university/duet-cse-carnival-2026-2.jpg
+        - ./assets/images/university/duet-cse-carnival-2026-3.jpg
+        - ./assets/images/university/duet-cse-carnival-2026-4.jpg
+        - ./assets/images/university/duet-cse-carnival-2026-5.jpg
+      gallery_captions:
+        - At the DUET CSE Carnival 2026 backdrop during the ICT Olympiad day.
+        - Group photo with fellow participants in front of the DUET CSE Carnival 2026 backdrop.
+        - Another group moment at the carnival backdrop with participants and guests.
+        - The full group together outdoors at the DUET CSE Carnival 2026.
+        - Carnival fun with 3D glasses during a break from the ICT Olympiad.
+      position: 50% 50%
+      featured: true
     - title: ICPC Preliminary 2025 — SEU Hotasha
       category: Contests
       date: '2025'
@@ -214,6 +236,43 @@ university_life:
       caption: Exploring industry opportunities and networking at the Southeast University Job Fair 2026.
       image: ./assets/images/profile-placeholder.jpg
       position: 50% 42%
+      featured: true
+    - title: SEUCC Monthly Contest 04 — SEU Hotasha
+      category: Contests
+      date: 8 August 2025
+      location: Southeast University, Bangladesh
+      caption: >-
+        Competing as SEU Hotasha at the SEUCC Monthly Programming Contest 004 —
+        team photos from the contest lab and campus.
+      image: ./assets/images/university/seucc-monthly-contest-4-1.jpg
+      gallery:
+        - ./assets/images/university/seucc-monthly-contest-4-1.jpg
+        - ./assets/images/university/seucc-monthly-contest-4-2.jpg
+        - ./assets/images/university/seucc-monthly-contest-4-3.jpg
+        - ./assets/images/university/seucc-monthly-contest-4-4.jpg
+      gallery_captions:
+        - Team SEU Hotasha together in the contest lab at the SEUCC Monthly Contest 04.
+        - Holding our SEU Hotasha team card for the SEUCC Monthly Programming Contest 004.
+        - Team selfie on campus after the SEUCC Monthly Contest 04.
+        - Together with my teammates on campus during the Monthly Contest 04 day.
+      position: 50% 50%
+      featured: true
+    - title: SEUCC Monthly Programming Contest 3
+      category: Contests
+      location: Southeast University, Bangladesh
+      caption: >-
+        Solving together in the lab at the SEUCC Monthly Programming Contest 3 —
+        focused teamwork at our workstation.
+      image: ./assets/images/university/seucc-monthly-programming-contest-3-1.jpg
+      gallery:
+        - ./assets/images/university/seucc-monthly-programming-contest-3-1.jpg
+        - ./assets/images/university/seucc-monthly-programming-contest-3-2.jpg
+        - ./assets/images/university/seucc-monthly-programming-contest-3-3.jpg
+      gallery_captions:
+        - At our workstation during the SEUCC Monthly Programming Contest 3, working through the problems together.
+        - Discussing the problem set at our desk while other teams solve around us.
+        - Inside the contest lab — rows of teams competing at the Monthly Programming Contest 3.
+      position: 50% 50%
       featured: true
     - title: SEU Computer Club Monthly Contest 1
       category: Contests
