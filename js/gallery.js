@@ -292,11 +292,6 @@
       return dot;
     });
     media.appendChild(dotsWrap);
-    var counter = document.createElement("span");
-    counter.className = "campus-card__counter";
-    counter.setAttribute("aria-hidden", "true");
-    counter.textContent = "1 / " + photos.length;
-    media.appendChild(counter);
 
     var idx = 0, paused = false, token = 0;
     card.addEventListener("mouseenter", function () { paused = true; });
@@ -310,7 +305,6 @@
       dots.forEach(function (dot, i) {
         dot.classList.toggle("is-active", i === idx);
       });
-      counter.textContent = (idx + 1) + " / " + photos.length;
       function reveal() {
         if (my !== token) return;
         fade.classList.add("is-visible");

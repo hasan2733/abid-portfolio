@@ -774,11 +774,11 @@ function updateHeroSection(content, resumeContent, html, siteUrl) {
     /href="\.\/css\/styles\.css\?v=\d+"/,
     'href="./css/styles.css?v=30"'
   );
-  result = result.replace(/css\/theme\.css\?v=\d+/, 'css/theme.css?v=2');
+  result = result.replace(/css\/theme\.css\?v=\d+/, 'css/theme.css?v=3');
   if (!result.includes('css/theme.css')) {
     result = result.replace(
       /(<link rel="stylesheet" href="\.\/css\/futuristic\.css[^>]*>)/,
-      '$1\n  <link rel="stylesheet" href="./css/theme.css?v=2">'
+      '$1\n  <link rel="stylesheet" href="./css/theme.css?v=3">'
     );
   }
   if (!result.includes("abid-theme")) {
@@ -790,7 +790,7 @@ function updateHeroSection(content, resumeContent, html, siteUrl) {
   if (!result.includes('js/theme.js')) {
     result = result.replace(
       /(<script defer src="\.\/js\/main\.js"><\/script>)/,
-      '<script defer src="./js/theme.js?v=2"></script>\n  $1'
+      '<script defer src="./js/theme.js?v=3"></script>\n  $1'
     );
   }
 
@@ -1445,7 +1445,7 @@ function buildPortfolio() {
   <link rel="stylesheet" href="../../css/gradients.css">
   <link rel="stylesheet" href="../../css/animations.css?v=2">
   <link rel="stylesheet" href="../../css/futuristic.css?v=10">
-  <link rel="stylesheet" href="../../css/theme.css?v=2">${includeBlogCss ? '\n  <link rel="stylesheet" href="../../css/blog.css?v=4">' : ''}
+  <link rel="stylesheet" href="../../css/theme.css?v=3">${includeBlogCss ? '\n  <link rel="stylesheet" href="../../css/blog.css?v=4">' : ''}
   <style id="theme-vars">${themeCss}</style>
   <script type="application/ld+json" id="structured-data">\n${jsonLd}\n  </script>
 </head>
@@ -1463,7 +1463,7 @@ function buildPortfolio() {
     ${mainHtml}
   </main>
   ${renderSubpageFooter()}
-  <script defer src="../../js/theme.js?v=2"></script>
+  <script defer src="../../js/theme.js?v=3"></script>
   <script defer src="../../js/main.js"></script>
   <script defer src="../../js/animations.js?v=9"></script>
   <script defer src="../../js/particles.js?v=6"></script>

@@ -1,5 +1,5 @@
-/* Day / night theme + image presentation polish.
-   Loaded last so it can restyle surfaces without touching layout CSS. */
+/* Day / night toggle only. Day design is the original styles.css design;
+   this file adds the toggle button and night-mode surfaces, nothing else. */
 
 :root { color-scheme: light; }
 html[data-theme="dark"] { color-scheme: dark; }
@@ -30,42 +30,6 @@ html.theme-ready .site-footer {
 .theme-toggle:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
 .theme-toggle__icon { display: block; transition: transform .4s ease; }
 html[data-theme="dark"] .theme-toggle__icon { transform: rotate(360deg); }
-
-/* ---------- Image presentation ---------- */
-.project-card__media, .campus-card__media, .blog-card__media {
-  position: relative; overflow: hidden; border-radius: 14px 14px 0 0;
-  background: linear-gradient(135deg, rgba(44,82,130,.14), rgba(37,99,235,.06));
-}
-.project-card__img, .campus-card__img, .blog-card__img {
-  width: 100%; height: 100%; object-fit: cover;
-  transition: transform 1.2s cubic-bezier(.22,.61,.36,1), filter .6s ease;
-}
-.project-card:hover .project-card__img,
-.campus-card:hover .campus-card__img,
-.blog-card:hover .blog-card__img { transform: scale(1.045); }
-.project-card__media::after, .campus-card__media::after {
-  content: ""; position: absolute; inset: 0; pointer-events: none;
-  background: linear-gradient(180deg, transparent 62%, rgba(13,21,38,.28));
-  opacity: .55; transition: opacity .4s ease;
-}
-.project-card:hover .project-card__media::after,
-.campus-card:hover .campus-card__media::after { opacity: .25; }
-
-/* Photo counter pill on gallery cards (e.g. 2 / 7). */
-.campus-card__counter {
-  position: absolute; top: .65rem; right: .65rem; z-index: 3;
-  padding: .18rem .6rem; border-radius: 999px;
-  background: rgba(13,21,38,.62); color: #fff;
-  font-size: .72rem; font-weight: 600; letter-spacing: .06em;
-  backdrop-filter: blur(6px); pointer-events: none;
-}
-
-/* Hero portrait: stronger framed presentation, floating badges stay. */
-.hero__photo-frame {
-  box-shadow: 0 24px 60px rgba(44,82,130,.28), 0 0 0 6px rgba(255,255,255,.65), 0 0 0 7px var(--color-border);
-}
-.hero__orbit-badge { backdrop-filter: blur(8px); box-shadow: var(--shadow-md); }
-.testimonial-card__photo { box-shadow: 0 0 0 3px var(--color-bg-alt), 0 0 0 5px var(--color-border); }
 
 /* ---------- Night ---------- */
 html[data-theme="dark"] {
@@ -126,8 +90,7 @@ html[data-theme="dark"] .project-card:hover .project-card__img,
 html[data-theme="dark"] .campus-card:hover .campus-card__img { filter: brightness(1.02); }
 
 @media (prefers-reduced-motion: reduce) {
-  .project-card__img, .campus-card__img, .theme-toggle, .theme-toggle__icon { transition: none; }
-  .project-card:hover .project-card__img, .campus-card:hover .campus-card__img { transform: none; }
+  .theme-toggle, .theme-toggle__icon { transition: none; }
 }
 
 .nav{gap:.35rem}.nav__menu{min-width:0}@media(max-width:1200px){.nav__link{padding-inline:.45rem!important;font-size:.92rem}}
