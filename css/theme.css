@@ -775,9 +775,13 @@ html[data-theme="dark"] .project-detail__media {
   background: linear-gradient(135deg, rgba(44, 82, 130, .35), rgba(20, 31, 54, .6));
 }
 html[data-theme="dark"] .gh-heatmap-day {
-  background: #1a2947;
-  border-color: rgba(143, 184, 236, .08);
+  background: #263b66;
+  border-color: rgba(143, 184, 236, .18);
 }
+html[data-theme="dark"] .gh-heatmap-day[data-level="1"] { background: #3565a8; }
+html[data-theme="dark"] .gh-heatmap-day[data-level="2"] { background: #4a90d9; }
+html[data-theme="dark"] .gh-heatmap-day[data-level="3"] { background: #7db3ec; }
+html[data-theme="dark"] .gh-heatmap-day[data-level="4"] { background: #c7ddf7; }
 html[data-theme="dark"] .gh-contrib-bar { background: #1a2947; }
 
 @media (max-width: 768px) {
