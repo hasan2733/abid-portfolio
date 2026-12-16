@@ -417,6 +417,14 @@ testimonials:
       continued success!
     name: Dr. Md Nasim Adnan
     role: Associate Professor, MIS
+  - image: ./assets/images/testimonials/abdur_rouf_emon.svg
+    quote: >-
+      Abid was an obedient and sincere student. His regularity, dedication, and eagerness to
+      learn new things always impressed me. I wish him success at every step of his future
+      endeavors. Sending you lots of love, dear Abid.
+    name: Md Abdur Rouf Emon
+    role: Lecturer, Mathematics, European University of Bangladesh
+    profile_url: https://eub.edu.bd/faculty/faculty-members/Thjk4AWohtpOJPex2edvU
   - image: ./assets/images/testimonials/fazely_rabbi.jpg
     quote: Abid is a great team player and always contributes positively to our group discussions.
     name: Md Fazly Rabbi
