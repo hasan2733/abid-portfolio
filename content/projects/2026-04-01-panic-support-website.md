@@ -10,6 +10,6 @@ demo_url: "https://anotherpanicattack.web.app/"
 video_url: ""
 image: "./assets/images/projects/panic-support.svg"
 featured: true
-order: 0
+order: 1
 date: 2026-04-01
 ---

@@ -9,6 +9,6 @@ demo_url: "https://abidhasan27.me/"
 video_url: ""
 image: "./assets/images/projects/project-1.png"
 featured: true
-order: 6
+order: 5
 date: 2026-12-09
 ---

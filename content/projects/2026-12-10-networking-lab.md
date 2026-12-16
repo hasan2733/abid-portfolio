@@ -9,6 +9,6 @@ demo_url: ""
 video_url: ""
 image: "./assets/images/projects/networking-lab.svg"
 featured: false
-order: 8
+order: 10
 date: 2026-12-10
 ---

@@ -211,6 +211,14 @@ university_life:
         - Carnival fun with 3D glasses during a break from the ICT Olympiad.
       position: 50% 50%
       featured: true
+    - title: Southeast University Job Fair 2026
+      category: Events
+      date: May 2026
+      location: Southeast University Campus, Tejgaon
+      caption: Exploring industry opportunities and networking at the Southeast University Job Fair 2026.
+      image: ./assets/images/profile-placeholder.jpg
+      position: 50% 42%
+      featured: true
     - title: ICPC Preliminary 2025 — SEU Hotasha
       category: Contests
       date: '2025'
@@ -228,14 +236,6 @@ university_life:
         - Stuck on a tricky problem — thinking through the logic and edge cases together before the next submission.
         - Team SEU Hotasha together at the ICPC Preliminary 2025, representing Southeast University.
       position: 50% 50%
-      featured: true
-    - title: Southeast University Job Fair 2026
-      category: Events
-      date: May 2026
-      location: Southeast University Campus, Tejgaon
-      caption: Exploring industry opportunities and networking at the Southeast University Job Fair 2026.
-      image: ./assets/images/profile-placeholder.jpg
-      position: 50% 42%
       featured: true
     - title: SEUCC Monthly Contest 04 — SEU Hotasha
       category: Contests

@@ -9,6 +9,6 @@ demo_url: "https://hasan2733.github.io/snake_game/"
 video_url: ""
 image: "./assets/images/projects/snake-game.svg"
 featured: false
-order: 9
+order: 11
 date: 2026-12-10
 ---

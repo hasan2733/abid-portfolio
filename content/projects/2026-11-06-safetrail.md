@@ -9,6 +9,6 @@ demo_url: ""
 video_url: "https://youtu.be/MWFxwZ4AW6Y"
 image: "/assets/images/uploads/screenshot-from-2026-11-06-23-44-57.png"
 featured: true
-order: 1
+order: 2
 date: 2026-12-10
 ---

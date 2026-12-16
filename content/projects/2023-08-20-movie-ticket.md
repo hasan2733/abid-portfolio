@@ -8,7 +8,7 @@ github_url: "https://github.com/hasan2733/movie_ticket_management_system"
 demo_url: "https://github.com/hasan2733/movie_ticket_management_system/releases/tag/latest-demo"
 video_url: "https://youtu.be/DkpozmFkwis?si=NxYZAoNPEanmHYBo"
 image: "./assets/images/projects/project-2.png"
-featured: true
-order: 4
+featured: false
+order: 7
 date: 2026-12-10
 ---

@@ -8,6 +8,6 @@ demo_url: ""
 video_url: ""
 image: "./assets/images/projects/microprocessor.svg"
 featured: false
-order: 11
+order: 12
 date: 2026-12-10
 ---

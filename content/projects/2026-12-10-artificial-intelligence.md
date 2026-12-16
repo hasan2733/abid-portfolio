@@ -10,6 +10,6 @@ demo_url: "https://hasan2733.github.io/artificial-intelligence/"
 video_url: ""
 image: "./assets/images/projects/ai-ml.svg"
 featured: true
-order: 2
+order: 4
 date: 2026-12-10
 ---

@@ -9,6 +9,6 @@ demo_url: "https://cse-course-resources.vercel.app"
 video_url: ""
 image: "./assets/images/projects/cse-resources.svg"
 featured: false
-order: 7
+order: 8
 date: 2025-07-11
 ---

@@ -10,6 +10,6 @@ demo_url: "https://hasan2733.github.io/computer_graphics_and_animation/"
 video_url: ""
 image: "./assets/images/projects/graphics-lab.svg"
 featured: false
-order: 10
+order: 9
 date: 2026-12-01
 ---
