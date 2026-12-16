@@ -409,6 +409,14 @@ certifications:
     date: 'Nov 2024'
     url: 'https://www.linkedin.com/in/abidhasan720/details/certifications/'
 testimonials:
+  - image: ./assets/images/testimonials/nasim_adnan.svg
+    quote: >-
+      Abid's outstanding performance in the DBMS Lab class is truly commendable. He has
+      demonstrated excellent technical skills, a strong understanding of database concepts,
+      remarkable problem-solving abilities, and a genuine commitment to learning. I wish Abid
+      continued success!
+    name: Dr. Md Nasim Adnan
+    role: Associate Professor, MIS
   - image: ./assets/images/testimonials/fazely_rabbi.jpg
     quote: Abid is a great team player and always contributes positively to our group discussions.
     name: Md Fazly Rabbi
