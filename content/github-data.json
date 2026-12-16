@@ -1,10 +1,10 @@
 {
-  "syncedAt": "2026-12-16T08:58:32.094Z",
+  "syncedAt": "2026-12-16T21:53:28.039Z",
   "profile": {
     "login": "hasan2733",
     "name": "Abid Hasan",
     "url": "https://github.com/hasan2733",
-    "followers": 11,
+    "followers": 12,
     "following": 17,
     "createdAt": "2024-01-07T17:43:27Z"
   },
@@ -12,17 +12,17 @@
     "publicRepos": 57,
     "ownedRepos": 30,
     "forkedRepos": 27,
-    "totalStars": 29,
+    "totalStars": 30,
     "totalForks": 21,
-    "yearlyContributions": 1229,
-    "yearlyCommits": 883,
+    "yearlyContributions": 1246,
+    "yearlyCommits": 897,
     "yearlyPullRequests": 83,
     "yearlyIssues": 138,
     "yearlyReviews": 31,
-    "externalMergedPRs": 47,
-    "externalReposCount": 17,
-    "totalMergedPRsAll": 58,
-    "openExternalPRs": 8
+    "externalMergedPRs": 48,
+    "externalReposCount": 18,
+    "totalMergedPRsAll": 59,
+    "openExternalPRs": 7
   },
   "topLanguages": [
     {
@@ -1630,11 +1630,18 @@
       },
       {
         "date": "2026-12-16",
-        "count": 19
+        "count": 36
       }
     ]
   ],
   "recentMergedPRs": [
+    {
+      "repo": "indykoning/PyPi_GrowattServer",
+      "number": 167,
+      "title": "Added MAX device support to OpenAPI V1",
+      "url": "https://github.com/indykoning/PyPi_GrowattServer/pull/167",
+      "closed_at": "2026-12-16T14:26:49Z"
+    },
     {
       "repo": "joarder97/paykit-bd",
       "number": 8,
@@ -1711,13 +1718,6 @@
       "title": "test: cover pdfBody and reauth in recovery-guide client",
       "url": "https://github.com/DahanItamar/DockNest/pull/424",
       "closed_at": "2026-12-10T16:30:11Z"
-    },
-    {
-      "repo": "sujalmallick/pqc-migration-skill",
-      "number": 158,
-      "title": "fix: key-files DSA/PGP headers and docs scope corrections",
-      "url": "https://github.com/sujalmallick/pqc-migration-skill/pull/158",
-      "closed_at": "2026-12-10T13:43:47Z"
     }
   ],
   "ossRepos": [
@@ -1728,7 +1728,7 @@
       "repo_url": "https://github.com/ant-design/ant-design",
       "latest_title": "docs: keep overview covers readable in dark mode",
       "latest_closed_at": "2026-12-12T06:25:01Z",
-      "repo_stars": 100606,
+      "repo_stars": 100615,
       "language": "TypeScript"
     },
     {
@@ -1738,7 +1738,7 @@
       "repo_url": "https://github.com/home-assistant/core",
       "latest_title": "Migrate Palazzetti integration away from deprecated pypalazzetti APIs",
       "latest_closed_at": "2026-12-11T13:43:01Z",
-      "repo_stars": 92912,
+      "repo_stars": 92924,
       "language": "Python"
     },
     {
@@ -1748,8 +1748,18 @@
       "repo_url": "https://github.com/necoz-oss/is-kit",
       "latest_title": "fix(equalsKey): prevent unchecked generic narrowing",
       "latest_closed_at": "2026-12-15T15:37:39Z",
-      "repo_stars": 287,
+      "repo_stars": 292,
       "language": "TypeScript"
+    },
+    {
+      "project": "indykoning/PyPi_GrowattServer",
+      "merged_count": 1,
+      "pr_url": "https://github.com/indykoning/PyPi_GrowattServer/pull/167",
+      "repo_url": "https://github.com/indykoning/PyPi_GrowattServer",
+      "latest_title": "Added MAX device support to OpenAPI V1",
+      "latest_closed_at": "2026-12-16T14:26:49Z",
+      "repo_stars": 116,
+      "language": "Python"
     },
     {
       "project": "DahanItamar/DockNest",
@@ -1768,7 +1778,7 @@
       "repo_url": "https://github.com/linedesk/linedesk",
       "latest_title": "fix(telephony): dial warm transfers out through Twilio",
       "latest_closed_at": "2026-12-10T08:53:55Z",
-      "repo_stars": 40,
+      "repo_stars": 41,
       "language": "TypeScript"
     },
     {
@@ -1798,7 +1808,7 @@
       "repo_url": "https://github.com/sujalmallick/pqc-migration-skill",
       "latest_title": "fix(check_tls): reject targets with an empty port",
       "latest_closed_at": "2026-12-12T07:29:16Z",
-      "repo_stars": 24,
+      "repo_stars": 26,
       "language": "Python"
     },
     {
@@ -1894,52 +1904,52 @@
   ],
   "recentEvents": [
     {
-      "type": "IssuesEvent",
+      "type": "PushEvent",
       "repo": "hasan2733/panic-support-website",
-      "created_at": "2026-12-16T08:22:51Z",
-      "payloadAction": "opened"
+      "created_at": "2026-12-16T10:24:54Z",
+      "ref": "refs/heads/main"
     },
     {
-      "type": "IssuesEvent",
+      "type": "PushEvent",
       "repo": "hasan2733/panic-support-website",
-      "created_at": "2026-12-16T08:07:19Z",
-      "payloadAction": "closed"
+      "created_at": "2026-12-16T10:07:00Z",
+      "ref": "refs/heads/main"
     },
     {
-      "type": "IssueCommentEvent",
-      "repo": "hasan2733/panic-support-website",
-      "created_at": "2026-12-16T08:07:11Z",
-      "payloadAction": "created"
+      "type": "PushEvent",
+      "repo": "hasan2733/abid-portfolio",
+      "created_at": "2026-12-16T14:52:45Z",
+      "ref": "refs/heads/main"
     },
     {
-      "type": "IssuesEvent",
-      "repo": "hasan2733/panic-support-website",
-      "created_at": "2026-12-16T08:07:06Z",
-      "payloadAction": "closed"
+      "type": "PushEvent",
+      "repo": "hasan2733/abid-portfolio",
+      "created_at": "2026-12-15T17:50:26Z",
+      "ref": "refs/heads/main"
     },
     {
-      "type": "IssueCommentEvent",
-      "repo": "hasan2733/panic-support-website",
-      "created_at": "2026-12-16T08:06:54Z",
-      "payloadAction": "created"
+      "type": "PushEvent",
+      "repo": "hasan2733/abid-portfolio",
+      "created_at": "2026-12-15T17:19:59Z",
+      "ref": "refs/heads/main"
     },
     {
-      "type": "IssuesEvent",
-      "repo": "hasan2733/panic-support-website",
-      "created_at": "2026-12-16T08:06:47Z",
-      "payloadAction": "labeled"
+      "type": "PushEvent",
+      "repo": "hasan2733/abid-portfolio",
+      "created_at": "2026-12-15T17:18:31Z",
+      "ref": "refs/heads/main"
     },
     {
-      "type": "IssuesEvent",
-      "repo": "hasan2733/panic-support-website",
-      "created_at": "2026-12-16T08:06:47Z",
-      "payloadAction": "labeled"
+      "type": "PushEvent",
+      "repo": "hasan2733/abid-portfolio",
+      "created_at": "2026-12-15T16:48:18Z",
+      "ref": "refs/heads/main"
     },
     {
-      "type": "IssuesEvent",
-      "repo": "hasan2733/panic-support-website",
-      "created_at": "2026-12-16T08:06:46Z",
-      "payloadAction": "opened"
+      "type": "PushEvent",
+      "repo": "hasan2733/abid-portfolio",
+      "created_at": "2026-12-15T16:47:05Z",
+      "ref": "refs/heads/main"
     }
   ]
 }
