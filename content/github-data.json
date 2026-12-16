@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-15T14:47:05.879Z",
+  "syncedAt": "2026-12-16T08:58:32.094Z",
   "profile": {
     "login": "hasan2733",
     "name": "Abid Hasan",
@@ -13,16 +13,16 @@
     "ownedRepos": 30,
     "forkedRepos": 27,
     "totalStars": 29,
-    "totalForks": 20,
-    "yearlyContributions": 1173,
-    "yearlyCommits": 835,
+    "totalForks": 21,
+    "yearlyContributions": 1229,
+    "yearlyCommits": 883,
     "yearlyPullRequests": 83,
-    "yearlyIssues": 130,
+    "yearlyIssues": 138,
     "yearlyReviews": 31,
-    "externalMergedPRs": 45,
-    "externalReposCount": 16,
-    "totalMergedPRsAll": 56,
-    "openExternalPRs": 10
+    "externalMergedPRs": 47,
+    "externalReposCount": 17,
+    "totalMergedPRsAll": 58,
+    "openExternalPRs": 8
   },
   "topLanguages": [
     {
@@ -1622,15 +1622,33 @@
       },
       {
         "date": "2026-12-14",
-        "count": 63
+        "count": 65
       },
       {
         "date": "2026-12-15",
-        "count": 91
+        "count": 126
+      },
+      {
+        "date": "2026-12-16",
+        "count": 19
       }
     ]
   ],
   "recentMergedPRs": [
+    {
+      "repo": "joarder97/paykit-bd",
+      "number": 8,
+      "title": "Add a Bangla translation of the README (README.bn.md)",
+      "url": "https://github.com/joarder97/paykit-bd/pull/8",
+      "closed_at": "2026-12-15T16:00:16Z"
+    },
+    {
+      "repo": "necoz-oss/is-kit",
+      "number": 574,
+      "title": "fix(equalsKey): prevent unchecked generic narrowing",
+      "url": "https://github.com/necoz-oss/is-kit/pull/574",
+      "closed_at": "2026-12-15T15:37:39Z"
+    },
     {
       "repo": "desplega-ai/agent-fs",
       "number": 291,
@@ -1700,20 +1718,6 @@
       "title": "fix: key-files DSA/PGP headers and docs scope corrections",
       "url": "https://github.com/sujalmallick/pqc-migration-skill/pull/158",
       "closed_at": "2026-12-10T13:43:47Z"
-    },
-    {
-      "repo": "linedesk/linedesk",
-      "number": 245,
-      "title": "fix(telephony): dial warm transfers out through Twilio",
-      "url": "https://github.com/linedesk/linedesk/pull/245",
-      "closed_at": "2026-12-10T08:53:55Z"
-    },
-    {
-      "repo": "home-assistant/core",
-      "number": 197522,
-      "title": "Fix Portainer device removal identifiers",
-      "url": "https://github.com/home-assistant/core/pull/197522",
-      "closed_at": "2026-12-10T08:24:45Z"
     }
   ],
   "ossRepos": [
@@ -1724,7 +1728,7 @@
       "repo_url": "https://github.com/ant-design/ant-design",
       "latest_title": "docs: keep overview covers readable in dark mode",
       "latest_closed_at": "2026-12-12T06:25:01Z",
-      "repo_stars": 100597,
+      "repo_stars": 100606,
       "language": "TypeScript"
     },
     {
@@ -1734,17 +1738,17 @@
       "repo_url": "https://github.com/home-assistant/core",
       "latest_title": "Migrate Palazzetti integration away from deprecated pypalazzetti APIs",
       "latest_closed_at": "2026-12-11T13:43:01Z",
-      "repo_stars": 92880,
+      "repo_stars": 92912,
       "language": "Python"
     },
     {
       "project": "necoz-oss/is-kit",
-      "merged_count": 4,
-      "pr_url": "https://github.com/necoz-oss/is-kit/pull/553",
+      "merged_count": 5,
+      "pr_url": "https://github.com/necoz-oss/is-kit/pull/574",
       "repo_url": "https://github.com/necoz-oss/is-kit",
-      "latest_title": "refactor(docs): extract shared API reference layout",
-      "latest_closed_at": "2026-12-12T08:36:06Z",
-      "repo_stars": 286,
+      "latest_title": "fix(equalsKey): prevent unchecked generic narrowing",
+      "latest_closed_at": "2026-12-15T15:37:39Z",
+      "repo_stars": 287,
       "language": "TypeScript"
     },
     {
@@ -1848,6 +1852,16 @@
       "language": "Python"
     },
     {
+      "project": "joarder97/paykit-bd",
+      "merged_count": 1,
+      "pr_url": "https://github.com/joarder97/paykit-bd/pull/8",
+      "repo_url": "https://github.com/joarder97/paykit-bd",
+      "latest_title": "Add a Bangla translation of the README (README.bn.md)",
+      "latest_closed_at": "2026-12-15T16:00:16Z",
+      "repo_stars": 0,
+      "language": "TypeScript"
+    },
+    {
       "project": "metraflaxtech-png/prompttest",
       "merged_count": 1,
       "pr_url": "https://github.com/metraflaxtech-png/prompttest/pull/42",
@@ -1880,52 +1894,52 @@
   ],
   "recentEvents": [
     {
-      "type": "IssueCommentEvent",
-      "repo": "ant-design/ant-design",
-      "created_at": "2026-12-15T14:46:53Z",
-      "payloadAction": "created"
+      "type": "IssuesEvent",
+      "repo": "hasan2733/panic-support-website",
+      "created_at": "2026-12-16T08:22:51Z",
+      "payloadAction": "opened"
     },
     {
       "type": "IssuesEvent",
       "repo": "hasan2733/panic-support-website",
-      "created_at": "2026-12-15T14:45:06Z",
+      "created_at": "2026-12-16T08:07:19Z",
       "payloadAction": "closed"
     },
     {
       "type": "IssueCommentEvent",
       "repo": "hasan2733/panic-support-website",
-      "created_at": "2026-12-15T14:44:49Z",
+      "created_at": "2026-12-16T08:07:11Z",
       "payloadAction": "created"
     },
     {
       "type": "IssuesEvent",
       "repo": "hasan2733/panic-support-website",
-      "created_at": "2026-12-15T14:44:50Z",
+      "created_at": "2026-12-16T08:07:06Z",
       "payloadAction": "closed"
     },
     {
       "type": "IssueCommentEvent",
       "repo": "hasan2733/panic-support-website",
-      "created_at": "2026-12-15T14:44:34Z",
+      "created_at": "2026-12-16T08:06:54Z",
       "payloadAction": "created"
     },
     {
       "type": "IssuesEvent",
       "repo": "hasan2733/panic-support-website",
-      "created_at": "2026-12-15T14:44:27Z",
-      "payloadAction": "closed"
-    },
-    {
-      "type": "IssueCommentEvent",
-      "repo": "hasan2733/panic-support-website",
-      "created_at": "2026-12-15T14:44:15Z",
-      "payloadAction": "created"
+      "created_at": "2026-12-16T08:06:47Z",
+      "payloadAction": "labeled"
     },
     {
       "type": "IssuesEvent",
       "repo": "hasan2733/panic-support-website",
-      "created_at": "2026-12-15T14:44:05Z",
-      "payloadAction": "closed"
+      "created_at": "2026-12-16T08:06:47Z",
+      "payloadAction": "labeled"
+    },
+    {
+      "type": "IssuesEvent",
+      "repo": "hasan2733/panic-support-website",
+      "created_at": "2026-12-16T08:06:46Z",
+      "payloadAction": "opened"
     }
   ]
 }
