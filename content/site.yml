@@ -433,18 +433,17 @@ testimonials:
     role: Software Engineer & Maintainer of is-kit (Necoz OSS)
     profile_url: https://github.com/nyaomaru
   - image: ./assets/images/testimonials/fazely_rabbi.jpg
-    quote: Abid is a great team player and always contributes positively to our group discussions.
+    quote: Abid is a great team player and always contributes positively to our group discussions. During our ICPC preliminaries, he stayed calm under pressure, shared ideas clearly, and supported the team until the very end. Working with him made our team stronger.
     name: Md Fazly Rabbi
     role: Group Member, ICPC preliminaries 2025 & 2026
     profile_url: https://rabbi1067.github.io/rabbi-portfolio/
   - image: ./assets/images/testimonials/shanto.jpeg
-    quote: Abid always brings a positive attitude and valuable insights to our team meetings.
+    quote: Abid always brings a positive attitude and valuable insights to our team meetings. He listens to everyone, explains his thinking clearly, and never gives up on a difficult problem. I really enjoyed working with him in our ICPC team.
     name: Ashraful Islam Shanto
     role: Group Member, ICPC preliminaries 2025
   - image: ./assets/images/testimonials/atikur_rahman.jpg
     quote: >-
-      Abid was a valuable member of our team, always contributing ideas and supporting his
-      teammates.
+      Abid was a valuable member of our team, always contributing ideas and supporting his teammates. He takes responsibility for his part of the work and helps others whenever they are stuck. I would happily work with him again on future projects.
     name: Md Atikur Rahman
     role: Team Member, University group project
 contact:
