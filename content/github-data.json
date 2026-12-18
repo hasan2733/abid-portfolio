@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-18T07:00:51.367Z",
+  "syncedAt": "2026-12-18T10:48:48.107Z",
   "profile": {
     "login": "hasan2733",
     "name": "Abid Hasan",
@@ -13,16 +13,16 @@
     "ownedRepos": 30,
     "forkedRepos": 31,
     "totalStars": 30,
-    "totalForks": 21,
-    "yearlyContributions": 1259,
-    "yearlyCommits": 900,
-    "yearlyPullRequests": 88,
-    "yearlyIssues": 138,
+    "totalForks": 22,
+    "yearlyContributions": 1296,
+    "yearlyCommits": 903,
+    "yearlyPullRequests": 92,
+    "yearlyIssues": 168,
     "yearlyReviews": 31,
-    "externalMergedPRs": 49,
-    "externalReposCount": 19,
-    "totalMergedPRsAll": 60,
-    "openExternalPRs": 11
+    "externalMergedPRs": 51,
+    "externalReposCount": 20,
+    "totalMergedPRsAll": 62,
+    "openExternalPRs": 12
   },
   "topLanguages": [
     {
@@ -54,6 +54,252 @@
       "repos": 1
     }
   ],
+  "projectRepos": {
+    "hasan2733/panic-support-website": {
+      "stars": 2,
+      "forks": 14
+    },
+    "hasan2733/console": {
+      "stars": 0,
+      "forks": 0
+    },
+    "hasan2733/cognirepo": {
+      "stars": 0,
+      "forks": 0
+    },
+    "hasan2733/scout": {
+      "stars": 0,
+      "forks": 0
+    },
+    "hasan2733/hami": {
+      "stars": 0,
+      "forks": 0
+    },
+    "hasan2733/paykit-bd": {
+      "stars": 0,
+      "forks": 0
+    },
+    "hasan2733/findit": {
+      "stars": 0,
+      "forks": 2
+    },
+    "hasan2733/codesnap": {
+      "stars": 0,
+      "forks": 0
+    },
+    "hasan2733/ant-design": {
+      "stars": 0,
+      "forks": 0
+    },
+    "hasan2733/computer_graphics_and_animation": {
+      "stars": 1,
+      "forks": 1
+    },
+    "hasan2733/student-management-system": {
+      "stars": 1,
+      "forks": 0
+    },
+    "hasan2733/bmi_calculator_project": {
+      "stars": 1,
+      "forks": 0
+    },
+    "hasan2733/learnwithabid": {
+      "stars": 0,
+      "forks": 0
+    },
+    "hasan2733/dress-collection-java-fx-assignment": {
+      "stars": 1,
+      "forks": 0
+    },
+    "hasan2733/abid-portfolio": {
+      "stars": 2,
+      "forks": 0
+    },
+    "hasan2733/welcome-to-open-source": {
+      "stars": 0,
+      "forks": 0
+    },
+    "hasan2733/cse_course_resources": {
+      "stars": 1,
+      "forks": 0
+    },
+    "hasan2733/snake_game": {
+      "stars": 1,
+      "forks": 0
+    },
+    "hasan2733/database-design": {
+      "stars": 0,
+      "forks": 0
+    },
+    "hasan2733/networking_lab_assignment": {
+      "stars": 1,
+      "forks": 0
+    },
+    "hasan2733/microprocessor-project": {
+      "stars": 0,
+      "forks": 0
+    },
+    "hasan2733/artificial-intelligence": {
+      "stars": 1,
+      "forks": 1
+    },
+    "hasan2733/safetrail": {
+      "stars": 1,
+      "forks": 1
+    },
+    "hasan2733/bmi_and_bmr_calculator_project": {
+      "stars": 4,
+      "forks": 3
+    },
+    "hasan2733/web-lab": {
+      "stars": 0,
+      "forks": 0
+    },
+    "hasan2733/movie_ticket_management_system": {
+      "stars": 2,
+      "forks": 0
+    },
+    "hasan2733/my-portfolio": {
+      "stars": 1,
+      "forks": 0
+    },
+    "hasan2733/linedesk": {
+      "stars": 0,
+      "forks": 0
+    },
+    "hasan2733/physverify": {
+      "stars": 0,
+      "forks": 0
+    },
+    "hasan2733/pypi_growattserver": {
+      "stars": 0,
+      "forks": 0
+    },
+    "hasan2733/prompttest": {
+      "stars": 0,
+      "forks": 0
+    },
+    "hasan2733/home-assistant.io": {
+      "stars": 0,
+      "forks": 0
+    },
+    "hasan2733/pqc-migration-skill": {
+      "stars": 0,
+      "forks": 0
+    },
+    "hasan2733/agent-fs": {
+      "stars": 0,
+      "forks": 0
+    },
+    "hasan2733/unshit": {
+      "stars": 0,
+      "forks": 0
+    },
+    "hasan2733/slop-check": {
+      "stars": 0,
+      "forks": 0
+    },
+    "hasan2733/mcp-server-docs-search": {
+      "stars": 0,
+      "forks": 0
+    },
+    "hasan2733/continuum": {
+      "stars": 0,
+      "forks": 0
+    },
+    "hasan2733/is-kit": {
+      "stars": 0,
+      "forks": 0
+    },
+    "hasan2733/core": {
+      "stars": 0,
+      "forks": 0
+    },
+    "hasan2733/sqlglot": {
+      "stars": 0,
+      "forks": 0
+    },
+    "hasan2733/snagline": {
+      "stars": 0,
+      "forks": 0
+    },
+    "hasan2733/stdlib": {
+      "stars": 0,
+      "forks": 0
+    },
+    "hasan2733/knowledge_forge": {
+      "stars": 0,
+      "forks": 0
+    },
+    "hasan2733/docknest": {
+      "stars": 0,
+      "forks": 0
+    },
+    "hasan2733/ml_practice": {
+      "stars": 0,
+      "forks": 0
+    },
+    "hasan2733/hasan2733": {
+      "stars": 0,
+      "forks": 0
+    },
+    "hasan2733/data_structure-algorithm": {
+      "stars": 1,
+      "forks": 0
+    },
+    "hasan2733/build-your-own-x": {
+      "stars": 0,
+      "forks": 0
+    },
+    "hasan2733/deep-learning-keras-tf-tutorial": {
+      "stars": 0,
+      "forks": 0
+    },
+    "hasan2733/common_patterns": {
+      "stars": 1,
+      "forks": 0
+    },
+    "hasan2733/gkpbt-css-circle": {
+      "stars": 1,
+      "forks": 0
+    },
+    "hasan2733/github-final-project.": {
+      "stars": 1,
+      "forks": 0
+    },
+    "hasan2733/jbbmo-introduction-to-git-and-github": {
+      "stars": 1,
+      "forks": 0
+    },
+    "hasan2733/youtube_bookmarker": {
+      "stars": 1,
+      "forks": 0
+    },
+    "hasan2733/dsa_practice_problems": {
+      "stars": 1,
+      "forks": 0
+    },
+    "hasan2733/notebook_bookmarker": {
+      "stars": 1,
+      "forks": 0
+    },
+    "hasan2733/simple-banking-management-system": {
+      "stars": 1,
+      "forks": 0
+    },
+    "hasan2733/java_console_based_student_management_system.java": {
+      "stars": 1,
+      "forks": 0
+    },
+    "hasan2733/add-two-large-number-in-c": {
+      "stars": 0,
+      "forks": 0
+    },
+    "hasan2733/cgpa-calculator": {
+      "stars": 0,
+      "forks": 0
+    }
+  },
   "calendarWeeks": [
     [
       {
@@ -1638,11 +1884,25 @@
       },
       {
         "date": "2026-12-18",
-        "count": 0
+        "count": 37
       }
     ]
   ],
   "recentMergedPRs": [
+    {
+      "repo": "Raven-Scout/Scout",
+      "number": 1113,
+      "title": "docs: add root CONTRIBUTING.md",
+      "url": "https://github.com/Raven-Scout/Scout/pull/1113",
+      "closed_at": "2026-12-18T10:26:27Z"
+    },
+    {
+      "repo": "Raven-Scout/Scout",
+      "number": 1112,
+      "title": "docs(macos): make README repo layout match the tree",
+      "url": "https://github.com/Raven-Scout/Scout/pull/1112",
+      "closed_at": "2026-12-18T09:05:48Z"
+    },
     {
       "repo": "kubestellar/console",
       "number": 26034,
@@ -1712,20 +1972,6 @@
       "title": "docs: clarify inherited array element semantics",
       "url": "https://github.com/necoz-oss/is-kit/pull/547",
       "closed_at": "2026-12-11T16:46:16Z"
-    },
-    {
-      "repo": "rcgiri-physics/physverify",
-      "number": 210,
-      "title": "Add KdV single-soliton reference",
-      "url": "https://github.com/rcgiri-physics/physverify/pull/210",
-      "closed_at": "2026-12-11T15:56:43Z"
-    },
-    {
-      "repo": "home-assistant/core",
-      "number": 196910,
-      "title": "Migrate Palazzetti integration away from deprecated pypalazzetti APIs",
-      "url": "https://github.com/home-assistant/core/pull/196910",
-      "closed_at": "2026-12-11T13:43:01Z"
     }
   ],
   "ossRepos": [
@@ -1736,7 +1982,7 @@
       "repo_url": "https://github.com/ant-design/ant-design",
       "latest_title": "docs: keep overview covers readable in dark mode",
       "latest_closed_at": "2026-12-12T06:25:01Z",
-      "repo_stars": 100642,
+      "repo_stars": 100651,
       "language": "TypeScript"
     },
     {
@@ -1746,7 +1992,7 @@
       "repo_url": "https://github.com/home-assistant/core",
       "latest_title": "Migrate Palazzetti integration away from deprecated pypalazzetti APIs",
       "latest_closed_at": "2026-12-11T13:43:01Z",
-      "repo_stars": 92994,
+      "repo_stars": 92996,
       "language": "Python"
     },
     {
@@ -1756,7 +2002,7 @@
       "repo_url": "https://github.com/necoz-oss/is-kit",
       "latest_title": "fix(equalsKey): prevent unchecked generic narrowing",
       "latest_closed_at": "2026-12-15T15:37:39Z",
-      "repo_stars": 298,
+      "repo_stars": 299,
       "language": "TypeScript"
     },
     {
@@ -1766,7 +2012,7 @@
       "repo_url": "https://github.com/kubestellar/console",
       "latest_title": "fix(i18n): restore zh Resource Usage empty-state strings",
       "latest_closed_at": "2026-12-17T18:29:19Z",
-      "repo_stars": 158,
+      "repo_stars": 159,
       "language": "TypeScript"
     },
     {
@@ -1796,7 +2042,7 @@
       "repo_url": "https://github.com/linedesk/linedesk",
       "latest_title": "fix(telephony): dial warm transfers out through Twilio",
       "latest_closed_at": "2026-12-10T08:53:55Z",
-      "repo_stars": 44,
+      "repo_stars": 45,
       "language": "TypeScript"
     },
     {
@@ -1830,6 +2076,16 @@
       "language": "Python"
     },
     {
+      "project": "Raven-Scout/Scout",
+      "merged_count": 2,
+      "pr_url": "https://github.com/Raven-Scout/Scout/pull/1113",
+      "repo_url": "https://github.com/Raven-Scout/Scout",
+      "latest_title": "docs: add root CONTRIBUTING.md",
+      "latest_closed_at": "2026-12-18T10:26:27Z",
+      "repo_stars": 20,
+      "language": "Python"
+    },
+    {
       "project": "rcgiri-physics/physverify",
       "merged_count": 2,
       "pr_url": "https://github.com/rcgiri-physics/physverify/pull/210",
@@ -1856,7 +2112,7 @@
       "repo_url": "https://github.com/tisankanj/slop-check",
       "latest_title": "fix(comments): find Rust comments after a lifetime (#37)",
       "latest_closed_at": "2026-12-10T05:39:41Z",
-      "repo_stars": 4,
+      "repo_stars": 5,
       "language": "JavaScript"
     },
     {
@@ -1922,52 +2178,52 @@
   ],
   "recentEvents": [
     {
+      "type": "PullRequestEvent",
+      "repo": "Raven-Scout/Scout",
+      "created_at": "2026-12-18T10:26:27Z",
+      "payloadAction": "merged"
+    },
+    {
       "type": "PushEvent",
-      "repo": "hasan2733/Scout",
-      "created_at": "2026-12-17T17:38:27Z",
-      "ref": "refs/heads/fix/1108-contributing"
-    },
-    {
-      "type": "CreateEvent",
-      "repo": "hasan2733/cognirepo",
-      "created_at": "2026-12-17T17:31:01Z",
-      "ref": "fix/503-test-path-ranking"
-    },
-    {
-      "type": "CreateEvent",
       "repo": "hasan2733/HAMi",
-      "created_at": "2026-12-17T17:14:10Z",
-      "ref": "fix/3795-superpod-controlling-owner"
+      "created_at": "2026-12-17T17:16:37Z",
+      "ref": "refs/heads/fix/3795-superpod-controlling-owner"
     },
     {
-      "type": "PushEvent",
-      "repo": "hasan2733/Scout",
-      "created_at": "2026-12-17T17:41:29Z",
-      "ref": "refs/heads/fix/1108-contributing"
+      "type": "IssuesEvent",
+      "repo": "hasan2733/panic-support-website",
+      "created_at": "2026-12-18T10:03:14Z",
+      "payloadAction": "closed"
     },
     {
-      "type": "PushEvent",
-      "repo": "hasan2733/cognirepo",
-      "created_at": "2026-12-17T17:39:15Z",
-      "ref": "refs/heads/fix/503-test-path-ranking"
+      "type": "IssuesEvent",
+      "repo": "hasan2733/panic-support-website",
+      "created_at": "2026-12-18T10:03:01Z",
+      "payloadAction": "labeled"
     },
     {
-      "type": "CreateEvent",
-      "repo": "hasan2733/console",
-      "created_at": "2026-12-17T17:36:21Z",
-      "ref": "fix/26029-resource-usage-zh-empty-state"
+      "type": "IssuesEvent",
+      "repo": "hasan2733/panic-support-website",
+      "created_at": "2026-12-18T10:03:00Z",
+      "payloadAction": "labeled"
     },
     {
-      "type": "PushEvent",
-      "repo": "hasan2733/Scout",
-      "created_at": "2026-12-17T17:27:47Z",
-      "ref": "refs/heads/fix/1110-readme-repo-layout"
+      "type": "IssuesEvent",
+      "repo": "hasan2733/panic-support-website",
+      "created_at": "2026-12-18T10:03:00Z",
+      "payloadAction": "opened"
     },
     {
-      "type": "PushEvent",
-      "repo": "hasan2733/Scout",
-      "created_at": "2026-12-17T17:27:22Z",
-      "ref": "refs/heads/fix/1110-readme-repo-layout"
+      "type": "IssuesEvent",
+      "repo": "hasan2733/panic-support-website",
+      "created_at": "2026-12-18T10:02:54Z",
+      "payloadAction": "labeled"
+    },
+    {
+      "type": "IssuesEvent",
+      "repo": "hasan2733/panic-support-website",
+      "created_at": "2026-12-18T10:02:54Z",
+      "payloadAction": "labeled"
     }
   ]
 }
