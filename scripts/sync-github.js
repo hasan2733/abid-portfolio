@@ -133,6 +133,8 @@ async function tryGraphQL() {
       openExternalPRs: openPrs?.total_count ?? prev.stats?.openExternalPRs ?? 0
     },
     topLanguages,
+    // Per-repo stars/forks for project cards (build.js overrides frontmatter)
+    projectRepos: Object.fromEntries(repos.map(r => [r.full_name.toLowerCase(), { stars: r.stargazers_count || 0, forks: r.forks_count || 0 }])),
     calendarWeeks: contribCol?.contributionCalendar?.weeks
       ? contribCol.contributionCalendar.weeks.map(w =>
           w.contributionDays.map(d => ({ date: d.date, count: d.contributionCount }))

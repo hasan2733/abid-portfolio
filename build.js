@@ -442,8 +442,9 @@ function generateProjectsHTML(projects) {
     const imageSrc = sanitizeUrl(rawImage, './assets/images/projects/project-1.png');
     const detailHref = `./pages/projects/${htmlEscape(project.filename)}.html`;
     const category = project.category || 'Software';
+    const repoSlug = (String(project.github_url || '').match(/github\.com\/([^/]+\/[^/#?]+)/) || [])[1] || '';
     const starBadge = project.stars > 0
-      ? `<span class="project-card__star-badge" aria-label="${project.stars} GitHub star${project.stars === 1 ? '' : 's'}">&#9733; ${project.stars}</span>`
+      ? `<span class="project-card__star-badge" data-repo-stars="${htmlEscape(repoSlug.toLowerCase())}" aria-label="${project.stars} GitHub star${project.stars === 1 ? '' : 's'}">&#9733; ${project.stars}</span>`
       : '';
     const imgAlt = imageSrc.endsWith('.svg') ? `${project.title} project illustration` : `${project.title} software project screenshot`;
     const demoUrl = sanitizeUrl(project.demo_url);
@@ -1348,6 +1349,16 @@ function buildPortfolio() {
     }
   }
 
+  // Auto-update project stars/forks from the 6-hourly GitHub sync
+  // (content/github-data.json projectRepos); frontmatter is only a fallback.
+  if (ghData.projectRepos) {
+    projects.forEach(project => {
+      const slug = (String(project.github_url || '').match(/github\.com\/([^/]+\/[^/#?]+)/) || [])[1];
+      const live = slug && ghData.projectRepos[slug.toLowerCase()];
+      if (live) { project.stars = live.stars; project.forks = live.forks; }
+    });
+  }
+
   const blogDir = path.join(BASE_DIR, 'content/blog');
   const blogFiles = fs.existsSync(blogDir) ? fs.readdirSync(blogDir).filter(f => f.endsWith('.md')).sort() : [];
   const blogPosts = blogFiles.map(f => {
@@ -1580,7 +1591,7 @@ function buildPortfolio() {
         <div class="section__footer-link"><a class="btn btn--outline" href="../../#open-source">&larr; Back to GitHub activity</a></div>
       </div>
     </section>
-    <script defer src="../../js/github-live.js?v=2"></script>`
+    <script defer src="../../js/github-live.js?v=3"></script>`
     })
   );
 

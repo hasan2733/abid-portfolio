@@ -106,6 +106,17 @@
     };
 
     if (typeof data.totalStars === "number") setStat("stars", data.totalStars);
+    if (data.projectRepos) {
+      document.querySelectorAll("[data-repo-stars]").forEach(function (el) {
+        const live = data.projectRepos[el.getAttribute("data-repo-stars")];
+        if (!live) return;
+        if (live.stars > 0) {
+          el.innerHTML = "&#9733; " + live.stars;
+          el.setAttribute("aria-label", live.stars + " GitHub star" + (live.stars === 1 ? "" : "s"));
+          el.style.display = "";
+        } else { el.style.display = "none"; }
+      });
+    }
     if (typeof data.publicRepos === "number") setStat("repos", data.publicRepos);
     if (typeof data.followers === "number") setStat("followers", data.followers);
     if (typeof data.externalMergedPRs === "number") setStat("merged", data.externalMergedPRs);
@@ -232,6 +243,7 @@
         yearlyContributions: yearlyContributions,
         contributionDays: contributionDays,
         ossCounts: ossCounts,
+        projectRepos: Array.isArray(repos) ? Object.fromEntries(repos.map(function (r) { return [r.full_name.toLowerCase(), { stars: r.stargazers_count || 0, forks: r.forks_count || 0 }]; })) : null,
         events: Array.isArray(eventsJson) ? eventsJson : []
       };
       try {
