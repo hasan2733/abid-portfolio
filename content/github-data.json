@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-20T13:40:09.859Z",
+  "syncedAt": "2026-12-20T22:40:58.997Z",
   "profile": {
     "login": "hasan2733",
     "name": "Abid Hasan",
@@ -9,20 +9,20 @@
     "createdAt": "2024-01-07T17:43:27Z"
   },
   "stats": {
-    "publicRepos": 61,
+    "publicRepos": 62,
     "ownedRepos": 30,
-    "forkedRepos": 31,
+    "forkedRepos": 32,
     "totalStars": 30,
     "totalForks": 22,
-    "yearlyContributions": 1308,
-    "yearlyCommits": 907,
-    "yearlyPullRequests": 92,
-    "yearlyIssues": 168,
+    "yearlyContributions": 1328,
+    "yearlyCommits": 911,
+    "yearlyPullRequests": 93,
+    "yearlyIssues": 172,
     "yearlyReviews": 31,
     "externalMergedPRs": 54,
     "externalReposCount": 20,
     "totalMergedPRsAll": 65,
-    "openExternalPRs": 9
+    "openExternalPRs": 10
   },
   "topLanguages": [
     {
@@ -58,6 +58,10 @@
     "hasan2733/panic-support-website": {
       "stars": 2,
       "forks": 14
+    },
+    "hasan2733/awesome-mental-health": {
+      "stars": 0,
+      "forks": 0
     },
     "hasan2733/core": {
       "stars": 0,
@@ -1864,7 +1868,7 @@
     [
       {
         "date": "2026-12-20",
-        "count": 1
+        "count": 21
       }
     ]
   ],
@@ -1962,7 +1966,7 @@
       "repo_url": "https://github.com/ant-design/ant-design",
       "latest_title": "docs: keep overview covers readable in dark mode",
       "latest_closed_at": "2026-12-12T06:25:01Z",
-      "repo_stars": 100672,
+      "repo_stars": 100675,
       "language": "TypeScript"
     },
     {
@@ -1972,7 +1976,7 @@
       "repo_url": "https://github.com/home-assistant/core",
       "latest_title": "Bump growattServer to 2.4.0",
       "latest_closed_at": "2026-12-19T10:54:36Z",
-      "repo_stars": 93031,
+      "repo_stars": 93045,
       "language": "Python"
     },
     {
@@ -1982,7 +1986,7 @@
       "repo_url": "https://github.com/necoz-oss/is-kit",
       "latest_title": "fix(equalsKey): prevent unchecked generic narrowing",
       "latest_closed_at": "2026-12-15T15:37:39Z",
-      "repo_stars": 308,
+      "repo_stars": 319,
       "language": "TypeScript"
     },
     {
@@ -2158,52 +2162,52 @@
   ],
   "recentEvents": [
     {
-      "type": "PushEvent",
-      "repo": "hasan2733/core",
-      "created_at": "2026-12-19T07:41:42Z",
-      "ref": "refs/heads/fix/growatt-v1-max-device-type"
+      "type": "PullRequestEvent",
+      "repo": "dreamingechoes/awesome-mental-health",
+      "created_at": "2026-12-20T16:34:09Z",
+      "payloadAction": "opened"
     },
     {
-      "type": "PushEvent",
-      "repo": "hasan2733/core",
-      "created_at": "2026-12-19T07:38:03Z",
-      "ref": "refs/heads/fix/growatt-v1-max-device-type"
+      "type": "ForkEvent",
+      "repo": "dreamingechoes/awesome-mental-health",
+      "created_at": "2026-12-20T16:31:58Z",
+      "payloadAction": "forked"
     },
     {
-      "type": "CreateEvent",
-      "repo": "hasan2733/Scout",
-      "created_at": "2026-12-18T09:49:44Z",
-      "ref": "fix/1094-trigger-list-json"
-    },
-    {
-      "type": "CreateEvent",
-      "repo": "hasan2733/core",
-      "created_at": "2026-12-18T09:48:09Z",
-      "ref": "bump-growattserver-2.4.0"
-    },
-    {
-      "type": "PushEvent",
-      "repo": "hasan2733/core",
-      "created_at": "2026-12-19T07:39:32Z",
-      "ref": "refs/heads/fix/growatt-v1-max-device-type"
-    },
-    {
-      "type": "PushEvent",
+      "type": "IssuesEvent",
       "repo": "hasan2733/panic-support-website",
-      "created_at": "2026-12-19T16:46:15Z",
-      "ref": "refs/heads/main"
+      "created_at": "2026-12-20T16:29:05Z",
+      "payloadAction": "labeled"
     },
     {
-      "type": "PushEvent",
-      "repo": "hasan2733/Scout",
-      "created_at": "2026-12-18T09:54:11Z",
-      "ref": "refs/heads/fix/1094-trigger-list-json"
+      "type": "IssuesEvent",
+      "repo": "hasan2733/panic-support-website",
+      "created_at": "2026-12-20T16:29:05Z",
+      "payloadAction": "labeled"
     },
     {
-      "type": "PushEvent",
-      "repo": "hasan2733/cognirepo",
-      "created_at": "2026-12-18T09:51:25Z",
-      "ref": "refs/heads/fix/519-cpp-struct-enum-indexing"
+      "type": "IssuesEvent",
+      "repo": "hasan2733/panic-support-website",
+      "created_at": "2026-12-20T16:29:05Z",
+      "payloadAction": "labeled"
+    },
+    {
+      "type": "IssuesEvent",
+      "repo": "hasan2733/panic-support-website",
+      "created_at": "2026-12-20T16:29:04Z",
+      "payloadAction": "opened"
+    },
+    {
+      "type": "IssuesEvent",
+      "repo": "hasan2733/panic-support-website",
+      "created_at": "2026-12-20T16:28:52Z",
+      "payloadAction": "labeled"
+    },
+    {
+      "type": "IssuesEvent",
+      "repo": "hasan2733/panic-support-website",
+      "created_at": "2026-12-20T16:28:51Z",
+      "payloadAction": "labeled"
     }
   ]
 }
