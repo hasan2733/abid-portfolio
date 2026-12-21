@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-21T07:43:25.839Z",
+  "syncedAt": "2026-12-21T21:47:51.875Z",
   "profile": {
     "login": "hasan2733",
     "name": "Abid Hasan",
@@ -13,16 +13,16 @@
     "ownedRepos": 30,
     "forkedRepos": 34,
     "totalStars": 30,
-    "totalForks": 22,
-    "yearlyContributions": 1305,
-    "yearlyCommits": 886,
-    "yearlyPullRequests": 95,
-    "yearlyIssues": 174,
+    "totalForks": 24,
+    "yearlyContributions": 1331,
+    "yearlyCommits": 902,
+    "yearlyPullRequests": 96,
+    "yearlyIssues": 181,
     "yearlyReviews": 31,
-    "externalMergedPRs": 54,
+    "externalMergedPRs": 55,
     "externalReposCount": 20,
-    "totalMergedPRsAll": 65,
-    "openExternalPRs": 14
+    "totalMergedPRsAll": 66,
+    "openExternalPRs": 17
   },
   "topLanguages": [
     {
@@ -55,6 +55,10 @@
     }
   ],
   "projectRepos": {
+    "hasan2733/panic-support-website": {
+      "stars": 2,
+      "forks": 16
+    },
     "hasan2733/agent-toolbelt": {
       "stars": 0,
       "forks": 0
@@ -62,10 +66,6 @@
     "hasan2733/mcp-server-git-history": {
       "stars": 0,
       "forks": 0
-    },
-    "hasan2733/panic-support-website": {
-      "stars": 2,
-      "forks": 14
     },
     "hasan2733/awesome-mental-health": {
       "stars": 0,
@@ -1880,11 +1880,18 @@
       },
       {
         "date": "2026-12-21",
-        "count": 12
+        "count": 38
       }
     ]
   ],
   "recentMergedPRs": [
+    {
+      "repo": "Raven-Scout/Scout",
+      "number": 1166,
+      "title": "fix: install.sh --help prints usage instead of installing",
+      "url": "https://github.com/Raven-Scout/Scout/pull/1166",
+      "closed_at": "2026-12-21T18:59:07Z"
+    },
     {
       "repo": "home-assistant/core",
       "number": 198955,
@@ -1961,13 +1968,6 @@
       "title": "refactor(docs): extract shared API reference layout",
       "url": "https://github.com/necoz-oss/is-kit/pull/553",
       "closed_at": "2026-12-12T08:36:06Z"
-    },
-    {
-      "repo": "sujalmallick/pqc-migration-skill",
-      "number": 213,
-      "title": "fix(check_tls): reject targets with an empty port",
-      "url": "https://github.com/sujalmallick/pqc-migration-skill/pull/213",
-      "closed_at": "2026-12-12T07:29:16Z"
     }
   ],
   "ossRepos": [
@@ -1978,7 +1978,7 @@
       "repo_url": "https://github.com/ant-design/ant-design",
       "latest_title": "docs: keep overview covers readable in dark mode",
       "latest_closed_at": "2026-12-12T06:25:01Z",
-      "repo_stars": 100679,
+      "repo_stars": 100688,
       "language": "TypeScript"
     },
     {
@@ -1988,7 +1988,7 @@
       "repo_url": "https://github.com/home-assistant/core",
       "latest_title": "Bump growattServer to 2.4.0",
       "latest_closed_at": "2026-12-19T10:54:36Z",
-      "repo_stars": 93057,
+      "repo_stars": 93070,
       "language": "Python"
     },
     {
@@ -1998,7 +1998,7 @@
       "repo_url": "https://github.com/necoz-oss/is-kit",
       "latest_title": "fix(equalsKey): prevent unchecked generic narrowing",
       "latest_closed_at": "2026-12-15T15:37:39Z",
-      "repo_stars": 323,
+      "repo_stars": 326,
       "language": "TypeScript"
     },
     {
@@ -2008,7 +2008,7 @@
       "repo_url": "https://github.com/kubestellar/console",
       "latest_title": "ci(gate): import-check excluded test dirs and run config cards suite",
       "latest_closed_at": "2026-12-18T12:31:18Z",
-      "repo_stars": 160,
+      "repo_stars": 161,
       "language": "TypeScript"
     },
     {
@@ -2073,11 +2073,11 @@
     },
     {
       "project": "Raven-Scout/Scout",
-      "merged_count": 3,
-      "pr_url": "https://github.com/Raven-Scout/Scout/pull/1125",
+      "merged_count": 4,
+      "pr_url": "https://github.com/Raven-Scout/Scout/pull/1166",
       "repo_url": "https://github.com/Raven-Scout/Scout",
-      "latest_title": "fix(engine): trigger list --json prints [] with no triggers.yaml",
-      "latest_closed_at": "2026-12-18T20:39:58Z",
+      "latest_title": "fix: install.sh --help prints usage instead of installing",
+      "latest_closed_at": "2026-12-21T18:59:07Z",
       "repo_stars": 20,
       "language": "Python"
     },
@@ -2174,52 +2174,52 @@
   ],
   "recentEvents": [
     {
-      "type": "ForkEvent",
-      "repo": "metraflaxtech-png/agent-toolbelt",
-      "created_at": "2026-12-21T07:42:12Z",
-      "payloadAction": "forked"
-    },
-    {
-      "type": "IssueCommentEvent",
-      "repo": "metraflaxtech-png/agent-toolbelt",
-      "created_at": "2026-12-21T07:42:04Z",
-      "payloadAction": "created"
+      "type": "PullRequestEvent",
+      "repo": "Raven-Scout/Scout",
+      "created_at": "2026-12-21T18:59:07Z",
+      "payloadAction": "merged"
     },
     {
       "type": "PullRequestEvent",
-      "repo": "metraflaxtech-png/mcp-server-git-history",
-      "created_at": "2026-12-21T07:41:47Z",
+      "repo": "tisankanj/slop-check",
+      "created_at": "2026-12-21T18:18:19Z",
       "payloadAction": "opened"
     },
     {
       "type": "IssueCommentEvent",
-      "repo": "hasan2733/panic-support-website",
-      "created_at": "2026-12-21T07:39:40Z",
-      "payloadAction": "created"
-    },
-    {
-      "type": "ForkEvent",
-      "repo": "metraflaxtech-png/mcp-server-git-history",
-      "created_at": "2026-12-21T07:35:16Z",
-      "payloadAction": "forked"
-    },
-    {
-      "type": "IssueCommentEvent",
-      "repo": "metraflaxtech-png/mcp-server-git-history",
-      "created_at": "2026-12-21T07:35:07Z",
+      "repo": "tisankanj/slop-check",
+      "created_at": "2026-12-21T18:17:35Z",
       "payloadAction": "created"
     },
     {
       "type": "PullRequestEvent",
-      "repo": "metraflaxtech-png/mcp-server-docs-search",
-      "created_at": "2026-12-21T07:34:47Z",
+      "repo": "Raven-Scout/Scout",
+      "created_at": "2026-12-21T18:17:04Z",
       "payloadAction": "opened"
     },
     {
-      "type": "PushEvent",
-      "repo": "hasan2733/pqc-migration-skill",
-      "created_at": "2026-12-21T07:10:06Z",
-      "ref": "refs/heads/fix/crypto-libs-k256-elliptic-tweetnacl"
+      "type": "IssueCommentEvent",
+      "repo": "Raven-Scout/Scout",
+      "created_at": "2026-12-21T18:16:29Z",
+      "payloadAction": "created"
+    },
+    {
+      "type": "PullRequestEvent",
+      "repo": "DahanItamar/DockNest",
+      "created_at": "2026-12-21T18:16:11Z",
+      "payloadAction": "opened"
+    },
+    {
+      "type": "IssueCommentEvent",
+      "repo": "DahanItamar/DockNest",
+      "created_at": "2026-12-21T18:15:56Z",
+      "payloadAction": "created"
+    },
+    {
+      "type": "PullRequestEvent",
+      "repo": "joarder97/paykit-bd",
+      "created_at": "2026-12-21T18:15:42Z",
+      "payloadAction": "opened"
     }
   ]
 }
