@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-20T22:40:58.997Z",
+  "syncedAt": "2026-12-21T07:43:25.839Z",
   "profile": {
     "login": "hasan2733",
     "name": "Abid Hasan",
@@ -9,20 +9,20 @@
     "createdAt": "2024-01-07T17:43:27Z"
   },
   "stats": {
-    "publicRepos": 62,
+    "publicRepos": 64,
     "ownedRepos": 30,
-    "forkedRepos": 32,
+    "forkedRepos": 34,
     "totalStars": 30,
     "totalForks": 22,
-    "yearlyContributions": 1328,
-    "yearlyCommits": 911,
-    "yearlyPullRequests": 93,
-    "yearlyIssues": 172,
+    "yearlyContributions": 1305,
+    "yearlyCommits": 886,
+    "yearlyPullRequests": 95,
+    "yearlyIssues": 174,
     "yearlyReviews": 31,
     "externalMergedPRs": 54,
     "externalReposCount": 20,
     "totalMergedPRsAll": 65,
-    "openExternalPRs": 10
+    "openExternalPRs": 14
   },
   "topLanguages": [
     {
@@ -55,6 +55,14 @@
     }
   ],
   "projectRepos": {
+    "hasan2733/agent-toolbelt": {
+      "stars": 0,
+      "forks": 0
+    },
+    "hasan2733/mcp-server-git-history": {
+      "stars": 0,
+      "forks": 0
+    },
     "hasan2733/panic-support-website": {
       "stars": 2,
       "forks": 14
@@ -1869,6 +1877,10 @@
       {
         "date": "2026-12-20",
         "count": 21
+      },
+      {
+        "date": "2026-12-21",
+        "count": 12
       }
     ]
   ],
@@ -1966,7 +1978,7 @@
       "repo_url": "https://github.com/ant-design/ant-design",
       "latest_title": "docs: keep overview covers readable in dark mode",
       "latest_closed_at": "2026-12-12T06:25:01Z",
-      "repo_stars": 100675,
+      "repo_stars": 100679,
       "language": "TypeScript"
     },
     {
@@ -1976,7 +1988,7 @@
       "repo_url": "https://github.com/home-assistant/core",
       "latest_title": "Bump growattServer to 2.4.0",
       "latest_closed_at": "2026-12-19T10:54:36Z",
-      "repo_stars": 93045,
+      "repo_stars": 93057,
       "language": "Python"
     },
     {
@@ -1986,7 +1998,7 @@
       "repo_url": "https://github.com/necoz-oss/is-kit",
       "latest_title": "fix(equalsKey): prevent unchecked generic narrowing",
       "latest_closed_at": "2026-12-15T15:37:39Z",
-      "repo_stars": 319,
+      "repo_stars": 323,
       "language": "TypeScript"
     },
     {
@@ -2040,6 +2052,16 @@
       "language": "TypeScript"
     },
     {
+      "project": "sujalmallick/pqc-migration-skill",
+      "merged_count": 4,
+      "pr_url": "https://github.com/sujalmallick/pqc-migration-skill/pull/213",
+      "repo_url": "https://github.com/sujalmallick/pqc-migration-skill",
+      "latest_title": "fix(check_tls): reject targets with an empty port",
+      "latest_closed_at": "2026-12-12T07:29:16Z",
+      "repo_stars": 28,
+      "language": "Python"
+    },
+    {
       "project": "Under-Research-Labs/CONTINUUM",
       "merged_count": 3,
       "pr_url": "https://github.com/Under-Research-Labs/CONTINUUM/pull/2387",
@@ -2047,16 +2069,6 @@
       "latest_title": "test: cover _blocker_descriptions arms (#2376)",
       "latest_closed_at": "2026-12-08T04:14:05Z",
       "repo_stars": 28,
-      "language": "Python"
-    },
-    {
-      "project": "sujalmallick/pqc-migration-skill",
-      "merged_count": 4,
-      "pr_url": "https://github.com/sujalmallick/pqc-migration-skill/pull/213",
-      "repo_url": "https://github.com/sujalmallick/pqc-migration-skill",
-      "latest_title": "fix(check_tls): reject targets with an empty port",
-      "latest_closed_at": "2026-12-12T07:29:16Z",
-      "repo_stars": 27,
       "language": "Python"
     },
     {
@@ -2162,52 +2174,52 @@
   ],
   "recentEvents": [
     {
-      "type": "PullRequestEvent",
-      "repo": "dreamingechoes/awesome-mental-health",
-      "created_at": "2026-12-20T16:34:09Z",
-      "payloadAction": "opened"
-    },
-    {
       "type": "ForkEvent",
-      "repo": "dreamingechoes/awesome-mental-health",
-      "created_at": "2026-12-20T16:31:58Z",
+      "repo": "metraflaxtech-png/agent-toolbelt",
+      "created_at": "2026-12-21T07:42:12Z",
       "payloadAction": "forked"
     },
     {
-      "type": "IssuesEvent",
-      "repo": "hasan2733/panic-support-website",
-      "created_at": "2026-12-20T16:29:05Z",
-      "payloadAction": "labeled"
+      "type": "IssueCommentEvent",
+      "repo": "metraflaxtech-png/agent-toolbelt",
+      "created_at": "2026-12-21T07:42:04Z",
+      "payloadAction": "created"
     },
     {
-      "type": "IssuesEvent",
-      "repo": "hasan2733/panic-support-website",
-      "created_at": "2026-12-20T16:29:05Z",
-      "payloadAction": "labeled"
-    },
-    {
-      "type": "IssuesEvent",
-      "repo": "hasan2733/panic-support-website",
-      "created_at": "2026-12-20T16:29:05Z",
-      "payloadAction": "labeled"
-    },
-    {
-      "type": "IssuesEvent",
-      "repo": "hasan2733/panic-support-website",
-      "created_at": "2026-12-20T16:29:04Z",
+      "type": "PullRequestEvent",
+      "repo": "metraflaxtech-png/mcp-server-git-history",
+      "created_at": "2026-12-21T07:41:47Z",
       "payloadAction": "opened"
     },
     {
-      "type": "IssuesEvent",
+      "type": "IssueCommentEvent",
       "repo": "hasan2733/panic-support-website",
-      "created_at": "2026-12-20T16:28:52Z",
-      "payloadAction": "labeled"
+      "created_at": "2026-12-21T07:39:40Z",
+      "payloadAction": "created"
     },
     {
-      "type": "IssuesEvent",
-      "repo": "hasan2733/panic-support-website",
-      "created_at": "2026-12-20T16:28:51Z",
-      "payloadAction": "labeled"
+      "type": "ForkEvent",
+      "repo": "metraflaxtech-png/mcp-server-git-history",
+      "created_at": "2026-12-21T07:35:16Z",
+      "payloadAction": "forked"
+    },
+    {
+      "type": "IssueCommentEvent",
+      "repo": "metraflaxtech-png/mcp-server-git-history",
+      "created_at": "2026-12-21T07:35:07Z",
+      "payloadAction": "created"
+    },
+    {
+      "type": "PullRequestEvent",
+      "repo": "metraflaxtech-png/mcp-server-docs-search",
+      "created_at": "2026-12-21T07:34:47Z",
+      "payloadAction": "opened"
+    },
+    {
+      "type": "PushEvent",
+      "repo": "hasan2733/pqc-migration-skill",
+      "created_at": "2026-12-21T07:10:06Z",
+      "ref": "refs/heads/fix/crypto-libs-k256-elliptic-tweetnacl"
     }
   ]
 }
