@@ -1,5 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
   <title>Abid Hasan</title>
-  <rect width="64" height="64" rx="16" fill="#2c5282"/>
-  <text x="32" y="46" text-anchor="middle" fill="#ffffff" font-family="Georgia, serif" font-size="44" font-weight="700">A</text>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1d3a5f"/>
+      <stop offset="1" stop-color="#2c5282"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#bg)"/>
+  <rect x="3.5" y="3.5" width="57" height="57" rx="11" fill="none" stroke="#f7f3ea" stroke-opacity="0.28"/>
+  <path fill="#f7f3ea" fill-rule="evenodd" d="M32 11 L51 53 H43 L39.2 43.5 H24.8 L21 53 H13 Z M32 26.5 L36.4 37.5 H27.6 Z"/>
+  <rect x="24.8" y="40.6" width="14.4" height="2.9" fill="#c9a45c"/>
 </svg>
