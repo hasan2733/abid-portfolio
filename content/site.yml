@@ -432,6 +432,18 @@ testimonials:
     name: nyaomaru
     role: Software Engineer & Maintainer of is-kit (Necoz OSS)
     profile_url: https://github.com/nyaomaru
+  - image: ./assets/images/testimonials/tisankan_jeyakumar.svg
+    quote: >-
+      Abid contributed several high-quality improvements to slop-check across different areas of
+      the codebase. His work included handling .env files, improving JSON output for the --fix
+      workflow, adding stdin file-list support, strengthening test coverage, and improving CLI
+      parsing and documentation. He approached issues thoughtfully, communicated clearly, and
+      followed through on feedback. I appreciated his initiative and would gladly collaborate
+      with him again.
+    name: Tisankan Jeyakumar
+    role: Maintainer of slop-check / Open-source contributor
+    profile_url: https://www.linkedin.com/in/tisankan/
+    website_url: https://tisankan.dev
   - image: ./assets/images/testimonials/fazely_rabbi.jpg
     quote: Abid is a great team player and always contributes positively to our group discussions. During our ICPC preliminaries, he stayed calm under pressure, shared ideas clearly, and supported the team until the very end. Working with him made our team stronger.
     name: Md Fazly Rabbi

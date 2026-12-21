@@ -1070,6 +1070,8 @@ function updateTestimonialsSection(content, html) {
       ? renderPicture(imgSrc, `<img class="testimonial-card__photo" src="${htmlEscape(imgSrc)}" alt="${htmlEscape(test.name || 'Testimonial author')}" width="72" height="72" loading="eager" fetchpriority="low" decoding="async">`)
       : '';
     const profileUrl = test.profile_url ? sanitizeUrl(test.profile_url) : '';
+    const websiteUrl = test.website_url ? sanitizeUrl(test.website_url) : '';
+    const websiteLabel = websiteUrl ? websiteUrl.replace(/^https?:\/\//, '').replace(/\/$/, '') : '';
     const email = String(test.email || '').trim();
     const nameHtml = `<span class="testimonial-card__name">${htmlEscape(test.name || '')}</span>`;
     const emailHtml = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
@@ -1089,6 +1091,7 @@ function updateTestimonialsSection(content, html) {
         </cite>
       </div>
       ${profileUrl ? `<a class="testimonial-card__profile" href="${htmlEscape(profileUrl)}" target="_blank" rel="noopener noreferrer">View profile <span aria-hidden="true">↗</span></a>` : ''}
+      ${websiteUrl ? `<a class="testimonial-card__profile" href="${htmlEscape(websiteUrl)}" target="_blank" rel="noopener">${htmlEscape(websiteLabel)} <span aria-hidden="true">↗</span></a>` : ''}
     </article>`;
   }).join('');
 
