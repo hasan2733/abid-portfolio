@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-21T21:47:51.875Z",
+  "syncedAt": "2026-12-22T07:50:35.203Z",
   "profile": {
     "login": "hasan2733",
     "name": "Abid Hasan",
@@ -14,15 +14,15 @@
     "forkedRepos": 34,
     "totalStars": 30,
     "totalForks": 24,
-    "yearlyContributions": 1331,
-    "yearlyCommits": 902,
-    "yearlyPullRequests": 96,
+    "yearlyContributions": 1342,
+    "yearlyCommits": 908,
+    "yearlyPullRequests": 100,
     "yearlyIssues": 181,
     "yearlyReviews": 31,
-    "externalMergedPRs": 55,
+    "externalMergedPRs": 57,
     "externalReposCount": 20,
-    "totalMergedPRsAll": 66,
-    "openExternalPRs": 17
+    "totalMergedPRsAll": 68,
+    "openExternalPRs": 15
   },
   "topLanguages": [
     {
@@ -1840,7 +1840,7 @@
       },
       {
         "date": "2026-12-12",
-        "count": 40
+        "count": 41
       }
     ],
     [
@@ -1881,10 +1881,28 @@
       {
         "date": "2026-12-21",
         "count": 38
+      },
+      {
+        "date": "2026-12-22",
+        "count": 10
       }
     ]
   ],
   "recentMergedPRs": [
+    {
+      "repo": "sujalmallick/pqc-migration-skill",
+      "number": 261,
+      "title": "fix: crypto-libs misses k256, elliptic and tweetnacl",
+      "url": "https://github.com/sujalmallick/pqc-migration-skill/pull/261",
+      "closed_at": "2026-12-22T04:57:00Z"
+    },
+    {
+      "repo": "tisankanj/slop-check",
+      "number": 299,
+      "title": "feat: add slop-check-ignore-next-line marker",
+      "url": "https://github.com/tisankanj/slop-check/pull/299",
+      "closed_at": "2026-12-22T04:53:04Z"
+    },
     {
       "repo": "Raven-Scout/Scout",
       "number": 1166,
@@ -1954,20 +1972,6 @@
       "title": "fix(equalsKey): prevent unchecked generic narrowing",
       "url": "https://github.com/necoz-oss/is-kit/pull/574",
       "closed_at": "2026-12-15T15:37:39Z"
-    },
-    {
-      "repo": "desplega-ai/agent-fs",
-      "number": 291,
-      "title": "fix(fts): return validation error for invalid FTS5 pattern (#289)",
-      "url": "https://github.com/desplega-ai/agent-fs/pull/291",
-      "closed_at": "2026-12-12T12:16:37Z"
-    },
-    {
-      "repo": "necoz-oss/is-kit",
-      "number": 553,
-      "title": "refactor(docs): extract shared API reference layout",
-      "url": "https://github.com/necoz-oss/is-kit/pull/553",
-      "closed_at": "2026-12-12T08:36:06Z"
     }
   ],
   "ossRepos": [
@@ -1978,7 +1982,7 @@
       "repo_url": "https://github.com/ant-design/ant-design",
       "latest_title": "docs: keep overview covers readable in dark mode",
       "latest_closed_at": "2026-12-12T06:25:01Z",
-      "repo_stars": 100688,
+      "repo_stars": 100710,
       "language": "TypeScript"
     },
     {
@@ -1988,7 +1992,7 @@
       "repo_url": "https://github.com/home-assistant/core",
       "latest_title": "Bump growattServer to 2.4.0",
       "latest_closed_at": "2026-12-19T10:54:36Z",
-      "repo_stars": 93070,
+      "repo_stars": 93090,
       "language": "Python"
     },
     {
@@ -1998,7 +2002,7 @@
       "repo_url": "https://github.com/necoz-oss/is-kit",
       "latest_title": "fix(equalsKey): prevent unchecked generic narrowing",
       "latest_closed_at": "2026-12-15T15:37:39Z",
-      "repo_stars": 326,
+      "repo_stars": 327,
       "language": "TypeScript"
     },
     {
@@ -2048,16 +2052,16 @@
       "repo_url": "https://github.com/desplega-ai/agent-fs",
       "latest_title": "fix(fts): return validation error for invalid FTS5 pattern (#289)",
       "latest_closed_at": "2026-12-12T12:16:37Z",
-      "repo_stars": 30,
+      "repo_stars": 31,
       "language": "TypeScript"
     },
     {
       "project": "sujalmallick/pqc-migration-skill",
-      "merged_count": 4,
-      "pr_url": "https://github.com/sujalmallick/pqc-migration-skill/pull/213",
+      "merged_count": 5,
+      "pr_url": "https://github.com/sujalmallick/pqc-migration-skill/pull/261",
       "repo_url": "https://github.com/sujalmallick/pqc-migration-skill",
-      "latest_title": "fix(check_tls): reject targets with an empty port",
-      "latest_closed_at": "2026-12-12T07:29:16Z",
+      "latest_title": "fix: crypto-libs misses k256, elliptic and tweetnacl",
+      "latest_closed_at": "2026-12-22T04:57:00Z",
       "repo_stars": 28,
       "language": "Python"
     },
@@ -2103,12 +2107,12 @@
     },
     {
       "project": "tisankanj/slop-check",
-      "merged_count": 7,
-      "pr_url": "https://github.com/tisankanj/slop-check/pull/158",
+      "merged_count": 8,
+      "pr_url": "https://github.com/tisankanj/slop-check/pull/299",
       "repo_url": "https://github.com/tisankanj/slop-check",
-      "latest_title": "fix(comments): find Rust comments after a lifetime (#37)",
-      "latest_closed_at": "2026-12-10T05:39:41Z",
-      "repo_stars": 5,
+      "latest_title": "feat: add slop-check-ignore-next-line marker",
+      "latest_closed_at": "2026-12-22T04:53:04Z",
+      "repo_stars": 6,
       "language": "JavaScript"
     },
     {
@@ -2174,6 +2178,36 @@
   ],
   "recentEvents": [
     {
+      "type": "IssueCommentEvent",
+      "repo": "Raven-Scout/Scout",
+      "created_at": "2026-12-22T05:43:57Z",
+      "payloadAction": "created"
+    },
+    {
+      "type": "PullRequestEvent",
+      "repo": "sujalmallick/pqc-migration-skill",
+      "created_at": "2026-12-22T04:57:00Z",
+      "payloadAction": "merged"
+    },
+    {
+      "type": "PushEvent",
+      "repo": "hasan2733/core",
+      "created_at": "2026-12-20T16:04:11Z",
+      "ref": "refs/heads/fix/growatt-v1-max-device-type"
+    },
+    {
+      "type": "PushEvent",
+      "repo": "hasan2733/panic-support-website",
+      "created_at": "2026-12-20T15:05:37Z",
+      "ref": "refs/heads/main"
+    },
+    {
+      "type": "CreateEvent",
+      "repo": "hasan2733/awesome-mental-health",
+      "created_at": "2026-12-20T16:32:19Z",
+      "ref": "add-panic-support"
+    },
+    {
       "type": "PullRequestEvent",
       "repo": "Raven-Scout/Scout",
       "created_at": "2026-12-21T18:59:07Z",
@@ -2190,36 +2224,6 @@
       "repo": "tisankanj/slop-check",
       "created_at": "2026-12-21T18:17:35Z",
       "payloadAction": "created"
-    },
-    {
-      "type": "PullRequestEvent",
-      "repo": "Raven-Scout/Scout",
-      "created_at": "2026-12-21T18:17:04Z",
-      "payloadAction": "opened"
-    },
-    {
-      "type": "IssueCommentEvent",
-      "repo": "Raven-Scout/Scout",
-      "created_at": "2026-12-21T18:16:29Z",
-      "payloadAction": "created"
-    },
-    {
-      "type": "PullRequestEvent",
-      "repo": "DahanItamar/DockNest",
-      "created_at": "2026-12-21T18:16:11Z",
-      "payloadAction": "opened"
-    },
-    {
-      "type": "IssueCommentEvent",
-      "repo": "DahanItamar/DockNest",
-      "created_at": "2026-12-21T18:15:56Z",
-      "payloadAction": "created"
-    },
-    {
-      "type": "PullRequestEvent",
-      "repo": "joarder97/paykit-bd",
-      "created_at": "2026-12-21T18:15:42Z",
-      "payloadAction": "opened"
     }
   ]
 }
