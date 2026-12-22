@@ -1,10 +1,10 @@
 {
-  "syncedAt": "2026-12-22T07:50:35.203Z",
+  "syncedAt": "2026-12-22T19:59:14.708Z",
   "profile": {
     "login": "hasan2733",
     "name": "Abid Hasan",
     "url": "https://github.com/hasan2733",
-    "followers": 12,
+    "followers": 11,
     "following": 17,
     "createdAt": "2024-01-07T17:43:27Z"
   },
@@ -14,15 +14,15 @@
     "forkedRepos": 34,
     "totalStars": 30,
     "totalForks": 24,
-    "yearlyContributions": 1342,
-    "yearlyCommits": 908,
+    "yearlyContributions": 1346,
+    "yearlyCommits": 912,
     "yearlyPullRequests": 100,
     "yearlyIssues": 181,
     "yearlyReviews": 31,
-    "externalMergedPRs": 57,
+    "externalMergedPRs": 58,
     "externalReposCount": 20,
-    "totalMergedPRsAll": 68,
-    "openExternalPRs": 15
+    "totalMergedPRsAll": 69,
+    "openExternalPRs": 14
   },
   "topLanguages": [
     {
@@ -1884,11 +1884,18 @@
       },
       {
         "date": "2026-12-22",
-        "count": 10
+        "count": 14
       }
     ]
   ],
   "recentMergedPRs": [
+    {
+      "repo": "Raven-Scout/Scout",
+      "number": 1174,
+      "title": "fix(cli): add help text to blank options",
+      "url": "https://github.com/Raven-Scout/Scout/pull/1174",
+      "closed_at": "2026-12-22T13:57:43Z"
+    },
     {
       "repo": "sujalmallick/pqc-migration-skill",
       "number": 261,
@@ -1965,13 +1972,6 @@
       "title": "Add a Bangla translation of the README (README.bn.md)",
       "url": "https://github.com/joarder97/paykit-bd/pull/8",
       "closed_at": "2026-12-15T16:00:16Z"
-    },
-    {
-      "repo": "necoz-oss/is-kit",
-      "number": 574,
-      "title": "fix(equalsKey): prevent unchecked generic narrowing",
-      "url": "https://github.com/necoz-oss/is-kit/pull/574",
-      "closed_at": "2026-12-15T15:37:39Z"
     }
   ],
   "ossRepos": [
@@ -1982,7 +1982,7 @@
       "repo_url": "https://github.com/ant-design/ant-design",
       "latest_title": "docs: keep overview covers readable in dark mode",
       "latest_closed_at": "2026-12-12T06:25:01Z",
-      "repo_stars": 100710,
+      "repo_stars": 100716,
       "language": "TypeScript"
     },
     {
@@ -1992,7 +1992,7 @@
       "repo_url": "https://github.com/home-assistant/core",
       "latest_title": "Bump growattServer to 2.4.0",
       "latest_closed_at": "2026-12-19T10:54:36Z",
-      "repo_stars": 93090,
+      "repo_stars": 93113,
       "language": "Python"
     },
     {
@@ -2002,7 +2002,7 @@
       "repo_url": "https://github.com/necoz-oss/is-kit",
       "latest_title": "fix(equalsKey): prevent unchecked generic narrowing",
       "latest_closed_at": "2026-12-15T15:37:39Z",
-      "repo_stars": 327,
+      "repo_stars": 328,
       "language": "TypeScript"
     },
     {
@@ -2056,6 +2056,16 @@
       "language": "TypeScript"
     },
     {
+      "project": "Under-Research-Labs/CONTINUUM",
+      "merged_count": 3,
+      "pr_url": "https://github.com/Under-Research-Labs/CONTINUUM/pull/2387",
+      "repo_url": "https://github.com/Under-Research-Labs/CONTINUUM",
+      "latest_title": "test: cover _blocker_descriptions arms (#2376)",
+      "latest_closed_at": "2026-12-08T04:14:05Z",
+      "repo_stars": 31,
+      "language": "Python"
+    },
+    {
       "project": "sujalmallick/pqc-migration-skill",
       "merged_count": 5,
       "pr_url": "https://github.com/sujalmallick/pqc-migration-skill/pull/261",
@@ -2066,22 +2076,12 @@
       "language": "Python"
     },
     {
-      "project": "Under-Research-Labs/CONTINUUM",
-      "merged_count": 3,
-      "pr_url": "https://github.com/Under-Research-Labs/CONTINUUM/pull/2387",
-      "repo_url": "https://github.com/Under-Research-Labs/CONTINUUM",
-      "latest_title": "test: cover _blocker_descriptions arms (#2376)",
-      "latest_closed_at": "2026-12-08T04:14:05Z",
-      "repo_stars": 28,
-      "language": "Python"
-    },
-    {
       "project": "Raven-Scout/Scout",
-      "merged_count": 4,
-      "pr_url": "https://github.com/Raven-Scout/Scout/pull/1166",
+      "merged_count": 5,
+      "pr_url": "https://github.com/Raven-Scout/Scout/pull/1174",
       "repo_url": "https://github.com/Raven-Scout/Scout",
-      "latest_title": "fix: install.sh --help prints usage instead of installing",
-      "latest_closed_at": "2026-12-21T18:59:07Z",
+      "latest_title": "fix(cli): add help text to blank options",
+      "latest_closed_at": "2026-12-22T13:57:43Z",
       "repo_stars": 20,
       "language": "Python"
     },
@@ -2132,7 +2132,7 @@
       "repo_url": "https://github.com/nisaral/Knowledge_forge",
       "latest_title": "Docs: run fully offline with Ollama in Docker Compose",
       "latest_closed_at": "2026-12-07T08:37:23Z",
-      "repo_stars": 1,
+      "repo_stars": 2,
       "language": "Python"
     },
     {
@@ -2178,52 +2178,52 @@
   ],
   "recentEvents": [
     {
-      "type": "IssueCommentEvent",
-      "repo": "Raven-Scout/Scout",
-      "created_at": "2026-12-22T05:43:57Z",
-      "payloadAction": "created"
-    },
-    {
-      "type": "PullRequestEvent",
-      "repo": "sujalmallick/pqc-migration-skill",
-      "created_at": "2026-12-22T04:57:00Z",
-      "payloadAction": "merged"
-    },
-    {
       "type": "PushEvent",
-      "repo": "hasan2733/core",
-      "created_at": "2026-12-20T16:04:11Z",
-      "ref": "refs/heads/fix/growatt-v1-max-device-type"
-    },
-    {
-      "type": "PushEvent",
-      "repo": "hasan2733/panic-support-website",
-      "created_at": "2026-12-20T15:05:37Z",
+      "repo": "hasan2733/abid-portfolio",
+      "created_at": "2026-12-22T15:24:30Z",
       "ref": "refs/heads/main"
     },
     {
+      "type": "WatchEvent",
+      "repo": "jerpelhan/GECO3",
+      "created_at": "2026-12-22T15:10:32Z",
+      "payloadAction": "started"
+    },
+    {
       "type": "CreateEvent",
-      "repo": "hasan2733/awesome-mental-health",
-      "created_at": "2026-12-20T16:32:19Z",
-      "ref": "add-panic-support"
+      "repo": "hasan2733/mcp-server-git-history",
+      "created_at": "2026-12-21T07:35:34Z",
+      "ref": "feat/until-filter"
+    },
+    {
+      "type": "PushEvent",
+      "repo": "hasan2733/mcp-server-docs-search",
+      "created_at": "2026-12-21T07:34:28Z",
+      "ref": "refs/heads/feat/no-snippet"
+    },
+    {
+      "type": "PushEvent",
+      "repo": "hasan2733/mcp-server-docs-search",
+      "created_at": "2026-12-21T07:33:15Z",
+      "ref": "refs/heads/feat/no-snippet"
     },
     {
       "type": "PullRequestEvent",
       "repo": "Raven-Scout/Scout",
-      "created_at": "2026-12-21T18:59:07Z",
+      "created_at": "2026-12-22T13:57:43Z",
       "payloadAction": "merged"
     },
     {
-      "type": "PullRequestEvent",
-      "repo": "tisankanj/slop-check",
-      "created_at": "2026-12-21T18:18:19Z",
-      "payloadAction": "opened"
+      "type": "PushEvent",
+      "repo": "hasan2733/mcp-server-git-history",
+      "created_at": "2026-12-21T07:40:11Z",
+      "ref": "refs/heads/feat/until-filter"
     },
     {
-      "type": "IssueCommentEvent",
-      "repo": "tisankanj/slop-check",
-      "created_at": "2026-12-21T18:17:35Z",
-      "payloadAction": "created"
+      "type": "PushEvent",
+      "repo": "hasan2733/Scout",
+      "created_at": "2026-12-21T07:16:57Z",
+      "ref": "refs/heads/fix/install-help"
     }
   ]
 }
