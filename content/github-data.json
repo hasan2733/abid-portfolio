@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-23T07:43:11.790Z",
+  "syncedAt": "2026-12-23T19:40:39.479Z",
   "profile": {
     "login": "hasan2733",
     "name": "Abid Hasan",
@@ -9,20 +9,20 @@
     "createdAt": "2024-01-07T17:43:27Z"
   },
   "stats": {
-    "publicRepos": 64,
+    "publicRepos": 66,
     "ownedRepos": 30,
-    "forkedRepos": 34,
+    "forkedRepos": 36,
     "totalStars": 30,
-    "totalForks": 24,
-    "yearlyContributions": 1360,
-    "yearlyCommits": 912,
+    "totalForks": 25,
+    "yearlyContributions": 1366,
+    "yearlyCommits": 915,
     "yearlyPullRequests": 100,
     "yearlyIssues": 181,
     "yearlyReviews": 31,
     "externalMergedPRs": 58,
     "externalReposCount": 20,
     "totalMergedPRsAll": 69,
-    "openExternalPRs": 14
+    "openExternalPRs": 16
   },
   "topLanguages": [
     {
@@ -55,9 +55,17 @@
     }
   ],
   "projectRepos": {
+    "hasan2733/awesome-no-login-web-apps": {
+      "stars": 0,
+      "forks": 0
+    },
+    "hasan2733/up-for-grabs.net": {
+      "stars": 0,
+      "forks": 0
+    },
     "hasan2733/panic-support-website": {
       "stars": 2,
-      "forks": 16
+      "forks": 17
     },
     "hasan2733/agent-toolbelt": {
       "stars": 0,
@@ -1888,7 +1896,7 @@
       },
       {
         "date": "2026-12-23",
-        "count": 14
+        "count": 20
       }
     ]
   ],
@@ -1986,7 +1994,7 @@
       "repo_url": "https://github.com/ant-design/ant-design",
       "latest_title": "docs: keep overview covers readable in dark mode",
       "latest_closed_at": "2026-12-12T06:25:01Z",
-      "repo_stars": 100722,
+      "repo_stars": 100725,
       "language": "TypeScript"
     },
     {
@@ -1996,7 +2004,7 @@
       "repo_url": "https://github.com/home-assistant/core",
       "latest_title": "Bump growattServer to 2.4.0",
       "latest_closed_at": "2026-12-19T10:54:36Z",
-      "repo_stars": 93129,
+      "repo_stars": 93152,
       "language": "Python"
     },
     {
@@ -2006,7 +2014,7 @@
       "repo_url": "https://github.com/necoz-oss/is-kit",
       "latest_title": "fix(equalsKey): prevent unchecked generic narrowing",
       "latest_closed_at": "2026-12-15T15:37:39Z",
-      "repo_stars": 329,
+      "repo_stars": 334,
       "language": "TypeScript"
     },
     {
@@ -2036,7 +2044,7 @@
       "repo_url": "https://github.com/DahanItamar/DockNest",
       "latest_title": "test: cover pdfBody and reauth in recovery-guide client",
       "latest_closed_at": "2026-12-10T16:30:11Z",
-      "repo_stars": 84,
+      "repo_stars": 85,
       "language": "JavaScript"
     },
     {
@@ -2046,8 +2054,18 @@
       "repo_url": "https://github.com/linedesk/linedesk",
       "latest_title": "fix(telephony): dial warm transfers out through Twilio",
       "latest_closed_at": "2026-12-10T08:53:55Z",
-      "repo_stars": 50,
+      "repo_stars": 51,
       "language": "TypeScript"
+    },
+    {
+      "project": "sujalmallick/pqc-migration-skill",
+      "merged_count": 5,
+      "pr_url": "https://github.com/sujalmallick/pqc-migration-skill/pull/261",
+      "repo_url": "https://github.com/sujalmallick/pqc-migration-skill",
+      "latest_title": "fix: crypto-libs misses k256, elliptic and tweetnacl",
+      "latest_closed_at": "2026-12-22T04:57:00Z",
+      "repo_stars": 33,
+      "language": "Python"
     },
     {
       "project": "Under-Research-Labs/CONTINUUM",
@@ -2068,16 +2086,6 @@
       "latest_closed_at": "2026-12-12T12:16:37Z",
       "repo_stars": 31,
       "language": "TypeScript"
-    },
-    {
-      "project": "sujalmallick/pqc-migration-skill",
-      "merged_count": 5,
-      "pr_url": "https://github.com/sujalmallick/pqc-migration-skill/pull/261",
-      "repo_url": "https://github.com/sujalmallick/pqc-migration-skill",
-      "latest_title": "fix: crypto-libs misses k256, elliptic and tweetnacl",
-      "latest_closed_at": "2026-12-22T04:57:00Z",
-      "repo_stars": 28,
-      "language": "Python"
     },
     {
       "project": "Raven-Scout/Scout",
@@ -2116,7 +2124,7 @@
       "repo_url": "https://github.com/tisankanj/slop-check",
       "latest_title": "feat: add slop-check-ignore-next-line marker",
       "latest_closed_at": "2026-12-22T04:53:04Z",
-      "repo_stars": 6,
+      "repo_stars": 7,
       "language": "JavaScript"
     },
     {
@@ -2182,52 +2190,52 @@
   ],
   "recentEvents": [
     {
-      "type": "PushEvent",
-      "repo": "hasan2733/abid-portfolio",
-      "created_at": "2026-12-22T15:23:50Z",
-      "ref": "refs/heads/main"
+      "type": "PullRequestEvent",
+      "repo": "aviaryan/awesome-no-login-web-apps",
+      "created_at": "2026-12-23T18:23:32Z",
+      "payloadAction": "opened"
     },
     {
-      "type": "PushEvent",
-      "repo": "hasan2733/abid-portfolio",
-      "created_at": "2026-12-22T15:24:14Z",
-      "ref": "refs/heads/main"
-    },
-    {
-      "type": "PushEvent",
-      "repo": "hasan2733/abid-portfolio",
-      "created_at": "2026-12-22T15:24:30Z",
-      "ref": "refs/heads/main"
-    },
-    {
-      "type": "WatchEvent",
-      "repo": "jerpelhan/GECO3",
-      "created_at": "2026-12-22T15:10:32Z",
-      "payloadAction": "started"
-    },
-    {
-      "type": "CreateEvent",
-      "repo": "hasan2733/mcp-server-git-history",
-      "created_at": "2026-12-21T07:35:34Z",
-      "ref": "feat/until-filter"
-    },
-    {
-      "type": "PushEvent",
-      "repo": "hasan2733/mcp-server-docs-search",
-      "created_at": "2026-12-21T07:34:28Z",
-      "ref": "refs/heads/feat/no-snippet"
-    },
-    {
-      "type": "PushEvent",
-      "repo": "hasan2733/mcp-server-docs-search",
-      "created_at": "2026-12-21T07:33:15Z",
-      "ref": "refs/heads/feat/no-snippet"
+      "type": "ForkEvent",
+      "repo": "aviaryan/awesome-no-login-web-apps",
+      "created_at": "2026-12-23T18:21:35Z",
+      "payloadAction": "forked"
     },
     {
       "type": "PullRequestEvent",
-      "repo": "Raven-Scout/Scout",
-      "created_at": "2026-12-22T13:57:43Z",
-      "payloadAction": "merged"
+      "repo": "up-for-grabs/up-for-grabs.net",
+      "created_at": "2026-12-23T18:21:26Z",
+      "payloadAction": "opened"
+    },
+    {
+      "type": "ForkEvent",
+      "repo": "up-for-grabs/up-for-grabs.net",
+      "created_at": "2026-12-23T18:20:16Z",
+      "payloadAction": "forked"
+    },
+    {
+      "type": "DiscussionEvent",
+      "repo": "hasan2733/panic-support-website",
+      "created_at": "2026-12-23T18:19:20Z",
+      "payloadAction": "created"
+    },
+    {
+      "type": "ReleaseEvent",
+      "repo": "hasan2733/panic-support-website",
+      "created_at": "2026-12-23T18:19:02Z",
+      "payloadAction": "published"
+    },
+    {
+      "type": "WatchEvent",
+      "repo": "DahanItamar/DockNest",
+      "created_at": "2026-12-23T18:00:13Z",
+      "payloadAction": "started"
+    },
+    {
+      "type": "IssueCommentEvent",
+      "repo": "hasan2733/panic-support-website",
+      "created_at": "2026-12-23T14:16:14Z",
+      "payloadAction": "created"
     }
   ]
 }
