@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-24T07:46:03.640Z",
+  "syncedAt": "2026-12-24T19:38:05.243Z",
   "profile": {
     "login": "hasan2733",
     "name": "Abid Hasan",
@@ -9,20 +9,20 @@
     "createdAt": "2024-01-07T17:43:27Z"
   },
   "stats": {
-    "publicRepos": 66,
+    "publicRepos": 69,
     "ownedRepos": 30,
-    "forkedRepos": 36,
+    "forkedRepos": 39,
     "totalStars": 31,
-    "totalForks": 26,
-    "yearlyContributions": 1371,
-    "yearlyCommits": 915,
+    "totalForks": 29,
+    "yearlyContributions": 1429,
+    "yearlyCommits": 920,
     "yearlyPullRequests": 102,
-    "yearlyIssues": 181,
+    "yearlyIssues": 231,
     "yearlyReviews": 31,
     "externalMergedPRs": 58,
     "externalReposCount": 20,
     "totalMergedPRsAll": 69,
-    "openExternalPRs": 16
+    "openExternalPRs": 19
   },
   "topLanguages": [
     {
@@ -55,9 +55,21 @@
     }
   ],
   "projectRepos": {
+    "hasan2733/awesome-healthcare": {
+      "stars": 0,
+      "forks": 0
+    },
+    "hasan2733/awesome-pwa": {
+      "stars": 0,
+      "forks": 0
+    },
+    "hasan2733/awesome-mentalhealth": {
+      "stars": 0,
+      "forks": 0
+    },
     "hasan2733/panic-support-website": {
       "stars": 3,
-      "forks": 18
+      "forks": 21
     },
     "hasan2733/awesome-no-login-web-apps": {
       "stars": 0,
@@ -1900,7 +1912,7 @@
       },
       {
         "date": "2026-12-24",
-        "count": 5
+        "count": 63
       }
     ]
   ],
@@ -1998,7 +2010,7 @@
       "repo_url": "https://github.com/ant-design/ant-design",
       "latest_title": "docs: keep overview covers readable in dark mode",
       "latest_closed_at": "2026-12-12T06:25:01Z",
-      "repo_stars": 100733,
+      "repo_stars": 100744,
       "language": "TypeScript"
     },
     {
@@ -2008,7 +2020,7 @@
       "repo_url": "https://github.com/home-assistant/core",
       "latest_title": "Bump growattServer to 2.4.0",
       "latest_closed_at": "2026-12-19T10:54:36Z",
-      "repo_stars": 93182,
+      "repo_stars": 93203,
       "language": "Python"
     },
     {
@@ -2018,7 +2030,7 @@
       "repo_url": "https://github.com/necoz-oss/is-kit",
       "latest_title": "fix(equalsKey): prevent unchecked generic narrowing",
       "latest_closed_at": "2026-12-15T15:37:39Z",
-      "repo_stars": 337,
+      "repo_stars": 340,
       "language": "TypeScript"
     },
     {
@@ -2062,6 +2074,16 @@
       "language": "TypeScript"
     },
     {
+      "project": "sujalmallick/pqc-migration-skill",
+      "merged_count": 5,
+      "pr_url": "https://github.com/sujalmallick/pqc-migration-skill/pull/261",
+      "repo_url": "https://github.com/sujalmallick/pqc-migration-skill",
+      "latest_title": "fix: crypto-libs misses k256, elliptic and tweetnacl",
+      "latest_closed_at": "2026-12-22T04:57:00Z",
+      "repo_stars": 35,
+      "language": "Python"
+    },
+    {
       "project": "Under-Research-Labs/CONTINUUM",
       "merged_count": 3,
       "pr_url": "https://github.com/Under-Research-Labs/CONTINUUM/pull/2387",
@@ -2069,16 +2091,6 @@
       "latest_title": "test: cover _blocker_descriptions arms (#2376)",
       "latest_closed_at": "2026-12-08T04:14:05Z",
       "repo_stars": 34,
-      "language": "Python"
-    },
-    {
-      "project": "sujalmallick/pqc-migration-skill",
-      "merged_count": 5,
-      "pr_url": "https://github.com/sujalmallick/pqc-migration-skill/pull/261",
-      "repo_url": "https://github.com/sujalmallick/pqc-migration-skill",
-      "latest_title": "fix: crypto-libs misses k256, elliptic and tweetnacl",
-      "latest_closed_at": "2026-12-22T04:57:00Z",
-      "repo_stars": 33,
       "language": "Python"
     },
     {
@@ -2098,7 +2110,7 @@
       "repo_url": "https://github.com/Raven-Scout/Scout",
       "latest_title": "fix(cli): add help text to blank options",
       "latest_closed_at": "2026-12-22T13:57:43Z",
-      "repo_stars": 20,
+      "repo_stars": 21,
       "language": "Python"
     },
     {
@@ -2195,51 +2207,51 @@
   "recentEvents": [
     {
       "type": "PullRequestEvent",
-      "repo": "aviaryan/awesome-no-login-web-apps",
-      "created_at": "2026-12-23T18:23:32Z",
+      "repo": "kakoni/awesome-healthcare",
+      "created_at": "2026-12-24T18:29:58Z",
       "payloadAction": "opened"
     },
     {
       "type": "ForkEvent",
-      "repo": "aviaryan/awesome-no-login-web-apps",
-      "created_at": "2026-12-23T18:21:35Z",
+      "repo": "kakoni/awesome-healthcare",
+      "created_at": "2026-12-24T18:28:39Z",
       "payloadAction": "forked"
     },
     {
       "type": "PullRequestEvent",
-      "repo": "up-for-grabs/up-for-grabs.net",
-      "created_at": "2026-12-23T18:21:26Z",
+      "repo": "hemanth/awesome-pwa",
+      "created_at": "2026-12-24T18:28:03Z",
       "payloadAction": "opened"
     },
     {
       "type": "ForkEvent",
-      "repo": "up-for-grabs/up-for-grabs.net",
-      "created_at": "2026-12-23T18:20:16Z",
+      "repo": "hemanth/awesome-pwa",
+      "created_at": "2026-12-24T18:26:41Z",
       "payloadAction": "forked"
     },
     {
-      "type": "DiscussionEvent",
-      "repo": "hasan2733/panic-support-website",
-      "created_at": "2026-12-23T18:19:20Z",
-      "payloadAction": "created"
+      "type": "ForkEvent",
+      "repo": "theimpossibleastronaut/awesome-mentalhealth",
+      "created_at": "2026-12-24T18:24:54Z",
+      "payloadAction": "forked"
     },
     {
-      "type": "ReleaseEvent",
-      "repo": "hasan2733/panic-support-website",
-      "created_at": "2026-12-23T18:19:02Z",
-      "payloadAction": "published"
+      "type": "PullRequestEvent",
+      "repo": "sujalmallick/pqc-migration-skill",
+      "created_at": "2026-12-24T18:14:39Z",
+      "payloadAction": "opened"
     },
     {
-      "type": "WatchEvent",
-      "repo": "DahanItamar/DockNest",
-      "created_at": "2026-12-23T18:00:13Z",
-      "payloadAction": "started"
+      "type": "IssuesEvent",
+      "repo": "hasan2733/panic-support-website",
+      "created_at": "2026-12-24T18:13:44Z",
+      "payloadAction": "labeled"
     },
     {
-      "type": "IssueCommentEvent",
+      "type": "IssuesEvent",
       "repo": "hasan2733/panic-support-website",
-      "created_at": "2026-12-23T14:16:14Z",
-      "payloadAction": "created"
+      "created_at": "2026-12-24T18:13:44Z",
+      "payloadAction": "opened"
     }
   ]
 }
