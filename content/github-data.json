@@ -1,10 +1,10 @@
 {
-  "syncedAt": "2026-12-23T19:40:39.479Z",
+  "syncedAt": "2026-12-24T07:46:03.640Z",
   "profile": {
     "login": "hasan2733",
     "name": "Abid Hasan",
     "url": "https://github.com/hasan2733",
-    "followers": 11,
+    "followers": 12,
     "following": 17,
     "createdAt": "2024-01-07T17:43:27Z"
   },
@@ -12,11 +12,11 @@
     "publicRepos": 66,
     "ownedRepos": 30,
     "forkedRepos": 36,
-    "totalStars": 30,
-    "totalForks": 25,
-    "yearlyContributions": 1366,
+    "totalStars": 31,
+    "totalForks": 26,
+    "yearlyContributions": 1371,
     "yearlyCommits": 915,
-    "yearlyPullRequests": 100,
+    "yearlyPullRequests": 102,
     "yearlyIssues": 181,
     "yearlyReviews": 31,
     "externalMergedPRs": 58,
@@ -55,6 +55,10 @@
     }
   ],
   "projectRepos": {
+    "hasan2733/panic-support-website": {
+      "stars": 3,
+      "forks": 18
+    },
     "hasan2733/awesome-no-login-web-apps": {
       "stars": 0,
       "forks": 0
@@ -62,10 +66,6 @@
     "hasan2733/up-for-grabs.net": {
       "stars": 0,
       "forks": 0
-    },
-    "hasan2733/panic-support-website": {
-      "stars": 2,
-      "forks": 17
     },
     "hasan2733/agent-toolbelt": {
       "stars": 0,
@@ -1897,6 +1897,10 @@
       {
         "date": "2026-12-23",
         "count": 20
+      },
+      {
+        "date": "2026-12-24",
+        "count": 5
       }
     ]
   ],
@@ -1994,7 +1998,7 @@
       "repo_url": "https://github.com/ant-design/ant-design",
       "latest_title": "docs: keep overview covers readable in dark mode",
       "latest_closed_at": "2026-12-12T06:25:01Z",
-      "repo_stars": 100725,
+      "repo_stars": 100733,
       "language": "TypeScript"
     },
     {
@@ -2004,7 +2008,7 @@
       "repo_url": "https://github.com/home-assistant/core",
       "latest_title": "Bump growattServer to 2.4.0",
       "latest_closed_at": "2026-12-19T10:54:36Z",
-      "repo_stars": 93152,
+      "repo_stars": 93182,
       "language": "Python"
     },
     {
@@ -2014,7 +2018,7 @@
       "repo_url": "https://github.com/necoz-oss/is-kit",
       "latest_title": "fix(equalsKey): prevent unchecked generic narrowing",
       "latest_closed_at": "2026-12-15T15:37:39Z",
-      "repo_stars": 334,
+      "repo_stars": 337,
       "language": "TypeScript"
     },
     {
@@ -2058,22 +2062,22 @@
       "language": "TypeScript"
     },
     {
-      "project": "sujalmallick/pqc-migration-skill",
-      "merged_count": 5,
-      "pr_url": "https://github.com/sujalmallick/pqc-migration-skill/pull/261",
-      "repo_url": "https://github.com/sujalmallick/pqc-migration-skill",
-      "latest_title": "fix: crypto-libs misses k256, elliptic and tweetnacl",
-      "latest_closed_at": "2026-12-22T04:57:00Z",
-      "repo_stars": 33,
-      "language": "Python"
-    },
-    {
       "project": "Under-Research-Labs/CONTINUUM",
       "merged_count": 3,
       "pr_url": "https://github.com/Under-Research-Labs/CONTINUUM/pull/2387",
       "repo_url": "https://github.com/Under-Research-Labs/CONTINUUM",
       "latest_title": "test: cover _blocker_descriptions arms (#2376)",
       "latest_closed_at": "2026-12-08T04:14:05Z",
+      "repo_stars": 34,
+      "language": "Python"
+    },
+    {
+      "project": "sujalmallick/pqc-migration-skill",
+      "merged_count": 5,
+      "pr_url": "https://github.com/sujalmallick/pqc-migration-skill/pull/261",
+      "repo_url": "https://github.com/sujalmallick/pqc-migration-skill",
+      "latest_title": "fix: crypto-libs misses k256, elliptic and tweetnacl",
+      "latest_closed_at": "2026-12-22T04:57:00Z",
       "repo_stars": 33,
       "language": "Python"
     },
