@@ -1,28 +1,28 @@
 {
-  "syncedAt": "2026-12-25T07:57:53.367Z",
+  "syncedAt": "2026-12-25T19:25:38.529Z",
   "profile": {
     "login": "hasan2733",
     "name": "Abid Hasan",
     "url": "https://github.com/hasan2733",
     "followers": 12,
-    "following": 17,
+    "following": 19,
     "createdAt": "2024-01-07T17:43:27Z"
   },
   "stats": {
     "publicRepos": 69,
     "ownedRepos": 30,
     "forkedRepos": 39,
-    "totalStars": 32,
+    "totalStars": 34,
     "totalForks": 30,
-    "yearlyContributions": 1479,
-    "yearlyCommits": 925,
+    "yearlyContributions": 1490,
+    "yearlyCommits": 928,
     "yearlyPullRequests": 105,
-    "yearlyIssues": 273,
+    "yearlyIssues": 274,
     "yearlyReviews": 31,
-    "externalMergedPRs": 59,
+    "externalMergedPRs": 60,
     "externalReposCount": 21,
-    "totalMergedPRsAll": 70,
-    "openExternalPRs": 18
+    "totalMergedPRsAll": 71,
+    "openExternalPRs": 17
   },
   "topLanguages": [
     {
@@ -56,7 +56,7 @@
   ],
   "projectRepos": {
     "hasan2733/panic-support-website": {
-      "stars": 4,
+      "stars": 6,
       "forks": 22
     },
     "hasan2733/awesome-healthcare": {
@@ -1916,11 +1916,18 @@
       },
       {
         "date": "2026-12-25",
-        "count": 50
+        "count": 61
       }
     ]
   ],
   "recentMergedPRs": [
+    {
+      "repo": "sujalmallick/pqc-migration-skill",
+      "number": 311,
+      "title": "fix(scanner): detect inline package.json dependencies",
+      "url": "https://github.com/sujalmallick/pqc-migration-skill/pull/311",
+      "closed_at": "2026-12-25T19:11:36Z"
+    },
     {
       "repo": "ashlesh-t/cognirepo",
       "number": 524,
@@ -1997,13 +2004,6 @@
       "title": "fix(i18n): restore zh Resource Usage empty-state strings",
       "url": "https://github.com/kubestellar/console/pull/26034",
       "closed_at": "2026-12-17T18:29:19Z"
-    },
-    {
-      "repo": "indykoning/PyPi_GrowattServer",
-      "number": 167,
-      "title": "Added MAX device support to OpenAPI V1",
-      "url": "https://github.com/indykoning/PyPi_GrowattServer/pull/167",
-      "closed_at": "2026-12-16T14:26:49Z"
     }
   ],
   "ossRepos": [
@@ -2014,7 +2014,7 @@
       "repo_url": "https://github.com/ant-design/ant-design",
       "latest_title": "docs: keep overview covers readable in dark mode",
       "latest_closed_at": "2026-12-12T06:25:01Z",
-      "repo_stars": 100749,
+      "repo_stars": 100764,
       "language": "TypeScript"
     },
     {
@@ -2024,7 +2024,7 @@
       "repo_url": "https://github.com/home-assistant/core",
       "latest_title": "Bump growattServer to 2.4.0",
       "latest_closed_at": "2026-12-19T10:54:36Z",
-      "repo_stars": 93235,
+      "repo_stars": 93248,
       "language": "Python"
     },
     {
@@ -2034,7 +2034,7 @@
       "repo_url": "https://github.com/necoz-oss/is-kit",
       "latest_title": "fix(equalsKey): prevent unchecked generic narrowing",
       "latest_closed_at": "2026-12-15T15:37:39Z",
-      "repo_stars": 340,
+      "repo_stars": 345,
       "language": "TypeScript"
     },
     {
@@ -2079,12 +2079,12 @@
     },
     {
       "project": "sujalmallick/pqc-migration-skill",
-      "merged_count": 5,
-      "pr_url": "https://github.com/sujalmallick/pqc-migration-skill/pull/261",
+      "merged_count": 6,
+      "pr_url": "https://github.com/sujalmallick/pqc-migration-skill/pull/311",
       "repo_url": "https://github.com/sujalmallick/pqc-migration-skill",
-      "latest_title": "fix: crypto-libs misses k256, elliptic and tweetnacl",
-      "latest_closed_at": "2026-12-22T04:57:00Z",
-      "repo_stars": 35,
+      "latest_title": "fix(scanner): detect inline package.json dependencies",
+      "latest_closed_at": "2026-12-25T19:11:36Z",
+      "repo_stars": 37,
       "language": "Python"
     },
     {
@@ -2220,52 +2220,52 @@
   ],
   "recentEvents": [
     {
+      "type": "PullRequestEvent",
+      "repo": "sujalmallick/pqc-migration-skill",
+      "created_at": "2026-12-25T19:11:36Z",
+      "payloadAction": "merged"
+    },
+    {
       "type": "IssueCommentEvent",
       "repo": "hasan2733/panic-support-website",
-      "created_at": "2026-12-25T05:22:45Z",
+      "created_at": "2026-12-25T18:43:43Z",
+      "payloadAction": "created"
+    },
+    {
+      "type": "IssueCommentEvent",
+      "repo": "hasan2733/panic-support-website",
+      "created_at": "2026-12-25T18:26:15Z",
       "payloadAction": "created"
     },
     {
       "type": "IssuesEvent",
       "repo": "hasan2733/panic-support-website",
-      "created_at": "2026-12-25T05:22:36Z",
+      "created_at": "2026-12-25T18:25:44Z",
       "payloadAction": "closed"
     },
     {
-      "type": "IssueCommentEvent",
-      "repo": "hasan2733/panic-support-website",
-      "created_at": "2026-12-25T05:12:44Z",
-      "payloadAction": "created"
+      "type": "PushEvent",
+      "repo": "hasan2733/up-for-grabs.net",
+      "created_at": "2026-12-24T15:05:37Z",
+      "ref": "refs/heads/hasan2733-patch-1"
     },
     {
-      "type": "IssueCommentEvent",
+      "type": "PushEvent",
       "repo": "hasan2733/panic-support-website",
-      "created_at": "2026-12-25T04:55:43Z",
-      "payloadAction": "created"
+      "created_at": "2026-12-24T18:15:36Z",
+      "ref": "refs/heads/main"
     },
     {
-      "type": "IssuesEvent",
+      "type": "PushEvent",
       "repo": "hasan2733/panic-support-website",
-      "created_at": "2026-12-25T04:55:37Z",
-      "payloadAction": "closed"
+      "created_at": "2026-12-24T18:12:13Z",
+      "ref": "refs/heads/main"
     },
     {
-      "type": "IssuesEvent",
+      "type": "PushEvent",
       "repo": "hasan2733/panic-support-website",
-      "created_at": "2026-12-25T04:54:37Z",
-      "payloadAction": "labeled"
-    },
-    {
-      "type": "IssuesEvent",
-      "repo": "hasan2733/panic-support-website",
-      "created_at": "2026-12-25T04:54:37Z",
-      "payloadAction": "labeled"
-    },
-    {
-      "type": "IssuesEvent",
-      "repo": "hasan2733/panic-support-website",
-      "created_at": "2026-12-25T04:54:37Z",
-      "payloadAction": "opened"
+      "created_at": "2026-12-24T18:11:29Z",
+      "ref": "refs/heads/main"
     }
   ]
 }
