@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-25T23:31:32.437Z",
+  "syncedAt": "2026-12-26T07:41:39.678Z",
   "profile": {
     "login": "hasan2733",
     "name": "Abid Hasan",
@@ -13,16 +13,16 @@
     "ownedRepos": 30,
     "forkedRepos": 39,
     "totalStars": 34,
-    "totalForks": 31,
-    "yearlyContributions": 1490,
-    "yearlyCommits": 928,
+    "totalForks": 32,
+    "yearlyContributions": 1494,
+    "yearlyCommits": 932,
     "yearlyPullRequests": 105,
     "yearlyIssues": 274,
     "yearlyReviews": 31,
-    "externalMergedPRs": 60,
-    "externalReposCount": 21,
-    "totalMergedPRsAll": 71,
-    "openExternalPRs": 17
+    "externalMergedPRs": 61,
+    "externalReposCount": 22,
+    "totalMergedPRsAll": 72,
+    "openExternalPRs": 16
   },
   "topLanguages": [
     {
@@ -57,7 +57,7 @@
   "projectRepos": {
     "hasan2733/panic-support-website": {
       "stars": 6,
-      "forks": 23
+      "forks": 24
     },
     "hasan2733/awesome-healthcare": {
       "stars": 0,
@@ -1900,7 +1900,7 @@
       },
       {
         "date": "2026-12-21",
-        "count": 38
+        "count": 41
       },
       {
         "date": "2026-12-22",
@@ -1917,10 +1917,21 @@
       {
         "date": "2026-12-25",
         "count": 61
+      },
+      {
+        "date": "2026-12-26",
+        "count": 1
       }
     ]
   ],
   "recentMergedPRs": [
+    {
+      "repo": "metraflaxtech-png/agent-toolbelt",
+      "number": 142,
+      "title": "feat(skills): add ci-workflow-review skill (#12)",
+      "url": "https://github.com/metraflaxtech-png/agent-toolbelt/pull/142",
+      "closed_at": "2026-12-26T00:11:54Z"
+    },
     {
       "repo": "sujalmallick/pqc-migration-skill",
       "number": 311,
@@ -1997,13 +2008,6 @@
       "title": "docs(macos): make README repo layout match the tree",
       "url": "https://github.com/Raven-Scout/Scout/pull/1112",
       "closed_at": "2026-12-18T09:05:48Z"
-    },
-    {
-      "repo": "kubestellar/console",
-      "number": 26034,
-      "title": "fix(i18n): restore zh Resource Usage empty-state strings",
-      "url": "https://github.com/kubestellar/console/pull/26034",
-      "closed_at": "2026-12-17T18:29:19Z"
     }
   ],
   "ossRepos": [
@@ -2014,7 +2018,7 @@
       "repo_url": "https://github.com/ant-design/ant-design",
       "latest_title": "docs: keep overview covers readable in dark mode",
       "latest_closed_at": "2026-12-12T06:25:01Z",
-      "repo_stars": 100765,
+      "repo_stars": 100767,
       "language": "TypeScript"
     },
     {
@@ -2024,7 +2028,7 @@
       "repo_url": "https://github.com/home-assistant/core",
       "latest_title": "Bump growattServer to 2.4.0",
       "latest_closed_at": "2026-12-19T10:54:36Z",
-      "repo_stars": 93257,
+      "repo_stars": 93268,
       "language": "Python"
     },
     {
@@ -2034,7 +2038,7 @@
       "repo_url": "https://github.com/necoz-oss/is-kit",
       "latest_title": "fix(equalsKey): prevent unchecked generic narrowing",
       "latest_closed_at": "2026-12-15T15:37:39Z",
-      "repo_stars": 346,
+      "repo_stars": 348,
       "language": "TypeScript"
     },
     {
@@ -2084,7 +2088,7 @@
       "repo_url": "https://github.com/sujalmallick/pqc-migration-skill",
       "latest_title": "fix(scanner): detect inline package.json dependencies",
       "latest_closed_at": "2026-12-25T19:11:36Z",
-      "repo_stars": 37,
+      "repo_stars": 38,
       "language": "Python"
     },
     {
@@ -2164,7 +2168,7 @@
       "repo_url": "https://github.com/ProstoAndriuha/codesnap",
       "latest_title": "Add GMX / Mail.com webmail selector profile (#44)",
       "latest_closed_at": "2026-12-08T16:32:51Z",
-      "repo_stars": 2,
+      "repo_stars": 3,
       "language": "JavaScript"
     },
     {
@@ -2175,6 +2179,16 @@
       "latest_title": "Docs: run fully offline with Ollama in Docker Compose",
       "latest_closed_at": "2026-12-07T08:37:23Z",
       "repo_stars": 2,
+      "language": "Python"
+    },
+    {
+      "project": "metraflaxtech-png/agent-toolbelt",
+      "merged_count": 1,
+      "pr_url": "https://github.com/metraflaxtech-png/agent-toolbelt/pull/142",
+      "repo_url": "https://github.com/metraflaxtech-png/agent-toolbelt",
+      "latest_title": "feat(skills): add ci-workflow-review skill (#12)",
+      "latest_closed_at": "2026-12-26T00:11:54Z",
+      "repo_stars": 0,
       "language": "Python"
     },
     {
