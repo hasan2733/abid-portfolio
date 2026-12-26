@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-26T18:16:58.084Z",
+  "syncedAt": "2026-12-26T22:57:06.257Z",
   "profile": {
     "login": "hasan2733",
     "name": "Abid Hasan",
@@ -2018,7 +2018,7 @@
       "repo_url": "https://github.com/ant-design/ant-design",
       "latest_title": "docs: keep overview covers readable in dark mode",
       "latest_closed_at": "2026-12-12T06:25:01Z",
-      "repo_stars": 100779,
+      "repo_stars": 100782,
       "language": "TypeScript"
     },
     {
@@ -2028,7 +2028,7 @@
       "repo_url": "https://github.com/home-assistant/core",
       "latest_title": "Bump growattServer to 2.4.0",
       "latest_closed_at": "2026-12-19T10:54:36Z",
-      "repo_stars": 93287,
+      "repo_stars": 93300,
       "language": "Python"
     },
     {
@@ -2038,7 +2038,7 @@
       "repo_url": "https://github.com/necoz-oss/is-kit",
       "latest_title": "fix(equalsKey): prevent unchecked generic narrowing",
       "latest_closed_at": "2026-12-15T15:37:39Z",
-      "repo_stars": 352,
+      "repo_stars": 353,
       "language": "TypeScript"
     },
     {
@@ -2078,7 +2078,7 @@
       "repo_url": "https://github.com/linedesk/linedesk",
       "latest_title": "fix(telephony): dial warm transfers out through Twilio",
       "latest_closed_at": "2026-12-10T08:53:55Z",
-      "repo_stars": 52,
+      "repo_stars": 53,
       "language": "TypeScript"
     },
     {
@@ -2128,7 +2128,7 @@
       "repo_url": "https://github.com/Under-Research-Labs/SNAGLINE",
       "latest_title": "fix(risk): reject trigger values outside the TriggerType set (#908)",
       "latest_closed_at": "2026-12-07T16:12:15Z",
-      "repo_stars": 18,
+      "repo_stars": 19,
       "language": "Python"
     },
     {
@@ -2234,51 +2234,51 @@
   ],
   "recentEvents": [
     {
-      "type": "IssueCommentEvent",
-      "repo": "hasan2733/panic-support-website",
-      "created_at": "2026-12-26T18:14:22Z",
-      "payloadAction": "created"
-    },
-    {
-      "type": "IssueCommentEvent",
-      "repo": "hasan2733/panic-support-website",
-      "created_at": "2026-12-26T18:14:08Z",
-      "payloadAction": "created"
-    },
-    {
-      "type": "IssueCommentEvent",
-      "repo": "hasan2733/panic-support-website",
-      "created_at": "2026-12-26T17:04:00Z",
-      "payloadAction": "created"
-    },
-    {
       "type": "PushEvent",
-      "repo": "hasan2733/panic-support-website",
-      "created_at": "2026-12-25T18:01:32Z",
-      "ref": "refs/heads/main"
-    },
-    {
-      "type": "PushEvent",
-      "repo": "hasan2733/panic-support-website",
-      "created_at": "2026-12-25T15:57:02Z",
-      "ref": "refs/heads/main"
-    },
-    {
-      "type": "IssueCommentEvent",
-      "repo": "hasan2733/panic-support-website",
-      "created_at": "2026-12-26T11:28:51Z",
-      "payloadAction": "created"
-    },
-    {
-      "type": "IssuesEvent",
       "repo": "hasan2733/panic-support-website",
       "created_at": "2026-12-26T11:28:37Z",
+      "ref": "refs/heads/main"
+    },
+    {
+      "type": "PullRequestEvent",
+      "repo": "hasan2733/panic-support-website",
+      "created_at": "2026-12-26T19:16:09Z",
       "payloadAction": "closed"
     },
     {
       "type": "IssueCommentEvent",
       "repo": "hasan2733/panic-support-website",
-      "created_at": "2026-12-26T10:51:33Z",
+      "created_at": "2026-12-26T19:16:09Z",
+      "payloadAction": "created"
+    },
+    {
+      "type": "IssueCommentEvent",
+      "repo": "hasan2733/panic-support-website",
+      "created_at": "2026-12-26T19:04:09Z",
+      "payloadAction": "created"
+    },
+    {
+      "type": "IssuesEvent",
+      "repo": "hasan2733/panic-support-website",
+      "created_at": "2026-12-26T19:04:00Z",
+      "payloadAction": "closed"
+    },
+    {
+      "type": "IssueCommentEvent",
+      "repo": "hasan2733/panic-support-website",
+      "created_at": "2026-12-26T19:00:43Z",
+      "payloadAction": "created"
+    },
+    {
+      "type": "IssueCommentEvent",
+      "repo": "hasan2733/panic-support-website",
+      "created_at": "2026-12-26T18:58:29Z",
+      "payloadAction": "created"
+    },
+    {
+      "type": "IssueCommentEvent",
+      "repo": "hasan2733/panic-support-website",
+      "created_at": "2026-12-26T18:51:26Z",
       "payloadAction": "created"
     }
   ]
