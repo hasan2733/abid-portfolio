@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-27T18:33:46.517Z",
+  "syncedAt": "2026-12-27T23:09:12.944Z",
   "profile": {
     "login": "hasan2733",
     "name": "Abid Hasan",
@@ -13,7 +13,7 @@
     "ownedRepos": 30,
     "forkedRepos": 39,
     "totalStars": 35,
-    "totalForks": 32,
+    "totalForks": 33,
     "yearlyContributions": 1596,
     "yearlyCommits": 993,
     "yearlyPullRequests": 115,
@@ -57,7 +57,7 @@
   "projectRepos": {
     "hasan2733/panic-support-website": {
       "stars": 7,
-      "forks": 25
+      "forks": 26
     },
     "hasan2733/awesome-healthcare": {
       "stars": 0,
@@ -1994,7 +1994,7 @@
       "repo_url": "https://github.com/ant-design/ant-design",
       "latest_title": "docs: keep overview covers readable in dark mode",
       "latest_closed_at": "2026-12-12T06:25:01Z",
-      "repo_stars": 100798,
+      "repo_stars": 100803,
       "language": "TypeScript"
     },
     {
@@ -2004,7 +2004,7 @@
       "repo_url": "https://github.com/home-assistant/core",
       "latest_title": "Bump growattServer to 2.4.0",
       "latest_closed_at": "2026-12-19T10:54:36Z",
-      "repo_stars": 93351,
+      "repo_stars": 93356,
       "language": "Python"
     },
     {
@@ -2014,7 +2014,7 @@
       "repo_url": "https://github.com/necoz-oss/is-kit",
       "latest_title": "fix(equalsKey): prevent unchecked generic narrowing",
       "latest_closed_at": "2026-12-15T15:37:39Z",
-      "repo_stars": 357,
+      "repo_stars": 358,
       "language": "TypeScript"
     },
     {
@@ -2210,52 +2210,52 @@
   ],
   "recentEvents": [
     {
-      "type": "PullRequestEvent",
+      "type": "PushEvent",
       "repo": "hasan2733/panic-support-website",
-      "created_at": "2026-12-27T18:32:21Z",
-      "payloadAction": "merged"
-    },
-    {
-      "type": "PullRequestEvent",
-      "repo": "hasan2733/panic-support-website",
-      "created_at": "2026-12-27T18:29:37Z",
-      "payloadAction": "opened"
-    },
-    {
-      "type": "PullRequestEvent",
-      "repo": "hasan2733/panic-support-website",
-      "created_at": "2026-12-27T18:14:18Z",
-      "payloadAction": "merged"
-    },
-    {
-      "type": "PullRequestEvent",
-      "repo": "hasan2733/panic-support-website",
-      "created_at": "2026-12-27T18:08:33Z",
-      "payloadAction": "opened"
+      "created_at": "2026-12-27T10:49:10Z",
+      "ref": "refs/heads/main"
     },
     {
       "type": "PushEvent",
       "repo": "hasan2733/panic-support-website",
-      "created_at": "2026-12-26T18:23:26Z",
+      "created_at": "2026-12-27T10:46:23Z",
       "ref": "refs/heads/main"
     },
     {
-      "type": "PullRequestEvent",
+      "type": "PushEvent",
       "repo": "hasan2733/panic-support-website",
-      "created_at": "2026-12-27T17:39:44Z",
-      "payloadAction": "merged"
+      "created_at": "2026-12-26T19:15:57Z",
+      "ref": "refs/heads/main"
     },
     {
-      "type": "PullRequestEvent",
+      "type": "IssuesEvent",
       "repo": "hasan2733/panic-support-website",
-      "created_at": "2026-12-27T17:38:47Z",
-      "payloadAction": "merged"
+      "created_at": "2026-12-27T19:13:33Z",
+      "payloadAction": "labeled"
     },
     {
-      "type": "PullRequestEvent",
+      "type": "IssuesEvent",
       "repo": "hasan2733/panic-support-website",
-      "created_at": "2026-12-27T17:35:33Z",
+      "created_at": "2026-12-27T19:13:33Z",
+      "payloadAction": "labeled"
+    },
+    {
+      "type": "IssuesEvent",
+      "repo": "hasan2733/panic-support-website",
+      "created_at": "2026-12-27T19:13:33Z",
       "payloadAction": "opened"
+    },
+    {
+      "type": "IssuesEvent",
+      "repo": "hasan2733/panic-support-website",
+      "created_at": "2026-12-27T19:13:27Z",
+      "payloadAction": "labeled"
+    },
+    {
+      "type": "IssuesEvent",
+      "repo": "hasan2733/panic-support-website",
+      "created_at": "2026-12-27T19:13:27Z",
+      "payloadAction": "labeled"
     }
   ]
 }
