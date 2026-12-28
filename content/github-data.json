@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-27T23:09:12.944Z",
+  "syncedAt": "2026-12-28T08:41:31.511Z",
   "profile": {
     "login": "hasan2733",
     "name": "Abid Hasan",
@@ -14,15 +14,15 @@
     "forkedRepos": 39,
     "totalStars": 35,
     "totalForks": 33,
-    "yearlyContributions": 1596,
-    "yearlyCommits": 993,
-    "yearlyPullRequests": 115,
-    "yearlyIssues": 301,
+    "yearlyContributions": 1710,
+    "yearlyCommits": 1043,
+    "yearlyPullRequests": 128,
+    "yearlyIssues": 352,
     "yearlyReviews": 31,
-    "externalMergedPRs": 61,
-    "externalReposCount": 22,
-    "totalMergedPRsAll": 83,
-    "openExternalPRs": 16
+    "externalMergedPRs": 62,
+    "externalReposCount": 23,
+    "totalMergedPRsAll": 95,
+    "openExternalPRs": 15
   },
   "topLanguages": [
     {
@@ -1897,10 +1897,21 @@
       {
         "date": "2026-12-27",
         "count": 94
+      },
+      {
+        "date": "2026-12-28",
+        "count": 133
       }
     ]
   ],
   "recentMergedPRs": [
+    {
+      "repo": "up-for-grabs/up-for-grabs.net",
+      "number": 6805,
+      "title": "Add Panic Support Website",
+      "url": "https://github.com/up-for-grabs/up-for-grabs.net/pull/6805",
+      "closed_at": "2026-12-28T07:23:21Z"
+    },
     {
       "repo": "metraflaxtech-png/agent-toolbelt",
       "number": 142,
@@ -1977,13 +1988,6 @@
       "title": "docs: add root CONTRIBUTING.md",
       "url": "https://github.com/Raven-Scout/Scout/pull/1113",
       "closed_at": "2026-12-18T10:26:27Z"
-    },
-    {
-      "repo": "Raven-Scout/Scout",
-      "number": 1112,
-      "title": "docs(macos): make README repo layout match the tree",
-      "url": "https://github.com/Raven-Scout/Scout/pull/1112",
-      "closed_at": "2026-12-18T09:05:48Z"
     }
   ],
   "ossRepos": [
@@ -1994,7 +1998,7 @@
       "repo_url": "https://github.com/ant-design/ant-design",
       "latest_title": "docs: keep overview covers readable in dark mode",
       "latest_closed_at": "2026-12-12T06:25:01Z",
-      "repo_stars": 100803,
+      "repo_stars": 100813,
       "language": "TypeScript"
     },
     {
@@ -2004,8 +2008,18 @@
       "repo_url": "https://github.com/home-assistant/core",
       "latest_title": "Bump growattServer to 2.4.0",
       "latest_closed_at": "2026-12-19T10:54:36Z",
-      "repo_stars": 93356,
+      "repo_stars": 93370,
       "language": "Python"
+    },
+    {
+      "project": "up-for-grabs/up-for-grabs.net",
+      "merged_count": 1,
+      "pr_url": "https://github.com/up-for-grabs/up-for-grabs.net/pull/6805",
+      "repo_url": "https://github.com/up-for-grabs/up-for-grabs.net",
+      "latest_title": "Add Panic Support Website",
+      "latest_closed_at": "2026-12-28T07:23:21Z",
+      "repo_stars": 6052,
+      "language": "JavaScript"
     },
     {
       "project": "necoz-oss/is-kit",
@@ -2014,7 +2028,7 @@
       "repo_url": "https://github.com/necoz-oss/is-kit",
       "latest_title": "fix(equalsKey): prevent unchecked generic narrowing",
       "latest_closed_at": "2026-12-15T15:37:39Z",
-      "repo_stars": 358,
+      "repo_stars": 360,
       "language": "TypeScript"
     },
     {
@@ -2024,7 +2038,7 @@
       "repo_url": "https://github.com/kubestellar/console",
       "latest_title": "ci(gate): import-check excluded test dirs and run config cards suite",
       "latest_closed_at": "2026-12-18T12:31:18Z",
-      "repo_stars": 163,
+      "repo_stars": 164,
       "language": "TypeScript"
     },
     {
@@ -2212,50 +2226,50 @@
     {
       "type": "PushEvent",
       "repo": "hasan2733/panic-support-website",
-      "created_at": "2026-12-27T10:49:10Z",
-      "ref": "refs/heads/main"
+      "created_at": "2026-12-27T17:15:46Z",
+      "ref": "refs/heads/feat/learn-research-integrity-384"
     },
     {
-      "type": "PushEvent",
+      "type": "PullRequestEvent",
       "repo": "hasan2733/panic-support-website",
-      "created_at": "2026-12-27T10:46:23Z",
-      "ref": "refs/heads/main"
+      "created_at": "2026-12-28T08:03:45Z",
+      "payloadAction": "merged"
     },
     {
-      "type": "PushEvent",
+      "type": "PullRequestEvent",
       "repo": "hasan2733/panic-support-website",
-      "created_at": "2026-12-26T19:15:57Z",
-      "ref": "refs/heads/main"
+      "created_at": "2026-12-28T07:52:31Z",
+      "payloadAction": "merged"
     },
     {
-      "type": "IssuesEvent",
+      "type": "PullRequestEvent",
       "repo": "hasan2733/panic-support-website",
-      "created_at": "2026-12-27T19:13:33Z",
-      "payloadAction": "labeled"
+      "created_at": "2026-12-28T07:49:11Z",
+      "payloadAction": "opened"
     },
     {
-      "type": "IssuesEvent",
+      "type": "PullRequestEvent",
       "repo": "hasan2733/panic-support-website",
-      "created_at": "2026-12-27T19:13:33Z",
-      "payloadAction": "labeled"
+      "created_at": "2026-12-28T07:39:53Z",
+      "payloadAction": "opened"
     },
     {
-      "type": "IssuesEvent",
+      "type": "PullRequestEvent",
       "repo": "hasan2733/panic-support-website",
-      "created_at": "2026-12-27T19:13:33Z",
+      "created_at": "2026-12-28T07:29:41Z",
+      "payloadAction": "merged"
+    },
+    {
+      "type": "PullRequestEvent",
+      "repo": "hasan2733/panic-support-website",
+      "created_at": "2026-12-28T07:27:07Z",
       "payloadAction": "opened"
     },
     {
       "type": "IssuesEvent",
       "repo": "hasan2733/panic-support-website",
-      "created_at": "2026-12-27T19:13:27Z",
-      "payloadAction": "labeled"
-    },
-    {
-      "type": "IssuesEvent",
-      "repo": "hasan2733/panic-support-website",
-      "created_at": "2026-12-27T19:13:27Z",
-      "payloadAction": "labeled"
+      "created_at": "2026-12-28T07:25:02Z",
+      "payloadAction": "reopened"
     }
   ]
 }
