@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-28T08:41:31.511Z",
+  "syncedAt": "2026-12-28T23:29:16.291Z",
   "profile": {
     "login": "hasan2733",
     "name": "Abid Hasan",
@@ -13,16 +13,16 @@
     "ownedRepos": 30,
     "forkedRepos": 39,
     "totalStars": 35,
-    "totalForks": 33,
-    "yearlyContributions": 1710,
-    "yearlyCommits": 1043,
-    "yearlyPullRequests": 128,
-    "yearlyIssues": 352,
+    "totalForks": 36,
+    "yearlyContributions": 1916,
+    "yearlyCommits": 1147,
+    "yearlyPullRequests": 169,
+    "yearlyIssues": 413,
     "yearlyReviews": 31,
-    "externalMergedPRs": 62,
+    "externalMergedPRs": 63,
     "externalReposCount": 23,
-    "totalMergedPRsAll": 95,
-    "openExternalPRs": 15
+    "totalMergedPRsAll": 134,
+    "openExternalPRs": 14
   },
   "topLanguages": [
     {
@@ -57,7 +57,7 @@
   "projectRepos": {
     "hasan2733/panic-support-website": {
       "stars": 7,
-      "forks": 26
+      "forks": 29
     },
     "hasan2733/awesome-healthcare": {
       "stars": 0,
@@ -1900,11 +1900,18 @@
       },
       {
         "date": "2026-12-28",
-        "count": 133
+        "count": 339
       }
     ]
   ],
   "recentMergedPRs": [
+    {
+      "repo": "metraflaxtech-png/mcp-server-docs-search",
+      "number": 74,
+      "title": "feat: add --no-snippet to the search command",
+      "url": "https://github.com/metraflaxtech-png/mcp-server-docs-search/pull/74",
+      "closed_at": "2026-12-28T21:31:19Z"
+    },
     {
       "repo": "up-for-grabs/up-for-grabs.net",
       "number": 6805,
@@ -1981,13 +1988,6 @@
       "title": "ci(gate): import-check excluded test dirs and run config cards suite",
       "url": "https://github.com/kubestellar/console/pull/26080",
       "closed_at": "2026-12-18T12:31:18Z"
-    },
-    {
-      "repo": "Raven-Scout/Scout",
-      "number": 1113,
-      "title": "docs: add root CONTRIBUTING.md",
-      "url": "https://github.com/Raven-Scout/Scout/pull/1113",
-      "closed_at": "2026-12-18T10:26:27Z"
     }
   ],
   "ossRepos": [
@@ -1998,7 +1998,7 @@
       "repo_url": "https://github.com/ant-design/ant-design",
       "latest_title": "docs: keep overview covers readable in dark mode",
       "latest_closed_at": "2026-12-12T06:25:01Z",
-      "repo_stars": 100813,
+      "repo_stars": 100822,
       "language": "TypeScript"
     },
     {
@@ -2008,7 +2008,7 @@
       "repo_url": "https://github.com/home-assistant/core",
       "latest_title": "Bump growattServer to 2.4.0",
       "latest_closed_at": "2026-12-19T10:54:36Z",
-      "repo_stars": 93370,
+      "repo_stars": 93403,
       "language": "Python"
     },
     {
@@ -2028,7 +2028,7 @@
       "repo_url": "https://github.com/necoz-oss/is-kit",
       "latest_title": "fix(equalsKey): prevent unchecked generic narrowing",
       "latest_closed_at": "2026-12-15T15:37:39Z",
-      "repo_stars": 360,
+      "repo_stars": 365,
       "language": "TypeScript"
     },
     {
@@ -2148,7 +2148,7 @@
       "repo_url": "https://github.com/tisankanj/slop-check",
       "latest_title": "feat: add slop-check-ignore-next-line marker",
       "latest_closed_at": "2026-12-22T04:53:04Z",
-      "repo_stars": 7,
+      "repo_stars": 8,
       "language": "JavaScript"
     },
     {
@@ -2169,6 +2169,16 @@
       "latest_title": "Docs: run fully offline with Ollama in Docker Compose",
       "latest_closed_at": "2026-12-07T08:37:23Z",
       "repo_stars": 2,
+      "language": "Python"
+    },
+    {
+      "project": "metraflaxtech-png/mcp-server-docs-search",
+      "merged_count": 7,
+      "pr_url": "https://github.com/metraflaxtech-png/mcp-server-docs-search/pull/74",
+      "repo_url": "https://github.com/metraflaxtech-png/mcp-server-docs-search",
+      "latest_title": "feat: add --no-snippet to the search command",
+      "latest_closed_at": "2026-12-28T21:31:19Z",
+      "repo_stars": 0,
       "language": "Python"
     },
     {
@@ -2202,16 +2212,6 @@
       "language": "Python"
     },
     {
-      "project": "metraflaxtech-png/mcp-server-docs-search",
-      "merged_count": 6,
-      "pr_url": "https://github.com/metraflaxtech-png/mcp-server-docs-search/pull/44",
-      "repo_url": "https://github.com/metraflaxtech-png/mcp-server-docs-search",
-      "latest_title": "Add --case-sensitive search",
-      "latest_closed_at": "2026-12-09T14:05:57Z",
-      "repo_stars": 0,
-      "language": "Python"
-    },
-    {
       "project": "rabbi1067/Java_Console_Based_Student_Management_System.java",
       "merged_count": 1,
       "pr_url": "https://github.com/rabbi1067/Java_Console_Based_Student_Management_System.java/pull/1",
@@ -2224,52 +2224,52 @@
   ],
   "recentEvents": [
     {
+      "type": "PullRequestEvent",
+      "repo": "metraflaxtech-png/mcp-server-docs-search",
+      "created_at": "2026-12-28T21:31:19Z",
+      "payloadAction": "merged"
+    },
+    {
       "type": "PushEvent",
       "repo": "hasan2733/panic-support-website",
-      "created_at": "2026-12-27T17:15:46Z",
-      "ref": "refs/heads/feat/learn-research-integrity-384"
+      "created_at": "2026-12-28T17:05:10Z",
+      "ref": "refs/heads/main"
+    },
+    {
+      "type": "PushEvent",
+      "repo": "hasan2733/panic-support-website",
+      "created_at": "2026-12-27T10:50:16Z",
+      "ref": "refs/heads/main"
+    },
+    {
+      "type": "PushEvent",
+      "repo": "hasan2733/panic-support-website",
+      "created_at": "2026-12-27T10:45:45Z",
+      "ref": "refs/heads/main"
+    },
+    {
+      "type": "DeleteEvent",
+      "repo": "hasan2733/panic-support-website",
+      "created_at": "2026-12-28T15:18:17Z",
+      "ref": "test/visual-regression-337"
+    },
+    {
+      "type": "PushEvent",
+      "repo": "hasan2733/panic-support-website",
+      "created_at": "2026-12-27T12:48:23Z",
+      "ref": "refs/heads/main"
     },
     {
       "type": "PullRequestEvent",
       "repo": "hasan2733/panic-support-website",
-      "created_at": "2026-12-28T08:03:45Z",
+      "created_at": "2026-12-28T19:18:35Z",
       "payloadAction": "merged"
     },
     {
       "type": "PullRequestEvent",
       "repo": "hasan2733/panic-support-website",
-      "created_at": "2026-12-28T07:52:31Z",
-      "payloadAction": "merged"
-    },
-    {
-      "type": "PullRequestEvent",
-      "repo": "hasan2733/panic-support-website",
-      "created_at": "2026-12-28T07:49:11Z",
+      "created_at": "2026-12-28T19:15:49Z",
       "payloadAction": "opened"
-    },
-    {
-      "type": "PullRequestEvent",
-      "repo": "hasan2733/panic-support-website",
-      "created_at": "2026-12-28T07:39:53Z",
-      "payloadAction": "opened"
-    },
-    {
-      "type": "PullRequestEvent",
-      "repo": "hasan2733/panic-support-website",
-      "created_at": "2026-12-28T07:29:41Z",
-      "payloadAction": "merged"
-    },
-    {
-      "type": "PullRequestEvent",
-      "repo": "hasan2733/panic-support-website",
-      "created_at": "2026-12-28T07:27:07Z",
-      "payloadAction": "opened"
-    },
-    {
-      "type": "IssuesEvent",
-      "repo": "hasan2733/panic-support-website",
-      "created_at": "2026-12-28T07:25:02Z",
-      "payloadAction": "reopened"
     }
   ]
 }
