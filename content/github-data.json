@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-29T08:44:59.255Z",
+  "syncedAt": "2026-12-29T20:55:48.818Z",
   "profile": {
     "login": "hasan2733",
     "name": "Abid Hasan",
@@ -14,14 +14,14 @@
     "forkedRepos": 39,
     "totalStars": 35,
     "totalForks": 37,
-    "yearlyContributions": 1989,
-    "yearlyCommits": 1183,
-    "yearlyPullRequests": 206,
+    "yearlyContributions": 2138,
+    "yearlyCommits": 1242,
+    "yearlyPullRequests": 266,
     "yearlyIssues": 413,
     "yearlyReviews": 31,
     "externalMergedPRs": 63,
     "externalReposCount": 23,
-    "totalMergedPRsAll": 166,
+    "totalMergedPRsAll": 231,
     "openExternalPRs": 14
   },
   "topLanguages": [
@@ -1904,7 +1904,7 @@
       },
       {
         "date": "2026-12-29",
-        "count": 73
+        "count": 222
       }
     ]
   ],
@@ -2012,7 +2012,7 @@
       "repo_url": "https://github.com/home-assistant/core",
       "latest_title": "Bump growattServer to 2.4.0",
       "latest_closed_at": "2026-12-19T10:54:36Z",
-      "repo_stars": 93421,
+      "repo_stars": 93437,
       "language": "Python"
     },
     {
@@ -2022,7 +2022,7 @@
       "repo_url": "https://github.com/up-for-grabs/up-for-grabs.net",
       "latest_title": "Add Panic Support Website",
       "latest_closed_at": "2026-12-28T07:23:21Z",
-      "repo_stars": 6051,
+      "repo_stars": 6053,
       "language": "JavaScript"
     },
     {
@@ -2032,7 +2032,7 @@
       "repo_url": "https://github.com/necoz-oss/is-kit",
       "latest_title": "fix(equalsKey): prevent unchecked generic narrowing",
       "latest_closed_at": "2026-12-15T15:37:39Z",
-      "repo_stars": 365,
+      "repo_stars": 369,
       "language": "TypeScript"
     },
     {
@@ -2072,7 +2072,7 @@
       "repo_url": "https://github.com/linedesk/linedesk",
       "latest_title": "fix(telephony): dial warm transfers out through Twilio",
       "latest_closed_at": "2026-12-10T08:53:55Z",
-      "repo_stars": 55,
+      "repo_stars": 57,
       "language": "TypeScript"
     },
     {
@@ -2082,7 +2082,7 @@
       "repo_url": "https://github.com/sujalmallick/pqc-migration-skill",
       "latest_title": "fix(scanner): detect inline package.json dependencies",
       "latest_closed_at": "2026-12-25T19:11:36Z",
-      "repo_stars": 41,
+      "repo_stars": 42,
       "language": "Python"
     },
     {
@@ -2152,7 +2152,7 @@
       "repo_url": "https://github.com/tisankanj/slop-check",
       "latest_title": "feat: add slop-check-ignore-next-line marker",
       "latest_closed_at": "2026-12-22T04:53:04Z",
-      "repo_stars": 8,
+      "repo_stars": 9,
       "language": "JavaScript"
     },
     {
@@ -2228,52 +2228,52 @@
   ],
   "recentEvents": [
     {
-      "type": "PushEvent",
+      "type": "DeleteEvent",
       "repo": "hasan2733/panic-support-website",
-      "created_at": "2026-12-28T11:19:04Z",
-      "ref": "refs/heads/fix/long-text-wrap-191"
+      "created_at": "2026-12-29T16:23:55Z",
+      "ref": "feat/505-506-calm-games"
+    },
+    {
+      "type": "CreateEvent",
+      "repo": "hasan2733/panic-support-website",
+      "created_at": "2026-12-29T10:09:36Z",
+      "ref": "feat/slice-a-ui-checkin-polish"
     },
     {
       "type": "PushEvent",
       "repo": "hasan2733/panic-support-website",
-      "created_at": "2026-12-28T06:36:08Z",
-      "ref": "refs/heads/feat/free-emergency-email-122"
+      "created_at": "2026-12-29T10:09:00Z",
+      "ref": "refs/heads/feat/voice-conversation-344"
     },
     {
-      "type": "IssueCommentEvent",
+      "type": "DeleteEvent",
       "repo": "hasan2733/panic-support-website",
-      "created_at": "2026-12-29T08:37:38Z",
-      "payloadAction": "created"
+      "created_at": "2026-12-29T10:05:32Z",
+      "ref": "fix/companion-phone-ui-face-clear"
     },
     {
-      "type": "IssuesEvent",
+      "type": "DeleteEvent",
       "repo": "hasan2733/panic-support-website",
-      "created_at": "2026-12-29T08:37:30Z",
-      "payloadAction": "closed"
-    },
-    {
-      "type": "PullRequestEvent",
-      "repo": "hasan2733/panic-support-website",
-      "created_at": "2026-12-29T08:33:36Z",
-      "payloadAction": "merged"
+      "created_at": "2026-12-29T06:24:12Z",
+      "ref": "feat/calm-skills-path"
     },
     {
       "type": "PushEvent",
       "repo": "hasan2733/panic-support-website",
-      "created_at": "2026-12-28T06:32:44Z",
-      "ref": "refs/heads/feat/free-emergency-email-122"
+      "created_at": "2026-12-29T06:22:36Z",
+      "ref": "refs/heads/feat/chat-memory-summary-341"
     },
     {
       "type": "PushEvent",
       "repo": "hasan2733/panic-support-website",
-      "created_at": "2026-12-28T06:32:30Z",
-      "ref": "refs/heads/feat/free-emergency-email-122"
+      "created_at": "2026-12-28T12:47:40Z",
+      "ref": "refs/heads/feat/e2ee-phase1-dailycheckins-331"
     },
     {
-      "type": "IssueCommentEvent",
+      "type": "PushEvent",
       "repo": "hasan2733/panic-support-website",
-      "created_at": "2026-12-29T08:29:56Z",
-      "payloadAction": "created"
+      "created_at": "2026-12-29T16:23:53Z",
+      "ref": "refs/heads/main"
     }
   ]
 }
