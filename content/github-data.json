@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-30T08:24:28.454Z",
+  "syncedAt": "2026-12-30T23:22:45.420Z",
   "profile": {
     "login": "hasan2733",
     "name": "Abid Hasan",
@@ -13,16 +13,16 @@
     "ownedRepos": 30,
     "forkedRepos": 39,
     "totalStars": 35,
-    "totalForks": 37,
-    "yearlyContributions": 2178,
-    "yearlyCommits": 1252,
-    "yearlyPullRequests": 288,
+    "totalForks": 36,
+    "yearlyContributions": 2273,
+    "yearlyCommits": 1283,
+    "yearlyPullRequests": 311,
     "yearlyIssues": 413,
     "yearlyReviews": 31,
-    "externalMergedPRs": 63,
-    "externalReposCount": 23,
-    "totalMergedPRsAll": 234,
-    "openExternalPRs": 13
+    "externalMergedPRs": 65,
+    "externalReposCount": 24,
+    "totalMergedPRsAll": 266,
+    "openExternalPRs": 11
   },
   "topLanguages": [
     {
@@ -57,7 +57,7 @@
   "projectRepos": {
     "hasan2733/panic-support-website": {
       "stars": 7,
-      "forks": 30
+      "forks": 29
     },
     "hasan2733/awesome-healthcare": {
       "stars": 0,
@@ -1908,11 +1908,25 @@
       },
       {
         "date": "2026-12-30",
-        "count": 39
+        "count": 134
       }
     ]
   ],
   "recentMergedPRs": [
+    {
+      "repo": "home-assistant/home-assistant.io",
+      "number": 51796,
+      "title": "Document Growatt MAX API token support",
+      "url": "https://github.com/home-assistant/home-assistant.io/pull/51796",
+      "closed_at": "2026-12-30T17:52:50Z"
+    },
+    {
+      "repo": "home-assistant/core",
+      "number": 196911,
+      "title": "Add Growatt V1 MAX (type 4) device handling",
+      "url": "https://github.com/home-assistant/core/pull/196911",
+      "closed_at": "2026-12-30T15:15:34Z"
+    },
     {
       "repo": "metraflaxtech-png/mcp-server-docs-search",
       "number": 74,
@@ -1982,20 +1996,6 @@
       "title": "Bump growattServer to 2.4.0",
       "url": "https://github.com/home-assistant/core/pull/198955",
       "closed_at": "2026-12-19T10:54:36Z"
-    },
-    {
-      "repo": "Raven-Scout/Scout",
-      "number": 1125,
-      "title": "fix(engine): trigger list --json prints [] with no triggers.yaml",
-      "url": "https://github.com/Raven-Scout/Scout/pull/1125",
-      "closed_at": "2026-12-18T20:39:58Z"
-    },
-    {
-      "repo": "kubestellar/console",
-      "number": 26080,
-      "title": "ci(gate): import-check excluded test dirs and run config cards suite",
-      "url": "https://github.com/kubestellar/console/pull/26080",
-      "closed_at": "2026-12-18T12:31:18Z"
     }
   ],
   "ossRepos": [
@@ -2006,18 +2006,28 @@
       "repo_url": "https://github.com/ant-design/ant-design",
       "latest_title": "docs: keep overview covers readable in dark mode",
       "latest_closed_at": "2026-12-12T06:25:01Z",
-      "repo_stars": 100836,
+      "repo_stars": 100841,
       "language": "TypeScript"
     },
     {
       "project": "home-assistant/core",
-      "merged_count": 3,
-      "pr_url": "https://github.com/home-assistant/core/pull/198955",
+      "merged_count": 4,
+      "pr_url": "https://github.com/home-assistant/core/pull/196911",
       "repo_url": "https://github.com/home-assistant/core",
-      "latest_title": "Bump growattServer to 2.4.0",
-      "latest_closed_at": "2026-12-19T10:54:36Z",
-      "repo_stars": 93444,
+      "latest_title": "Add Growatt V1 MAX (type 4) device handling",
+      "latest_closed_at": "2026-12-30T15:15:34Z",
+      "repo_stars": 93469,
       "language": "Python"
+    },
+    {
+      "project": "home-assistant/home-assistant.io",
+      "merged_count": 1,
+      "pr_url": "https://github.com/home-assistant/home-assistant.io/pull/51796",
+      "repo_url": "https://github.com/home-assistant/home-assistant.io",
+      "latest_title": "Document Growatt MAX API token support",
+      "latest_closed_at": "2026-12-30T17:52:50Z",
+      "repo_stars": 10494,
+      "language": "HTML"
     },
     {
       "project": "up-for-grabs/up-for-grabs.net",
@@ -2026,7 +2036,7 @@
       "repo_url": "https://github.com/up-for-grabs/up-for-grabs.net",
       "latest_title": "Add Panic Support Website",
       "latest_closed_at": "2026-12-28T07:23:21Z",
-      "repo_stars": 6053,
+      "repo_stars": 6052,
       "language": "JavaScript"
     },
     {
@@ -2036,7 +2046,7 @@
       "repo_url": "https://github.com/necoz-oss/is-kit",
       "latest_title": "fix(equalsKey): prevent unchecked generic narrowing",
       "latest_closed_at": "2026-12-15T15:37:39Z",
-      "repo_stars": 370,
+      "repo_stars": 372,
       "language": "TypeScript"
     },
     {
@@ -2046,7 +2056,7 @@
       "repo_url": "https://github.com/kubestellar/console",
       "latest_title": "ci(gate): import-check excluded test dirs and run config cards suite",
       "latest_closed_at": "2026-12-18T12:31:18Z",
-      "repo_stars": 164,
+      "repo_stars": 163,
       "language": "TypeScript"
     },
     {
@@ -2076,7 +2086,7 @@
       "repo_url": "https://github.com/linedesk/linedesk",
       "latest_title": "fix(telephony): dial warm transfers out through Twilio",
       "latest_closed_at": "2026-12-10T08:53:55Z",
-      "repo_stars": 58,
+      "repo_stars": 59,
       "language": "TypeScript"
     },
     {
@@ -2086,7 +2096,7 @@
       "repo_url": "https://github.com/sujalmallick/pqc-migration-skill",
       "latest_title": "fix(scanner): detect inline package.json dependencies",
       "latest_closed_at": "2026-12-25T19:11:36Z",
-      "repo_stars": 42,
+      "repo_stars": 47,
       "language": "Python"
     },
     {
@@ -2156,7 +2166,7 @@
       "repo_url": "https://github.com/tisankanj/slop-check",
       "latest_title": "feat: add slop-check-ignore-next-line marker",
       "latest_closed_at": "2026-12-22T04:53:04Z",
-      "repo_stars": 10,
+      "repo_stars": 11,
       "language": "JavaScript"
     },
     {
@@ -2232,52 +2242,52 @@
   ],
   "recentEvents": [
     {
-      "type": "CreateEvent",
+      "type": "PushEvent",
       "repo": "hasan2733/panic-support-website",
-      "created_at": "2026-12-29T12:12:32Z",
-      "ref": "refactor/split-calm-games-347"
-    },
-    {
-      "type": "CreateEvent",
-      "repo": "hasan2733/panic-support-website",
-      "created_at": "2026-12-29T13:02:12Z",
-      "ref": "feat/offline-last-hospital-search-477"
+      "created_at": "2026-12-30T09:56:23Z",
+      "ref": "refs/heads/feat/offline-voice-nav-ui-455"
     },
     {
       "type": "PushEvent",
       "repo": "hasan2733/panic-support-website",
-      "created_at": "2026-12-29T12:53:20Z",
-      "ref": "refs/heads/feat/helpline-chips-copy-hospital-471-473"
-    },
-    {
-      "type": "DeleteEvent",
-      "repo": "hasan2733/panic-support-website",
-      "created_at": "2026-12-29T16:01:28Z",
-      "ref": "fix/ui-compat-phone-tablet-pc"
+      "created_at": "2026-12-30T09:50:11Z",
+      "ref": "refs/heads/feat/blueprint-375-privacy-reminders"
     },
     {
       "type": "PushEvent",
       "repo": "hasan2733/panic-support-website",
-      "created_at": "2026-12-30T06:33:44Z",
-      "ref": "refs/heads/docs/tablet-layout-proposal-336"
+      "created_at": "2026-12-30T09:43:52Z",
+      "ref": "refs/heads/fix/voice-timer-globalthis"
     },
     {
       "type": "PushEvent",
       "repo": "hasan2733/panic-support-website",
-      "created_at": "2026-12-30T06:32:01Z",
+      "created_at": "2026-12-30T06:41:20Z",
+      "ref": "refs/heads/fix/selection-text-size-190"
+    },
+    {
+      "type": "PushEvent",
+      "repo": "hasan2733/panic-support-website",
+      "created_at": "2026-12-30T06:41:20Z",
       "ref": "refs/heads/fix/offline-mp3-range-559"
     },
     {
-      "type": "CreateEvent",
+      "type": "PushEvent",
       "repo": "hasan2733/panic-support-website",
-      "created_at": "2026-12-29T12:03:06Z",
-      "ref": "test/breathing-pattern-sums-310"
+      "created_at": "2026-12-30T06:30:03Z",
+      "ref": "refs/heads/feat/settings-email-mask-322"
     },
     {
       "type": "PushEvent",
       "repo": "hasan2733/panic-support-website",
-      "created_at": "2026-12-29T12:54:31Z",
-      "ref": "refs/heads/feat/external-link-new-tab-hint-485"
+      "created_at": "2026-12-30T06:27:02Z",
+      "ref": "refs/heads/docs/semantic-search-design-434"
+    },
+    {
+      "type": "CreateEvent",
+      "repo": "hasan2733/panic-support-website",
+      "created_at": "2026-12-30T06:22:16Z",
+      "ref": "feat/companion-llm-eval-harness"
     }
   ]
 }
