@@ -444,6 +444,12 @@ testimonials:
     role: Maintainer of slop-check / Open-source contributor
     profile_url: https://www.linkedin.com/in/tisankan/
     website_url: https://tisankan.dev
+  - image: ./assets/images/testimonials/sujal_mallick.svg
+    quote: >-
+      Abid has been a great contributor to the PQC Migration project. He showed genuine interest in understanding the project, took initiative, and contributed meaningfully to the work. Appreciate his efforts and dedication. Looking forward to seeing more from him in the open-source space!
+    name: Sujal Mallick
+    role: Forward Deployed Engineer
+    profile_url: https://www.linkedin.com/in/sujalmallick
   - image: ./assets/images/testimonials/fazely_rabbi.jpg
     quote: Abid is a great team player and always contributes positively to our group discussions. During our ICPC preliminaries, he stayed calm under pressure, shared ideas clearly, and supported the team until the very end. Working with him made our team stronger.
     name: Md Fazly Rabbi
