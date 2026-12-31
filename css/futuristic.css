@@ -30,7 +30,7 @@
 
 .hero > .container {
   position: relative;
-  max-width: min(900px, 92vw);
+  max-width: min(1040px, 92vw);
 }
 
 /* Hero particle canvas */
@@ -165,14 +165,17 @@
 }
 
 .hero__photo-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   padding: 18px 22px;
   transform: translateY(20px) scale(0.94);
 }
 
 .hero__photo-stage {
   position: relative;
-  width: clamp(200px, 22vw, 280px);
-  height: clamp(200px, 22vw, 280px);
+  width: clamp(232px, 23vw, 296px);
+  height: clamp(232px, 23vw, 296px);
 }
 
 .hero.is-loaded .hero__photo-stage {
@@ -354,20 +357,69 @@
   transition: transform 0.16s ease-out, box-shadow 0.3s ease;
 }
 
-.hero__avatar-eyes-canvas {
+.hero__photo-wrap[data-portrait-view="cartoon"] .hero__photo-frame {
+  cursor: grab;
+}
+
+.hero__photo-wrap.is-dragging .hero__photo-frame {
+  cursor: grabbing;
+}
+
+.hero__avatar-3d-host {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   border-radius: 50%;
+  overflow: hidden;
   pointer-events: none;
   z-index: 3;
   opacity: 0;
-  transition: opacity 0.3s ease;
+  transform: scale(0.95);
+  transition: opacity 0.38s cubic-bezier(0.22, 1, 0.36, 1), transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.hero__photo-wrap[data-portrait-view="cartoon"] .hero__avatar-eyes-canvas {
+.hero__avatar-3d-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+}
+
+.hero__photo-wrap[data-portrait-view="cartoon"] .hero__avatar-3d-host {
   opacity: 1;
+  transform: scale(1);
+}
+
+.hero__photo-wrap.is-3d-ready[data-portrait-view="cartoon"] .hero__photo--cartoon {
+  opacity: 0 !important;
+  pointer-events: none;
+}
+
+.hero__stage-cue {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  margin: 1.25rem auto 0.25rem;
+  padding: 0.28rem 0.78rem;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--color-primary);
+  background: rgba(44, 82, 130, 0.08);
+  border: 1px solid rgba(44, 82, 130, 0.16);
+  pointer-events: none;
+  transition: color 0.25s ease, background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.hero__stage-cue-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #0d9488;
+  box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.18);
 }
 
 .hero__photo-frame:focus-visible {
@@ -680,8 +732,8 @@ body[data-spotlight="false"] .campus-card::after {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 0.32rem;
-  margin-top: 1.05rem;
+  gap: 0.34rem;
+  margin-top: 0.5rem;
   max-height: 120px;
   opacity: 1;
   transform: translateY(0) scale(1);
@@ -724,8 +776,13 @@ body[data-spotlight="false"] .campus-card::after {
   color: #fff;
 }
 
+.hero__mood-btn--spin {
+  border-style: dashed;
+  color: var(--color-primary);
+}
+
 body[data-portrait-motion="false"] .hero__cartoon-sparkle,
-body[data-portrait-motion="false"] .hero__avatar-eyes-canvas {
+body[data-portrait-motion="false"] .hero__avatar-3d-host {
   display: none;
 }
 
@@ -785,19 +842,19 @@ body[data-portrait-motion="false"] .hero__avatar-eyes-canvas {
 }
 
 .hero__orbit-badge--1 {
-  top: 5%;
-  left: -14px;
+  top: 2%;
+  left: -26px;
   animation: badgeFloat 5.2s ease-in-out infinite;
 }
 
 .hero__orbit-badge--2 {
-  top: 18%;
-  right: -14px;
+  top: 14%;
+  right: -28px;
   animation: badgeFloat 6s ease-in-out -1.8s infinite;
 }
 
 .hero__orbit-badge--3 {
-  bottom: -10px;
+  bottom: -12px;
   left: 50%;
   transform: translateX(-50%);
   animation: badgeFloatCentered 5.6s ease-in-out -0.9s infinite;
@@ -847,22 +904,21 @@ body[data-portrait-motion="false"] .hero__avatar-eyes-canvas {
   }
 
   .hero__orbit-badge--1 {
-    top: 4%;
-    left: 0;
+    top: -8px;
+    left: -14px;
   }
 
   .hero__orbit-badge--2 {
-    top: auto;
-    bottom: 16%;
-    right: 0;
+    top: 10%;
+    right: -18px;
   }
 
   .hero__orbit-badge--3 {
-    bottom: -10px;
+    bottom: -12px;
   }
 
   .hero__mood-bar {
-    margin-top: 1.15rem;
+    margin-top: 0.55rem;
     gap: 0.38rem;
   }
 
@@ -918,28 +974,7 @@ body[data-portrait-motion="false"] .hero__avatar-eyes-canvas {
 }
 
 .hero__role {
-  min-height: 1.5em;
-}
-
-.hero__role::after {
-  content: "";
-  display: inline-block;
-  width: 2px;
-  height: 1.1em;
-  margin-left: 3px;
-  vertical-align: text-bottom;
-  background: var(--color-primary);
-  animation: roleCaret 0.9s step-end infinite;
-}
-
-.hero__role.is-typing-done::after {
-  animation: roleCaret 1.2s step-end infinite;
-}
-
-@keyframes roleCaret {
-  50% {
-    opacity: 0;
-  }
+  min-height: 0;
 }
 
 /* Scroll hint */
@@ -1050,22 +1085,7 @@ body[data-portrait-motion="false"] .hero__avatar-eyes-canvas {
 }
 
 .nav__link[href^="#"]::after {
-  content: "";
-  position: absolute;
-  left: 0.6rem;
-  right: 0.6rem;
-  bottom: 0.35rem;
-  height: 2px;
-  background: linear-gradient(90deg, var(--color-primary), rgba(44, 82, 130, 0.4));
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-  border-radius: 1px;
-}
-
-.nav__link[href^="#"].is-active::after,
-.nav__link[href^="#"]:hover::after {
-  transform: scaleX(1);
+  display: none;
 }
 
 /* Buttons — subtle shine */

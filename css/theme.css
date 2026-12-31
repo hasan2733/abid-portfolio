@@ -235,6 +235,43 @@ html[data-theme="dark"] .hero__mood-btn {
   color: var(--color-text-muted);
 }
 html[data-theme="dark"] .hero__mood-btn:hover { color: #a9c8f2; border-color: #a9c8f2; }
+html[data-theme="dark"] .hero__stage-cue {
+  color: #a9c8f2;
+  background: rgba(20, 31, 54, .92);
+  border-color: rgba(143, 184, 236, .30);
+}
+html[data-theme="dark"] .about__metric {
+  background: rgba(143, 184, 236, .08);
+  border-color: rgba(143, 184, 236, .20);
+}
+html[data-theme="dark"] .about__metric-value { color: #a9c8f2; }
+html[data-theme="dark"] .education-timeline::before {
+  background: linear-gradient(180deg, #8fb8ec, rgba(143, 184, 236, .18));
+}
+html[data-theme="dark"] .education-card--large::before {
+  background: #8fb8ec;
+  border-color: #0d1526;
+  box-shadow: 0 0 0 3px rgba(143, 184, 236, .24);
+}
+html[data-theme="dark"] .achievement-card__icon {
+  background: rgba(143, 184, 236, .12);
+  border-color: rgba(143, 184, 236, .22);
+}
+html[data-theme="dark"] .cert-card__footer {
+  border-top-color: rgba(143, 184, 236, .16);
+}
+html[data-theme="dark"] .contact-info__links {
+  border-top-color: rgba(143, 184, 236, .16);
+}
+html[data-theme="dark"] .contact-info__links a {
+  background: rgba(143, 184, 236, .10);
+  border-color: rgba(143, 184, 236, .24);
+  color: #a9c8f2;
+}
+html[data-theme="dark"] .contact-info__links a:hover {
+  background: rgba(143, 184, 236, .18);
+  border-color: rgba(143, 184, 236, .42);
+}
 html[data-theme="dark"] .hero__social .social-link:hover {
   color: #a9c8f2;
   border-color: #a9c8f2;
@@ -959,9 +996,9 @@ html[data-theme="dark"] .hero__card {
   border-color: var(--color-border);
   box-shadow: var(--shadow-xl), 0 0 0 1px rgba(143, 184, 236, .08), 0 8px 60px rgba(0, 0, 0, .35);
 }
-.hero__role { min-height: 4.2em; }
+.hero__role { min-height: 0; }
 @media (min-width: 431px) and (max-width: 768px) {
-  .hero__role { min-height: 2.8em; }
+  .hero__role { min-height: 0; }
 }
 @media (max-width: 480px) {
   .hero__eyebrow {

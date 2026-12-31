@@ -775,19 +775,19 @@ function updateHeroSection(content, resumeContent, html, siteUrl) {
   );
   result = result.replace(
     /href="\.\/css\/styles\.css\?v=\d+"/,
-    'href="./css/styles.css?v=31"'
+    'href="./css/styles.css?v=32"'
   );
-  result = result.replace(/css\/theme\.css\?v=\d+/, 'css/theme.css?v=12');
+  result = result.replace(/css\/theme\.css\?v=\d+/, 'css/theme.css?v=13');
   result = result.replace(/css\/animations\.css\?v=\d+/, 'css/animations.css?v=3');
-  result = result.replace(/css\/futuristic\.css\?v=\d+/, 'css/futuristic.css?v=11');
+  result = result.replace(/css\/futuristic\.css\?v=\d+/, 'css/futuristic.css?v=12');
   result = result.replace(/js\/theme\.js\?v=\d+/, 'js/theme.js?v=5');
-  result = result.replace(/js\/animations\.js\?v=\d+/, 'js/animations.js?v=13');
+  result = result.replace(/js\/animations\.js\?v=\d+/, 'js/animations.js?v=14');
   result = result.replace(/js\/main\.js(\?v=\d+)?/, 'js/main.js?v=1');
   result = result.replace(/js\/particles\.js\?v=\d+/, 'js/particles.js?v=8');
   result = result.replace(/js\/gallery\.js\?v=\d+/, 'js/gallery.js?v=12');
   result = result.replace(/js\/testimonials\.js\?v=\d+/, 'js/testimonials.js?v=7');
   result = result.replace(/js\/contact\.js(\?v=\d+)?/, 'js/contact.js?v=2');
-  result = result.replace(/js\/mouse-fx\.js\?v=\d+/, 'js/mouse-fx.js?v=5');
+  result = result.replace(/js\/mouse-fx\.js\?v=\d+/, 'js/mouse-fx.js?v=6');
   if (!result.includes('css/theme.css')) {
     result = result.replace(
       /(<link rel="stylesheet" href="\.\/css\/futuristic\.css[^>]*>)/,
@@ -897,13 +897,35 @@ function updateHeroSection(content, resumeContent, html, siteUrl) {
   );
 
   result = result.replace(
+    /<div class="hero__stage-cue"[\s\S]*?<\/div>/g,
+    ''
+  );
+  result = result.replace(
     /<button class="hero__photo-frame"[\s\S]*?<\/button>/,
-    `<button class="hero__photo-frame" type="button" title="Click to switch between Real Photo &amp; Living Avatar" aria-label="Switch between real portrait and animated cartoon avatar">
+    `<button class="hero__photo-frame" type="button" title="Click to switch between Real Photo &amp; Interactive 3D Avatar" aria-label="Switch between real portrait and interactive 3D avatar">
                   ${realImgTag}
                   ${cartoonImgTag}
-                  <canvas class="hero__avatar-eyes-canvas" aria-hidden="true"></canvas>
+                  <div class="hero__avatar-3d-host" aria-hidden="true"></div>
                   <span class="hero__photo-sheen" aria-hidden="true"></span>
                 </button>`
+  );
+
+  result = result.replace(
+    /(<div class="hero__mood-bar")/,
+    `<div class="hero__stage-cue" aria-hidden="true"><span class="hero__stage-cue-dot" aria-hidden="true"></span>Tap for 3D Avatar</div>\n              $1`
+  );
+
+  result = replaceDivContents(
+    result,
+    'hero__mood-bar',
+    `
+                <button class="hero__mood-btn is-active" type="button" data-mood-pick="real">Real</button>
+                <button class="hero__mood-btn" type="button" data-mood-pick="happy">Happy</button>
+                <button class="hero__mood-btn" type="button" data-mood-pick="focused">Focused</button>
+                <button class="hero__mood-btn" type="button" data-mood-pick="curious">Curious</button>
+                <button class="hero__mood-btn" type="button" data-mood-pick="cool">Wink</button>
+                <button class="hero__mood-btn hero__mood-btn--spin" type="button" data-motion-spin title="Spin 3D Avatar">&#8635; Spin</button>
+              `
   );
 
   const badges = Array.isArray(content.orbit_badges) ? content.orbit_badges : ['AI / ML', 'CSE · Research', 'ICPC · Deep Learning'];
@@ -937,7 +959,7 @@ function updateHeroSection(content, resumeContent, html, siteUrl) {
   return result;
 }
 
-function updateAboutSection(content, resumeContent, html) {
+function updateAboutSection(content, resumeContent, ghData, html) {
   const paragraphs = Array.isArray(content.about?.paragraphs) && content.about.paragraphs.length
     ? content.about.paragraphs
     : [
@@ -948,8 +970,27 @@ function updateAboutSection(content, resumeContent, html) {
 
   const { githubUrl, linkedinUrl, icpcUrl } = resolveSocialProfiles(content);
   const resumeFile = `./assets/${String(resumeContent?.filename || 'resume.pdf').replace(/^\/+/, '')}`;
+  const mergedExt = Number(ghData?.stats?.externalMergedPRs) || 37;
 
   const aboutContent = `\n      ${paragraphs.map(p => `<p>${htmlEscape(p)}</p>`).join('\n      ')}
+      <div class="about__metrics">
+        <div class="about__metric">
+          <span class="about__metric-value">4.00</span>
+          <span class="about__metric-label">Current CGPA · SEU CSE</span>
+        </div>
+        <div class="about__metric">
+          <span class="about__metric-value">100%</span>
+          <span class="about__metric-label">Merit Tuition Scholarship</span>
+        </div>
+        <div class="about__metric">
+          <span class="about__metric-value">${mergedExt}+</span>
+          <span class="about__metric-label">Merged Open-Source PRs</span>
+        </div>
+        <div class="about__metric">
+          <span class="about__metric-value">ICPC ’24</span>
+          <span class="about__metric-label">Honorable Mention</span>
+        </div>
+      </div>
       <div class="about__links">
         <a class="about__link-pill" href="#projects">Featured Projects</a>
         <a class="about__link-pill" href="#open-source">Open Source Contributions</a>
@@ -1045,8 +1086,10 @@ function generateCertCardsHTML(certList) {
       <span class="cert-card__platform">${htmlEscape(cert.platform || '')}</span>
       <h3 class="cert-card__title">${htmlEscape(cert.title || '')}</h3>
       <p class="cert-card__desc">${htmlEscape(cert.description || '')}</p>
-      <span class="cert-card__date">${htmlEscape(cert.date || '')}</span>
-      ${cert.url ? `<a class="cert-card__link" href="${htmlEscape(sanitizeUrl(cert.url))}" target="_blank" rel="noopener noreferrer">View credential</a>` : ''}
+      <div class="cert-card__footer">
+        <span class="cert-card__date">${htmlEscape(cert.date || '')}</span>
+        ${cert.url ? `<a class="cert-card__link" href="${htmlEscape(sanitizeUrl(cert.url))}" target="_blank" rel="noopener noreferrer">View credential &rarr;</a>` : ''}
+      </div>
     </article>`).join('');
 }
 
@@ -1394,7 +1437,7 @@ function buildPortfolio() {
   const indexPath = path.join(BASE_DIR, 'index.html');
   let finalIndex = fs.readFileSync(indexPath, 'utf8');
   finalIndex = updateHeroSection(siteContent, resumeContent, finalIndex, siteUrl);
-  finalIndex = updateAboutSection(siteContent, resumeContent, finalIndex);
+  finalIndex = updateAboutSection(siteContent, resumeContent, ghData, finalIndex);
   finalIndex = updateEducationSection(siteContent, finalIndex);
   finalIndex = updateAchievementsSection(siteContent, finalIndex);
   finalIndex = updateSkillsSection(siteContent, finalIndex);
@@ -1424,17 +1467,13 @@ function buildPortfolio() {
         <span class="nav__toggle-bar"></span>
       </button>
       <ul class="nav__menu" id="nav-menu">
-        <li><a class="nav__link" href="../../#hero">Home</a></li>
         <li><a class="nav__link" href="../../#about">About</a></li>
         <li><a class="nav__link" href="../../#education">Education</a></li>
-        <li><a class="nav__link" href="../../#achievements">Awards</a></li>
-        <li><a class="nav__link" href="../../#certifications">Certs</a></li>
         <li><a class="nav__link" href="../../#skills">Skills</a></li>
         <li><a class="nav__link${activeKey === 'projects' ? ' is-active' : ''}" href="${activeKey === 'projects' ? './index.html' : '../projects/index.html'}">Projects</a></li>
-        <li><a class="nav__link" href="../../#open-source">Open Source</a></li>
+        <li><a class="nav__link${activeKey === 'open-source' ? ' is-active' : ''}" href="${activeKey === 'open-source' ? './index.html' : '../../#open-source'}">Open Source</a></li>
         <li><a class="nav__link" href="../../#university-life">Campus</a></li>
         <li><a class="nav__link${activeKey === 'blog' ? ' is-active' : ''}" href="https://learnwithabid.tech/blogs.html">Blog</a></li>
-        <li><a class="nav__link" href="../../#testimonials">Reviews</a></li>
         <li><a class="nav__link" href="../../#contact">Contact</a></li>
         <li><a class="nav__link nav__link--cta" href="${htmlEscape(resumeRel)}" target="_blank" rel="noopener noreferrer">Resume</a></li>
       </ul>
@@ -1479,11 +1518,11 @@ function buildPortfolio() {
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <noscript><link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet"></noscript>
-  <link rel="stylesheet" href="../../css/styles.css?v=31">
+  <link rel="stylesheet" href="../../css/styles.css?v=32">
   <link rel="stylesheet" href="../../css/gradients.css">
   <link rel="stylesheet" href="../../css/animations.css?v=3">
-  <link rel="stylesheet" href="../../css/futuristic.css?v=11">
-  <link rel="stylesheet" href="../../css/theme.css?v=12">${includeBlogCss ? '\n  <link rel="stylesheet" href="../../css/blog.css?v=5">' : ''}
+  <link rel="stylesheet" href="../../css/futuristic.css?v=12">
+  <link rel="stylesheet" href="../../css/theme.css?v=13">${includeBlogCss ? '\n  <link rel="stylesheet" href="../../css/blog.css?v=5">' : ''}
   <style id="theme-vars">${themeCss}</style>
   <script type="application/ld+json" id="structured-data">\n${jsonLd}\n  </script>
 </head>
@@ -1503,7 +1542,7 @@ function buildPortfolio() {
   ${renderSubpageFooter()}
   <script defer src="../../js/theme.js?v=5"></script>
   <script defer src="../../js/main.js?v=1"></script>
-  <script defer src="../../js/animations.js?v=13"></script>
+  <script defer src="../../js/animations.js?v=14"></script>
   <script defer src="../../js/particles.js?v=8"></script>
 </body>
 </html>`;
@@ -1756,11 +1795,13 @@ function buildPortfolio() {
   blogIndexContent = blogIndexContent
     .replace(/<style id="theme-vars">[\s\S]*?<\/style>/, `<style id="theme-vars">${themeCss}</style>`)
     .replace(/<body[^>]*>/, `<body data-particles="${particlesFlag}" data-spotlight="${spotlightFlag}">`)
-    .replace(/href="\.\.\/\.\.\/css\/styles\.css\?v=\d+"/, 'href="../../css/styles.css?v=31"')
-    .replace(/css\/futuristic\.css\?v=\d+/, 'css/futuristic.css?v=11')
-    .replace(/js\/animations\.js\?v=\d+/, 'js/animations.js?v=13')
+    .replace(/href="\.\.\/\.\.\/css\/styles\.css\?v=\d+"/, 'href="../../css/styles.css?v=32"')
+    .replace(/css\/animations\.css\?v=\d+/, 'css/animations.css?v=3')
+    .replace(/css\/futuristic\.css\?v=\d+/, 'css/futuristic.css?v=12')
+    .replace(/css\/blog\.css\?v=\d+/, 'css/blog.css?v=5')
+    .replace(/js\/animations\.js\?v=\d+/, 'js/animations.js?v=14')
     .replace(/js\/main\.js(\?v=\d+)?/, 'js/main.js?v=1')
-    .replace(/css\/theme\.css\?v=\d+/, 'css/theme.css?v=12')
+    .replace(/css\/theme\.css\?v=\d+/, 'css/theme.css?v=13')
     .replace(/js\/theme\.js\?v=\d+/, 'js/theme.js?v=5')
     .replace(/<a class="nav__logo" href="\.\.\/\.\.\/">[\s\S]*?<\/a>/, `<a class="nav__logo" href="../../">${htmlEscape(logoText)}</a>`)
     .replace(/<a class="nav__link nav__link--cta" href="[^"]*"/, `<a class="nav__link nav__link--cta" href="${htmlEscape(resumeRel)}"`)

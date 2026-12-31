@@ -38,11 +38,11 @@
     href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400&display=swap"
     rel="stylesheet" media="print" onload="this.media='all'">
   <noscript><link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet"></noscript>
-  <link rel="stylesheet" href="./css/styles.css?v=31">
+  <link rel="stylesheet" href="./css/styles.css?v=32">
   <link rel="stylesheet" href="./css/gradients.css">
   <link rel="stylesheet" href="./css/animations.css?v=3">
-  <link rel="stylesheet" href="./css/futuristic.css?v=11">
-  <link rel="stylesheet" href="./css/theme.css?v=12">
+  <link rel="stylesheet" href="./css/futuristic.css?v=12">
+  <link rel="stylesheet" href="./css/theme.css?v=13">
   <style id="theme-vars">:root { --color-primary: #2c5282; --color-primary-hover: #213e62; --color-accent-bright: #2563eb; }</style>
   <script type="application/ld+json" id="structured-data">
 {
@@ -156,14 +156,11 @@
       <ul class="nav__menu" id="nav-menu">
         <li><a class="nav__link" href="#about">About</a></li>
         <li><a class="nav__link" href="#education">Education</a></li>
-        <li><a class="nav__link" href="#achievements">Awards</a></li>
-        <li><a class="nav__link" href="#certifications">Certs</a></li>
         <li><a class="nav__link" href="#skills">Skills</a></li>
         <li><a class="nav__link" href="#projects">Projects</a></li>
         <li><a class="nav__link" href="#open-source">Open Source</a></li>
         <li><a class="nav__link" href="#university-life">Campus</a></li>
         <li><a class="nav__link" href="https://learnwithabid.tech/blogs.html">Blog</a></li>
-        <li><a class="nav__link" href="#testimonials">Reviews</a></li>
         <li><a class="nav__link" href="#contact">Contact</a></li>
         <li><a class="nav__link nav__link--cta" href="./assets/resume.pdf" target="_blank"
             rel="noopener noreferrer">Resume</a></li>
@@ -230,12 +227,13 @@
                 </svg>
                 <div class="hero__photo-ring" aria-hidden="true"></div>
                 <div class="hero__photo-pulse" aria-hidden="true"></div>
-                <button class="hero__photo-frame" type="button" title="Click to switch between Real Photo &amp; Living Avatar" aria-label="Switch between real portrait and animated cartoon avatar">
+                <button class="hero__photo-frame" type="button" title="Click to switch between Real Photo &amp; Interactive 3D Avatar" aria-label="Switch between real portrait and interactive 3D avatar">
                   <picture class="responsive-picture"><source srcset="./assets/images/profile-cutout.webp" type="image/webp"><img class="hero__photo hero__photo--real" src="./assets/images/profile-cutout.png" alt="Abid Hasan — portrait" style="--photo-pos: 50% 50%;" width="320" height="320" fetchpriority="high" decoding="sync"></picture>
                   <picture class="responsive-picture"><source srcset="./assets/images/profile-cartoon.webp" type="image/webp"><img class="hero__photo hero__photo--cartoon" src="./assets/images/profile-cartoon.jpg" alt="Abid Hasan — computer-generated 3D cartoon avatar" style="--photo-pos: 50% 42%;" width="320" height="320" fetchpriority="low" decoding="async"></picture>
-                  <canvas class="hero__avatar-eyes-canvas" aria-hidden="true"></canvas>
+                  <div class="hero__avatar-3d-host" aria-hidden="true"></div>
                   <span class="hero__photo-sheen" aria-hidden="true"></span>
                 </button>
+                
                 <div class="hero__orbit-badges" aria-hidden="true">
                   <span class="hero__orbit-badge hero__orbit-badge--1"><span class="hero__orbit-badge-dot"></span>AI / ML</span>
                   <span class="hero__orbit-badge hero__orbit-badge--2">CSE · Research</span>
@@ -248,12 +246,23 @@
                 </div>
                 <span class="hero__motion-toast" aria-live="polite"></span>
               </div>
+              
+              
+              
+              
+              
+              
+              
+              
+              
+              <div class="hero__stage-cue" aria-hidden="true"><span class="hero__stage-cue-dot" aria-hidden="true"></span>Tap for 3D Avatar</div>
               <div class="hero__mood-bar" role="group" aria-label="Avatar mood and photo toggle">
                 <button class="hero__mood-btn is-active" type="button" data-mood-pick="real">Real</button>
                 <button class="hero__mood-btn" type="button" data-mood-pick="happy">Happy</button>
                 <button class="hero__mood-btn" type="button" data-mood-pick="focused">Focused</button>
                 <button class="hero__mood-btn" type="button" data-mood-pick="curious">Curious</button>
                 <button class="hero__mood-btn" type="button" data-mood-pick="cool">Wink</button>
+                <button class="hero__mood-btn hero__mood-btn--spin" type="button" data-motion-spin title="Spin 3D Avatar">&#8635; Spin</button>
               </div>
             </div>
           </div>
@@ -275,6 +284,24 @@
       <p>I am Abid Hasan, a fourth-year Computer Science and Engineering (CSE) undergraduate at Southeast University in Dhaka, Bangladesh, and a recipient of a 100% merit-based tuition scholarship. With a strong foundation in C++, Data Structures, and Algorithms, I focus on AI/ML, software development, and open-source engineering.</p>
       <p>My software and hardware project experience includes the open-source Panic Support Website (TypeScript and React), SafeTrail (an ESP32-based embedded emergency wearable with GPS tracking and geofencing), a Movie Ticket Management System built with JavaFX and MySQL, and an Android BMI &amp; BMR Calculator integrated with Firebase. I also contribute to open-source repositories on GitHub across Python AI tooling, CLI utilities, and developer infrastructure.</p>
       <p>Currently, I am specializing in Artificial Intelligence and Deep Learning using PyTorch, TensorFlow, and scikit-learn while conducting my undergraduate thesis on privacy-preserving learning. Explore my projects, merged open-source contributions, GitHub repositories, LinkedIn profile, and official ICPC Global contestant profile to connect regarding software development and AI/ML opportunities.</p>
+      <div class="about__metrics">
+        <div class="about__metric">
+          <span class="about__metric-value">4.00</span>
+          <span class="about__metric-label">Current CGPA · SEU CSE</span>
+        </div>
+        <div class="about__metric">
+          <span class="about__metric-value">100%</span>
+          <span class="about__metric-label">Merit Tuition Scholarship</span>
+        </div>
+        <div class="about__metric">
+          <span class="about__metric-value">65+</span>
+          <span class="about__metric-label">Merged Open-Source PRs</span>
+        </div>
+        <div class="about__metric">
+          <span class="about__metric-value">ICPC ’24</span>
+          <span class="about__metric-label">Honorable Mention</span>
+        </div>
+      </div>
       <div class="about__links">
         <a class="about__link-pill" href="#projects">Featured Projects</a>
         <a class="about__link-pill" href="#open-source">Open Source Contributions</a>
@@ -404,43 +431,55 @@
       <span class="cert-card__platform">Anthropic</span>
       <h3 class="cert-card__title">AI Fluency Framework &amp; Foundations</h3>
       <p class="cert-card__desc">Certificate of Completion — AI fluency framework and foundations. Credential ID: tgropshybq4i</p>
-      <span class="cert-card__date">Oct 2026</span>
-      <a class="cert-card__link" href="https://www.linkedin.com/in/abidhasan720/details/certifications/" target="_blank" rel="noopener noreferrer">View credential</a>
+      <div class="cert-card__footer">
+        <span class="cert-card__date">Oct 2026</span>
+        <a class="cert-card__link" href="https://www.linkedin.com/in/abidhasan720/details/certifications/" target="_blank" rel="noopener noreferrer">View credential &rarr;</a>
+      </div>
     </article>
     <article class="cert-card reveal reveal-delay-2">
       <span class="cert-card__platform">Asian Development Bank Institute</span>
       <h3 class="cert-card__title">Cybersecurity</h3>
       <p class="cert-card__desc">Cybersecurity fundamentals. Credential ID: 212355-179-274-4579</p>
-      <span class="cert-card__date">Oct 2026</span>
-      <a class="cert-card__link" href="https://www.linkedin.com/in/abidhasan720/details/certifications/" target="_blank" rel="noopener noreferrer">View credential</a>
+      <div class="cert-card__footer">
+        <span class="cert-card__date">Oct 2026</span>
+        <a class="cert-card__link" href="https://www.linkedin.com/in/abidhasan720/details/certifications/" target="_blank" rel="noopener noreferrer">View credential &rarr;</a>
+      </div>
     </article>
     <article class="cert-card reveal reveal-delay-3">
       <span class="cert-card__platform">Educative</span>
       <h3 class="cert-card__title">Cloud Computing Fundamentals</h3>
       <p class="cert-card__desc">Core cloud computing concepts and services. Credential ID: 3OYPBDFGLB</p>
-      <span class="cert-card__date">Oct 2026</span>
-      <a class="cert-card__link" href="https://www.linkedin.com/in/abidhasan720/details/certifications/" target="_blank" rel="noopener noreferrer">View credential</a>
+      <div class="cert-card__footer">
+        <span class="cert-card__date">Oct 2026</span>
+        <a class="cert-card__link" href="https://www.linkedin.com/in/abidhasan720/details/certifications/" target="_blank" rel="noopener noreferrer">View credential &rarr;</a>
+      </div>
     </article>
     <article class="cert-card reveal reveal-delay-1">
       <span class="cert-card__platform">Educative</span>
       <h3 class="cert-card__title">Web Development: Unraveling HTML, CSS, and JavaScript</h3>
       <p class="cert-card__desc">Front-end web development with HTML, CSS and JavaScript. Credential ID: M6B27CKWM2</p>
-      <span class="cert-card__date">Oct 2026</span>
-      <a class="cert-card__link" href="https://www.linkedin.com/in/abidhasan720/details/certifications/" target="_blank" rel="noopener noreferrer">View credential</a>
+      <div class="cert-card__footer">
+        <span class="cert-card__date">Oct 2026</span>
+        <a class="cert-card__link" href="https://www.linkedin.com/in/abidhasan720/details/certifications/" target="_blank" rel="noopener noreferrer">View credential &rarr;</a>
+      </div>
     </article>
     <article class="cert-card reveal reveal-delay-2">
       <span class="cert-card__platform">Educative</span>
       <h3 class="cert-card__title">Fundamentals of Machine Learning for Software Engineers</h3>
       <p class="cert-card__desc">Machine learning essentials for software engineers. Credential ID: XFWB2JF7F0</p>
-      <span class="cert-card__date">Oct 2026</span>
-      <a class="cert-card__link" href="https://www.linkedin.com/in/abidhasan720/details/certifications/" target="_blank" rel="noopener noreferrer">View credential</a>
+      <div class="cert-card__footer">
+        <span class="cert-card__date">Oct 2026</span>
+        <a class="cert-card__link" href="https://www.linkedin.com/in/abidhasan720/details/certifications/" target="_blank" rel="noopener noreferrer">View credential &rarr;</a>
+      </div>
     </article>
     <article class="cert-card reveal reveal-delay-3">
       <span class="cert-card__platform">Anthropic</span>
       <h3 class="cert-card__title">AI Fluency for Students</h3>
       <p class="cert-card__desc">Certificate of Completion — AI fluency for students. Credential ID: u9ponu6hnazi</p>
-      <span class="cert-card__date">Jun 2026</span>
-      <a class="cert-card__link" href="https://www.linkedin.com/in/abidhasan720/details/certifications/" target="_blank" rel="noopener noreferrer">View credential</a>
+      <div class="cert-card__footer">
+        <span class="cert-card__date">Jun 2026</span>
+        <a class="cert-card__link" href="https://www.linkedin.com/in/abidhasan720/details/certifications/" target="_blank" rel="noopener noreferrer">View credential &rarr;</a>
+      </div>
     </article></div>
         <div class="section__footer-link"><a class="btn btn--outline" href="./pages/certifications/index.html">All certifications (18) &rarr;</a></div>
       </div>
@@ -1439,12 +1478,12 @@
 
   <script defer src="./js/theme.js?v=5"></script>
   <script defer src="./js/main.js?v=1"></script>
-  <script defer src="./js/animations.js?v=13"></script>
+  <script defer src="./js/animations.js?v=14"></script>
   <script defer src="./js/particles.js?v=8"></script>
   <script defer src="./js/gallery.js?v=12"></script>
   <script defer src="./js/github-live.js?v=3"></script>
   <script defer src="./js/testimonials.js?v=7"></script>
-  <script defer src="./js/mouse-fx.js?v=5"></script>
+  <script defer src="./js/mouse-fx.js?v=6"></script>
   <script defer src="./js/contact.js?v=2"></script>
 </body>
 
