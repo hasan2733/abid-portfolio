@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-31T08:27:02.698Z",
+  "syncedAt": "2026-12-31T20:39:37.658Z",
   "profile": {
     "login": "hasan2733",
     "name": "Abid Hasan",
@@ -12,16 +12,16 @@
     "publicRepos": 69,
     "ownedRepos": 30,
     "forkedRepos": 39,
-    "totalStars": 35,
+    "totalStars": 36,
     "totalForks": 36,
-    "yearlyContributions": 2350,
-    "yearlyCommits": 1285,
-    "yearlyPullRequests": 311,
+    "yearlyContributions": 2436,
+    "yearlyCommits": 1333,
+    "yearlyPullRequests": 330,
     "yearlyIssues": 413,
     "yearlyReviews": 31,
-    "externalMergedPRs": 65,
-    "externalReposCount": 24,
-    "totalMergedPRsAll": 266,
+    "externalMergedPRs": 81,
+    "externalReposCount": 25,
+    "totalMergedPRsAll": 288,
     "openExternalPRs": 10
   },
   "topLanguages": [
@@ -56,7 +56,7 @@
   ],
   "projectRepos": {
     "hasan2733/panic-support-website": {
-      "stars": 7,
+      "stars": 8,
       "forks": 29
     },
     "hasan2733/awesome-healthcare": {
@@ -1912,94 +1912,94 @@
       },
       {
         "date": "2026-12-31",
-        "count": 77
+        "count": 163
       }
     ]
   ],
   "recentMergedPRs": [
     {
-      "repo": "home-assistant/home-assistant.io",
-      "number": 51796,
-      "title": "Document Growatt MAX API token support",
-      "url": "https://github.com/home-assistant/home-assistant.io/pull/51796",
-      "closed_at": "2026-12-30T17:52:50Z"
+      "repo": "rabbi1067/Hackathon3.0",
+      "number": 15,
+      "title": "Feat/auth security superadmin homepage",
+      "url": "https://github.com/rabbi1067/Hackathon3.0/pull/15",
+      "closed_at": "2026-12-31T12:39:28Z"
     },
     {
-      "repo": "home-assistant/core",
-      "number": 196911,
-      "title": "Add Growatt V1 MAX (type 4) device handling",
-      "url": "https://github.com/home-assistant/core/pull/196911",
-      "closed_at": "2026-12-30T15:15:34Z"
+      "repo": "rabbi1067/Hackathon3.0",
+      "number": 16,
+      "title": "docs(readme): add demo video link",
+      "url": "https://github.com/rabbi1067/Hackathon3.0/pull/16",
+      "closed_at": "2026-12-31T12:21:47Z"
     },
     {
-      "repo": "metraflaxtech-png/mcp-server-docs-search",
-      "number": 74,
-      "title": "feat: add --no-snippet to the search command",
-      "url": "https://github.com/metraflaxtech-png/mcp-server-docs-search/pull/74",
-      "closed_at": "2026-12-28T21:31:19Z"
+      "repo": "rabbi1067/Hackathon3.0",
+      "number": 14,
+      "title": "docs(readme): public verified, CI green SHA note",
+      "url": "https://github.com/rabbi1067/Hackathon3.0/pull/14",
+      "closed_at": "2026-12-31T12:05:11Z"
     },
     {
-      "repo": "up-for-grabs/up-for-grabs.net",
-      "number": 6805,
-      "title": "Add Panic Support Website",
-      "url": "https://github.com/up-for-grabs/up-for-grabs.net/pull/6805",
-      "closed_at": "2026-12-28T07:23:21Z"
+      "repo": "rabbi1067/Hackathon3.0",
+      "number": 13,
+      "title": "docs: README live URL",
+      "url": "https://github.com/rabbi1067/Hackathon3.0/pull/13",
+      "closed_at": "2026-12-31T10:43:37Z"
     },
     {
-      "repo": "metraflaxtech-png/agent-toolbelt",
-      "number": 142,
-      "title": "feat(skills): add ci-workflow-review skill (#12)",
-      "url": "https://github.com/metraflaxtech-png/agent-toolbelt/pull/142",
-      "closed_at": "2026-12-26T00:11:54Z"
+      "repo": "rabbi1067/Hackathon3.0",
+      "number": 12,
+      "title": "fix(frontend): wire favicon/apple icon in metadata",
+      "url": "https://github.com/rabbi1067/Hackathon3.0/pull/12",
+      "closed_at": "2026-12-31T10:33:00Z"
     },
     {
-      "repo": "sujalmallick/pqc-migration-skill",
-      "number": 311,
-      "title": "fix(scanner): detect inline package.json dependencies",
-      "url": "https://github.com/sujalmallick/pqc-migration-skill/pull/311",
-      "closed_at": "2026-12-25T19:11:36Z"
+      "repo": "rabbi1067/Hackathon3.0",
+      "number": 11,
+      "title": "feat(frontend): Bangla/English offline notice",
+      "url": "https://github.com/rabbi1067/Hackathon3.0/pull/11",
+      "closed_at": "2026-12-31T09:08:17Z"
     },
     {
-      "repo": "ashlesh-t/cognirepo",
-      "number": 524,
-      "title": "Index C++ struct and enum definitions",
-      "url": "https://github.com/ashlesh-t/cognirepo/pull/524",
-      "closed_at": "2026-12-25T07:42:34Z"
+      "repo": "rabbi1067/Hackathon3.0",
+      "number": 10,
+      "title": "feat(frontend): exam countdown badge with Bangla numerals",
+      "url": "https://github.com/rabbi1067/Hackathon3.0/pull/10",
+      "closed_at": "2026-12-31T09:07:23Z"
     },
     {
-      "repo": "Raven-Scout/Scout",
-      "number": 1174,
-      "title": "fix(cli): add help text to blank options",
-      "url": "https://github.com/Raven-Scout/Scout/pull/1174",
-      "closed_at": "2026-12-22T13:57:43Z"
+      "repo": "rabbi1067/Hackathon3.0",
+      "number": 9,
+      "title": "feat(eligibility): copy-summary button on checker result",
+      "url": "https://github.com/rabbi1067/Hackathon3.0/pull/9",
+      "closed_at": "2026-12-31T07:27:25Z"
     },
     {
-      "repo": "sujalmallick/pqc-migration-skill",
-      "number": 261,
-      "title": "fix: crypto-libs misses k256, elliptic and tweetnacl",
-      "url": "https://github.com/sujalmallick/pqc-migration-skill/pull/261",
-      "closed_at": "2026-12-22T04:57:00Z"
+      "repo": "rabbi1067/Hackathon3.0",
+      "number": 8,
+      "title": "feat(a11y): ? keyboard shortcut help dialog",
+      "url": "https://github.com/rabbi1067/Hackathon3.0/pull/8",
+      "closed_at": "2026-12-31T07:26:09Z"
     },
     {
-      "repo": "tisankanj/slop-check",
-      "number": 299,
-      "title": "feat: add slop-check-ignore-next-line marker",
-      "url": "https://github.com/tisankanj/slop-check/pull/299",
-      "closed_at": "2026-12-22T04:53:04Z"
+      "repo": "rabbi1067/Hackathon3.0",
+      "number": 7,
+      "title": "feat(pwa): web app manifest + viewport themeColor",
+      "url": "https://github.com/rabbi1067/Hackathon3.0/pull/7",
+      "closed_at": "2026-12-31T07:25:24Z"
     },
     {
-      "repo": "Raven-Scout/Scout",
-      "number": 1166,
-      "title": "fix: install.sh --help prints usage instead of installing",
-      "url": "https://github.com/Raven-Scout/Scout/pull/1166",
-      "closed_at": "2026-12-21T18:59:07Z"
+      "repo": "rabbi1067/Hackathon3.0",
+      "number": 6,
+      "title": "fix(frontend): honest demo label, 44px touch targets, larger nav labels",
+      "url": "https://github.com/rabbi1067/Hackathon3.0/pull/6",
+      "closed_at": "2026-12-31T07:22:04Z"
     },
     {
-      "repo": "home-assistant/core",
-      "number": 198955,
-      "title": "Bump growattServer to 2.4.0",
-      "url": "https://github.com/home-assistant/core/pull/198955",
-      "closed_at": "2026-12-19T10:54:36Z"
+      "repo": "rabbi1067/Hackathon3.0",
+      "number": 5,
+      "title": "refactor(backend): idempotent policy/demo seeding split",
+      "url": "https://github.com/rabbi1067/Hackathon3.0/pull/5",
+      "closed_at": "2026-12-31T07:20:49Z"
     }
   ],
   "ossRepos": [
@@ -2010,7 +2010,7 @@
       "repo_url": "https://github.com/ant-design/ant-design",
       "latest_title": "docs: keep overview covers readable in dark mode",
       "latest_closed_at": "2026-12-12T06:25:01Z",
-      "repo_stars": 100850,
+      "repo_stars": 100861,
       "language": "TypeScript"
     },
     {
@@ -2020,7 +2020,7 @@
       "repo_url": "https://github.com/home-assistant/core",
       "latest_title": "Add Growatt V1 MAX (type 4) device handling",
       "latest_closed_at": "2026-12-30T15:15:34Z",
-      "repo_stars": 93476,
+      "repo_stars": 93487,
       "language": "Python"
     },
     {
@@ -2030,7 +2030,7 @@
       "repo_url": "https://github.com/home-assistant/home-assistant.io",
       "latest_title": "Document Growatt MAX API token support",
       "latest_closed_at": "2026-12-30T17:52:50Z",
-      "repo_stars": 10497,
+      "repo_stars": 10502,
       "language": "HTML"
     },
     {
@@ -2040,7 +2040,7 @@
       "repo_url": "https://github.com/up-for-grabs/up-for-grabs.net",
       "latest_title": "Add Panic Support Website",
       "latest_closed_at": "2026-12-28T07:23:21Z",
-      "repo_stars": 6052,
+      "repo_stars": 6053,
       "language": "JavaScript"
     },
     {
@@ -2050,7 +2050,7 @@
       "repo_url": "https://github.com/necoz-oss/is-kit",
       "latest_title": "fix(equalsKey): prevent unchecked generic narrowing",
       "latest_closed_at": "2026-12-15T15:37:39Z",
-      "repo_stars": 372,
+      "repo_stars": 373,
       "language": "TypeScript"
     },
     {
@@ -2090,7 +2090,7 @@
       "repo_url": "https://github.com/linedesk/linedesk",
       "latest_title": "fix(telephony): dial warm transfers out through Twilio",
       "latest_closed_at": "2026-12-10T08:53:55Z",
-      "repo_stars": 59,
+      "repo_stars": 60,
       "language": "TypeScript"
     },
     {
@@ -2100,7 +2100,7 @@
       "repo_url": "https://github.com/sujalmallick/pqc-migration-skill",
       "latest_title": "fix(scanner): detect inline package.json dependencies",
       "latest_closed_at": "2026-12-25T19:11:36Z",
-      "repo_stars": 47,
+      "repo_stars": 50,
       "language": "Python"
     },
     {
@@ -2194,6 +2194,16 @@
       "language": "Python"
     },
     {
+      "project": "rabbi1067/Hackathon3.0",
+      "merged_count": 16,
+      "pr_url": "https://github.com/rabbi1067/Hackathon3.0/pull/15",
+      "repo_url": "https://github.com/rabbi1067/Hackathon3.0",
+      "latest_title": "Feat/auth security superadmin homepage",
+      "latest_closed_at": "2026-12-31T12:39:28Z",
+      "repo_stars": 1,
+      "language": "TypeScript"
+    },
+    {
       "project": "metraflaxtech-png/mcp-server-docs-search",
       "merged_count": 7,
       "pr_url": "https://github.com/metraflaxtech-png/mcp-server-docs-search/pull/74",
@@ -2248,50 +2258,50 @@
     {
       "type": "PushEvent",
       "repo": "hasan2733/panic-support-website",
-      "created_at": "2026-12-30T10:51:05Z",
-      "ref": "refs/heads/feat/learn-offline-packs-486"
-    },
-    {
-      "type": "PushEvent",
-      "repo": "hasan2733/abid-portfolio",
-      "created_at": "2026-12-30T20:01:31Z",
-      "ref": "refs/heads/main"
-    },
-    {
-      "type": "PushEvent",
-      "repo": "hasan2733/panic-support-website",
-      "created_at": "2026-12-30T10:33:53Z",
-      "ref": "refs/heads/feat/blueprint-375-privacy-reminders-v3"
-    },
-    {
-      "type": "PushEvent",
-      "repo": "hasan2733/panic-support-website",
-      "created_at": "2026-12-30T13:49:44Z",
+      "created_at": "2026-12-30T09:52:32Z",
       "ref": "refs/heads/main"
     },
     {
       "type": "DeleteEvent",
       "repo": "hasan2733/panic-support-website",
-      "created_at": "2026-12-30T11:17:16Z",
-      "ref": "feat/offline-fallback-288"
+      "created_at": "2026-12-30T09:51:51Z",
+      "ref": "fix/companion-portrait-alt-566"
     },
     {
       "type": "CreateEvent",
       "repo": "hasan2733/panic-support-website",
-      "created_at": "2026-12-30T10:22:55Z",
-      "ref": "feat/blueprint-375-privacy-reminders-v2"
-    },
-    {
-      "type": "CreateEvent",
-      "repo": "hasan2733/panic-support-website",
-      "created_at": "2026-12-30T10:22:30Z",
-      "ref": "docs/on-device-personalisation-spike-453"
+      "created_at": "2026-12-30T09:50:59Z",
+      "ref": "feat/blueprint-375-feedback-a11y"
     },
     {
       "type": "PushEvent",
       "repo": "hasan2733/panic-support-website",
-      "created_at": "2026-12-30T10:11:40Z",
-      "ref": "refs/heads/feat/blueprint-375-rehearsal-flags"
+      "created_at": "2026-12-30T09:51:49Z",
+      "ref": "refs/heads/main"
+    },
+    {
+      "type": "CreateEvent",
+      "repo": "hasan2733/panic-support-website",
+      "created_at": "2026-12-30T09:50:45Z",
+      "ref": "feat/blueprint-375-resume-lowstim"
+    },
+    {
+      "type": "DeleteEvent",
+      "repo": "hasan2733/panic-support-website",
+      "created_at": "2026-12-30T09:50:38Z",
+      "ref": "design/crdt-journal-merge-454"
+    },
+    {
+      "type": "DeleteEvent",
+      "repo": "hasan2733/panic-support-website",
+      "created_at": "2026-12-30T09:47:45Z",
+      "ref": "fix/voice-timer-globalthis"
+    },
+    {
+      "type": "PushEvent",
+      "repo": "hasan2733/panic-support-website",
+      "created_at": "2026-12-30T09:44:03Z",
+      "ref": "refs/heads/feat/helpline-hours-badge-475"
     }
   ]
 }
