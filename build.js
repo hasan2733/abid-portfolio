@@ -779,9 +779,9 @@ function updateHeroSection(content, resumeContent, html, siteUrl) {
   );
   result = result.replace(/css\/theme\.css\?v=\d+/, 'css/theme.css?v=13');
   result = result.replace(/css\/animations\.css\?v=\d+/, 'css/animations.css?v=3');
-  result = result.replace(/css\/futuristic\.css\?v=\d+/, 'css/futuristic.css?v=12');
+  result = result.replace(/css\/futuristic\.css\?v=\d+/, 'css/futuristic.css?v=13');
   result = result.replace(/js\/theme\.js\?v=\d+/, 'js/theme.js?v=5');
-  result = result.replace(/js\/animations\.js\?v=\d+/, 'js/animations.js?v=14');
+  result = result.replace(/js\/animations\.js\?v=\d+/, 'js/animations.js?v=15');
   result = result.replace(/js\/main\.js(\?v=\d+)?/, 'js/main.js?v=1');
   result = result.replace(/js\/particles\.js\?v=\d+/, 'js/particles.js?v=8');
   result = result.replace(/js\/gallery\.js\?v=\d+/, 'js/gallery.js?v=12');
@@ -1521,7 +1521,7 @@ function buildPortfolio() {
   <link rel="stylesheet" href="../../css/styles.css?v=32">
   <link rel="stylesheet" href="../../css/gradients.css">
   <link rel="stylesheet" href="../../css/animations.css?v=3">
-  <link rel="stylesheet" href="../../css/futuristic.css?v=12">
+  <link rel="stylesheet" href="../../css/futuristic.css?v=13">
   <link rel="stylesheet" href="../../css/theme.css?v=13">${includeBlogCss ? '\n  <link rel="stylesheet" href="../../css/blog.css?v=5">' : ''}
   <style id="theme-vars">${themeCss}</style>
   <script type="application/ld+json" id="structured-data">\n${jsonLd}\n  </script>
@@ -1542,7 +1542,7 @@ function buildPortfolio() {
   ${renderSubpageFooter()}
   <script defer src="../../js/theme.js?v=5"></script>
   <script defer src="../../js/main.js?v=1"></script>
-  <script defer src="../../js/animations.js?v=14"></script>
+  <script defer src="../../js/animations.js?v=15"></script>
   <script defer src="../../js/particles.js?v=8"></script>
 </body>
 </html>`;
@@ -1797,9 +1797,9 @@ function buildPortfolio() {
     .replace(/<body[^>]*>/, `<body data-particles="${particlesFlag}" data-spotlight="${spotlightFlag}">`)
     .replace(/href="\.\.\/\.\.\/css\/styles\.css\?v=\d+"/, 'href="../../css/styles.css?v=32"')
     .replace(/css\/animations\.css\?v=\d+/, 'css/animations.css?v=3')
-    .replace(/css\/futuristic\.css\?v=\d+/, 'css/futuristic.css?v=12')
+    .replace(/css\/futuristic\.css\?v=\d+/, 'css/futuristic.css?v=13')
     .replace(/css\/blog\.css\?v=\d+/, 'css/blog.css?v=5')
-    .replace(/js\/animations\.js\?v=\d+/, 'js/animations.js?v=14')
+    .replace(/js\/animations\.js\?v=\d+/, 'js/animations.js?v=15')
     .replace(/js\/main\.js(\?v=\d+)?/, 'js/main.js?v=1')
     .replace(/css\/theme\.css\?v=\d+/, 'css/theme.css?v=13')
     .replace(/js\/theme\.js\?v=\d+/, 'js/theme.js?v=5')

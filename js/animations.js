@@ -111,8 +111,8 @@
       if (loadingPromise) return loadingPromise;
 
       const scriptUrl = SCRIPT_URL
-        ? new URL("./avatar-3d.min.js?v=3", SCRIPT_URL).href
-        : "./js/avatar-3d.min.js?v=3";
+        ? new URL("./avatar-3d.min.js?v=4", SCRIPT_URL).href
+        : "./js/avatar-3d.min.js?v=4";
       loadingPromise = import(scriptUrl)
         .then(function (mod) {
           if (!mod || typeof mod.mountAvatar3D !== "function") return null;

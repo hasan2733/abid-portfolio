@@ -183,6 +183,10 @@
   animation-delay: 1.2s;
 }
 
+.hero.is-loaded .hero__photo-wrap[data-portrait-view="cartoon"] .hero__photo-stage {
+  animation: none;
+}
+
 @keyframes photoFloat {
   0%, 100% {
     transform: translateY(0);

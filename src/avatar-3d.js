@@ -122,8 +122,8 @@ function drawEyeSocketOverlay(ctx, cx, cy, rx, ry, lookX, lookY, blinkAmt, isFoc
 
   const ix = cx + lookX;
   const iy = cy + lookY;
-  const irisR = 14.2;
-  const pupilR = 7.6;
+  const irisR = 12.6;
+  const pupilR = 6.8;
 
   const irisGrad = ctx.createRadialGradient(ix - 2, iy - 2, 1, ix, iy, irisR);
   irisGrad.addColorStop(0, '#5a3522');
@@ -140,12 +140,12 @@ function drawEyeSocketOverlay(ctx, cx, cy, rx, ry, lookX, lookY, blinkAmt, isFoc
   ctx.fill();
 
   ctx.beginPath();
-  ctx.arc(ix - 4.4, iy - 4.5, 3.4, 0, Math.PI * 2);
+  ctx.arc(ix - 3.9, iy - 4.0, 3.1, 0, Math.PI * 2);
   ctx.fillStyle = 'rgba(255, 255, 255, 0.96)';
   ctx.fill();
 
   ctx.beginPath();
-  ctx.arc(ix + 4.1, iy + 4.0, 1.5, 0, Math.PI * 2);
+  ctx.arc(ix + 3.8, iy + 3.7, 1.4, 0, Math.PI * 2);
   ctx.fillStyle = 'rgba(255, 255, 255, 0.8)';
   ctx.fill();
 
@@ -161,18 +161,19 @@ function drawEyeSocketOverlay(ctx, cx, cy, rx, ry, lookX, lookY, blinkAmt, isFoc
   ctx.fillRect(cx - rx - 2, cy - ry - 2, rx * 2 + 4, 7.5);
 
   if (blinkAmt > 0.02) {
-    const lidBottom = cy - ry + (ry * 2 + 4) * blinkAmt;
+    const lidBottom = cy - ry + (ry * 2 + 5) * blinkAmt;
     const skinGrad = ctx.createLinearGradient(0, cy - ry - 4, 0, lidBottom);
-    skinGrad.addColorStop(0, 'rgb(122, 72, 50)');
-    skinGrad.addColorStop(1, 'rgb(98, 56, 38)');
+    skinGrad.addColorStop(0, 'rgb(162, 98, 66)');
+    skinGrad.addColorStop(0.65, 'rgb(142, 82, 54)');
+    skinGrad.addColorStop(1, 'rgb(118, 64, 42)');
     ctx.fillStyle = skinGrad;
     ctx.fillRect(cx - rx - 3, cy - ry - 4, rx * 2 + 6, lidBottom - (cy - ry - 4));
 
     ctx.beginPath();
     ctx.moveTo(cx - rx - 1, lidBottom - 1.5);
-    ctx.quadraticCurveTo(cx, lidBottom + 4 * (1 - blinkAmt * 0.4), cx + rx + 1, lidBottom - 1.5);
-    ctx.strokeStyle = 'rgb(36, 16, 12)';
-    ctx.lineWidth = 2.6;
+    ctx.quadraticCurveTo(cx, lidBottom + 3.5 * (1 - blinkAmt * 0.45), cx + rx + 1, lidBottom - 1.5);
+    ctx.strokeStyle = 'rgb(38, 18, 13)';
+    ctx.lineWidth = 2.4;
     ctx.stroke();
   }
 
@@ -330,12 +331,12 @@ export async function mountAvatar3D(container, initialOpts = {}) {
 
   let pointerIdle = true;
   let lastPointerMove = 0;
-  let nextGlanceAt = performance.now() + 1400;
+  let nextGlanceAt = performance.now() + 450;
 
   let blinking = false;
   let blinkProgress = 0;
   let doubleBlinkQueued = false;
-  let nextBlinkAt = performance.now() + 3400;
+  let nextBlinkAt = performance.now() + 1700;
 
   // Smooth mood transition crossfade
   let prevMood = currentMood;
@@ -362,12 +363,13 @@ export async function mountAvatar3D(container, initialOpts = {}) {
     if (!rect.width) return;
     const cx = rect.left + rect.width / 2;
     const cy = rect.top + rect.height / 2;
-    const nx = Math.max(-1, Math.min(1, (e.clientX - cx) / 290));
-    const ny = Math.max(-1, Math.min(1, (e.clientY - cy) / 250));
-    targetEyeX = nx * 5.6;
-    targetEyeY = ny * 3.5;
-    targetYaw = nx * 0.30;
-    targetPitch = ny * 0.18;
+    const nx = Math.max(-1, Math.min(1, (e.clientX - cx) / 250));
+    const ny = Math.max(-1, Math.min(1, (e.clientY - cy) / 220));
+    // Strong expressive eye tracking while keeping neck/head rotation very minimal
+    targetEyeX = nx * 8.4;
+    targetEyeY = ny * 4.9;
+    targetYaw = nx * 0.055;
+    targetPitch = ny * 0.032;
     pointerIdle = false;
     lastPointerMove = performance.now();
   };
@@ -379,36 +381,38 @@ export async function mountAvatar3D(container, initialOpts = {}) {
     rafId = 0;
     if (disposed || !active) return;
 
-    if (!pointerIdle && now - lastPointerMove > 2600) {
+    if (!pointerIdle && now - lastPointerMove > 1900) {
       pointerIdle = true;
     }
 
     if (pointerIdle && !isDragging && now >= nextGlanceAt) {
       const a = Math.random() * Math.PI * 2;
-      const mag = Math.random() < 0.35 ? 0 : 0.7;
-      targetEyeX = Math.cos(a) * 4.2 * mag;
-      targetEyeY = Math.sin(a) * 2.4 * mag;
-      targetYaw = (targetEyeX / 5.6) * 0.18;
-      targetPitch = (targetEyeY / 3.5) * 0.12;
-      nextGlanceAt = now + 2200 + Math.random() * 2400;
+      const mag = Math.random() < 0.18 ? 0.15 : 0.72 + Math.random() * 0.28;
+      targetEyeX = Math.cos(a) * 8.0 * mag;
+      targetEyeY = Math.sin(a) * 4.5 * mag;
+      // Keep neck practically still during idle eye glances
+      targetYaw = (targetEyeX / 8.0) * 0.032;
+      targetPitch = (targetEyeY / 4.5) * 0.018;
+      nextGlanceAt = now + 1150 + Math.random() * 1150;
     }
 
-    if (!isDragging && now - lastDragTime > 2400) {
+    if (!isDragging && now - lastDragTime > 2200) {
       dragTargetYaw *= 0.93;
       dragTargetPitch *= 0.93;
     }
 
-    curEyeX += (targetEyeX - curEyeX) * 0.16;
-    curEyeY += (targetEyeY - curEyeY) * 0.16;
-    curYaw += (targetYaw - curYaw) * 0.085;
-    curPitch += (targetPitch - curPitch) * 0.085;
+    // Crisp human saccadic eye snap + ultra-steady micro neck ease
+    curEyeX += (targetEyeX - curEyeX) * 0.26;
+    curEyeY += (targetEyeY - curEyeY) * 0.26;
+    curYaw += (targetYaw - curYaw) * 0.06;
+    curPitch += (targetPitch - curPitch) * 0.06;
     dragYaw += (dragTargetYaw - dragYaw) * 0.14;
     dragPitch += (dragTargetPitch - dragPitch) * 0.14;
 
     if (!blinking && now >= nextBlinkAt) {
       blinking = true;
       blinkProgress = 0;
-      doubleBlinkQueued = Math.random() < 0.22;
+      doubleBlinkQueued = Math.random() < 0.25;
     }
     let blinkAmt = 0;
     if (blinking) {
@@ -416,7 +420,7 @@ export async function mountAvatar3D(container, initialOpts = {}) {
       if (blinkProgress >= 2) {
         blinking = false;
         blinkProgress = 0;
-        nextBlinkAt = doubleBlinkQueued ? now + 150 : now + 2800 + Math.random() * 2300;
+        nextBlinkAt = doubleBlinkQueued ? now + 140 : now + 2200 + Math.random() * 1800;
         doubleBlinkQueued = false;
       } else {
         blinkAmt = blinkProgress <= 1 ? blinkProgress : 2 - blinkProgress;
@@ -447,11 +451,11 @@ export async function mountAvatar3D(container, initialOpts = {}) {
     drawEyeSocketOverlay(texCtx, 372, 243, 21.5, eyeRy, curEyeX, curEyeY, blinkAmt, isFocused);
     faceTexture.needsUpdate = true;
 
-    // Gentle living breathing + mood lean + kinetic 3D motion impulses
+    // Very subtle breathing & minimal steady neck posture
     const t = now * 0.001;
-    const breathY = Math.sin(t * 1.45) * 0.016;
-    const idleSwayZ = Math.sin(t * 0.8) * 0.022;
-    const moodTiltZ = currentMood === 'curious' ? 0.08 : currentMood === 'cool' ? -0.05 : 0;
+    const breathY = Math.sin(t * 1.4) * 0.007;
+    const idleSwayZ = Math.sin(t * 0.7) * 0.006;
+    const moodTiltZ = currentMood === 'curious' ? 0.045 : currentMood === 'cool' ? -0.025 : 0;
 
     let spinY = 0;
     let mRotX = 0;
