@@ -1,28 +1,28 @@
 {
-  "syncedAt": "2026-12-31T20:39:37.658Z",
+  "syncedAt": "2027-01-01T08:48:52.180Z",
   "profile": {
     "login": "hasan2733",
     "name": "Abid Hasan",
     "url": "https://github.com/hasan2733",
-    "followers": 12,
+    "followers": 11,
     "following": 19,
     "createdAt": "2024-01-07T17:43:27Z"
   },
   "stats": {
-    "publicRepos": 69,
+    "publicRepos": 70,
     "ownedRepos": 30,
-    "forkedRepos": 39,
-    "totalStars": 36,
-    "totalForks": 36,
-    "yearlyContributions": 2436,
-    "yearlyCommits": 1333,
-    "yearlyPullRequests": 330,
-    "yearlyIssues": 413,
+    "forkedRepos": 40,
+    "totalStars": 37,
+    "totalForks": 39,
+    "yearlyContributions": 2563,
+    "yearlyCommits": 1339,
+    "yearlyPullRequests": 336,
+    "yearlyIssues": 513,
     "yearlyReviews": 31,
     "externalMergedPRs": 81,
     "externalReposCount": 25,
-    "totalMergedPRsAll": 288,
-    "openExternalPRs": 10
+    "totalMergedPRsAll": 290,
+    "openExternalPRs": 12
   },
   "topLanguages": [
     {
@@ -57,7 +57,15 @@
   "projectRepos": {
     "hasan2733/panic-support-website": {
       "stars": 8,
-      "forks": 29
+      "forks": 32
+    },
+    "hasan2733/awesome-bangladesh": {
+      "stars": 0,
+      "forks": 0
+    },
+    "hasan2733/safetrail": {
+      "stars": 2,
+      "forks": 1
     },
     "hasan2733/awesome-healthcare": {
       "stars": 0,
@@ -178,10 +186,6 @@
     "hasan2733/artificial-intelligence": {
       "stars": 1,
       "forks": 0
-    },
-    "hasan2733/safetrail": {
-      "stars": 1,
-      "forks": 1
     },
     "hasan2733/bmi_and_bmr_calculator_project": {
       "stars": 4,
@@ -1913,6 +1917,10 @@
       {
         "date": "2026-12-31",
         "count": 163
+      },
+      {
+        "date": "2027-01-01",
+        "count": 127
       }
     ]
   ],
@@ -2010,7 +2018,7 @@
       "repo_url": "https://github.com/ant-design/ant-design",
       "latest_title": "docs: keep overview covers readable in dark mode",
       "latest_closed_at": "2026-12-12T06:25:01Z",
-      "repo_stars": 100861,
+      "repo_stars": 100860,
       "language": "TypeScript"
     },
     {
@@ -2020,7 +2028,7 @@
       "repo_url": "https://github.com/home-assistant/core",
       "latest_title": "Add Growatt V1 MAX (type 4) device handling",
       "latest_closed_at": "2026-12-30T15:15:34Z",
-      "repo_stars": 93487,
+      "repo_stars": 93500,
       "language": "Python"
     },
     {
@@ -2030,7 +2038,7 @@
       "repo_url": "https://github.com/home-assistant/home-assistant.io",
       "latest_title": "Document Growatt MAX API token support",
       "latest_closed_at": "2026-12-30T17:52:50Z",
-      "repo_stars": 10502,
+      "repo_stars": 10509,
       "language": "HTML"
     },
     {
@@ -2040,7 +2048,7 @@
       "repo_url": "https://github.com/up-for-grabs/up-for-grabs.net",
       "latest_title": "Add Panic Support Website",
       "latest_closed_at": "2026-12-28T07:23:21Z",
-      "repo_stars": 6053,
+      "repo_stars": 6054,
       "language": "JavaScript"
     },
     {
@@ -2050,7 +2058,7 @@
       "repo_url": "https://github.com/necoz-oss/is-kit",
       "latest_title": "fix(equalsKey): prevent unchecked generic narrowing",
       "latest_closed_at": "2026-12-15T15:37:39Z",
-      "repo_stars": 373,
+      "repo_stars": 374,
       "language": "TypeScript"
     },
     {
@@ -2170,7 +2178,7 @@
       "repo_url": "https://github.com/tisankanj/slop-check",
       "latest_title": "feat: add slop-check-ignore-next-line marker",
       "latest_closed_at": "2026-12-22T04:53:04Z",
-      "repo_stars": 11,
+      "repo_stars": 12,
       "language": "JavaScript"
     },
     {
@@ -2256,52 +2264,52 @@
   ],
   "recentEvents": [
     {
-      "type": "PushEvent",
+      "type": "IssueCommentEvent",
       "repo": "hasan2733/panic-support-website",
-      "created_at": "2026-12-30T09:52:32Z",
-      "ref": "refs/heads/main"
+      "created_at": "2027-01-01T07:16:06Z",
+      "payloadAction": "created"
     },
     {
-      "type": "DeleteEvent",
+      "type": "IssuesEvent",
       "repo": "hasan2733/panic-support-website",
-      "created_at": "2026-12-30T09:51:51Z",
-      "ref": "fix/companion-portrait-alt-566"
+      "created_at": "2027-01-01T07:15:33Z",
+      "payloadAction": "closed"
     },
     {
-      "type": "CreateEvent",
+      "type": "IssueCommentEvent",
       "repo": "hasan2733/panic-support-website",
-      "created_at": "2026-12-30T09:50:59Z",
-      "ref": "feat/blueprint-375-feedback-a11y"
+      "created_at": "2027-01-01T07:09:00Z",
+      "payloadAction": "created"
     },
     {
-      "type": "PushEvent",
+      "type": "IssuesEvent",
       "repo": "hasan2733/panic-support-website",
-      "created_at": "2026-12-30T09:51:49Z",
-      "ref": "refs/heads/main"
+      "created_at": "2027-01-01T07:08:53Z",
+      "payloadAction": "assigned"
     },
     {
-      "type": "CreateEvent",
+      "type": "PullRequestEvent",
       "repo": "hasan2733/panic-support-website",
-      "created_at": "2026-12-30T09:50:45Z",
-      "ref": "feat/blueprint-375-resume-lowstim"
-    },
-    {
-      "type": "DeleteEvent",
-      "repo": "hasan2733/panic-support-website",
-      "created_at": "2026-12-30T09:50:38Z",
-      "ref": "design/crdt-journal-merge-454"
-    },
-    {
-      "type": "DeleteEvent",
-      "repo": "hasan2733/panic-support-website",
-      "created_at": "2026-12-30T09:47:45Z",
-      "ref": "fix/voice-timer-globalthis"
+      "created_at": "2027-01-01T07:08:53Z",
+      "payloadAction": "opened"
     },
     {
       "type": "PushEvent",
+      "repo": "hasan2733/Awesome-Bangladesh",
+      "created_at": "2027-01-01T06:25:30Z",
+      "ref": "refs/heads/add-panic-support"
+    },
+    {
+      "type": "IssuesEvent",
       "repo": "hasan2733/panic-support-website",
-      "created_at": "2026-12-30T09:44:03Z",
-      "ref": "refs/heads/feat/helpline-hours-badge-475"
+      "created_at": "2027-01-01T06:44:46Z",
+      "payloadAction": "labeled"
+    },
+    {
+      "type": "IssuesEvent",
+      "repo": "hasan2733/panic-support-website",
+      "created_at": "2027-01-01T06:44:46Z",
+      "payloadAction": "labeled"
     }
   ]
 }
