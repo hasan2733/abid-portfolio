@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2027-01-01T08:48:52.180Z",
+  "syncedAt": "2027-01-01T20:58:21.947Z",
   "profile": {
     "login": "hasan2733",
     "name": "Abid Hasan",
@@ -14,14 +14,14 @@
     "forkedRepos": 40,
     "totalStars": 37,
     "totalForks": 39,
-    "yearlyContributions": 2563,
-    "yearlyCommits": 1339,
-    "yearlyPullRequests": 336,
+    "yearlyContributions": 2582,
+    "yearlyCommits": 1344,
+    "yearlyPullRequests": 339,
     "yearlyIssues": 513,
     "yearlyReviews": 31,
     "externalMergedPRs": 81,
     "externalReposCount": 25,
-    "totalMergedPRsAll": 290,
+    "totalMergedPRsAll": 300,
     "openExternalPRs": 12
   },
   "topLanguages": [
@@ -1920,7 +1920,7 @@
       },
       {
         "date": "2027-01-01",
-        "count": 127
+        "count": 146
       }
     ]
   ],
@@ -2018,7 +2018,7 @@
       "repo_url": "https://github.com/ant-design/ant-design",
       "latest_title": "docs: keep overview covers readable in dark mode",
       "latest_closed_at": "2026-12-12T06:25:01Z",
-      "repo_stars": 100860,
+      "repo_stars": 100865,
       "language": "TypeScript"
     },
     {
@@ -2028,7 +2028,7 @@
       "repo_url": "https://github.com/home-assistant/core",
       "latest_title": "Add Growatt V1 MAX (type 4) device handling",
       "latest_closed_at": "2026-12-30T15:15:34Z",
-      "repo_stars": 93500,
+      "repo_stars": 93515,
       "language": "Python"
     },
     {
@@ -2038,7 +2038,7 @@
       "repo_url": "https://github.com/home-assistant/home-assistant.io",
       "latest_title": "Document Growatt MAX API token support",
       "latest_closed_at": "2026-12-30T17:52:50Z",
-      "repo_stars": 10509,
+      "repo_stars": 10515,
       "language": "HTML"
     },
     {
@@ -2048,7 +2048,7 @@
       "repo_url": "https://github.com/up-for-grabs/up-for-grabs.net",
       "latest_title": "Add Panic Support Website",
       "latest_closed_at": "2026-12-28T07:23:21Z",
-      "repo_stars": 6054,
+      "repo_stars": 6055,
       "language": "JavaScript"
     },
     {
@@ -2108,7 +2108,7 @@
       "repo_url": "https://github.com/sujalmallick/pqc-migration-skill",
       "latest_title": "fix(scanner): detect inline package.json dependencies",
       "latest_closed_at": "2026-12-25T19:11:36Z",
-      "repo_stars": 50,
+      "repo_stars": 52,
       "language": "Python"
     },
     {
@@ -2264,52 +2264,52 @@
   ],
   "recentEvents": [
     {
-      "type": "IssueCommentEvent",
-      "repo": "hasan2733/panic-support-website",
-      "created_at": "2027-01-01T07:16:06Z",
-      "payloadAction": "created"
+      "type": "PushEvent",
+      "repo": "hasan2733/hasan2733",
+      "created_at": "2026-12-31T16:08:59Z",
+      "ref": "refs/heads/main"
     },
     {
-      "type": "IssuesEvent",
+      "type": "PushEvent",
       "repo": "hasan2733/panic-support-website",
-      "created_at": "2027-01-01T07:15:33Z",
+      "created_at": "2027-01-01T14:13:10Z",
+      "ref": "refs/heads/main"
+    },
+    {
+      "type": "PullRequestEvent",
+      "repo": "hasan2733/panic-support-website",
+      "created_at": "2027-01-01T19:34:33Z",
       "payloadAction": "closed"
     },
     {
       "type": "IssueCommentEvent",
       "repo": "hasan2733/panic-support-website",
-      "created_at": "2027-01-01T07:09:00Z",
+      "created_at": "2027-01-01T19:34:33Z",
       "payloadAction": "created"
-    },
-    {
-      "type": "IssuesEvent",
-      "repo": "hasan2733/panic-support-website",
-      "created_at": "2027-01-01T07:08:53Z",
-      "payloadAction": "assigned"
     },
     {
       "type": "PullRequestEvent",
       "repo": "hasan2733/panic-support-website",
-      "created_at": "2027-01-01T07:08:53Z",
-      "payloadAction": "opened"
-    },
-    {
-      "type": "PushEvent",
-      "repo": "hasan2733/Awesome-Bangladesh",
-      "created_at": "2027-01-01T06:25:30Z",
-      "ref": "refs/heads/add-panic-support"
+      "created_at": "2027-01-01T19:34:07Z",
+      "payloadAction": "merged"
     },
     {
       "type": "IssuesEvent",
       "repo": "hasan2733/panic-support-website",
-      "created_at": "2027-01-01T06:44:46Z",
-      "payloadAction": "labeled"
+      "created_at": "2027-01-01T19:34:09Z",
+      "payloadAction": "closed"
     },
     {
-      "type": "IssuesEvent",
+      "type": "PullRequestEvent",
       "repo": "hasan2733/panic-support-website",
-      "created_at": "2027-01-01T06:44:46Z",
-      "payloadAction": "labeled"
+      "created_at": "2027-01-01T19:33:59Z",
+      "payloadAction": "closed"
+    },
+    {
+      "type": "IssueCommentEvent",
+      "repo": "hasan2733/panic-support-website",
+      "created_at": "2027-01-01T19:33:59Z",
+      "payloadAction": "created"
     }
   ]
 }
